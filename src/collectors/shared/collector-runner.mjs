@@ -157,7 +157,7 @@ export async function runRegionalCollector({
   maxAihotTrace = 6,
   fetchArticleBodyForFeeds = true,
   useEnvProxy = region === "global",
-  enableDiscoverySources = true,
+  enableDiscoverySources = false,
   writeOutput = true,
 } = {}) {
   if (region !== "cn" && region !== "global") {

@@ -5,6 +5,7 @@ export async function runCnCollector(options = {}) {
   return runRegionalCollector({
     region: "cn",
     perSourceDelayMs: options.perSourceDelayMs ?? 200,
+    enableDiscoverySources: false,
     ...options,
   });
 }
