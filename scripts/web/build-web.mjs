@@ -59,6 +59,42 @@ function copyDirJsonFiles(srcDir, dstDir) {
   return copied;
 }
 
+const PROTECTED_REPO_DIRS = new Set([
+  ".git",
+  ".github",
+  "data",
+  "design",
+  "docs",
+  "prompts",
+  "schemas",
+  "scripts",
+  "skills",
+  "src",
+  "tests",
+  "web",
+]);
+
+export function assertSafeOutDir(absOutDir, repoRoot = DEFAULT_REPO_ROOT) {
+  const resolvedOut = path.resolve(absOutDir);
+  const resolvedRoot = path.resolve(repoRoot);
+  if (resolvedOut === path.parse(resolvedOut).root) {
+    throw new Error(`拒绝使用文件系统根目录作为 --out-dir：${resolvedOut}`);
+  }
+  if (resolvedOut === resolvedRoot) {
+    throw new Error(`拒绝使用仓库根目录作为 --out-dir：${resolvedOut}`);
+  }
+  if (resolvedRoot.startsWith(`${resolvedOut}${path.sep}`)) {
+    throw new Error(`拒绝使用仓库祖先目录作为 --out-dir：${resolvedOut}`);
+  }
+  if (resolvedOut.startsWith(`${resolvedRoot}${path.sep}`)) {
+    const rel = path.relative(resolvedRoot, resolvedOut);
+    const topDir = rel.split(path.sep)[0];
+    if (PROTECTED_REPO_DIRS.has(topDir)) {
+      throw new Error(`拒绝覆盖仓库受保护源码/数据目录（${topDir}）：${resolvedOut}`);
+    }
+  }
+}
+
 export function buildWebSite({
   inDir = path.join(DEFAULT_REPO_ROOT, "data", "bundles"),
   outDir = path.join(DEFAULT_REPO_ROOT, "dist"),
@@ -69,6 +105,7 @@ export function buildWebSite({
 } = {}) {
   const absInDir = path.resolve(inDir);
   const absOutDir = path.resolve(outDir);
+  assertSafeOutDir(absOutDir, repoRoot);
   const webSrcDir = path.join(repoRoot, "web");
   const assetsSrcDir = path.join(repoRoot, "design", "assets", "illustrations");
 

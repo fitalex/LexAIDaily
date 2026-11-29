@@ -1,0 +1,117 @@
+name: Deploy Static Web to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/bundles/**"
+      - "web/**"
+      - "scripts/web/**"
+      - "src/export/**"
+      - "src/contracts/**"
+      - "schemas/**"
+      - "design/assets/illustrations/**"
+      - ".github/workflows/deploy-web.yml"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "仅执行公开门禁与 dist/ 确定性构建，不推送至 Cloudflare Pages"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: deploy-web-production
+  cancel-in-progress: false
+
+jobs:
+  gate-build-and-deploy:
+    name: Public Gate, Build & Cloudflare Pages Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Shanghai
+      LEXAI_WEB_BASE_URL: ${{ secrets.LEXAI_WEB_BASE_URL }}
+      CLOUDFLARE_PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'lexaidaily' }}
+      DRY_RUN: ${{ inputs.dry_run || false }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run unit test suite (fail-closed gate)
+        run: TZ=Asia/Shanghai npm test
+
+      - name: Run cross-test suite (fail-closed gate)
+        run: npm run test:cross
+
+      - name: Validate data contracts & .cache isolation (fail-closed gate)
+        run: npm run validate:contracts
+
+      - name: Verify required production web base URL secret
+        run: |
+          if [ -z "$LEXAI_WEB_BASE_URL" ]; then
+            echo "::error::缺少必需 Secret: LEXAI_WEB_BASE_URL（如 https://lexaidaily.pages.dev），阻断公开部署"
+            exit 1
+          fi
+
+      - name: Verify public dual-layer export gate (--public)
+        run: |
+          npm run export:dual -- \
+            --in-dir data/bundles \
+            --out-dir /tmp/lexai-deploy-export \
+            --public \
+            --web-base-url "$LEXAI_WEB_BASE_URL"
+          rm -rf /tmp/lexai-deploy-export
+
+      - name: Build production static site (dist/ with --public)
+        run: |
+          npm run build:web -- \
+            --in-dir data/bundles \
+            --out-dir dist \
+            --public \
+            --web-base-url "$LEXAI_WEB_BASE_URL"
+          test -f dist/index.html
+          test -f dist/_redirects
+          test -f dist/data/editions-index.json
+          test -f dist/api/v1/approved-index.json
+          test -f dist/build-manifest.json
+
+      - name: Upload build manifest for audit trail
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build-manifest-${{ github.sha }}
+          path: dist/build-manifest.json
+          retention-days: 30
+
+      - name: Verify Cloudflare credentials before deploy
+        if: ${{ inputs.dry_run != true }}
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo "::error::缺少 CLOUDFLARE_API_TOKEN 或 CLOUDFLARE_ACCOUNT_ID Secret，阻断 Cloudflare Pages 部署"
+            exit 1
+          fi
+
+      - name: Deploy dist/ to Cloudflare Pages
+        if: ${{ inputs.dry_run != true }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'lexaidaily' }} --branch=main

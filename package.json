@@ -23,8 +23,9 @@
     "test:prompts": "node --test tests/prompts/*.test.mjs",
     "test:export": "node --test tests/export/*.test.mjs",
     "test:web": "node --test tests/web/*.test.mjs",
+    "test:ops": "node --test tests/ops/*.test.mjs",
     "test:cross": "node --test tests/cross-test/*.test.mjs",
-    "test": "node --test tests/contracts/*.test.mjs tests/sources/*.test.mjs tests/pipeline/*.test.mjs tests/prompts/*.test.mjs tests/export/*.test.mjs tests/web/*.test.mjs tests/wechat-prototype/*.test.mjs"
+    "test": "node --test tests/contracts/*.test.mjs tests/sources/*.test.mjs tests/pipeline/*.test.mjs tests/prompts/*.test.mjs tests/export/*.test.mjs tests/web/*.test.mjs tests/ops/*.test.mjs tests/wechat-prototype/*.test.mjs"
   },
   "dependencies": {
     "@mozilla/readability": "0.6.0",
