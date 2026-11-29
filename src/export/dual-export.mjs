@@ -1,19 +1,22 @@
 #!/usr/bin/env node
 /**
- * LexAIDaily 双层差异化一键导出 CLI（LD-G2-05｜Issue #43）
+ * LexAIDaily 双层差异化一键导出 CLI（LD-G2-05｜Issue #43；LD-G3-01｜Issue #71 扩展）
  *
  * 读取经人工终审的结构化日更数据包（DailyBundle JSON，对齐 #39 Schema）：
  *   1. 先执行 #39 ajv 契约校验、禁用全文字段扫描与严格 fail-closed 白名单 source_id 核对；
+ *      若启用 --public 公开导出模式，强制校验生产域名（拒绝 .example / localhost / 非 HTTPS）；
  *   2. 公众号固定栏目（预览层，依 D-030）：直接调用 Gate 1 已验收的
  *      scripts/wechat-prototype/build.mjs（juice@12.2.6），仅渲染 ≤160 字摘要 +
- *      1 句极简实务影响 + 引导「阅读原文」跳 Web 详情页（零 <table>、零 <a href>）；
- *   3. Web V16 富数据包（预览层 + 详情层，依 D-029）：输出可供 design/prototype/index.html
- *      直接消费的单日 JSON 与多日 editions-index.json（近 3 日完整日报 + 按周精选归档），
- *      完整保留 detail_analysis（核心观点论证、逐字短引文、法律实务深度评述）与一手原链。
+ *      1 句极简实务影响 + 引导「阅读原文」跳 Web 详情页（零 <table>、零 <a href>），
+ *      并按 practice_impact_is_ai_draft 动态控制「· AI 初稿」角标；
+ *   3. Web V16 富数据包（预览层 + 详情层，依 D-029）：输出可供 Web 站点消费的单日 JSON
+ *      与多日 editions-index.json（近 3 日完整日报 + 按周精选归档）；
+ *   4. 静态只读终审端点（依 ADR-0004）：输出 api/v1/approved-index.json 与
+ *      api/v1/editions/YYYY-MM-DD.json，严格仅包含 review_status === "approved" 的已终审条目。
  *
  * 用法：
- *   node src/export/dual-export.mjs --in <bundle.json> --out-dir <dir>
- *   node src/export/dual-export.mjs --in-dir <bundlesDir> --out-dir <dir> [--approved-only] [--image-base <prefix>]
+ *   node src/export/dual-export.mjs --in <bundle.json> --out-dir <dir> [--public] [--web-base-url <https://...>]
+ *   node src/export/dual-export.mjs --in-dir <bundlesDir> --out-dir <dir> [--approved-only] [--public] [--web-base-url <https://...>] [--image-base <prefix>]
  */
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -31,6 +34,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { load as parseYaml } from "js-yaml";
 import {
+  DISCOVERY_ONLY_DOMAINS,
   scanForbiddenFulltextKeys,
   validateDailyBundle,
   validateSourceIdAgainstWhitelist,
@@ -53,12 +57,84 @@ const FACT_TIER_LABEL = Object.freeze({
   market_opinion: "市场观点",
 });
 
+const DISALLOWED_PUBLIC_HOSTS = new Set([
+  "localhost",
+  "127.0.0.1",
+  "0.0.0.0",
+  "::1",
+  "[::1]",
+  "example.com",
+  "example.org",
+  "example.net",
+]);
+
+const DISALLOWED_PUBLIC_SUFFIXES = Object.freeze([
+  ".example",
+  ".example.com",
+  ".example.org",
+  ".example.net",
+  ".localhost",
+  ".local",
+  ".test",
+  ".invalid",
+]);
+
 export function mapFactTierToLabel(factTier) {
   return FACT_TIER_LABEL[factTier] || "市场观点";
 }
 
 export function sha256Hex(content) {
   return createHash("sha256").update(content, "utf8").digest("hex");
+}
+
+export function validatePublicWebUrl(urlStr, label = "web_detail_url") {
+  if (typeof urlStr !== "string" || !urlStr.trim()) {
+    return { valid: false, error: `${label} 不能为空` };
+  }
+  let parsed;
+  try {
+    parsed = new URL(urlStr.trim());
+  } catch {
+    return { valid: false, error: `${label} 不是合法 URL：${urlStr}` };
+  }
+  if (parsed.protocol !== "https:") {
+    return { valid: false, error: `${label} 必须使用 https:// 协议：${urlStr}` };
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (
+    !host ||
+    DISALLOWED_PUBLIC_HOSTS.has(host) ||
+    DISALLOWED_PUBLIC_SUFFIXES.some((suffix) => host.endsWith(suffix))
+  ) {
+    return {
+      valid: false,
+      error: `${label} 禁止使用占位或本地主机名（${host}）：${urlStr}`,
+    };
+  }
+  return { valid: true, normalized: parsed.toString() };
+}
+
+export function resolveWebDetailUrl(
+  bundle,
+  { webBaseUrl = null, isPublic = false } = {},
+) {
+  const date = bundle?.meta?.date;
+  let resolved;
+  if (typeof webBaseUrl === "string" && webBaseUrl.trim()) {
+    const trimmedBase = webBaseUrl.trim().replace(/\/+$/, "");
+    resolved = `${trimmedBase}/d/${date}`;
+  } else {
+    resolved =
+      bundle?.meta?.web_detail_url || `https://lexaidaily.example/d/${date}`;
+  }
+
+  if (isPublic) {
+    const check = validatePublicWebUrl(resolved, `DailyBundle(${date}).web_detail_url`);
+    if (!check.valid) {
+      throw new Error(`公开导出模式（--public）拒绝该地址：${check.error}`);
+    }
+  }
+  return resolved;
 }
 
 export function loadWhitelistSourceIds(repoRoot = DEFAULT_REPO_ROOT) {
@@ -99,6 +175,20 @@ function deriveSourceDomain(item) {
   }
 }
 
+function isAllowedPrimarySourceUrl(urlStr) {
+  try {
+    const u = new URL(urlStr);
+    if (u.protocol !== "https:") return false;
+    const host = u.hostname.toLowerCase();
+    for (const bad of DISCOVERY_ONLY_DOMAINS) {
+      if (host === bad || host.endsWith(`.${bad}`)) return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function selectPublishableItems(bundle, { approvedOnly = false } = {}) {
   const items = Array.isArray(bundle?.items) ? bundle.items : [];
   return items.filter((item) => {
@@ -112,15 +202,16 @@ function selectPublishableItems(bundle, { approvedOnly = false } = {}) {
  * Maps a #39 DailyBundle into the strict preview-only input JSON expected by
  * Gate 1 scripts/wechat-prototype/build.mjs (D-030: <=160 char summary + 1-line impactBrief, zero fulltext).
  */
-export function mapBundleToWechatSample(bundle, { approvedOnly = false } = {}) {
+export function mapBundleToWechatSample(
+  bundle,
+  { approvedOnly = false, webBaseUrl = null, isPublic = false } = {},
+) {
   const items = selectPublishableItems(bundle, { approvedOnly });
   if (items.length === 0) {
     throw new Error(`DailyBundle (${bundle?.meta?.date || "unknown"}) 无可导出条目`);
   }
 
-  const webDetailUrl =
-    bundle.meta.web_detail_url ||
-    `https://lexaidaily.example/d/${bundle.meta.date}`;
+  const webDetailUrl = resolveWebDetailUrl(bundle, { webBaseUrl, isPublic });
 
   return {
     meta: {
@@ -144,6 +235,7 @@ export function mapBundleToWechatSample(bundle, { approvedOnly = false } = {}) {
       ...(item.fact_tier_note ? { factLevelNote: item.fact_tier_note } : {}),
       headline: Boolean(item.headline),
       unverified: Boolean(item.unverified),
+      impactIsAiDraft: Boolean(item.practice_impact_is_ai_draft),
       title: item.title,
       summary: item.summary,
       impactBrief: item.practice_impact_brief,
@@ -161,7 +253,7 @@ export function mapBundleToWechatSample(bundle, { approvedOnly = false } = {}) {
  */
 export function mapBundleToWebEdition(
   bundle,
-  { approvedOnly = false, dayLabel = "" } = {},
+  { approvedOnly = false, dayLabel = "", webBaseUrl = null, isPublic = false } = {},
 ) {
   const items = selectPublishableItems(bundle, { approvedOnly });
   if (items.length === 0) {
@@ -170,6 +262,7 @@ export function mapBundleToWebEdition(
 
   const issueNum = (bundle.meta.issue || "").replace(/[^\d]/g, "") || "001";
   const mmdd = String(bundle.meta.date || "").slice(5);
+  const webDetailUrl = resolveWebDetailUrl(bundle, { webBaseUrl, isPublic });
 
   return {
     schema_version: bundle.schema_version || "1.0",
@@ -182,9 +275,7 @@ export function mapBundleToWebEdition(
     ...(bundle.meta.internal_note ? { internalNote: bundle.meta.internal_note } : {}),
     digest: bundle.meta.digest,
     disclaimer: bundle.meta.disclaimer,
-    webDetailUrl:
-      bundle.meta.web_detail_url ||
-      `https://lexaidaily.example/d/${bundle.meta.date}`,
+    webDetailUrl,
     generatedAt: bundle.meta.generated_at,
     items: items.map((item, idx) => {
       const badge = item.headline ? "头条" : item.unverified ? "未核实" : "";
@@ -230,24 +321,30 @@ export function mapBundleToWebEdition(
 }
 
 /**
- * Builds the V16 multi-day editions index following D-029:
- *   - recent_keys: up to 3 most recent full daily editions (descending by date)
- *   - weekly_archive_keys: curated weekly rollups (headlines + high-risk items)
+ * Builds the multi-day V16 Web index obeying D-029:
+ * - Up to 3 most recent full daily editions
+ * - Weekly curated archives (ISO week) retaining headline or high_risk_legal items
  */
-export function buildWebEditionsIndex(bundles, { approvedOnly = false } = {}) {
+export function buildWebEditionsIndex(
+  bundles,
+  { approvedOnly = false, webBaseUrl = null, isPublic = false } = {},
+) {
   const sorted = [...bundles].sort((a, b) =>
     String(b.meta.date).localeCompare(String(a.meta.date)),
   );
-  const recentLabels = ["今日", "昨日", "前日"];
+  const recentBundles = sorted.slice(0, 3);
   const editions = {};
   const recentKeys = [];
 
-  sorted.slice(0, 3).forEach((bundle, idx) => {
+  const recentLabels = ["今日", "昨日", "前日"];
+  recentBundles.forEach((bundle, idx) => {
     const mmdd = String(bundle.meta.date).slice(5);
     const label = `${mmdd} ${recentLabels[idx] || ""}`.trim();
     editions[bundle.meta.date] = mapBundleToWebEdition(bundle, {
       approvedOnly,
       dayLabel: label,
+      webBaseUrl,
+      isPublic,
     });
     recentKeys.push(bundle.meta.date);
   });
@@ -260,7 +357,11 @@ export function buildWebEditionsIndex(bundles, { approvedOnly = false } = {}) {
     }
     const bucket = weeklyMap.get(wk);
     bucket.dates.push(bundle.meta.date);
-    const webEd = mapBundleToWebEdition(bundle, { approvedOnly });
+    const webEd = mapBundleToWebEdition(bundle, {
+      approvedOnly,
+      webBaseUrl,
+      isPublic,
+    });
     const curated = webEd.items.filter((it) => it.headline || it.highRiskLegal);
     for (const it of curated) {
       bucket.items.push({
@@ -297,6 +398,146 @@ export function buildWebEditionsIndex(bundles, { approvedOnly = false } = {}) {
     weekly_archive_keys: weeklyArchiveKeys,
     editions,
   };
+}
+
+/**
+ * Builds static read-only approved-only API v1 payloads (ADR-0004 / LD-G3-01):
+ * - api/v1/approved-index.json
+ * - api/v1/editions/YYYY-MM-DD.json
+ * Strictly filters review_status === "approved", preserves primary source_url & AI draft flags,
+ * and rejects any forbidden fulltext keys (fail-closed).
+ */
+export function buildApprovedApiPayloads(
+  bundles,
+  { webBaseUrl = null, isPublic = false } = {},
+) {
+  const sorted = [...bundles].sort((a, b) =>
+    String(b.meta.date).localeCompare(String(a.meta.date)),
+  );
+
+  const editionsByDate = {};
+  const editionSummaries = [];
+  const weeklyMap = new Map();
+
+  for (const bundle of sorted) {
+    const approvedItems = (Array.isArray(bundle?.items) ? bundle.items : []).filter(
+      (item) => item?.review_status === "approved",
+    );
+    if (approvedItems.length === 0) continue;
+
+    const date = bundle.meta.date;
+    const webDetailUrl = resolveWebDetailUrl(bundle, { webBaseUrl, isPublic });
+
+    const mappedItems = approvedItems.map((item) => {
+      if (item.review_status !== "approved") {
+        throw new Error(`静态终审端点拒绝非 approved 条目：${item.id}`);
+      }
+      if (!isAllowedPrimarySourceUrl(item.source_url)) {
+        throw new Error(`静态终审端点拒绝非法一手原链：${item.id} -> ${item.source_url}`);
+      }
+      return {
+        id: item.id,
+        category: item.category,
+        region: item.region,
+        source_id: item.source_id,
+        source_name: item.source_name,
+        source_domain: deriveSourceDomain(item),
+        source_url: item.source_url,
+        published_at: item.published_at,
+        title: item.title,
+        summary: item.summary,
+        practice_impact_brief: item.practice_impact_brief,
+        practice_impact_is_ai_draft: Boolean(item.practice_impact_is_ai_draft),
+        fact_tier: item.fact_tier,
+        ...(item.fact_tier_note ? { fact_tier_note: item.fact_tier_note } : {}),
+        unverified: Boolean(item.unverified),
+        ...(item.unverified_reason ? { unverified_reason: item.unverified_reason } : {}),
+        high_risk_legal: Boolean(item.high_risk_legal),
+        ...(item.effective_status ? { effective_status: item.effective_status } : {}),
+        headline: Boolean(item.headline),
+        review_status: "approved",
+        web_item_url: `${webDetailUrl}#${item.id}`,
+        detail_analysis: {
+          key_points: item.detail_analysis.key_points,
+          evidence_quotes: item.detail_analysis.evidence_quotes,
+          legal_commentary: item.detail_analysis.legal_commentary,
+          ai_draft: Boolean(item.detail_analysis.ai_draft),
+        },
+      };
+    });
+
+    const editionPayload = {
+      schema_version: "1.0",
+      api_version: "v1",
+      approved_only: true,
+      date,
+      issue: bundle.meta.issue,
+      date_line: bundle.meta.date_line,
+      digest: bundle.meta.digest,
+      disclaimer: bundle.meta.disclaimer,
+      web_detail_url: webDetailUrl,
+      generated_at: bundle.meta.generated_at,
+      item_count: mappedItems.length,
+      items: mappedItems,
+    };
+
+    if (scanForbiddenFulltextKeys(editionPayload).length > 0) {
+      throw new Error(`静态终审端点 (${date}) 检测到禁用全文字段`);
+    }
+
+    editionsByDate[date] = editionPayload;
+    editionSummaries.push({
+      date,
+      issue: bundle.meta.issue,
+      date_line: bundle.meta.date_line,
+      item_count: mappedItems.length,
+      categories: [...new Set(mappedItems.map((i) => i.category))],
+      web_detail_url: webDetailUrl,
+      endpoint: `/api/v1/editions/${date}.json`,
+    });
+
+    const wk = isoWeekKey(date);
+    if (!weeklyMap.has(wk)) {
+      weeklyMap.set(wk, { dates: [], items: [] });
+    }
+    const bucket = weeklyMap.get(wk);
+    bucket.dates.push(date);
+    for (const it of mappedItems) {
+      if (it.headline || it.high_risk_legal) {
+        bucket.items.push(it);
+      }
+    }
+  }
+
+  const weeklyArchives = {};
+  const weeklyArchiveKeys = [];
+  for (const [wk, bucket] of weeklyMap.entries()) {
+    if (bucket.items.length === 0) continue;
+    const datesAsc = [...bucket.dates].sort();
+    weeklyArchiveKeys.push(wk);
+    weeklyArchives[wk] = {
+      week: wk,
+      date_range: [datesAsc[0], datesAsc[datesAsc.length - 1]],
+      item_count: bucket.items.length,
+      items: bucket.items,
+    };
+  }
+
+  const approvedIndex = {
+    schema_version: "1.0",
+    api_version: "v1",
+    approved_only: true,
+    recent_keys: editionSummaries.slice(0, 3).map((e) => e.date),
+    weekly_archive_keys: weeklyArchiveKeys,
+    editions: editionSummaries,
+    weekly_archives: weeklyArchives,
+  };
+
+  if (scanForbiddenFulltextKeys(approvedIndex).length > 0) {
+    throw new Error("静态终审索引 api/v1/approved-index.json 检测到禁用全文字段");
+  }
+
+  return { approvedIndex, editionsByDate };
 }
 
 function assertWechatHtmlCompliance(html) {
@@ -348,6 +589,9 @@ export function exportDualLayer({
   outDir,
   imageBase = DEFAULT_IMAGE_BASE,
   approvedOnly = false,
+  isPublic = false,
+  webBaseUrl = null,
+  emitApi = true,
   repoRoot = DEFAULT_REPO_ROOT,
   buildScriptPath = DEFAULT_BUILD_SCRIPT,
 }) {
@@ -367,11 +611,12 @@ export function exportDualLayer({
     const raw = readFileSync(abs, "utf8");
     const parsed = JSON.parse(raw);
     validateBundleOrThrow(parsed, abs, whitelistIds);
-    // Pre-check publishable items before creating any output directories (R1-S3-1)
+    // Pre-check publishable items and public URL gate before creating any output directories (R1-S3-1)
     const publishable = selectPublishableItems(parsed, { approvedOnly });
     if (publishable.length === 0) {
       throw new Error(`DailyBundle (${parsed?.meta?.date || abs}) 无可导出条目`);
     }
+    resolveWebDetailUrl(parsed, { webBaseUrl, isPublic });
     return { path: abs, bundle: parsed };
   });
 
@@ -387,7 +632,11 @@ export function exportDualLayer({
   try {
     for (const { bundle } of loadedBundles) {
       const date = bundle.meta.date;
-      const wechatSample = mapBundleToWechatSample(bundle, { approvedOnly });
+      const wechatSample = mapBundleToWechatSample(bundle, {
+        approvedOnly,
+        webBaseUrl,
+        isPublic,
+      });
       const tmpWechatJson = path.join(tmpDir, `${date}-wechat-input.json`);
       const wechatHtmlPath = path.join(wechatOutDir, `${date}.html`);
       writeFileSync(tmpWechatJson, `${JSON.stringify(wechatSample, null, 2)}\n`, "utf8");
@@ -409,7 +658,11 @@ export function exportDualLayer({
       const wechatHtml = readFileSync(wechatHtmlPath, "utf8");
       assertWechatHtmlCompliance(wechatHtml);
 
-      const webEdition = mapBundleToWebEdition(bundle, { approvedOnly });
+      const webEdition = mapBundleToWebEdition(bundle, {
+        approvedOnly,
+        webBaseUrl,
+        isPublic,
+      });
       if (scanForbiddenFulltextKeys(webEdition).length > 0) {
         throw new Error(`Web 导出产物 (${date}) 检测到禁用全文字段`);
       }
@@ -433,7 +686,7 @@ export function exportDualLayer({
 
   const indexObj = buildWebEditionsIndex(
     loadedBundles.map((x) => x.bundle),
-    { approvedOnly },
+    { approvedOnly, webBaseUrl, isPublic },
   );
   if (scanForbiddenFulltextKeys(indexObj).length > 0) {
     throw new Error("Web editions-index.json 检测到禁用全文字段");
@@ -442,11 +695,40 @@ export function exportDualLayer({
   const indexJsonPath = path.join(webOutDir, "editions-index.json");
   writeFileSync(indexJsonPath, indexJsonStr, "utf8");
 
+  let apiIndexPath = null;
+  let apiIndexSha256 = null;
+  if (emitApi) {
+    const apiV1Dir = path.join(absOutDir, "api", "v1");
+    const apiEditionsDir = path.join(apiV1Dir, "editions");
+    mkdirSync(apiEditionsDir, { recursive: true });
+    const { approvedIndex, editionsByDate } = buildApprovedApiPayloads(
+      loadedBundles.map((x) => x.bundle),
+      { webBaseUrl, isPublic },
+    );
+    for (const [date, payload] of Object.entries(editionsByDate)) {
+      writeFileSync(
+        path.join(apiEditionsDir, `${date}.json`),
+        `${JSON.stringify(payload, null, 2)}\n`,
+        "utf8",
+      );
+    }
+    const apiIndexStr = `${JSON.stringify(approvedIndex, null, 2)}\n`;
+    apiIndexPath = path.join(apiV1Dir, "approved-index.json");
+    writeFileSync(apiIndexPath, apiIndexStr, "utf8");
+    apiIndexSha256 = sha256Hex(apiIndexStr);
+  }
+
   const manifest = {
     schema_version: "1.0",
     editions: exportedEditions.sort((a, b) => a.date.localeCompare(b.date)),
     webIndex: path.relative(absOutDir, indexJsonPath),
     webIndexSha256: sha256Hex(indexJsonStr),
+    ...(apiIndexPath
+      ? {
+          apiIndex: path.relative(absOutDir, apiIndexPath),
+          apiIndexSha256,
+        }
+      : {}),
   };
   const manifestPath = path.join(absOutDir, "manifest.json");
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
@@ -455,6 +737,7 @@ export function exportDualLayer({
     manifest,
     manifestPath,
     indexJsonPath,
+    apiIndexPath,
     editions: exportedEditions,
   };
 }
@@ -466,6 +749,8 @@ export function parseCliArgs(argv) {
     outDir: null,
     imageBase: DEFAULT_IMAGE_BASE,
     approvedOnly: false,
+    isPublic: false,
+    webBaseUrl: null,
     help: false,
   };
   for (let i = 0; i < argv.length; i += 1) {
@@ -474,7 +759,15 @@ export function parseCliArgs(argv) {
       args.help = true;
     } else if (token === "--approved-only") {
       args.approvedOnly = true;
-    } else if (token === "--in" || token === "--in-dir" || token === "--out-dir" || token === "--image-base") {
+    } else if (token === "--public") {
+      args.isPublic = true;
+    } else if (
+      token === "--in" ||
+      token === "--in-dir" ||
+      token === "--out-dir" ||
+      token === "--image-base" ||
+      token === "--web-base-url"
+    ) {
       const val = argv[(i += 1)];
       if (!val || val.startsWith("--")) {
         throw new Error(`参数 ${token} 缺少取值`);
@@ -483,6 +776,7 @@ export function parseCliArgs(argv) {
       if (token === "--in-dir") args.inDir = val;
       if (token === "--out-dir") args.outDir = val;
       if (token === "--image-base") args.imageBase = val;
+      if (token === "--web-base-url") args.webBaseUrl = val;
     } else {
       throw new Error(`未知参数：${token}`);
     }
@@ -494,7 +788,7 @@ function runCli() {
   const args = parseCliArgs(process.argv.slice(2));
   if (args.help) {
     console.log(
-      "用法：node src/export/dual-export.mjs (--in <bundle.json> | --in-dir <dir>) --out-dir <dir> [--approved-only] [--image-base <prefix>]",
+      "用法：node src/export/dual-export.mjs (--in <bundle.json> | --in-dir <dir>) --out-dir <dir> [--approved-only] [--public] [--web-base-url <https://...>] [--image-base <prefix>]",
     );
     return;
   }
@@ -515,15 +809,20 @@ function runCli() {
     throw new Error("必须指定 --in 或 --in-dir，以及 --out-dir");
   }
 
+  const effectiveWebBaseUrl =
+    args.webBaseUrl || (args.isPublic ? process.env.LEXAI_WEB_BASE_URL || null : null);
+
   const res = exportDualLayer({
     bundlePaths,
     outDir: path.resolve(process.cwd(), args.outDir),
     imageBase: args.imageBase,
     approvedOnly: args.approvedOnly,
+    isPublic: args.isPublic,
+    webBaseUrl: effectiveWebBaseUrl,
   });
 
   console.log(
-    `[export:dual] exported=${res.editions.length} editions | webIndexSha256=${res.manifest.webIndexSha256.slice(0, 12)} | manifest=${res.manifestPath}`,
+    `[export:dual] exported=${res.editions.length} editions | webIndexSha256=${res.manifest.webIndexSha256.slice(0, 12)} | apiIndexSha256=${(res.manifest.apiIndexSha256 || "").slice(0, 12)} | manifest=${res.manifestPath}`,
   );
 }
 
