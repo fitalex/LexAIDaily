@@ -16,6 +16,7 @@ import { createHash } from "node:crypto";
 import {
   copyFileSync,
   existsSync,
+  lstatSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -91,6 +92,12 @@ export function assertSafeOutDir(absOutDir, repoRoot = DEFAULT_REPO_ROOT) {
     const topDir = rel.split(path.sep)[0];
     if (PROTECTED_REPO_DIRS.has(topDir)) {
       throw new Error(`拒绝覆盖仓库受保护源码/数据目录（${topDir}）：${resolvedOut}`);
+    }
+  }
+  if (existsSync(resolvedOut)) {
+    const lst = lstatSync(resolvedOut);
+    if (lst.isFile() || lst.isSymbolicLink()) {
+      throw new Error(`拒绝覆盖既有文件或符号链接：${resolvedOut}`);
     }
   }
 }

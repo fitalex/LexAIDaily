@@ -6,12 +6,15 @@ on:
       - main
     paths:
       - "data/bundles/**"
+      - "data/sources/**"
       - "web/**"
       - "scripts/web/**"
+      - "scripts/wechat-prototype/**"
       - "src/export/**"
       - "src/contracts/**"
       - "schemas/**"
       - "design/assets/illustrations/**"
+      - "package.json"
       - ".github/workflows/deploy-web.yml"
   workflow_dispatch:
     inputs:
@@ -37,8 +40,6 @@ jobs:
     env:
       TZ: Asia/Shanghai
       LEXAI_WEB_BASE_URL: ${{ secrets.LEXAI_WEB_BASE_URL }}
-      CLOUDFLARE_PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'lexaidaily' }}
-      DRY_RUN: ${{ inputs.dry_run || false }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

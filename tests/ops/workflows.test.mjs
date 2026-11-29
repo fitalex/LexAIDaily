@@ -35,13 +35,28 @@ test("ci.yml：语法合法、最小权限、Node 22 且覆盖单测/交叉测�
   assert.match(raw, /node-version:\s*["']?22["']?/);
 });
 
-test("daily-collect.yml：支持 schedule+workflow_dispatch、默认关闭 aihot、仅开 Draft PR、零自动合并与零命令注入", () => {
+test("daily-collect.yml：支持 schedule+workflow_dispatch、默认关闭 aihot、对齐真实 LLM 环境变量、仅开 Draft PR 且零注入", () => {
   const { raw, parsed } = loadWorkflow("daily-collect.yml");
   assert.ok(Array.isArray(parsed.on.schedule) && parsed.on.schedule.length > 0);
   assert.ok(parsed.on.workflow_dispatch);
 
   const job = parsed.jobs["collect-and-draft-pr"];
   assert.equal(job.env.LEXAI_ENABLE_AIHOT_DISCOVERY, "false");
+
+  // ST01/SP01: Must match fact-anchor.mjs resolveLlmConfig() env var names
+  for (const key of [
+    "DEEPSEEK_API_KEY",
+    "DEEPSEEK_API_BASE",
+    "DEEPSEEK_MODEL",
+    "OPENAI_API_KEY",
+    "OPENAI_API_BASE",
+    "OPENAI_MODEL",
+  ]) {
+    assert.ok(key in job.env, `daily-collect.yml 缺少真实环境变量 ${key}`);
+  }
+  for (const staleKey of ["LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"]) {
+    assert.ok(!(staleKey in job.env), `daily-collect.yml 不应包含无效变量 ${staleKey}`);
+  }
 
   // Ensure no direct ${{ inputs.* }} interpolation inside run: blocks (shell injection guard)
   for (const step of job.steps) {
@@ -85,7 +100,7 @@ test("deploy-web.yml：先执行全量回归与 --public 公开门禁，再部�
   assert.match(steps[idxDeploy].with.command, /pages deploy dist/);
 });
 
-test("DEPLOY_AND_ROLLBACK.md 完整覆盖 Secrets 清单、域名切换与双层分钟级回滚预案", () => {
+test("DEPLOY_AND_ROLLBACK.md 完整覆盖真实 Secrets 清单、internal 样稿提示、域名切换与双层分钟级回滚预案", () => {
   const doc = readFileSync(
     path.join(REPO_ROOT, "docs", "ops", "DEPLOY_AND_ROLLBACK.md"),
     "utf8",
@@ -94,15 +109,21 @@ test("DEPLOY_AND_ROLLBACK.md 完整覆盖 Secrets 清单、域名切换与双层
     "CLOUDFLARE_API_TOKEN",
     "CLOUDFLARE_ACCOUNT_ID",
     "LEXAI_WEB_BASE_URL",
+    "DEEPSEEK_API_KEY",
+    "OPENAI_API_KEY",
+    "WE_MP_RSS_FEEDS_JSON",
+    "MONID_API_KEY",
+    "meta.internal",
     "Rollback to this deployment",
     "git revert",
     "dry_run",
   ]) {
     assert.ok(doc.includes(required), `运维预案缺少关键项：${required}`);
   }
+  assert.equal(doc.includes("LLM_API_KEY"), false, "运维文档不应残留无效变量 LLM_API_KEY");
 });
 
-test("build-web.mjs assertSafeOutDir 拦截仓库根、祖先目录与受保护源码/数据目录", () => {
+test("build-web.mjs assertSafeOutDir 拦截仓库根、祖先目录、受保护目录与既有普通文件", () => {
   assert.throws(() => assertSafeOutDir(REPO_ROOT, REPO_ROOT), /仓库根目录/);
   assert.throws(() => assertSafeOutDir(path.dirname(REPO_ROOT), REPO_ROOT), /祖先目录/);
   for (const dir of ["data", "web", "src", "design", "tests", ".git"]) {
@@ -111,5 +132,9 @@ test("build-web.mjs assertSafeOutDir 拦截仓库根、祖先目录与受保护�
       /受保护源码\/数据目录/,
     );
   }
+  assert.throws(
+    () => assertSafeOutDir(path.join(REPO_ROOT, "package.json"), REPO_ROOT),
+    /既有文件或符号链接/,
+  );
   assert.doesNotThrow(() => assertSafeOutDir(path.join(REPO_ROOT, "dist"), REPO_ROOT));
 });

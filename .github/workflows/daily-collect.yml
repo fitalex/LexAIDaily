@@ -30,9 +30,16 @@ jobs:
       # 硬红线（ADR-0003 / D-022 / Q5）：公网定时管线默认关闭 aihot-news-discovery，须书面许可后方可显式启用
       LEXAI_ENABLE_AIHOT_DISCOVERY: "false"
       INPUT_DATE: ${{ inputs.date }}
-      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-      LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
-      LLM_MODEL: ${{ secrets.LLM_MODEL }}
+      # 与 src/pipeline/merge-and-curate/fact-anchor.mjs resolveLlmConfig() 严格对齐
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      DEEPSEEK_API_BASE: ${{ vars.DEEPSEEK_API_BASE }}
+      DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_API_BASE: ${{ vars.OPENAI_API_BASE }}
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+      WE_MP_RSS_FEEDS_JSON: ${{ secrets.WE_MP_RSS_FEEDS_JSON }}
+      MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
+      MONID_API_ENDPOINT: ${{ vars.MONID_API_ENDPOINT }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -69,6 +76,14 @@ jobs:
       - name: Validate generated public candidate contracts
         run: npm run validate:contracts
 
+      - name: Upload daily review brief artifact (non-committed)
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-review-brief-${{ steps.resolve_date.outputs.date }}
+          path: data/bundles/*-review.md
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Open Draft PR for Human review (never auto-merge or auto-approve)
         uses: peter-evans/create-pull-request@v7
         with:
@@ -86,6 +101,6 @@ jobs:
             本 Draft PR 由 GitHub Actions `daily-collect.yml` 自动生成，默认关闭 `aihot-news-discovery`（`LEXAI_ENABLE_AIHOT_DISCOVERY=false`），**严禁自动合并或自动标记 `review_status: "approved"`**。
 
             ### 人工审校清单（目标 ≤20 分钟）
-            1. 核验候选条目事实层级（`fact_tier`）、法规效力状态（`effective_status`）与 `needs_human_check` 告警；
+            1. 可从本次 Actions 运行构件 `daily-review-brief-${{ steps.resolve_date.outputs.date }}` 下载审校简报，核验候选条目事实层级（`fact_tier`）、法规效力状态（`effective_status`）与 `needs_human_check` 告警；
             2. 精选定稿并写入 `data/bundles/${{ steps.resolve_date.outputs.date }}.json`（将发布条目设为 `review_status: "approved"`、`meta.internal: false`）；
             3. 确认 CI 全绿后转为 Ready for review 并由 Human Maintainer 拍板合并，合并至 `main` 后将自动触发 `deploy-web.yml` 公开构建与部署。
