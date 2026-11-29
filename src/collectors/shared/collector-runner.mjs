@@ -158,6 +158,7 @@ export async function runRegionalCollector({
   fetchArticleBodyForFeeds = true,
   useEnvProxy = region === "global",
   enableDiscoverySources = false,
+  sourceConcurrency = 4,
   writeOutput = true,
 } = {}) {
   if (region !== "cn" && region !== "global") {
@@ -198,55 +199,82 @@ export async function runRegionalCollector({
   const rawCollected = [];
   const sourceById = new Map(config.sources.map((s) => [s.source_id, s]));
 
-  for (const source of config.sources) {
-    const isDiscoverySource =
-      source.discovery_only === true ||
-      source.fetch_mode === "discovery_api" ||
-      source.source_id === "aihot-news-discovery";
-    if (isDiscoverySource && !enableDiscoverySources) {
-      sourceResults.push({
-        source_id: source.source_id,
-        status: "skipped",
-        items_count: 0,
-        error_message:
-          "Skipped by default in public production pipeline until written permission is confirmed (enableDiscoverySources=false).",
-      });
-      continue;
-    }
-    if (source.status !== "active") {
-      sourceResults.push({
-        source_id: source.source_id,
-        status: "skipped",
-        items_count: 0,
-      });
-      continue;
-    }
+  const workerCount = Math.max(1, Math.min(sourceConcurrency, config.sources.length || 1));
+  const perSourceOutputs = new Array(config.sources.length);
+  let nextIdx = 0;
 
-    try {
-      let res;
-      if (source.fetch_mode === "rss" || source.fetch_mode === "atom") {
-        res = await fetchRssOrAtomSource(source, ctx);
-      } else if (source.fetch_mode === "discovery_api") {
-        res = await fetchAihotDiscoverySource(source, ctx);
-      } else {
-        res = await fetchStaticHtmlSource(source, ctx);
+  async function runSourceWorker() {
+    while (nextIdx < config.sources.length) {
+      const idx = nextIdx;
+      nextIdx += 1;
+      const source = config.sources[idx];
+      const isDiscoverySource =
+        source.discovery_only === true ||
+        source.fetch_mode === "discovery_api" ||
+        source.source_id === "aihot-news-discovery";
+      if (isDiscoverySource && !enableDiscoverySources) {
+        perSourceOutputs[idx] = {
+          items: [],
+          result: {
+            source_id: source.source_id,
+            status: "skipped",
+            items_count: 0,
+            error_message:
+              "Skipped by default in public production pipeline until written permission is confirmed (enableDiscoverySources=false).",
+          },
+        };
+        continue;
       }
-      rawCollected.push(...res.items);
-      sourceResults.push({
-        source_id: source.source_id,
-        status: res.status,
-        items_count: res.items.length,
-        ...(typeof res.http_status === "number" ? { http_status: res.http_status } : {}),
-        ...(res.error_message ? { error_message: res.error_message.slice(0, 300) } : {}),
-      });
-    } catch (err) {
-      sourceResults.push({
-        source_id: source.source_id,
-        status: "error",
-        items_count: 0,
-        error_message: String(err?.message ?? err).slice(0, 300),
-      });
+      if (source.status !== "active") {
+        perSourceOutputs[idx] = {
+          items: [],
+          result: {
+            source_id: source.source_id,
+            status: "skipped",
+            items_count: 0,
+          },
+        };
+        continue;
+      }
+
+      try {
+        let res;
+        if (source.fetch_mode === "rss" || source.fetch_mode === "atom") {
+          res = await fetchRssOrAtomSource(source, ctx);
+        } else if (source.fetch_mode === "discovery_api") {
+          res = await fetchAihotDiscoverySource(source, ctx);
+        } else {
+          res = await fetchStaticHtmlSource(source, ctx);
+        }
+        perSourceOutputs[idx] = {
+          items: res.items,
+          result: {
+            source_id: source.source_id,
+            status: res.status,
+            items_count: res.items.length,
+            ...(typeof res.http_status === "number" ? { http_status: res.http_status } : {}),
+            ...(res.error_message ? { error_message: res.error_message.slice(0, 300) } : {}),
+          },
+        };
+      } catch (err) {
+        perSourceOutputs[idx] = {
+          items: [],
+          result: {
+            source_id: source.source_id,
+            status: "error",
+            items_count: 0,
+            error_message: String(err?.message ?? err).slice(0, 300),
+          },
+        };
+      }
     }
+  }
+
+  await Promise.all(Array.from({ length: workerCount }, () => runSourceWorker()));
+  for (const out of perSourceOutputs) {
+    if (!out) continue;
+    rawCollected.push(...out.items);
+    sourceResults.push(out.result);
   }
 
   if (region === "cn") {
