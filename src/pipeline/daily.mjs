@@ -4,19 +4,27 @@ import { runGlobalCollector } from "../collectors/global/index.mjs";
 import { getLocalDateString } from "../collectors/shared/adapters-ext.mjs";
 import { runCuratePipeline } from "./merge-and-curate/index.mjs";
 
+export function resolveEnableDiscoverySources(options = {}, env = process.env) {
+  if (typeof options.enableDiscoverySources === "boolean") {
+    return options.enableDiscoverySources;
+  }
+  return String(env?.LEXAI_ENABLE_AIHOT_DISCOVERY ?? "").toLowerCase() === "true";
+}
+
 export async function runDailyPipeline(options = {}) {
   const nowIso = options.nowIso || new Date().toISOString();
   const date = options.date || getLocalDateString(nowIso, options.env?.TZ || process.env.TZ || "Asia/Shanghai");
+  const enableDiscoverySources = resolveEnableDiscoverySources(options, options.env || process.env);
   const results = { cn: null, global: null, errors: [] };
 
   try {
-    results.cn = await runCnCollector({ ...options, date, nowIso });
+    results.cn = await runCnCollector({ ...options, date, nowIso, enableDiscoverySources });
   } catch (err) {
     results.errors.push({ stage: "collect:cn", message: String(err?.message ?? err) });
   }
 
   try {
-    results.global = await runGlobalCollector({ ...options, date, nowIso });
+    results.global = await runGlobalCollector({ ...options, date, nowIso, enableDiscoverySources });
   } catch (err) {
     results.errors.push({ stage: "collect:global", message: String(err?.message ?? err) });
   }
@@ -44,7 +52,14 @@ if (isCli) {
   const dateArgIdx = process.argv.indexOf("--date");
   const date = dateArgIdx >= 0 ? process.argv[dateArgIdx + 1] : undefined;
   const offline = process.argv.includes("--offline");
-  runDailyPipeline({ ...(date ? { date } : {}), offline })
+  const enableDiscoverySources = process.argv.includes("--enable-discovery-sources")
+    ? true
+    : undefined;
+  runDailyPipeline({
+    ...(date ? { date } : {}),
+    offline,
+    ...(enableDiscoverySources !== undefined ? { enableDiscoverySources } : {}),
+  })
     .then(({ date: d, curated, errors, status }) => {
       const itemCount = curated.bundle?.items.length ?? 0;
       console.log(

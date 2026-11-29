@@ -6,7 +6,7 @@
       "issue": "第 001 期",
       "itemCount": 8,
       "wechatHtml": "wechat/2026-11-24.html",
-      "wechatSha256": "c9d88f19b8355291ec1008cf72b0db4da263291d51d0f3a233bac9a48ce3538b",
+      "wechatSha256": "eb1f8c65f9bbbfd392a89e5ba1c32926fe357963fd4e18bf8941466a5b4c5e30",
       "webJson": "web/2026-11-24.json",
       "webSha256": "4b7d41ec5516ae4434f1cdf40183a30acc17ff90fdf4d473c50f6b9f6a55d5a1"
     },
@@ -15,7 +15,7 @@
       "issue": "第 002 期",
       "itemCount": 8,
       "wechatHtml": "wechat/2026-11-25.html",
-      "wechatSha256": "ff136ccb1ac6ff4b59e93adb44d8dd8f42baeb86a0147589f932de7286843ec2",
+      "wechatSha256": "c9428c65686273c21d8a5ed9e9bdf22e9fa6b767e191e632c64c03df77093fc3",
       "webJson": "web/2026-11-25.json",
       "webSha256": "0d9bc842b158366a70b51e714ca5541ced622b9b3154f4ed4c9c765d7c8f1ba2"
     },
@@ -24,11 +24,13 @@
       "issue": "第 003 期",
       "itemCount": 8,
       "wechatHtml": "wechat/2026-11-26.html",
-      "wechatSha256": "ef133b1fa64cb386f40933eb9d13950b86d9e65a0ecf47db09fcd6abdeede0b1",
+      "wechatSha256": "734aef56591e392a3b4c42497334495e0484fc6a718cfd695f59114012977c47",
       "webJson": "web/2026-11-26.json",
-      "webSha256": "8f3c2fca1cc0bd45965a7056e427688d741137d897619b6acacab67cbfcf5862"
+      "webSha256": "6aa23f7fa521e798f09a5de4e7b56fc612734f8e59d75ea948ad288210abd40c"
     }
   ],
   "webIndex": "web/editions-index.json",
-  "webIndexSha256": "c8e6f9aa192ce80ab01c786756e61b36e3a422ccd65f98c3eef27d4145c8ecde"
+  "webIndexSha256": "479ea8a042741386f8285ce1792ee1d9704468945290739a534abde14efe7285",
+  "apiIndex": "api/v1/approved-index.json",
+  "apiIndexSha256": "940a45fea2367d8388b04aef8196021c3915dce2b264b3b9a6d1824117104a84"
 }

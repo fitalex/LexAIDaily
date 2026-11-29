@@ -126,7 +126,7 @@ function validateSample(data, sourcePath) {
     if (item.sourceDomain !== undefined) {
       requireString(item.sourceDomain, `${at}.sourceDomain`);
     }
-    for (const field of ['headline', 'unverified']) {
+    for (const field of ['headline', 'unverified', 'impactIsAiDraft']) {
       if (item[field] !== undefined && typeof item[field] !== 'boolean') {
         throw new Error(`${at}.${field} 必须是布尔值`);
       }
@@ -163,6 +163,10 @@ function renderItem(item, itemTemplate, { isLead, isLast }) {
   const unverifiedBadge = item.unverified
     ? '<span class="wx-badge-unverified">未核实</span>'
     : '';
+  const impactDraftBadge =
+    item.impactIsAiDraft !== false
+      ? '<span class="wx-draft-inline">· AI 初稿</span>'
+      : '';
   const imageBlock = item.image
     ? [
         '<section class="wx-art-wrap">',
@@ -186,6 +190,7 @@ function renderItem(item, itemTemplate, { isLead, isLast }) {
     ITEM_TITLE: escapeHtml(item.title),
     ITEM_IMAGE_BLOCK: imageBlock,
     ITEM_SUMMARY: escapeHtml(item.summary),
+    ITEM_IMPACT_DRAFT_BADGE: impactDraftBadge,
     ITEM_IMPACT: escapeHtml(item.impactBrief),
     ITEM_SOURCE: escapeHtml(item.sourceName),
     ITEM_SOURCE_DATE: escapeHtml(item.sourceDate),
@@ -342,7 +347,7 @@ function postProcess(html) {
     .replace(/\n{3,}/g, '\n\n');
 }
 
-function assertOutput(html, itemCount, hasDigest, chapterCount) {
+function assertOutput(html, expectedDraftImpactCount, hasDigest, chapterCount) {
   const forbidden = [
     ['<style>', /<style[\s>]/i],
     ['<script>', /<script[\s>]/i],
@@ -361,13 +366,13 @@ function assertOutput(html, itemCount, hasDigest, chapterCount) {
     throw new Error('成品 HTML 未保留暖调新闻纸主底色 #D5C5AE');
   }
   const impactDraftMarks = html.match(/实务影响<span[^>]*>\s*·?\s*AI 初稿<\/span>/g) || [];
-  if (impactDraftMarks.length !== itemCount) {
+  if (impactDraftMarks.length !== expectedDraftImpactCount) {
     throw new Error(
-      `带“AI 初稿”标识的实务影响区块数量不符：期望 ${itemCount} 处，实际 ${impactDraftMarks.length} 处`,
+      `带“AI 初稿”标识的实务影响区块数量不符：期望 ${expectedDraftImpactCount} 处，实际 ${impactDraftMarks.length} 处`,
     );
   }
   const draftMarks = html.match(/AI 初稿/g) || [];
-  const minimumDraftMarks = itemCount + (hasDigest ? 1 : 0);
+  const minimumDraftMarks = expectedDraftImpactCount + (hasDigest ? 1 : 0);
   if (draftMarks.length < minimumDraftMarks) {
     throw new Error(`“AI 初稿”标识不足：期望至少 ${minimumDraftMarks} 处，实际 ${draftMarks.length} 处`);
   }
@@ -404,7 +409,8 @@ async function main() {
 
   const { html: rendered, chapterCount } = renderDocument(template, sample, args.imageBase);
   const inlined = postProcess(inlineStyles(rendered));
-  assertOutput(inlined, sample.items.length, Boolean(sample.meta.digest), chapterCount);
+  const expectedDraftImpactCount = sample.items.filter((it) => it.impactIsAiDraft !== false).length;
+  assertOutput(inlined, expectedDraftImpactCount, Boolean(sample.meta.digest), chapterCount);
 
   await mkdir(dirname(outPath), { recursive: true });
   const bytes = Buffer.byteLength(inlined, 'utf8');

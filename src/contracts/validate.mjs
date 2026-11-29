@@ -67,8 +67,9 @@ const validators = Object.freeze({
   ),
 });
 
-function isDiscoveryOnlyHost(hostname) {
-  const lower = hostname.toLowerCase();
+export function isDiscoveryOnlyHost(hostname) {
+  const lower = String(hostname ?? "").toLowerCase().replace(/\.+$/, "");
+  if (!lower) return false;
   return DISCOVERY_ONLY_DOMAINS.some(
     (domain) => lower === domain || lower.endsWith(`.${domain}`),
   );

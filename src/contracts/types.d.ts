@@ -59,6 +59,10 @@ export interface CandidateItem {
   superseded_by?: string;
   headline: boolean;
   review_status: ReviewStatus;
+  detail_analysis?: DetailAnalysis;
+}
+
+export interface DailyBundleItem extends CandidateItem {
   detail_analysis: DetailAnalysis;
 }
 
@@ -130,7 +134,7 @@ export interface DailyBundleMeta {
 export interface DailyBundle {
   schema_version: "1.0";
   meta: DailyBundleMeta;
-  items: CandidateItem[];
+  items: DailyBundleItem[];
 }
 
 export interface ValidationIssue {
