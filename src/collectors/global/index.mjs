@@ -6,6 +6,7 @@ export async function runGlobalCollector(options = {}) {
     region: "global",
     useEnvProxy: options.useEnvProxy ?? true,
     perSourceDelayMs: options.perSourceDelayMs ?? 150,
+    enableDiscoverySources: false,
     ...options,
   });
 }
@@ -16,7 +17,10 @@ const isCli =
 if (isCli) {
   const dateArgIdx = process.argv.indexOf("--date");
   const date = dateArgIdx >= 0 ? process.argv[dateArgIdx + 1] : undefined;
-  runGlobalCollector({ ...(date ? { date } : {}) })
+  const enableDiscoverySources =
+    process.argv.includes("--enable-discovery-sources") ||
+    String(process.env.LEXAI_ENABLE_AIHOT_DISCOVERY ?? "").toLowerCase() === "true";
+  runGlobalCollector({ ...(date ? { date } : {}), enableDiscoverySources })
     .then(({ candidates, meta }) => {
       console.log(
         `[collect:global] status=${meta.status} sources=${meta.sources_succeeded}/${meta.sources_attempted} items=${candidates.length} pruned=${meta.cache_pruned_count}`,

@@ -29,12 +29,13 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { isIP } from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { load as parseYaml } from "js-yaml";
 import {
-  DISCOVERY_ONLY_DOMAINS,
+  isDiscoveryOnlyHost,
   scanForbiddenFulltextKeys,
   validateDailyBundle,
   validateSourceIdAgainstWhitelist,
@@ -100,9 +101,29 @@ export function validatePublicWebUrl(urlStr, label = "web_detail_url") {
   if (parsed.protocol !== "https:") {
     return { valid: false, error: `${label} 必须使用 https:// 协议：${urlStr}` };
   }
-  const host = parsed.hostname.toLowerCase();
+  if (parsed.username || parsed.password) {
+    return { valid: false, error: `${label} 禁止包含 userinfo 凭据：${urlStr}` };
+  }
+  const rawHost = parsed.hostname.toLowerCase();
+  if (rawHost.endsWith(".")) {
+    return {
+      valid: false,
+      error: `${label} 禁止使用带末尾点的主机名（${rawHost}）：${urlStr}`,
+    };
+  }
+  const host = rawHost.replace(/\.+$/, "");
+  const bareHost =
+    host.startsWith("[") && host.endsWith("]") ? host.slice(1, -1) : host;
+  if (!bareHost) {
+    return { valid: false, error: `${label} 缺少合法主机名：${urlStr}` };
+  }
+  if (isIP(bareHost) !== 0) {
+    return {
+      valid: false,
+      error: `${label} 禁止使用裸 IP 地址（${bareHost}）：${urlStr}`,
+    };
+  }
   if (
-    !host ||
     DISALLOWED_PUBLIC_HOSTS.has(host) ||
     DISALLOWED_PUBLIC_SUFFIXES.some((suffix) => host.endsWith(suffix))
   ) {
@@ -119,8 +140,9 @@ export function resolveWebDetailUrl(
   { webBaseUrl = null, isPublic = false } = {},
 ) {
   const date = bundle?.meta?.date;
+  const usingBase = typeof webBaseUrl === "string" && webBaseUrl.trim().length > 0;
   let resolved;
-  if (typeof webBaseUrl === "string" && webBaseUrl.trim()) {
+  if (usingBase) {
     const trimmedBase = webBaseUrl.trim().replace(/\/+$/, "");
     resolved = `${trimmedBase}/d/${date}`;
   } else {
@@ -133,6 +155,15 @@ export function resolveWebDetailUrl(
     if (!check.valid) {
       throw new Error(`公开导出模式（--public）拒绝该地址：${check.error}`);
     }
+    if (!usingBase && date) {
+      const normalizedPath = new URL(check.normalized).pathname;
+      if (!normalizedPath.includes(date)) {
+        throw new Error(
+          `公开导出模式（--public）要求 web_detail_url 路径包含期次日期（${date}）：${check.normalized}`,
+        );
+      }
+    }
+    return check.normalized;
   }
   return resolved;
 }
@@ -179,11 +210,7 @@ function isAllowedPrimarySourceUrl(urlStr) {
   try {
     const u = new URL(urlStr);
     if (u.protocol !== "https:") return false;
-    const host = u.hostname.toLowerCase();
-    for (const bad of DISCOVERY_ONLY_DOMAINS) {
-      if (host === bad || host.endsWith(`.${bad}`)) return false;
-    }
-    return true;
+    return !isDiscoveryOnlyHost(u.hostname);
   } catch {
     return false;
   }
@@ -206,7 +233,8 @@ export function mapBundleToWechatSample(
   bundle,
   { approvedOnly = false, webBaseUrl = null, isPublic = false } = {},
 ) {
-  const items = selectPublishableItems(bundle, { approvedOnly });
+  const effectiveApprovedOnly = Boolean(approvedOnly || isPublic);
+  const items = selectPublishableItems(bundle, { approvedOnly: effectiveApprovedOnly });
   if (items.length === 0) {
     throw new Error(`DailyBundle (${bundle?.meta?.date || "unknown"}) 无可导出条目`);
   }
@@ -235,7 +263,7 @@ export function mapBundleToWechatSample(
       ...(item.fact_tier_note ? { factLevelNote: item.fact_tier_note } : {}),
       headline: Boolean(item.headline),
       unverified: Boolean(item.unverified),
-      impactIsAiDraft: Boolean(item.practice_impact_is_ai_draft),
+      impactIsAiDraft: item.practice_impact_is_ai_draft !== false,
       title: item.title,
       summary: item.summary,
       impactBrief: item.practice_impact_brief,
@@ -255,7 +283,8 @@ export function mapBundleToWebEdition(
   bundle,
   { approvedOnly = false, dayLabel = "", webBaseUrl = null, isPublic = false } = {},
 ) {
-  const items = selectPublishableItems(bundle, { approvedOnly });
+  const effectiveApprovedOnly = Boolean(approvedOnly || isPublic);
+  const items = selectPublishableItems(bundle, { approvedOnly: effectiveApprovedOnly });
   if (items.length === 0) {
     throw new Error(`DailyBundle (${bundle?.meta?.date || "unknown"}) 无可导出条目`);
   }
@@ -582,6 +611,22 @@ function validateBundleOrThrow(bundle, sourceLabel, whitelistIds) {
       `DailyBundle (${sourceLabel}) 含未注册白名单 source_id：${wlRes.errors.map((e) => e.message).join("; ")}`,
     );
   }
+  for (const item of Array.isArray(bundle?.items) ? bundle.items : []) {
+    if (typeof item?.source_domain === "string" && item.source_domain.trim()) {
+      let urlHost;
+      try {
+        urlHost = new URL(item.source_url).hostname.toLowerCase().replace(/\.+$/, "");
+      } catch {
+        throw new Error(`DailyBundle (${sourceLabel}) 条目 ${item.id} 含非法 source_url`);
+      }
+      const domHost = item.source_domain.trim().toLowerCase().replace(/\.+$/, "");
+      if (urlHost.replace(/^www\./, "") !== domHost.replace(/^www\./, "")) {
+        throw new Error(
+          `DailyBundle (${sourceLabel}) 条目 ${item.id} source_domain (${item.source_domain}) 与 source_url 主机名 (${urlHost}) 不一致`,
+        );
+      }
+    }
+  }
 }
 
 export function exportDualLayer({
@@ -611,8 +656,16 @@ export function exportDualLayer({
     const raw = readFileSync(abs, "utf8");
     const parsed = JSON.parse(raw);
     validateBundleOrThrow(parsed, abs, whitelistIds);
-    // Pre-check publishable items and public URL gate before creating any output directories (R1-S3-1)
-    const publishable = selectPublishableItems(parsed, { approvedOnly });
+    // Pre-check internal flag, publishable items and public URL gate before creating any output directories (R1-S3-1)
+    if (isPublic && parsed?.meta?.internal === true) {
+      throw new Error(
+        `公开导出模式（--public）拒绝导出内部样稿（meta.internal=true）：${parsed?.meta?.date || abs}`,
+      );
+    }
+    const effectiveApprovedOnly = Boolean(approvedOnly || isPublic);
+    const publishable = selectPublishableItems(parsed, {
+      approvedOnly: effectiveApprovedOnly,
+    });
     if (publishable.length === 0) {
       throw new Error(`DailyBundle (${parsed?.meta?.date || abs}) 无可导出条目`);
     }
