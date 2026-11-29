@@ -18,11 +18,13 @@
     "curate": "node src/pipeline/merge-and-curate/index.mjs",
     "daily": "node src/pipeline/daily.mjs",
     "export:dual": "node src/export/dual-export.mjs",
+    "build:web": "node scripts/web/build-web.mjs",
     "test:pipeline": "node --test tests/pipeline/*.test.mjs",
     "test:prompts": "node --test tests/prompts/*.test.mjs",
     "test:export": "node --test tests/export/*.test.mjs",
+    "test:web": "node --test tests/web/*.test.mjs",
     "test:cross": "node --test tests/cross-test/*.test.mjs",
-    "test": "node --test tests/contracts/*.test.mjs tests/sources/*.test.mjs tests/pipeline/*.test.mjs tests/prompts/*.test.mjs tests/export/*.test.mjs tests/wechat-prototype/*.test.mjs"
+    "test": "node --test tests/contracts/*.test.mjs tests/sources/*.test.mjs tests/pipeline/*.test.mjs tests/prompts/*.test.mjs tests/export/*.test.mjs tests/web/*.test.mjs tests/wechat-prototype/*.test.mjs"
   },
   "dependencies": {
     "@mozilla/readability": "0.6.0",
