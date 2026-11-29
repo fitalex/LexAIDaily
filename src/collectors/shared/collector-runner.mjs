@@ -157,6 +157,7 @@ export async function runRegionalCollector({
   maxAihotTrace = 6,
   fetchArticleBodyForFeeds = true,
   useEnvProxy = region === "global",
+  enableDiscoverySources = true,
   writeOutput = true,
 } = {}) {
   if (region !== "cn" && region !== "global") {
@@ -198,6 +199,20 @@ export async function runRegionalCollector({
   const sourceById = new Map(config.sources.map((s) => [s.source_id, s]));
 
   for (const source of config.sources) {
+    const isDiscoverySource =
+      source.discovery_only === true ||
+      source.fetch_mode === "discovery_api" ||
+      source.source_id === "aihot-news-discovery";
+    if (isDiscoverySource && !enableDiscoverySources) {
+      sourceResults.push({
+        source_id: source.source_id,
+        status: "skipped",
+        items_count: 0,
+        error_message:
+          "Skipped by default in public production pipeline until written permission is confirmed (enableDiscoverySources=false).",
+      });
+      continue;
+    }
     if (source.status !== "active") {
       sourceResults.push({
         source_id: source.source_id,
