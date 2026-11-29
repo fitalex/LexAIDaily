@@ -833,6 +833,7 @@ describe("LD-G2-06 Cross-Test Suite 2: Collection & Public Merge Pipeline (LD-G2
         cacheDir,
         outputDir: outDir,
         whitelistPath: wlPath,
+        enableDiscoverySources: true,
         fetchImpl: stubFetch,
         retries: 0,
         perSourceDelayMs: 0,
