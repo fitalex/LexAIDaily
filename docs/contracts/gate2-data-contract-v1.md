@@ -28,7 +28,7 @@
 - `practice_impact_is_ai_draft`：布尔标记；`pending_review` 状态下强制为 `true`。
 
 ### 2.3 Web 卡片详情层（`detail_analysis`，**详情页深度评述**）
-- `key_points`：3–5 条结构化核心事实要点（每条 **8–140 字**）。
+- `key_points`：1–3 段结构化核心观点论证（单段 **8–600 字**，**合计 ≤600 字**；按 D-031 Option B 契约由 `ajv` 与提示词加载器共同锁定）。
 - `evidence_quotes`：1–3 条逐字合规原文短引文（对象数组 `{ text, locator? }`），单段 `text` **严格限长 8–150 字**，仅作合理引用与 3 秒核验依据，非整篇转载（句数由 Stage 2 校验约束）。
 - `legal_commentary`：**200–400 字**面向法律从业者的深度评述。
 - `ai_draft`：布尔标记；`pending_review` 状态下强制为 `true`，全块标注「AI 初稿」。
