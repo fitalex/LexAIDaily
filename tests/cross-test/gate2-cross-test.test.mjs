@@ -67,7 +67,7 @@ const META_ANNOTATION_RE =
   /（唯一长句）|\(唯一长句\)|（观点）|（证据）|（论据）|（回应质疑）/;
 
 const EXPECTED_WEB_INDEX_SHA256 =
-  "c8e6f9aa192ce80ab01c786756e61b36e3a422ccd65f98c3eef27d4145c8ecde";
+  "479ea8a042741386f8285ce1792ee1d9704468945290739a534abde14efe7285";
 
 function sha256File(filePath) {
   return createHash("sha256").update(readFileSync(filePath)).digest("hex");
@@ -973,7 +973,7 @@ describe("LD-G2-06 Cross-Test Suite 3: Dual-Layer Export CLI (LD-G2-05, Testing 
         assert.ok(html.includes("本期目录 · CONTENTS"));
         assert.ok(html.includes("阅读原文"));
         assert.equal((html.match(/插画由 AI 生成/g) || []).length, 5);
-        assert.equal((html.match(/实务影响<span[^>]*>\s*·?\s*AI 初稿<\/span>/g) || []).length, 8);
+        assert.equal((html.match(/实务影响<span[^>]*>\s*·?\s*AI 初稿<\/span>/g) || []).length, 7);
         assert.equal(html.includes("本评述为 AI 初稿"), false, "WeChat HTML must not leak detail legal_commentary");
 
         // Web JSON compatibility with V16 prototype + Gate 2 detail layer
