@@ -16,7 +16,7 @@
  *
  * 用法：
  *   node src/export/dual-export.mjs --in <bundle.json> --out-dir <dir> [--public] [--web-base-url <https://...>]
- *   node src/export/dual-export.mjs --in-dir <bundlesDir> --out-dir <dir> [--approved-only] [--public] [--web-base-url <https://...>] [--image-base <prefix>]
+ *   node src/export/dual-export.mjs --in-dir <bundlesDir> --out-dir <dir> [--approved-only] [--public] [--skip-internal] [--web-base-url <https://...>] [--image-base <prefix>]
  */
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -143,6 +143,17 @@ export function resolveWebDetailUrl(
   const usingBase = typeof webBaseUrl === "string" && webBaseUrl.trim().length > 0;
   let resolved;
   if (usingBase) {
+    let parsedBase;
+    try {
+      parsedBase = new URL(webBaseUrl.trim());
+    } catch {
+      parsedBase = null;
+    }
+    if (isPublic && parsedBase && (parsedBase.search || parsedBase.hash)) {
+      throw new Error(
+        `公开导出模式（--public）拒绝含查询参数或锚点的 webBaseUrl：${webBaseUrl}`,
+      );
+    }
     const trimmedBase = webBaseUrl.trim().replace(/\/+$/, "");
     resolved = `${trimmedBase}/d/${date}`;
   } else {
@@ -157,9 +168,10 @@ export function resolveWebDetailUrl(
     }
     if (!usingBase && date) {
       const normalizedPath = new URL(check.normalized).pathname;
-      if (!normalizedPath.includes(date)) {
+      const exactSegmentRe = new RegExp(`(^|/)${date}($|/)`);
+      if (!exactSegmentRe.test(normalizedPath)) {
         throw new Error(
-          `公开导出模式（--public）要求 web_detail_url 路径包含期次日期（${date}）：${check.normalized}`,
+          `公开导出模式（--public）要求 web_detail_url 路径包含期次日期段（/${date}）：${check.normalized}`,
         );
       }
     }
@@ -635,6 +647,7 @@ export function exportDualLayer({
   imageBase = DEFAULT_IMAGE_BASE,
   approvedOnly = false,
   isPublic = false,
+  skipInternal = false,
   webBaseUrl = null,
   emitApi = true,
   repoRoot = DEFAULT_REPO_ROOT,
@@ -651,16 +664,22 @@ export function exportDualLayer({
   if (whitelistIds.size === 0) {
     throw new Error("白名单文件缺失或为空，拒绝导出（fail-closed）");
   }
-  const loadedBundles = bundlePaths.map((p) => {
+  const loadedBundles = [];
+  for (const p of bundlePaths) {
     const abs = path.resolve(p);
     const raw = readFileSync(abs, "utf8");
     const parsed = JSON.parse(raw);
     validateBundleOrThrow(parsed, abs, whitelistIds);
     // Pre-check internal flag, publishable items and public URL gate before creating any output directories (R1-S3-1)
-    if (isPublic && parsed?.meta?.internal === true) {
-      throw new Error(
-        `公开导出模式（--public）拒绝导出内部样稿（meta.internal=true）：${parsed?.meta?.date || abs}`,
-      );
+    if (parsed?.meta?.internal === true) {
+      if (skipInternal) {
+        continue;
+      }
+      if (isPublic) {
+        throw new Error(
+          `公开导出模式（--public）拒绝导出内部样稿（meta.internal=true）：${parsed?.meta?.date || abs}`,
+        );
+      }
     }
     const effectiveApprovedOnly = Boolean(approvedOnly || isPublic);
     const publishable = selectPublishableItems(parsed, {
@@ -670,8 +689,13 @@ export function exportDualLayer({
       throw new Error(`DailyBundle (${parsed?.meta?.date || abs}) 无可导出条目`);
     }
     resolveWebDetailUrl(parsed, { webBaseUrl, isPublic });
-    return { path: abs, bundle: parsed };
-  });
+    loadedBundles.push({ path: abs, bundle: parsed });
+  }
+  if (loadedBundles.length === 0) {
+    throw new Error(
+      "过滤内部样稿（--skip-internal）后无可导出的公开 DailyBundle（fail-closed）",
+    );
+  }
 
   const absOutDir = path.resolve(outDir);
   const wechatOutDir = path.join(absOutDir, "wechat");
@@ -803,6 +827,7 @@ export function parseCliArgs(argv) {
     imageBase: DEFAULT_IMAGE_BASE,
     approvedOnly: false,
     isPublic: false,
+    skipInternal: false,
     webBaseUrl: null,
     help: false,
   };
@@ -814,6 +839,8 @@ export function parseCliArgs(argv) {
       args.approvedOnly = true;
     } else if (token === "--public") {
       args.isPublic = true;
+    } else if (token === "--skip-internal") {
+      args.skipInternal = true;
     } else if (
       token === "--in" ||
       token === "--in-dir" ||
@@ -841,7 +868,7 @@ function runCli() {
   const args = parseCliArgs(process.argv.slice(2));
   if (args.help) {
     console.log(
-      "用法：node src/export/dual-export.mjs (--in <bundle.json> | --in-dir <dir>) --out-dir <dir> [--approved-only] [--public] [--web-base-url <https://...>] [--image-base <prefix>]",
+      "用法：node src/export/dual-export.mjs (--in <bundle.json> | --in-dir <dir>) --out-dir <dir> [--approved-only] [--public] [--skip-internal] [--web-base-url <https://...>] [--image-base <prefix>]",
     );
     return;
   }
@@ -871,6 +898,7 @@ function runCli() {
     imageBase: args.imageBase,
     approvedOnly: args.approvedOnly,
     isPublic: args.isPublic,
+    skipInternal: args.skipInternal,
     webBaseUrl: effectiveWebBaseUrl,
   });
 

@@ -75,6 +75,7 @@ jobs:
             --in-dir data/bundles \
             --out-dir /tmp/lexai-deploy-export \
             --public \
+            --skip-internal \
             --web-base-url "$LEXAI_WEB_BASE_URL"
           rm -rf /tmp/lexai-deploy-export
 
@@ -84,6 +85,7 @@ jobs:
             --in-dir data/bundles \
             --out-dir dist \
             --public \
+            --skip-internal \
             --web-base-url "$LEXAI_WEB_BASE_URL"
           test -f dist/index.html
           test -f dist/_redirects

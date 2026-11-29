@@ -345,3 +345,60 @@ test("LD-G3-01 (S2-1 & Approved API): static /api/v1/ strictly exposes approved 
   assert.deepEqual(scanForbiddenFulltextKeys(approvedIndex), []);
   assert.deepEqual(scanForbiddenFulltextKeys(editionsByDate), []);
 });
+
+test("LD-G3-05 (--skip-internal): skips meta.internal=true fixtures in mixed dirs and fails closed when no public bundle remains", () => {
+  const parsed = parseCliArgs([
+    "--in-dir",
+    "data/bundles",
+    "--out-dir",
+    "dist",
+    "--public",
+    "--skip-internal",
+    "--web-base-url",
+    H("lexaidaily.pages.dev"),
+  ]);
+  assert.equal(parsed.isPublic, true);
+  assert.equal(parsed.skipInternal, true);
+
+  const tmpDir = mkdtempSync(path.join(os.tmpdir(), "lexai-g3-05-skip-"));
+  try {
+    const outAllInternal = path.join(tmpDir, "out-all-internal");
+    assert.throws(
+      () =>
+        exportDualLayer({
+          bundlePaths: [path.join(BUNDLES_DIR, "2026-11-24.json")],
+          outDir: outAllInternal,
+          isPublic: true,
+          skipInternal: true,
+          webBaseUrl: H("lexaidaily.pages.dev"),
+        }),
+      /过滤内部样稿（--skip-internal）后无可导出的公开 DailyBundle/,
+    );
+
+    const b24 = JSON.parse(readFileSync(path.join(BUNDLES_DIR, "2026-11-24.json"), "utf8"));
+    const pubBundle = structuredClone(b24);
+    pubBundle.meta.date = "2026-11-29";
+    pubBundle.meta.internal = false;
+    delete pubBundle.meta.internal_note;
+    pubBundle.meta.web_detail_url = H("lexaidaily.pages.dev", "/d/2026-11-29");
+    const pubPath = path.join(tmpDir, "2026-11-29.json");
+    writeFileSync(pubPath, `${JSON.stringify(pubBundle, null, 2)}\n`, "utf8");
+
+    const outMixed = path.join(tmpDir, "out-mixed");
+    const res = exportDualLayer({
+      bundlePaths: [path.join(BUNDLES_DIR, "2026-11-24.json"), pubPath],
+      outDir: outMixed,
+      isPublic: true,
+      skipInternal: true,
+      webBaseUrl: H("lexaidaily.pages.dev"),
+    });
+    assert.deepEqual(
+      res.editions.map((e) => e.date),
+      ["2026-11-29"],
+    );
+    const apiIdx = JSON.parse(readFileSync(res.apiIndexPath, "utf8"));
+    assert.deepEqual(apiIdx.recent_keys, ["2026-11-29"]);
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
