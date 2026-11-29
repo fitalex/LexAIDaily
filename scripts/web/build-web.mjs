@@ -1,0 +1,234 @@
+#!/usr/bin/env node
+/**
+ * LexAIDaily 零构建静态站构建脚本（LD-G3-02｜Issue #72）
+ *
+ * 确定性汇总以下产物至输出目录（默认 dist/）：
+ *   1. web/* 静态源码（index.html, styles.css, app.mjs, router.mjs, search.mjs, render.mjs, _redirects）
+ *   2. design/assets/illustrations/baseline-*-v3.webp 五类主题插画 -> dist/assets/illustrations/
+ *   3. 基于 data/bundles/*.json 经 exportDualLayer 导出的 Web 数据包 -> dist/data/
+ *   4. 基于 exportDualLayer 导出的静态只读终审端点 -> dist/api/v1/
+ *   5. dist/build-manifest.json（含关键产物 SHA-256，支持确定性复现校验）
+ *
+ * 用法：
+ *   node scripts/web/build-web.mjs [--in-dir data/bundles] [--out-dir dist] [--approved-only] [--public] [--web-base-url https://...]
+ */
+import { createHash } from "node:crypto";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { exportDualLayer } from "../../src/export/dual-export.mjs";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+export const DEFAULT_REPO_ROOT = path.resolve(__dirname, "../..");
+
+const STATIC_WEB_FILES = Object.freeze([
+  "index.html",
+  "styles.css",
+  "app.mjs",
+  "router.mjs",
+  "search.mjs",
+  "render.mjs",
+  "_redirects",
+]);
+
+function sha256File(filePath) {
+  return createHash("sha256").update(readFileSync(filePath)).digest("hex");
+}
+
+function copyDirJsonFiles(srcDir, dstDir) {
+  mkdirSync(dstDir, { recursive: true });
+  const copied = [];
+  for (const name of readdirSync(srcDir).sort()) {
+    if (!name.endsWith(".json")) continue;
+    const src = path.join(srcDir, name);
+    const dst = path.join(dstDir, name);
+    copyFileSync(src, dst);
+    copied.push(name);
+  }
+  return copied;
+}
+
+export function buildWebSite({
+  inDir = path.join(DEFAULT_REPO_ROOT, "data", "bundles"),
+  outDir = path.join(DEFAULT_REPO_ROOT, "dist"),
+  approvedOnly = false,
+  isPublic = false,
+  webBaseUrl = null,
+  repoRoot = DEFAULT_REPO_ROOT,
+} = {}) {
+  const absInDir = path.resolve(inDir);
+  const absOutDir = path.resolve(outDir);
+  const webSrcDir = path.join(repoRoot, "web");
+  const assetsSrcDir = path.join(repoRoot, "design", "assets", "illustrations");
+
+  if (!existsSync(absInDir)) {
+    throw new Error(`数据包输入目录不存在：${absInDir}`);
+  }
+  const bundleFiles = readdirSync(absInDir)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .sort()
+    .map((f) => path.join(absInDir, f));
+  if (bundleFiles.length === 0) {
+    throw new Error(`目录 ${absInDir} 中未找到 YYYY-MM-DD.json 日更数据包`);
+  }
+
+  // Stage exportDualLayer into an isolated temp directory first (fail-closed before touching outDir)
+  const stageDir = mkdtempSync(path.join(os.tmpdir(), "lexai-build-web-"));
+  try {
+    const exportRes = exportDualLayer({
+      bundlePaths: bundleFiles,
+      outDir: stageDir,
+      approvedOnly: Boolean(approvedOnly || isPublic),
+      isPublic,
+      webBaseUrl,
+      emitApi: true,
+      repoRoot,
+    });
+
+    // Clean and rebuild output directory deterministically
+    rmSync(absOutDir, { recursive: true, force: true });
+    mkdirSync(absOutDir, { recursive: true });
+
+    // 1. Copy static web files
+    for (const file of STATIC_WEB_FILES) {
+      const src = path.join(webSrcDir, file);
+      if (!existsSync(src)) {
+        throw new Error(`缺少静态站源文件：${src}`);
+      }
+      copyFileSync(src, path.join(absOutDir, file));
+    }
+
+    // 2. Copy WebP illustrations
+    const dstIllusDir = path.join(absOutDir, "assets", "illustrations");
+    mkdirSync(dstIllusDir, { recursive: true });
+    const illustrationFiles = readdirSync(assetsSrcDir)
+      .filter((f) => f.endsWith(".webp"))
+      .sort();
+    for (const file of illustrationFiles) {
+      copyFileSync(path.join(assetsSrcDir, file), path.join(dstIllusDir, file));
+    }
+
+    // 3. Copy Web JSON data -> dist/data/
+    const dataFiles = copyDirJsonFiles(
+      path.join(stageDir, "web"),
+      path.join(absOutDir, "data"),
+    );
+
+    // 4. Copy static read-only approved API v1 -> dist/api/v1/
+    const apiV1Out = path.join(absOutDir, "api", "v1");
+    mkdirSync(apiV1Out, { recursive: true });
+    copyFileSync(
+      path.join(stageDir, "api", "v1", "approved-index.json"),
+      path.join(apiV1Out, "approved-index.json"),
+    );
+    const apiEditions = copyDirJsonFiles(
+      path.join(stageDir, "api", "v1", "editions"),
+      path.join(apiV1Out, "editions"),
+    );
+
+    const manifest = {
+      schema_version: "1.0",
+      public_mode: Boolean(isPublic),
+      approved_only: Boolean(approvedOnly || isPublic),
+      editions_count: exportRes.editions.length,
+      static_files: [...STATIC_WEB_FILES],
+      illustrations: illustrationFiles,
+      data_files: dataFiles,
+      api_editions: apiEditions,
+      hashes: {
+        indexHtmlSha256: sha256File(path.join(absOutDir, "index.html")),
+        stylesCssSha256: sha256File(path.join(absOutDir, "styles.css")),
+        editionsIndexSha256: sha256File(path.join(absOutDir, "data", "editions-index.json")),
+        approvedIndexSha256: sha256File(path.join(apiV1Out, "approved-index.json")),
+      },
+    };
+    const manifestPath = path.join(absOutDir, "build-manifest.json");
+    writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+
+    return { outDir: absOutDir, manifest, manifestPath };
+  } finally {
+    rmSync(stageDir, { recursive: true, force: true });
+  }
+}
+
+export function parseCliArgs(argv) {
+  const args = {
+    inDir: null,
+    outDir: null,
+    approvedOnly: false,
+    isPublic: false,
+    webBaseUrl: null,
+    help: false,
+  };
+  for (let i = 0; i < argv.length; i += 1) {
+    const token = argv[i];
+    if (token === "--help" || token === "-h") {
+      args.help = true;
+    } else if (token === "--approved-only") {
+      args.approvedOnly = true;
+    } else if (token === "--public") {
+      args.isPublic = true;
+    } else if (
+      token === "--in-dir" ||
+      token === "--out-dir" ||
+      token === "--web-base-url"
+    ) {
+      const val = argv[(i += 1)];
+      if (!val || val.startsWith("--")) {
+        throw new Error(`参数 ${token} 缺少取值`);
+      }
+      if (token === "--in-dir") args.inDir = val;
+      if (token === "--out-dir") args.outDir = val;
+      if (token === "--web-base-url") args.webBaseUrl = val;
+    } else {
+      throw new Error(`未知参数：${token}`);
+    }
+  }
+  return args;
+}
+
+function runCli() {
+  const args = parseCliArgs(process.argv.slice(2));
+  if (args.help) {
+    console.log(
+      "用法：node scripts/web/build-web.mjs [--in-dir data/bundles] [--out-dir dist] [--approved-only] [--public] [--web-base-url https://...]",
+    );
+    return;
+  }
+  const effectiveWebBaseUrl =
+    args.webBaseUrl || (args.isPublic ? process.env.LEXAI_WEB_BASE_URL || null : null);
+  const res = buildWebSite({
+    inDir: args.inDir
+      ? path.resolve(process.cwd(), args.inDir)
+      : path.join(DEFAULT_REPO_ROOT, "data", "bundles"),
+    outDir: args.outDir
+      ? path.resolve(process.cwd(), args.outDir)
+      : path.join(DEFAULT_REPO_ROOT, "dist"),
+    approvedOnly: args.approvedOnly,
+    isPublic: args.isPublic,
+    webBaseUrl: effectiveWebBaseUrl,
+  });
+  console.log(
+    `[build:web] built=${res.outDir} | editions=${res.manifest.editions_count} | editionsIndexSha256=${res.manifest.hashes.editionsIndexSha256.slice(0, 12)} | approvedIndexSha256=${res.manifest.hashes.approvedIndexSha256.slice(0, 12)}`,
+  );
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  try {
+    runCli();
+  } catch (err) {
+    console.error(`[build:web] 失败：${err.message}`);
+    process.exit(1);
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexAIDaily｜法律 AI 每日情报站</title>
+  <meta name="description" content="LexAIDaily 面向法律从业者的双轨 AI 资讯日报：五大分类筛选、近 3 日完整日报、按周精选归档与一手信源溯源。" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span id="vol-line">LEXAIDAILY · LEGAL AI BRIEFING</span>
+        <span id="date-line">加载中…</span>
+      </div>
+      <div class="masthead-brand">
+        <div>
+          <h1 class="brand-title"><a href="/">LexAIDaily</a></h1>
+          <p class="brand-sub">法律 AI 每日情报 · 双轨信源核验 · 一手原链直达</p>
+        </div>
+        <nav class="edition-controls" id="edition-controls" aria-label="期次与周度归档切换"></nav>
+      </div>
+    </header>
+
+    <p class="edition-digest" id="edition-digest" hidden></p>
+
+    <section class="toolbar" aria-label="分类筛选与跨期关键词检索">
+      <div class="category-bar" id="category-bar" role="tablist" aria-label="五大官方分类"></div>
+      <div class="search-box">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="跨期关键词检索（标题 / 摘要 / 评述）…"
+          aria-label="跨期关键词检索"
+        />
+        <button type="button" id="search-clear" class="search-clear" hidden>清除</button>
+      </div>
+    </section>
+
+    <div class="status-banner" id="status-banner" role="status" hidden></div>
+
+    <main class="news-grid" id="news-grid" aria-live="polite">
+      <div class="empty-state">
+        <h2>正在加载今日法律 AI 情报…</h2>
+        <p>首次打开正在读取静态终审数据包。</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span id="footer-disclaimer">本站所有法律 AI 情报均源自公开一手信源并保留原文直链；AI 辅助生成的实务影响与深度评述均标注「AI 初稿」，不构成正式法律意见。</span>
+      <span>静态只读终审端点：/api/v1/approved-index.json</span>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-panel" id="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+  </div>
+
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>
