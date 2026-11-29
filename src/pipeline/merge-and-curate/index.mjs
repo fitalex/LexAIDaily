@@ -67,6 +67,9 @@ export async function runCuratePipeline({
   offline = false,
   fetchImpl = globalThis.fetch,
   writeOutput = true,
+  llmConcurrency = 5,
+  maxLlmItems = 30,
+  verbose = false,
 } = {}) {
   const cnRead = readJsonSafe(path.join(candidatesDir, "cn.json"));
   const glRead = readJsonSafe(path.join(candidatesDir, "global.json"));
@@ -98,62 +101,103 @@ export async function runCuratePipeline({
   ];
 
   const dedupedClusters = deduplicateCrossTrack(combined);
+  let selectedClusters = dedupedClusters;
+  if (Number.isFinite(maxLlmItems) && maxLlmItems > 0 && dedupedClusters.length > maxLlmItems) {
+    const byDateDesc = (a, b) =>
+      String(b.item.published_at || "").localeCompare(String(a.item.published_at || ""));
+    const cnList = dedupedClusters.filter((c) => c.item.region === "cn").sort(byDateDesc);
+    const glList = dedupedClusters.filter((c) => c.item.region !== "cn").sort(byDateDesc);
+    const half = Math.ceil(maxLlmItems / 2);
+    const takeCn = cnList.slice(0, half);
+    const takeGl = glList.slice(0, maxLlmItems - takeCn.length);
+    const remaining = maxLlmItems - takeCn.length - takeGl.length;
+    const backfill =
+      remaining > 0
+        ? [
+            ...cnList.slice(takeCn.length, takeCn.length + remaining),
+            ...glList.slice(takeGl.length, glList.length + remaining),
+          ].slice(0, remaining)
+        : [];
+    selectedClusters = [...takeGl, ...takeCn, ...backfill].slice(0, maxLlmItems);
+  }
+  if (verbose) {
+    console.log(
+      `[curate] deduped=${dedupedClusters.length} selected=${selectedClusters.length} llmConcurrency=${llmConcurrency}`,
+    );
+  }
+
   const { byUrl } = loadRawCacheIndex(cacheDir);
-  const curatedClusters = [];
+  const curatedSlots = new Array(selectedClusters.length);
   const cacheMissingIds = [];
   let llmFallbackCount = 0;
   let llmRetryCount = 0;
+  let completedCount = 0;
 
-  for (const cluster of dedupedClusters) {
-    const cacheRec = byUrl.get(cluster.item.source_url);
-    const cacheMissing = !cacheRec || !cacheRec.raw_text;
-    if (cacheMissing) {
-      cacheMissingIds.push(cluster.item.id);
+  const workers = Math.max(1, Math.min(llmConcurrency, selectedClusters.length || 1));
+  let cursor = 0;
+
+  async function curateWorker() {
+    while (cursor < selectedClusters.length) {
+      const idx = cursor;
+      cursor += 1;
+      const cluster = selectedClusters[idx];
+      const cacheRec = byUrl.get(cluster.item.source_url);
+      const cacheMissing = !cacheRec || !cacheRec.raw_text;
+      if (cacheMissing) {
+        cacheMissingIds.push(cluster.item.id);
+      }
+      const rawText = cacheRec?.raw_text || `${cluster.item.title}\n${cluster.item.summary}`;
+      const { stage1, stage1Meta } = await runStage1WithLlm({
+        candidate: cluster.item,
+        rawText,
+        offline,
+        env,
+        fetchImpl,
+      });
+      const { item, faithfulness, promptMeta } = await runStage2DualLayer({
+        candidate: cluster.item,
+        stage1,
+        rawText,
+        offline,
+        env,
+        fetchImpl,
+      });
+
+      if (stage1Meta.usedFallback || promptMeta.usedFallback) {
+        llmFallbackCount += 1;
+      }
+      llmRetryCount += promptMeta.retryCount;
+
+      if (cacheMissing) {
+        item.needs_human_check = true;
+      }
+
+      const itemCheck = validateBySchemaName("candidate-item", item);
+      if (!itemCheck.valid) {
+        throw new Error(
+          `Curated item schema invalid (${item.id}): ${JSON.stringify(itemCheck.errors)}`,
+        );
+      }
+
+      curatedSlots[idx] = {
+        ...cluster,
+        item,
+        faithfulness,
+        stage1Meta,
+        promptMeta,
+        cache_missing: cacheMissing,
+        heat_score: cacheRec?.heat_score ?? null,
+        is_long_regulation: stage1.is_long_regulation,
+      };
+      completedCount += 1;
+      if (verbose && (completedCount % 5 === 0 || completedCount === selectedClusters.length)) {
+        console.log(`[curate] progress=${completedCount}/${selectedClusters.length}`);
+      }
     }
-    const rawText = cacheRec?.raw_text || `${cluster.item.title}\n${cluster.item.summary}`;
-    const { stage1, stage1Meta } = await runStage1WithLlm({
-      candidate: cluster.item,
-      rawText,
-      offline,
-      env,
-      fetchImpl,
-    });
-    const { item, faithfulness, promptMeta } = await runStage2DualLayer({
-      candidate: cluster.item,
-      stage1,
-      rawText,
-      offline,
-      env,
-      fetchImpl,
-    });
-
-    if (stage1Meta.usedFallback || promptMeta.usedFallback) {
-      llmFallbackCount += 1;
-    }
-    llmRetryCount += promptMeta.retryCount;
-
-    if (cacheMissing) {
-      item.needs_human_check = true;
-    }
-
-    const itemCheck = validateBySchemaName("candidate-item", item);
-    if (!itemCheck.valid) {
-      throw new Error(
-        `Curated item schema invalid (${item.id}): ${JSON.stringify(itemCheck.errors)}`,
-      );
-    }
-
-    curatedClusters.push({
-      ...cluster,
-      item,
-      faithfulness,
-      stage1Meta,
-      promptMeta,
-      cache_missing: cacheMissing,
-      heat_score: cacheRec?.heat_score ?? null,
-      is_long_regulation: stage1.is_long_regulation,
-    });
   }
+
+  await Promise.all(Array.from({ length: workers }, () => curateWorker()));
+  const curatedClusters = curatedSlots.filter(Boolean);
 
   const topicPool = buildWechatTopicPool({ curatedClusters, nowIso });
   const topicCheck = validateBySchemaName("wechat-topic-pool", topicPool);

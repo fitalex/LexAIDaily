@@ -17,16 +17,32 @@ export async function runDailyPipeline(options = {}) {
   const enableDiscoverySources = resolveEnableDiscoverySources(options, options.env || process.env);
   const results = { cn: null, global: null, errors: [] };
 
-  try {
-    results.cn = await runCnCollector({ ...options, date, nowIso, enableDiscoverySources });
-  } catch (err) {
-    results.errors.push({ stage: "collect:cn", message: String(err?.message ?? err) });
+  const verbose = Boolean(options.verbose);
+  if (verbose) {
+    console.log(`[daily] start date=${date} discovery=${enableDiscoverySources} offline=${Boolean(options.offline)}`);
   }
 
-  try {
-    results.global = await runGlobalCollector({ ...options, date, nowIso, enableDiscoverySources });
-  } catch (err) {
-    results.errors.push({ stage: "collect:global", message: String(err?.message ?? err) });
+  await Promise.all([
+    runCnCollector({ ...options, date, nowIso, enableDiscoverySources })
+      .then((res) => {
+        results.cn = res;
+      })
+      .catch((err) => {
+        results.errors.push({ stage: "collect:cn", message: String(err?.message ?? err) });
+      }),
+    runGlobalCollector({ ...options, date, nowIso, enableDiscoverySources })
+      .then((res) => {
+        results.global = res;
+      })
+      .catch((err) => {
+        results.errors.push({ stage: "collect:global", message: String(err?.message ?? err) });
+      }),
+  ]);
+
+  if (verbose) {
+    console.log(
+      `[daily] collected cn=${results.cn?.candidates?.length ?? 0} global=${results.global?.candidates?.length ?? 0} errors=${results.errors.length}`,
+    );
   }
 
   const curated = await runCuratePipeline({ ...options, date, nowIso });
@@ -58,6 +74,9 @@ if (isCli) {
   runDailyPipeline({
     ...(date ? { date } : {}),
     offline,
+    timeoutMs: 10000,
+    retries: 1,
+    verbose: true,
     ...(enableDiscoverySources !== undefined ? { enableDiscoverySources } : {}),
   })
     .then(({ date: d, curated, errors, status }) => {

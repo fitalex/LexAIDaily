@@ -10,7 +10,7 @@
  *   5. dist/build-manifest.json（含关键产物 SHA-256，支持确定性复现校验）
  *
  * 用法：
- *   node scripts/web/build-web.mjs [--in-dir data/bundles] [--out-dir dist] [--approved-only] [--public] [--web-base-url https://...]
+ *   node scripts/web/build-web.mjs [--in-dir data/bundles] [--out-dir dist] [--approved-only] [--public] [--skip-internal] [--web-base-url https://...]
  */
 import { createHash } from "node:crypto";
 import {
@@ -107,6 +107,7 @@ export function buildWebSite({
   outDir = path.join(DEFAULT_REPO_ROOT, "dist"),
   approvedOnly = false,
   isPublic = false,
+  skipInternal = false,
   webBaseUrl = null,
   repoRoot = DEFAULT_REPO_ROOT,
 } = {}) {
@@ -135,6 +136,7 @@ export function buildWebSite({
       outDir: stageDir,
       approvedOnly: Boolean(approvedOnly || isPublic),
       isPublic,
+      skipInternal,
       webBaseUrl,
       emitApi: true,
       repoRoot,
@@ -212,6 +214,7 @@ export function parseCliArgs(argv) {
     outDir: null,
     approvedOnly: false,
     isPublic: false,
+    skipInternal: false,
     webBaseUrl: null,
     help: false,
   };
@@ -223,6 +226,8 @@ export function parseCliArgs(argv) {
       args.approvedOnly = true;
     } else if (token === "--public") {
       args.isPublic = true;
+    } else if (token === "--skip-internal") {
+      args.skipInternal = true;
     } else if (
       token === "--in-dir" ||
       token === "--out-dir" ||
@@ -246,7 +251,7 @@ function runCli() {
   const args = parseCliArgs(process.argv.slice(2));
   if (args.help) {
     console.log(
-      "用法：node scripts/web/build-web.mjs [--in-dir data/bundles] [--out-dir dist] [--approved-only] [--public] [--web-base-url https://...]",
+      "用法：node scripts/web/build-web.mjs [--in-dir data/bundles] [--out-dir dist] [--approved-only] [--public] [--skip-internal] [--web-base-url https://...]",
     );
     return;
   }
@@ -261,6 +266,7 @@ function runCli() {
       : path.join(DEFAULT_REPO_ROOT, "dist"),
     approvedOnly: args.approvedOnly,
     isPublic: args.isPublic,
+    skipInternal: args.skipInternal,
     webBaseUrl: effectiveWebBaseUrl,
   });
   console.log(
