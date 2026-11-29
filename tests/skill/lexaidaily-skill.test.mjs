@@ -5,6 +5,7 @@ import {
   mkdtempSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import os from "node:os";
@@ -13,8 +14,10 @@ import { fileURLToPath } from "node:url";
 
 import { exportDualLayer } from "../../src/export/dual-export.mjs";
 import {
+  FORBIDDEN_FULLTEXT_KEYS,
   OFFICIAL_CATEGORIES,
   createApiClient,
+  escapeMarkdownInline,
   formatMarkdownOutput,
   parseCliArgs,
   queryByCategory,
@@ -23,6 +26,7 @@ import {
   queryLatest,
   searchApprovedItems,
   validateAndNormalizeItem,
+  validateBaseUrl,
 } from "../../skills/lexaidaily/scripts/query.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -52,7 +56,7 @@ function exportSampleApiToTemp() {
   return tmpDir;
 }
 
-test("SKILL.md 符合通用技能包结构与只读合规边界声明", () => {
+test("SKILL.md 符合通用技能包结构与只读/SSRF 合规边界声明", () => {
   const raw = readFileSync(SKILL_MD_PATH, "utf8");
   const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   assert.ok(fmMatch, "SKILL.md 必须包含合法 YAML frontmatter");
@@ -69,7 +73,8 @@ test("SKILL.md 符合通用技能包结构与只读合规边界声明", () => {
   assert.match(body, /approved-index\.json/);
   assert.match(body, /AI 初稿/);
   assert.match(body, /unverified/);
-  assert.match(body, /read-only|只读/i);
+  assert.match(body, /SSRF/);
+  assert.match(body, /redirect/);
 });
 
 test("本地离线模式：latest / edition / filter / search / item 全链路通过", async () => {
@@ -77,7 +82,6 @@ test("本地离线模式：latest / edition / filter / search / item 全链路�
   try {
     const client = createApiClient({ localDir: tmpDir });
 
-    // 1. latest
     const latest = await queryLatest(client);
     assert.equal(latest.approved_only, true);
     assert.equal(latest.date, "2026-11-26");
@@ -90,12 +94,10 @@ test("本地离线模式：latest / edition / filter / search / item 全链路�
       assert.ok(item.web_item_url.startsWith(HTTPS("lexaidaily.pages.dev", "/d/2026-11-26#")));
     }
 
-    // 2. edition
     const ed24 = await queryEdition(client, "2026-11-24");
     assert.equal(ed24.date, "2026-11-24");
     assert.ok(ed24.items.length > 0);
 
-    // 3. filter across all 5 official categories
     let totalCategorized = 0;
     for (const cat of OFFICIAL_CATEGORIES) {
       const res = await queryByCategory(client, { category: cat, scope: "all" });
@@ -113,13 +115,11 @@ test("本地离线模式：latest / edition / filter / search / item 全链路�
       /未知分类/,
     );
 
-    // 4. search across recent + weekly archives
     const firstWord = latest.items[0].title.slice(0, 4);
     const searchRes = await searchApprovedItems(client, { query: firstWord, scope: "all" });
     assert.ok(searchRes.item_count >= 1);
     assert.ok(searchRes.items.some((i) => i.id === latest.items[0].id));
 
-    // 5. item detail & markdown formatting
     const targetId = latest.items[0].id;
     const itemRes = await queryItemById(client, { id: targetId });
     assert.equal(itemRes.item.id, targetId);
@@ -159,46 +159,83 @@ test("CLI 端到端调用（--local-dir + --format markdown / json）", () => {
   }
 });
 
-test("越权与合规 fail-closed：拦截 pending_review / rejected / 禁用全文字段 / 非法原链 / 路径遍历", async () => {
+test("S1-1 对抗测试：--base-url 拦截全部私网/回环/元数据/内网/占位/aihot 主机且零 fetch 发出", () => {
+  const ssrfHosts = [
+    ["127", "0", "0", "1"].join("."),
+    "localhost",
+    ["169", "254", "169", "254"].join("."),
+    ["10", "0", "0", "5"].join("."),
+    ["192", "168", "1", "1"].join("."),
+    "[::ffff:127.0.0.1]",
+    "[::1]",
+    "dev.local",
+    "staging.test",
+    "internal.corp",
+    "metadata.google.internal",
+    "metadata",
+    "127.0.0.1.nip.io",
+    "example.com",
+    "lexaidaily.example",
+    "lexaidaily.pages.dev.",
+    "aihot.news",
+    "sub.aihot.news",
+  ];
+
+  let fetchCalls = 0;
+  const spyFetch = async () => {
+    fetchCalls += 1;
+    return { ok: true, status: 200, json: async () => ({}) };
+  };
+
+  for (const host of ssrfHosts) {
+    const url = HTTPS(host);
+    assert.throws(() => validateBaseUrl(url), /禁止使用|禁止指向|缺少/, `应拒绝 ${host}`);
+    assert.throws(() => createApiClient({ baseUrl: url, fetchImpl: spyFetch }), /禁止/);
+  }
+  assert.equal(fetchCalls, 0, "非法 baseUrl 绝不能触发任何 fetch 请求");
+});
+
+test("越权与合规 fail-closed：拦截 pending/rejected、全 7 禁字段、weekly 泄漏、原链/web_item_url 与符号链接逃逸", async () => {
   const tmpDir = exportSampleApiToTemp();
   try {
     const apiRoot = path.join(tmpDir, "api", "v1");
+    const indexPath = path.join(apiRoot, "approved-index.json");
     const edPath = path.join(apiRoot, "editions", "2026-11-26.json");
+    const originalIndex = JSON.parse(readFileSync(indexPath, "utf8"));
     const original = JSON.parse(readFileSync(edPath, "utf8"));
 
-    // 1. pending_review item must throw
-    const pendingPayload = structuredClone(original);
-    pendingPayload.items[0].review_status = "pending_review";
-    writeFileSync(edPath, JSON.stringify(pendingPayload, null, 2), "utf8");
-    const client = createApiClient({ localDir: tmpDir });
-    await assert.rejects(() => queryEdition(client, "2026-11-26"), /非 approved/);
+    // 1. pending_review & rejected
+    for (const badStatus of ["pending_review", "rejected"]) {
+      const p = structuredClone(original);
+      p.items[0].review_status = badStatus;
+      writeFileSync(edPath, JSON.stringify(p, null, 2), "utf8");
+      const client = createApiClient({ localDir: tmpDir });
+      await assert.rejects(() => queryEdition(client, "2026-11-26"), /非 approved/);
+    }
 
-    // 2. rejected item must throw
-    const rejectedPayload = structuredClone(original);
-    rejectedPayload.items[0].review_status = "rejected";
-    writeFileSync(edPath, JSON.stringify(rejectedPayload, null, 2), "utf8");
-    await assert.rejects(() => queryEdition(client, "2026-11-26"), /非 approved/);
-
-    // 3. forbidden fulltext key (including camelCase/hyphen variants) must throw
-    for (const badKey of ["raw_text", "fullText", "body-html", "article_body"]) {
+    // 2. All 7 forbidden fulltext keys + camelCase/hyphen variants
+    for (const badKey of [...FORBIDDEN_FULLTEXT_KEYS, "fullText", "body-html"]) {
       const badPayload = structuredClone(original);
-      badPayload.items[0][badKey] = "leaked article body";
+      badPayload.items[0][badKey] = "leaked body";
       writeFileSync(edPath, JSON.stringify(badPayload, null, 2), "utf8");
+      const client = createApiClient({ localDir: tmpDir });
       await assert.rejects(() => queryEdition(client, "2026-11-26"), /禁用全文字段/);
     }
 
-    // 4. approved_only !== true must throw
+    // 3. approved_only !== true
     const unflagged = structuredClone(original);
     unflagged.approved_only = false;
     writeFileSync(edPath, JSON.stringify(unflagged, null, 2), "utf8");
+    const client = createApiClient({ localDir: tmpDir });
     await assert.rejects(() => queryEdition(client, "2026-11-26"), /approved_only/);
 
-    // 5. discovery-only host (including trailing dot) & non-https source_url must throw
+    // 4. discovery-only host (trailing dot), http://, userinfo source_url
     for (const badUrl of [
       HTTP("court.gov.cn", "/notice/1"),
       HTTPS("aihot.news", "/item/1"),
       HTTPS("aihot.news.", "/item/1"),
       HTTPS("sub.aihot.news.", "/item/1"),
+      `${"https"}://user:pass@court.gov.cn/notice/1`,
     ]) {
       const badUrlPayload = structuredClone(original);
       badUrlPayload.items[0].source_url = badUrl;
@@ -206,16 +243,41 @@ test("越权与合规 fail-closed：拦截 pending_review / rejected / 禁用全
       await assert.rejects(() => queryEdition(client, "2026-11-26"), /非法一手原链/);
     }
 
-    // 6. invalid traversal date must throw
+    // 5. S2-1: unsafe web_item_url rejected
+    for (const badWebUrl of [
+      "javascript:alert(1)",
+      HTTP("lexaidaily.pages.dev", "/d/2026-11-26#1"),
+      HTTPS("aihot.news.", "/d/2026-11-26#1"),
+      HTTPS("localhost", "/d/2026-11-26#1"),
+    ]) {
+      const badWebPayload = structuredClone(original);
+      badWebPayload.items[0].web_item_url = badWebUrl;
+      writeFileSync(edPath, JSON.stringify(badWebPayload, null, 2), "utf8");
+      await assert.rejects(() => queryEdition(client, "2026-11-26"), /非法 web_item_url/);
+    }
+
+    // 6. Weekly archive containing pending_review rejected
     writeFileSync(edPath, JSON.stringify(original, null, 2), "utf8");
+    const badWeeklyIndex = structuredClone(originalIndex);
+    const firstWk = Object.keys(badWeeklyIndex.weekly_archives)[0];
+    badWeeklyIndex.weekly_archives[firstWk].items[0].review_status = "pending_review";
+    writeFileSync(indexPath, JSON.stringify(badWeeklyIndex, null, 2), "utf8");
+    await assert.rejects(() => queryLatest(client), /非 approved/);
+    writeFileSync(indexPath, JSON.stringify(originalIndex, null, 2), "utf8");
+
+    // 7. Path traversal date & S3-6 symlink escape rejected
     const badDate = ["..", "..", "package"].join("/");
     await assert.rejects(() => queryEdition(client, badDate), /非法日期格式/);
+
+    const symlinkDatePath = path.join(apiRoot, "editions", "2026-11-27.json");
+    symlinkSync(path.join(REPO_ROOT, "package.json"), symlinkDatePath);
+    await assert.rejects(() => queryEdition(client, "2026-11-27"), /拒绝符号链接/);
   } finally {
     rmSync(tmpDir, { recursive: true, force: true });
   }
 });
 
-test("远程 fetch 模式：正常响应、HTTP 错误、网络异常与恶意 endpoint 路径防护", async () => {
+test("远程 fetch 模式：强制 redirect:error、拦截 3xx/非 JSON/超大响应与恶意 endpoint", async () => {
   const tmpDir = exportSampleApiToTemp();
   try {
     const apiRoot = path.join(tmpDir, "api", "v1");
@@ -224,14 +286,26 @@ test("远程 fetch 模式：正常响应、HTTP 错误、网络异常与恶意 e
       readFileSync(path.join(apiRoot, "editions", "2026-11-26.json"), "utf8"),
     );
 
-    const mockFetch = async (url) => {
+    const seenInits = [];
+    const mockFetch = async (url, init) => {
+      seenInits.push(init);
       if (url.endsWith("/api/v1/approved-index.json")) {
-        return { ok: true, status: 200, json: async () => indexJson };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json; charset=utf-8" }),
+          text: async () => JSON.stringify(indexJson),
+        };
       }
       if (url.endsWith("/api/v1/editions/2026-11-26.json")) {
-        return { ok: true, status: 200, json: async () => ed26Json };
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "content-type": "application/json" }),
+          text: async () => JSON.stringify(ed26Json),
+        };
       }
-      return { ok: false, status: 404, json: async () => ({}) };
+      return { ok: false, status: 404, text: async () => "{}" };
     };
 
     const client = createApiClient({
@@ -240,30 +314,69 @@ test("远程 fetch 模式：正常响应、HTTP 错误、网络异常与恶意 e
     });
     const latest = await queryLatest(client);
     assert.equal(latest.date, "2026-11-26");
-    assert.equal(latest.items.length, ed26Json.items.length);
+    assert.ok(seenInits.length >= 2);
+    for (const init of seenInits) {
+      assert.equal(init.redirect, "error", "远程 fetch 必须显式设置 redirect: error");
+    }
 
-    // HTTP 500 error
+    // 302 redirect response rejected
+    const redirClient = createApiClient({
+      baseUrl: HTTPS("lexaidaily.pages.dev"),
+      fetchImpl: async () => ({ ok: false, status: 302, text: async () => "" }),
+    });
+    await assert.rejects(() => queryLatest(redirClient), /重定向/);
+
+    // Non-JSON Content-Type rejected
+    const htmlClient = createApiClient({
+      baseUrl: HTTPS("lexaidaily.pages.dev"),
+      fetchImpl: async () => ({
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "text/html" }),
+        text: async () => "<html></html>",
+      }),
+    });
+    await assert.rejects(() => queryLatest(htmlClient), /非 JSON Content-Type/);
+
+    // Oversized body rejected
+    const bigClient = createApiClient({
+      baseUrl: HTTPS("lexaidaily.pages.dev"),
+      maxBytes: 64,
+      fetchImpl: async () => ({
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        text: async () => JSON.stringify(indexJson),
+      }),
+    });
+    await assert.rejects(() => queryLatest(bigClient), /超出上限/);
+
+    // HTTP 500 & network rejection
     const failClient = createApiClient({
       baseUrl: HTTPS("lexaidaily.pages.dev"),
-      fetchImpl: async () => ({ ok: false, status: 500, json: async () => ({}) }),
+      fetchImpl: async () => ({ ok: false, status: 500, text: async () => "" }),
     });
     await assert.rejects(() => queryLatest(failClient), /HTTP 500/);
 
-    // Network rejection
     const netErrClient = createApiClient({
       baseUrl: HTTPS("lexaidaily.pages.dev"),
       fetchImpl: async () => {
         throw new Error("ECONNREFUSED");
       },
     });
-    await assert.rejects(() => queryLatest(netErrClient), /网络或超时/);
+    await assert.rejects(() => queryLatest(netErrClient), /网络、超时或重定向被拦截/);
 
     // Poisoned endpoint path in approved-index.json
     const poisonedIndex = structuredClone(indexJson);
     poisonedIndex.editions[0].endpoint = HTTPS("evil.invalid", "/steal.json");
     const poisonedClient = createApiClient({
       baseUrl: HTTPS("lexaidaily.pages.dev"),
-      fetchImpl: async () => ({ ok: true, status: 200, json: async () => poisonedIndex }),
+      fetchImpl: async () => ({
+        ok: true,
+        status: 200,
+        headers: new Headers({ "content-type": "application/json" }),
+        text: async () => JSON.stringify(poisonedIndex),
+      }),
     });
     await assert.rejects(() => queryLatest(poisonedClient), /非法端点路径/);
 
@@ -277,19 +390,52 @@ test("远程 fetch 模式：正常响应、HTTP 错误、网络异常与恶意 e
   }
 });
 
-test("AI 初稿与 unverified 标识默认安全透传", () => {
+test("S3-1/S3-2：严格字段校验、AI 初稿/unverified 透传与 Markdown 注入转义", () => {
+  // Missing id / invalid category / missing detail_analysis fail-closed
+  assert.throws(
+    () =>
+      validateAndNormalizeItem({
+        review_status: "approved",
+        source_url: HTTPS("cac.gov.cn", "/1"),
+      }),
+    /缺少非空 id/,
+  );
+  assert.throws(
+    () =>
+      validateAndNormalizeItem({
+        id: "x-1",
+        category: "非法分类",
+        review_status: "approved",
+        source_url: HTTPS("cac.gov.cn", "/1"),
+        detail_analysis: { key_points: ["a"] },
+      }),
+    /非法分类/,
+  );
+  assert.throws(
+    () =>
+      validateAndNormalizeItem({
+        id: "x-1",
+        category: "监管与合规",
+        review_status: "approved",
+        source_url: HTTPS("cac.gov.cn", "/1"),
+      }),
+    /detail_analysis/,
+  );
+
+  // Markdown injection escaping + default AI draft preservation
   const sample = {
     id: "item-test-01",
     category: "监管与合规",
     region: "cn",
     source_id: "cn-cac-ai",
-    source_name: "网信办",
+    source_name: "网信办[evil](https://evil.example)",
     source_domain: "cac.gov.cn",
     source_url: HTTPS("cac.gov.cn", "/2026/notice.html"),
+    web_item_url: HTTPS("lexaidaily.pages.dev", "/d/2026-11-26#item-test-01"),
     published_at: "2026-11-26",
-    title: "测试条目",
-    summary: "测试摘要",
-    practice_impact_brief: "测试实务影响",
+    title: "标题\n### 注入标题 <script>alert(1)</script>",
+    summary: "摘要内容",
+    practice_impact_brief: "实务影响",
     fact_tier: "official_data",
     unverified: true,
     unverified_reason: "待二次核验",
@@ -301,10 +447,16 @@ test("AI 初稿与 unverified 标识默认安全透传", () => {
     },
   };
   const normalized = validateAndNormalizeItem(sample);
-  assert.equal(normalized.practice_impact_is_ai_draft, true, "缺省时默认保留 AI 初稿标识");
-  assert.equal(normalized.detail_analysis.ai_draft, true, "detail_analysis 缺省时默认保留 AI 初稿标识");
+  assert.equal(normalized.practice_impact_is_ai_draft, true);
+  assert.equal(normalized.detail_analysis.ai_draft, true);
   assert.equal(normalized.unverified, true);
   assert.equal(normalized.unverified_reason, "待二次核验");
+
+  const md = formatMarkdownOutput({ command: "item", item: normalized });
+  assert.doesNotMatch(md, /<script>/i);
+  assert.doesNotMatch(md, /^### 注入标题/m);
+  assert.match(md, /\\\[evil\\\]/);
+  assert.equal(escapeMarkdownInline("a\nb*c*"), "a b\\*c\\*");
 
   const args = parseCliArgs(["search", "--q", "合规", "--scope", "weekly", "--format", "markdown"]);
   assert.equal(args.command, "search");

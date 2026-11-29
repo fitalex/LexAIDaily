@@ -8,14 +8,17 @@
  *
  * 硬红线（fail-closed）：
  *   1. 拒绝 approved_only !== true 的载荷；
- *   2. 拒绝任何 review_status !== "approved"（含 pending_review / rejected）条目；
+ *   2. 拒绝任何 review_status !== "approved"（含 pending_review / rejected）或缺少合法 id / 五大分类 / detail_analysis 的条目；
  *   3. 拒绝任何含 7 个禁用全文字段（归一化匹配）的载荷；
- *   4. 拒绝非 https:// 或 discovery_only（aihot.news）的 source_url；
- *   5. 完整透传 source_url、web_item_url、AI 初稿与 unverified 标识。
+ *   4. 拒绝非 https://、私网/回环/元数据/裸 IP/末尾点/discovery_only（aihot.news）的 --base-url、source_url 与 web_item_url；
+ *   5. 远程 fetch 强制 redirect: "error"、校验 Content-Type 与响应体上限（5MB），禁止跨 host 重定向 SSRF；
+ *   6. 本地模式使用 realpath 校验符号链接逃逸，仅允许读取普通文件；
+ *   7. Markdown 输出对不可信文本做安全转义，完整透传 source_url、web_item_url、AI 初稿与 unverified 标识。
  *
  * 零外部 npm 依赖，仅使用 Node.js >=22 内置模块与原生 fetch。
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, realpathSync } from "node:fs";
+import { isIP } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -44,8 +47,37 @@ const NORMALIZED_FORBIDDEN_KEYS = new Set(
 );
 
 const DISCOVERY_ONLY_DOMAINS = Object.freeze(["aihot.news"]);
+
+const DISALLOWED_PUBLIC_HOSTS = new Set([
+  "localhost",
+  "metadata",
+  "metadata.google.internal",
+  "example.com",
+  "example.org",
+  "example.net",
+]);
+
+const DISALLOWED_PUBLIC_SUFFIXES = Object.freeze([
+  ".localhost",
+  ".local",
+  ".internal",
+  ".corp",
+  ".lan",
+  ".home.arpa",
+  ".test",
+  ".invalid",
+  ".example",
+  ".example.com",
+  ".example.org",
+  ".example.net",
+  ".nip.io",
+  ".sslip.io",
+  ".xip.io",
+]);
+
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const EDITION_ENDPOINT_RE = /^\/api\/v1\/editions\/(\d{4}-\d{2}-\d{2})\.json$/;
+const MAX_RESPONSE_BYTES = 5 * 1024 * 1024; // 5 MiB
 
 const FACT_TIER_LABEL = Object.freeze({
   official_data: "官方数据",
@@ -81,6 +113,37 @@ export function isDiscoveryOnlyHost(hostname) {
   );
 }
 
+function validatePublicHostname(rawHost, label) {
+  const lower = String(rawHost ?? "").toLowerCase();
+  if (!lower) {
+    return { valid: false, error: `${label} 缺少合法主机名` };
+  }
+  if (lower.endsWith(".")) {
+    return { valid: false, error: `${label} 禁止使用带末尾点的主机名（${lower}）` };
+  }
+  const bareHost =
+    lower.startsWith("[") && lower.endsWith("]") ? lower.slice(1, -1) : lower;
+  if (!bareHost) {
+    return { valid: false, error: `${label} 缺少合法主机名` };
+  }
+  if (isIP(bareHost) !== 0) {
+    return { valid: false, error: `${label} 禁止使用裸 IP 地址（${bareHost}）` };
+  }
+  if (!bareHost.includes(".")) {
+    return { valid: false, error: `${label} 禁止使用单标签内网主机名（${bareHost}）` };
+  }
+  if (
+    DISALLOWED_PUBLIC_HOSTS.has(bareHost) ||
+    DISALLOWED_PUBLIC_SUFFIXES.some((suffix) => bareHost.endsWith(suffix))
+  ) {
+    return { valid: false, error: `${label} 禁止使用本地/内网/占位或元数据主机名（${bareHost}）` };
+  }
+  if (isDiscoveryOnlyHost(bareHost)) {
+    return { valid: false, error: `${label} 禁止指向 discovery_only 聚合域名（${bareHost}）` };
+  }
+  return { valid: true, host: bareHost };
+}
+
 export function validatePrimarySourceUrl(urlStr) {
   if (typeof urlStr !== "string" || !urlStr.trim()) {
     return { valid: false, error: "source_url 不能为空" };
@@ -106,6 +169,29 @@ export function validatePrimarySourceUrl(urlStr) {
   return { valid: true, normalized: parsed.toString() };
 }
 
+export function validateWebItemUrl(urlStr) {
+  if (typeof urlStr !== "string" || !urlStr.trim()) {
+    return { valid: false, error: "web_item_url 不能为空" };
+  }
+  let parsed;
+  try {
+    parsed = new URL(urlStr.trim());
+  } catch {
+    return { valid: false, error: `web_item_url 不是合法 URL：${urlStr}` };
+  }
+  if (parsed.protocol !== "https:") {
+    return { valid: false, error: `web_item_url 仅允许 https:// 协议：${urlStr}` };
+  }
+  if (parsed.username || parsed.password) {
+    return { valid: false, error: `web_item_url 禁止包含 userinfo 凭据：${urlStr}` };
+  }
+  const hostCheck = validatePublicHostname(parsed.hostname, "web_item_url");
+  if (!hostCheck.valid) {
+    return { valid: false, error: `${hostCheck.error}：${urlStr}` };
+  }
+  return { valid: true, normalized: parsed.toString() };
+}
+
 export function validateBaseUrl(baseUrl) {
   if (typeof baseUrl !== "string" || !baseUrl.trim()) {
     throw new Error("必须提供 --base-url（或环境变量 LEXAI_API_BASE_URL）或 --local-dir");
@@ -124,6 +210,10 @@ export function validateBaseUrl(baseUrl) {
   }
   if (parsed.search || parsed.hash) {
     throw new Error(`--base-url 禁止包含查询参数或锚点：${baseUrl}`);
+  }
+  const hostCheck = validatePublicHostname(parsed.hostname, "--base-url");
+  if (!hostCheck.valid) {
+    throw new Error(`${hostCheck.error}：${baseUrl}`);
   }
   return parsed.toString().replace(/\/+$/, "");
 }
@@ -152,30 +242,54 @@ export function validateAndNormalizeItem(item, contextLabel = "item") {
       `${contextLabel} (${item.id || "unknown"}) 状态为 "${item.review_status}"，非 approved，拒绝透出（fail-closed）`,
     );
   }
+  const id = typeof item.id === "string" ? item.id.trim() : "";
+  if (!id) {
+    throw new Error(`${contextLabel} 缺少非空 id（fail-closed）`);
+  }
+  const category = typeof item.category === "string" ? item.category.trim() : "";
+  if (!OFFICIAL_CATEGORIES.includes(category)) {
+    throw new Error(
+      `${contextLabel} (${id}) 含非法分类 "${item.category}"（fail-closed）`,
+    );
+  }
   const urlCheck = validatePrimarySourceUrl(item.source_url);
   if (!urlCheck.valid) {
-    throw new Error(`${contextLabel} (${item.id || "unknown"}) 非法一手原链：${urlCheck.error}`);
+    throw new Error(`${contextLabel} (${id}) 非法一手原链：${urlCheck.error}`);
   }
 
-  const detail = item.detail_analysis && typeof item.detail_analysis === "object"
-    ? {
-        key_points: Array.isArray(item.detail_analysis.key_points)
-          ? [...item.detail_analysis.key_points]
-          : [],
-        evidence_quotes: Array.isArray(item.detail_analysis.evidence_quotes)
-          ? item.detail_analysis.evidence_quotes.map((q) => ({
-              text: String(q?.text ?? ""),
-              ...(q?.locator ? { locator: String(q.locator) } : {}),
-            }))
-          : [],
-        legal_commentary: String(item.detail_analysis.legal_commentary ?? ""),
-        ai_draft: item.detail_analysis.ai_draft !== false,
-      }
-    : null;
+  let normalizedWebItemUrl = null;
+  if (item.web_item_url !== undefined && item.web_item_url !== null && item.web_item_url !== "") {
+    const webUrlCheck = validateWebItemUrl(item.web_item_url);
+    if (!webUrlCheck.valid) {
+      throw new Error(`${contextLabel} (${id}) 非法 web_item_url：${webUrlCheck.error}`);
+    }
+    normalizedWebItemUrl = webUrlCheck.normalized;
+  }
+
+  if (
+    !item.detail_analysis ||
+    typeof item.detail_analysis !== "object" ||
+    Array.isArray(item.detail_analysis) ||
+    !Array.isArray(item.detail_analysis.key_points)
+  ) {
+    throw new Error(`${contextLabel} (${id}) 缺少合法 detail_analysis 对象（fail-closed）`);
+  }
+
+  const detail = {
+    key_points: item.detail_analysis.key_points.map((p) => String(p ?? "")),
+    evidence_quotes: Array.isArray(item.detail_analysis.evidence_quotes)
+      ? item.detail_analysis.evidence_quotes.map((q) => ({
+          text: String(q?.text ?? ""),
+          ...(q?.locator ? { locator: String(q.locator) } : {}),
+        }))
+      : [],
+    legal_commentary: String(item.detail_analysis.legal_commentary ?? ""),
+    ai_draft: item.detail_analysis.ai_draft !== false,
+  };
 
   return {
-    id: String(item.id ?? ""),
-    category: String(item.category ?? ""),
+    id,
+    category,
     region: String(item.region ?? ""),
     source_id: String(item.source_id ?? ""),
     source_name: String(item.source_name ?? ""),
@@ -195,30 +309,42 @@ export function validateAndNormalizeItem(item, contextLabel = "item") {
     ...(item.effective_status ? { effective_status: String(item.effective_status) } : {}),
     headline: Boolean(item.headline),
     review_status: "approved",
-    ...(item.web_item_url ? { web_item_url: String(item.web_item_url) } : {}),
-    ...(detail ? { detail_analysis: detail } : {}),
+    ...(normalizedWebItemUrl ? { web_item_url: normalizedWebItemUrl } : {}),
+    detail_analysis: detail,
   };
 }
 
 function resolveLocalApiRoot(localDir) {
   const abs = path.resolve(localDir);
   const direct = path.join(abs, "approved-index.json");
-  if (existsSync(direct)) return abs;
+  if (existsSync(direct)) return realpathSync(abs);
   const nested = path.join(abs, "api", "v1", "approved-index.json");
-  if (existsSync(nested)) return path.join(abs, "api", "v1");
-  throw new Error(`本地目录未找到 approved-index.json（已检查 ${abs} 与 ${path.join(abs, "api", "v1")}）`);
+  if (existsSync(nested)) return realpathSync(path.join(abs, "api", "v1"));
+  throw new Error(
+    `本地目录未找到 approved-index.json（已检查 ${abs} 与 ${path.join(abs, "api", "v1")}）`,
+  );
 }
 
-function assertPathWithin(baseDir, candidatePath) {
-  const resolvedBase = path.resolve(baseDir);
-  const resolvedTarget = path.resolve(candidatePath);
-  if (
-    resolvedTarget !== resolvedBase &&
-    !resolvedTarget.startsWith(`${resolvedBase}${path.sep}`)
-  ) {
-    throw new Error(`路径越界被拒绝：${candidatePath}`);
+function readSafeLocalJson(apiRoot, relPath) {
+  const joined = path.resolve(apiRoot, relPath);
+  if (joined !== apiRoot && !joined.startsWith(`${apiRoot}${path.sep}`)) {
+    throw new Error(`路径越界被拒绝：${relPath}`);
   }
-  return resolvedTarget;
+  if (!existsSync(joined)) {
+    throw new Error(`静态只读端点不存在：${relPath}`);
+  }
+  const lst = lstatSync(joined);
+  if (lst.isSymbolicLink() || !lst.isFile()) {
+    throw new Error(`本地模式拒绝符号链接或非普通文件：${relPath}`);
+  }
+  const realTarget = realpathSync(joined);
+  if (!realTarget.startsWith(`${apiRoot}${path.sep}`)) {
+    throw new Error(`符号链接路径逃逸被拒绝：${relPath}`);
+  }
+  if (lst.size > MAX_RESPONSE_BYTES) {
+    throw new Error(`本地文件体积超出上限（${MAX_RESPONSE_BYTES} 字节）：${relPath}`);
+  }
+  return JSON.parse(readFileSync(realTarget, "utf8"));
 }
 
 export function createApiClient({
@@ -226,21 +352,15 @@ export function createApiClient({
   localDir = null,
   fetchImpl = globalThis.fetch,
   timeoutMs = 10000,
+  maxBytes = MAX_RESPONSE_BYTES,
 } = {}) {
   if (localDir) {
     const apiRoot = resolveLocalApiRoot(localDir);
-    const readJson = (relPath) => {
-      const target = assertPathWithin(apiRoot, path.join(apiRoot, relPath));
-      if (!existsSync(target)) {
-        throw new Error(`静态只读端点不存在：${relPath}`);
-      }
-      return JSON.parse(readFileSync(target, "utf8"));
-    };
     return {
       mode: "local",
       source: apiRoot,
       async getApprovedIndex() {
-        const data = readJson("approved-index.json");
+        const data = readSafeLocalJson(apiRoot, "approved-index.json");
         assertApprovedPayloadEnvelope(data, "api/v1/approved-index.json");
         validateWeeklyArchives(data);
         return data;
@@ -249,7 +369,7 @@ export function createApiClient({
         if (!DATE_RE.test(String(date ?? ""))) {
           throw new Error(`非法日期格式（要求 YYYY-MM-DD）：${date}`);
         }
-        const data = readJson(path.join("editions", `${date}.json`));
+        const data = readSafeLocalJson(apiRoot, path.join("editions", `${date}.json`));
         assertApprovedPayloadEnvelope(data, `api/v1/editions/${date}.json`);
         const items = (Array.isArray(data.items) ? data.items : []).map((it) =>
           validateAndNormalizeItem(it, `edition(${date})`),
@@ -271,17 +391,37 @@ export function createApiClient({
       res = await fetchImpl(url, {
         method: "GET",
         headers: { Accept: "application/json" },
+        redirect: "error",
         signal: AbortSignal.timeout(timeoutMs),
       });
     } catch (err) {
-      throw new Error(`请求 ${label} 失败（网络或超时）：${err?.message || err}`);
+      throw new Error(`请求 ${label} 失败（网络、超时或重定向被拦截）：${err?.message || err}`);
+    }
+    if (res.status >= 300 && res.status < 400) {
+      throw new Error(`请求 ${label} 触发重定向（HTTP ${res.status}），已拦截（fail-closed）`);
     }
     if (!res.ok) {
       throw new Error(`请求 ${label} 返回 HTTP ${res.status}`);
     }
+    const contentType = res.headers?.get?.("content-type");
+    if (contentType && !/\bjson\b/i.test(contentType)) {
+      throw new Error(`请求 ${label} 返回非 JSON Content-Type：${contentType}`);
+    }
+    const contentLength = res.headers?.get?.("content-length");
+    if (contentLength && Number(contentLength) > maxBytes) {
+      throw new Error(`请求 ${label} 响应体超出上限（${maxBytes} 字节）`);
+    }
     let data;
     try {
-      data = await res.json();
+      if (typeof res.text === "function") {
+        const rawText = await res.text();
+        if (Buffer.byteLength(rawText, "utf8") > maxBytes) {
+          throw new Error(`响应体超出上限（${maxBytes} 字节）`);
+        }
+        data = JSON.parse(rawText);
+      } else {
+        data = await res.json();
+      }
     } catch (err) {
       throw new Error(`解析 ${label} JSON 失败：${err?.message || err}`);
     }
@@ -496,11 +636,25 @@ export async function queryItemById(client, { id, date = null }) {
   };
 }
 
+export function escapeMarkdownInline(str) {
+  return String(str ?? "")
+    .replaceAll("\\", "\\\\")
+    .replace(/[\r\n]+/g, " ")
+    .replaceAll("`", "\\`")
+    .replaceAll("*", "\\*")
+    .replaceAll("_", "\\_")
+    .replaceAll("[", "\\[")
+    .replaceAll("]", "\\]")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll("#", "\\#");
+}
+
 function formatItemMarkdown(item, includeDetail = false) {
   const flags = [];
   if (item.headline) flags.push("头条");
-  flags.push(item.category);
-  flags.push(item.fact_tier_label || FACT_TIER_LABEL[item.fact_tier] || "市场观点");
+  flags.push(escapeMarkdownInline(item.category));
+  flags.push(escapeMarkdownInline(item.fact_tier_label || FACT_TIER_LABEL[item.fact_tier] || "市场观点"));
   if (item.practice_impact_is_ai_draft || item.detail_analysis?.ai_draft) {
     flags.push("AI 初稿");
   }
@@ -508,21 +662,21 @@ function formatItemMarkdown(item, includeDetail = false) {
     flags.push("未核实");
   }
   if (item.effective_status) {
-    flags.push(`效力状态：${item.effective_status}`);
+    flags.push(`效力状态：${escapeMarkdownInline(item.effective_status)}`);
   }
 
   const lines = [
-    `### ${item.title}`,
+    `### ${escapeMarkdownInline(item.title)}`,
     `- **标识**：${flags.join(" · ")}`,
-    `- **摘要**：${item.summary}`,
-    `- **实务影响${item.practice_impact_is_ai_draft ? "（AI 初稿）" : ""}**：${item.practice_impact_brief}`,
-    `- **一手信源**：[${item.source_name}](${item.source_url})（${item.published_at}）`,
+    `- **摘要**：${escapeMarkdownInline(item.summary)}`,
+    `- **实务影响${item.practice_impact_is_ai_draft ? "（AI 初稿）" : ""}**：${escapeMarkdownInline(item.practice_impact_brief)}`,
+    `- **一手信源**：[${escapeMarkdownInline(item.source_name)}](${item.source_url})（${escapeMarkdownInline(item.published_at)}）`,
   ];
   if (item.unverified && item.unverified_reason) {
-    lines.push(`- **未核实说明**：${item.unverified_reason}`);
+    lines.push(`- **未核实说明**：${escapeMarkdownInline(item.unverified_reason)}`);
   }
   if (item.web_item_url) {
-    lines.push(`- **Web 详情页**：${item.web_item_url}`);
+    lines.push(`- **Web 详情页**：<${item.web_item_url}>`);
   }
   if (includeDetail && item.detail_analysis) {
     const da = item.detail_analysis;
@@ -531,17 +685,19 @@ function formatItemMarkdown(item, includeDetail = false) {
     if (da.key_points?.length) {
       lines.push("**核心观点**：");
       for (const kp of da.key_points) {
-        lines.push(`- ${kp}`);
+        lines.push(`- ${escapeMarkdownInline(kp)}`);
       }
     }
     if (da.evidence_quotes?.length) {
       lines.push("**原文短引文**：");
       for (const q of da.evidence_quotes) {
-        lines.push(`> ${q.text}${q.locator ? ` —— ${q.locator}` : ""}`);
+        lines.push(
+          `> ${escapeMarkdownInline(q.text)}${q.locator ? ` —— ${escapeMarkdownInline(q.locator)}` : ""}`,
+        );
       }
     }
     if (da.legal_commentary) {
-      lines.push(`**法律实务评述**：${da.legal_commentary}`);
+      lines.push(`**法律实务评述**：${escapeMarkdownInline(da.legal_commentary)}`);
     }
   }
   return lines.join("\n");
@@ -553,12 +709,18 @@ export function formatMarkdownOutput(result) {
   }
   const headerLines = [];
   if (result.command === "latest" || result.command === "edition") {
-    headerLines.push(`## LexAIDaily ${result.date}（${result.issue}）`);
-    if (result.digest) headerLines.push(result.digest);
+    headerLines.push(
+      `## LexAIDaily ${escapeMarkdownInline(result.date)}（${escapeMarkdownInline(result.issue)}）`,
+    );
+    if (result.digest) headerLines.push(escapeMarkdownInline(result.digest));
   } else if (result.command === "filter") {
-    headerLines.push(`## LexAIDaily 分类筛选：${result.category}（共 ${result.item_count} 条）`);
+    headerLines.push(
+      `## LexAIDaily 分类筛选：${escapeMarkdownInline(result.category)}（共 ${result.item_count} 条）`,
+    );
   } else if (result.command === "search") {
-    headerLines.push(`## LexAIDaily 关键词检索：“${result.query}”（共 ${result.item_count} 条）`);
+    headerLines.push(
+      `## LexAIDaily 关键词检索：“${escapeMarkdownInline(result.query)}”（共 ${result.item_count} 条）`,
+    );
   }
 
   const items = Array.isArray(result.items) ? result.items : [];
@@ -649,8 +811,8 @@ async function runCli() {
         "  search  --q <关键词>                    跨近 3 日与按周精选检索（可选 --scope recent|weekly|all）",
         "  item    --id <条目ID>                   获取单条一手信源溯源与深度评述",
         "Options:",
-        "  --base-url <https://...>                生产/预发站点根地址（默认读取 LEXAI_API_BASE_URL）",
-        "  --local-dir <dir>                       离线模式：本地 api/v1 或 dist 目录",
+        "  --base-url <https://...>                官方生产/预发站点根地址（默认读取 LEXAI_API_BASE_URL；禁私网/回环/重定向）",
+        "  --local-dir <dir>                       离线模式：本地 api/v1 或 dist 目录（禁符号链接逃逸）",
         "  --format <json|markdown>                输出格式（默认 json）",
         "  --timeout-ms <ms>                       HTTP 请求超时毫秒（默认 10000）",
       ].join("\n"),
