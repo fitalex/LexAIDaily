@@ -3,9 +3,7 @@
  *
  * 严格遵循 Gate 1 V16 / D-019 / ADR-0002 红线：
  *   1. Web 列表与流动卡片严格 1:1 遵循 V16 .m-card 视觉，严禁展示实务影响与外部一手链接；
- *   2. 详情弹窗延续 V16 NYT 报刊文字排版风格，完整呈现 Option B detail_analysis
- *      （key_points + evidence_quotes + legal_commentary）、实务影响（动态「AI 初稿」角标）、
- *      unverified/effectiveStatus 与真实 sourceUrl 直跳；
+ *   2. 详情弹窗延续 V16 NYT 报刊文字排版风格，无冗余灰底框与重复免责声明；
  *   3. 所有文本插值统一经过 escapeHtml，严禁拼接 sourceDomain 伪造外链。
  */
 import { buildDetailHref } from "./router.mjs";
@@ -16,14 +14,6 @@ export const CATEGORY_ILLUSTRATIONS = Object.freeze({
   实务与工具: "/assets/illustrations/baseline-practice-v3.webp",
   判例与学术: "/assets/illustrations/baseline-cases-v3.webp",
   行业与资本: "/assets/illustrations/baseline-industry-v3.webp",
-});
-
-const CATEGORY_SLUG_MAP = Object.freeze({
-  监管与合规: "regulation",
-  模型与技术: "models",
-  实务与工具: "practice",
-  判例与学术: "cases",
-  行业与资本: "industry",
 });
 
 const EFFECTIVE_STATUS_LABEL = Object.freeze({
@@ -133,14 +123,31 @@ export function renderDigestSlotHtml(edition) {
 }
 
 /**
- * V16 NYT 报刊风格详情阅读弹窗（Option B detail_analysis + 实务影响 + 一键分享图片卡片）。
+ * 剥离历史或模型正文里硬嵌的「【AI 初稿】」开头与免责声明结尾，仅保留纯净实务评述。
+ */
+export function cleanCommentaryForDisplay(rawText) {
+  let text = String(rawText || "").trim();
+  text = text.replace(/^【\s*AI\s*初稿\s*】[：:\s]*/u, "");
+  text = text.replace(
+    /[。；;\s]*(?:本评述|以上评述|本文评述)为\s*AI\s*初稿[^。]*不构成(?:正式|个案)?法律意见[。.]?\s*$/u,
+    "",
+  );
+  return text.trim();
+}
+
+/**
+ * V16 NYT 报刊风格详情阅读弹窗：
+ *   1. 报眉 + 标题 + 一手信源电头栏；
+ *   2. 仅保留 16:7 版画插画（无图注小字）；
+ *   3. 不在网站展示未核实提示框（仅留存数据层供人工审校）；
+ *   4. 摘要导语；
+ *   5. 无外框/无分割线，直接按核心观点自然分段（原文引文作为素材融入段落，不单独成块）；
+ *   6. 将实务影响合并至纯净实务评述段；
+ *   7. 底部一键分享图片卡片与唯一低调合规底注。
  */
 export function renderModalHtml(item, edition) {
   const safeUrl = safeExternalHttpsUrl(item.sourceUrl);
-  const impactIsAiDraft = item.practiceImpactIsAiDraft !== false;
   const da = item.detail_analysis || {};
-  const detailIsAiDraft = da.ai_draft !== false;
-  const slug = CATEGORY_SLUG_MAP[item.category] || "regulation";
   const coverSrc = getIllustrationForCategory(item.category);
   const volPrefix =
     edition?.vol && String(edition.vol).startsWith("VOL.")
@@ -159,31 +166,27 @@ export function renderModalHtml(item, edition) {
     ? `<a class="modal-source-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.sourceName)} ↗</a>`
     : `<span>${escapeHtml(item.sourceName)}</span>`;
 
-  const unverifiedHtml = item.unverified
-    ? `<div class="unverified-box"><strong>未核实</strong>${escapeHtml(item.unverifiedReason || "该条信息尚待进一步一手核验，请以原始信源为准。")}</div>`
-    : "";
-
   const keyPointsHtml =
     Array.isArray(da.key_points) && da.key_points.length > 0
-      ? `<ul class="key-points-list">${da.key_points.map((kp) => `<li>${escapeHtml(kp)}</li>`).join("")}</ul>`
+      ? da.key_points
+          .map((kp) => `<p class="modal-kp-para">${escapeHtml(kp)}</p>`)
+          .join("\n    ")
       : "";
 
-  const quotesHtml =
-    Array.isArray(da.evidence_quotes) && da.evidence_quotes.length > 0
-      ? da.evidence_quotes
-          .map(
-            (q) => `<blockquote class="quote-block">${escapeHtml(q.text)}${
-              q.locator
-                ? `<span class="quote-locator">—— ${escapeHtml(q.locator)}</span>`
-                : ""
-            }</blockquote>`,
-          )
-          .join("")
-      : "";
+  const cleanCommentary = cleanCommentaryForDisplay(da.legal_commentary || "");
+  const impactBrief = String(item.practiceImpactBrief || "").trim();
+  const shouldPrependImpact =
+    impactBrief && !cleanCommentary.includes(impactBrief.replace(/[。.]$/, ""));
 
-  const commentaryHtml = da.legal_commentary
-    ? `<p class="commentary-text">${escapeHtml(da.legal_commentary)}</p>`
-    : "";
+  let commentaryHtml = "";
+  if (shouldPrependImpact && cleanCommentary) {
+    const lead = /[。！？.!?]$/.test(impactBrief) ? impactBrief : `${impactBrief}。`;
+    commentaryHtml = `<p class="modal-commentary-para"><strong class="modal-impact-lead">${escapeHtml(lead)}</strong>${escapeHtml(cleanCommentary)}</p>`;
+  } else if (cleanCommentary) {
+    commentaryHtml = `<p class="modal-commentary-para">${escapeHtml(cleanCommentary)}</p>`;
+  } else if (impactBrief) {
+    commentaryHtml = `<p class="modal-commentary-para">${escapeHtml(impactBrief)}</p>`;
+  }
 
   return `
     <div class="modal-folio">
@@ -205,30 +208,12 @@ export function renderModalHtml(item, edition) {
       <div class="modal-art">
         <img class="m-card-art-img" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(item.category)}主题插画（AI 生成）" loading="lazy" />
       </div>
-      <div class="modal-art-caption">${escapeHtml(item.category)}主题版画 · baseline-${escapeHtml(slug)}-v3.webp · 插画由 AI 生成</div>
     </div>
-
-    ${unverifiedHtml}
 
     <p class="modal-summary">${escapeHtml(item.summary)}</p>
 
-    <div class="impact-box">
-      <div class="impact-head">
-        <h4>实务影响锚点（执业律师与企业法务视角）</h4>
-        ${impactIsAiDraft ? `<span class="draft-inline">· AI 初稿</span>` : ""}
-      </div>
-      <ul class="impact-list">
-        <li>${escapeHtml(item.practiceImpactBrief || "")}</li>
-      </ul>
-    </div>
-
-    <div class="detail-analysis-box">
-      <div class="impact-head">
-        <h4>核心观点与法律实务深度评述</h4>
-        ${detailIsAiDraft ? `<span class="draft-inline">· AI 初稿</span>` : ""}
-      </div>
+    <div class="modal-article-body">
       ${keyPointsHtml}
-      ${quotesHtml}
       ${commentaryHtml}
     </div>
 
