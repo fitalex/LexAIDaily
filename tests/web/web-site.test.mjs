@@ -104,7 +104,7 @@ test("渲染防 XSS 与 Gate 1 D-019 红线：列表隐去实务影响与外链�
     unverifiedReason: "待二次核验",
     headline: true,
     detail_analysis: {
-      key_points: ["核心观点论证一", "核心观点论证二"],
+      key_points: ["算力跨境审查收紧。新规明确将远程云端训练纳入出口管制。", "核心观点论证二"],
       evidence_quotes: [{ text: "原文短引文片段", locator: "第三条" }],
       legal_commentary: "【AI 初稿】面向律师与法务团队的深度评述内容。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
       ai_draft: true,
@@ -121,10 +121,10 @@ test("渲染防 XSS 与 Gate 1 D-019 红线：列表隐去实务影响与外链�
   assert.doesNotMatch(cardHtml, /href="https?:\/\//i);
   assert.match(cardHtml, /href="\/d\/2026-11-26#item-xss-01"/);
 
-  // Detail modal: clean NYT editorial paragraphs, merged practice impact, stripped inline AI draft boilerplate, no unverified box/caption/separate quote block
+  // Detail modal: clean NYT editorial paragraphs, auto-bold lead sentence, merged practice impact, stripped inline AI draft boilerplate
   const modalHtml = renderModalHtml(xssItem, { vol: "VOL.01 NO.003" });
   assert.doesNotMatch(modalHtml, /<script>/i);
-  assert.match(modalHtml, /核心观点论证一/);
+  assert.match(modalHtml, /<strong class="modal-kp-lead">算力跨境审查收紧。<\/strong>/);
   assert.match(modalHtml, /面向律师与法务团队的深度评述内容/);
   assert.match(modalHtml, /绝不应出现在列表卡片中的实务影响文本/);
   assert.doesNotMatch(modalHtml, /【AI 初稿】/);
