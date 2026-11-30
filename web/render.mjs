@@ -151,13 +151,13 @@ export function cleanCommentaryForDisplay(rawText) {
 
 /**
  * V16 NYT 报刊风格详情阅读弹窗：
- *   1. 报眉 + 标题 + 一手信源电头栏；
+ *   1. 报眉（右侧集成简洁分享图标 + 叉号关闭图标）+ 标题 + 一手信源电头栏；
  *   2. 仅保留 16:7 版画插画（无图注小字）；
  *   3. 不在网站展示未核实提示框（仅留存数据层供人工审校）；
  *   4. 摘要导语；
  *   5. 无外框/无分割线，直接按核心观点自然分段（段首短句自动加粗，原文引文融入段落不单列）；
  *   6. 将实务影响合并至纯净实务评述段；
- *   7. 底部一键分享图片卡片与唯一低调合规底注。
+ *   7. 底部极简菱形分隔符与唯一低调合规底注。
  */
 export function renderModalHtml(item, edition) {
   const safeUrl = safeExternalHttpsUrl(item.sourceUrl);
@@ -210,10 +210,36 @@ export function renderModalHtml(item, edition) {
       </div>
       <div class="modal-folio-brand">LEXAI DAILY</div>
       <div class="modal-folio-right">
-        <button type="button" class="modal-close" data-modal-close aria-label="关闭详情">ESC / 关闭</button>
+        <button type="button" class="modal-icon-btn" id="modalShareBtn" data-generate-share-card title="生成分享图片卡片" aria-label="生成分享图片卡片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+        </button>
+        <button type="button" class="modal-icon-btn" data-modal-close title="关闭详情" aria-label="关闭详情">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
       </div>
     </div>
     <div class="modal-double-rule" aria-hidden="true"></div>
+
+    <div class="share-card-preview" id="shareCardPreview" hidden>
+      <div class="share-card-head">
+        <span class="share-card-status" id="shareCardStatus">分享卡片已生成（手机端可长按保存，桌面端可点击下方下载）</span>
+        <button type="button" class="share-card-close" data-close-share-preview aria-label="收起分享卡片">收起</button>
+      </div>
+      <div class="share-card-frame">
+        <img id="shareCardImg" class="share-card-img" alt="LexAIDaily 分享图片卡片" />
+      </div>
+      <div class="share-card-tools">
+        <a id="shareCardDownload" class="btn-outline share-tool-btn" download="lexaidaily-share-card.png">下载 PNG 卡片</a>
+        <button type="button" class="btn-outline share-tool-btn" id="shareCardSystemBtn" data-system-share hidden>系统分享</button>
+      </div>
+    </div>
 
     <h2 class="modal-title" id="modalTitle">${escapeHtml(item.title)}</h2>
     <div class="modal-byline">信源 ${bylineSourceHtml} · ${escapeHtml(item.date)} · ${escapeHtml(item.factLevel || "市场观点")}${statusText}</div>
@@ -233,22 +259,6 @@ export function renderModalHtml(item, edition) {
 
     <div class="modal-ornament" aria-hidden="true">— ◆ —</div>
 
-    <div class="modal-actions">
-      <button type="button" class="primary-share-btn" id="modalShareBtn" data-generate-share-card>一键分享 · 生成分享图片卡片</button>
-    </div>
-    <div class="share-card-preview" id="shareCardPreview" hidden>
-      <div class="share-card-head">
-        <span class="share-card-status" id="shareCardStatus">分享卡片已生成（手机端可长按保存，桌面端可点击下方下载）</span>
-        <button type="button" class="share-card-close" data-close-share-preview aria-label="收起分享卡片">收起</button>
-      </div>
-      <div class="share-card-frame">
-        <img id="shareCardImg" class="share-card-img" alt="LexAIDaily 分享图片卡片" />
-      </div>
-      <div class="share-card-tools">
-        <a id="shareCardDownload" class="btn-outline share-tool-btn" download="lexaidaily-share-card.png">下载 PNG 卡片</a>
-        <button type="button" class="btn-outline share-tool-btn" id="shareCardSystemBtn" data-system-share hidden>系统分享</button>
-      </div>
-    </div>
     <p class="modal-note">合规提示：本站所有情报均源自一手公开信源并保留原文直链；标有「AI 初稿」之实务影响与深度评述仅供初步研判，不构成正式法律意见。</p>
   `.trim();
 }
