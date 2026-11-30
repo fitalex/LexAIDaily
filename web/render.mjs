@@ -123,6 +123,20 @@ export function renderDigestSlotHtml(edition) {
 }
 
 /**
+ * 将纯文本核心观点段首的 4–16 字结论短句（以「。」结尾）安全渲染为加粗扫读锚点。
+ */
+export function renderKeyPointHtml(rawText) {
+  const text = String(rawText || "").trim();
+  const idx = text.indexOf("。");
+  if (idx >= 4 && idx <= 16 && idx < text.length - 1) {
+    const lead = text.slice(0, idx + 1);
+    const rest = text.slice(idx + 1).trimStart();
+    return `<p class="modal-kp-para"><strong class="modal-kp-lead">${escapeHtml(lead)}</strong>${escapeHtml(rest)}</p>`;
+  }
+  return `<p class="modal-kp-para">${escapeHtml(text)}</p>`;
+}
+
+/**
  * 剥离历史或模型正文里硬嵌的「【AI 初稿】」开头与免责声明结尾，仅保留纯净实务评述。
  */
 export function cleanCommentaryForDisplay(rawText) {
@@ -141,7 +155,7 @@ export function cleanCommentaryForDisplay(rawText) {
  *   2. 仅保留 16:7 版画插画（无图注小字）；
  *   3. 不在网站展示未核实提示框（仅留存数据层供人工审校）；
  *   4. 摘要导语；
- *   5. 无外框/无分割线，直接按核心观点自然分段（原文引文作为素材融入段落，不单独成块）；
+ *   5. 无外框/无分割线，直接按核心观点自然分段（段首短句自动加粗，原文引文融入段落不单列）；
  *   6. 将实务影响合并至纯净实务评述段；
  *   7. 底部一键分享图片卡片与唯一低调合规底注。
  */
@@ -169,7 +183,7 @@ export function renderModalHtml(item, edition) {
   const keyPointsHtml =
     Array.isArray(da.key_points) && da.key_points.length > 0
       ? da.key_points
-          .map((kp) => `<p class="modal-kp-para">${escapeHtml(kp)}</p>`)
+          .map((kp) => renderKeyPointHtml(kp))
           .join("\n    ")
       : "";
 
