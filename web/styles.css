@@ -824,6 +824,10 @@
   text-align: left;
   padding-top: 6px;
 }
+.modal-kp-lead {
+  color: var(--ink);
+  font-weight: 700;
+}
 .modal-impact-lead {
   color: var(--ink);
   font-weight: 700;
