@@ -1,10 +1,11 @@
 /**
- * LexAIDaily 防 XSS 静态渲染模块（LD-G3-02｜Issue #72）
+ * LexAIDaily V16 复古报刊防 XSS 静态渲染模块（LD-G3-02 / LD-G3-05 V16 视觉对齐）
  *
- * 严格遵循 Gate 1 / D-019 / ADR-0002 红线：
- *   1. Web 列表卡片严禁展示实务影响与外部一手链接（仅点击进入详情弹窗）；
- *   2. 详情弹窗完整呈现 Option B detail_analysis（key_points + evidence_quotes + legal_commentary）、
- *      实务影响（动态「AI 初稿」角标）、unverified/effectiveStatus 与真实 sourceUrl 直跳；
+ * 严格遵循 Gate 1 V16 / D-019 / ADR-0002 红线：
+ *   1. Web 列表与流动卡片严格 1:1 遵循 V16 .m-card 视觉，严禁展示实务影响与外部一手链接；
+ *   2. 详情弹窗延续 V16 NYT 报刊文字排版风格，完整呈现 Option B detail_analysis
+ *      （key_points + evidence_quotes + legal_commentary）、实务影响（动态「AI 初稿」角标）、
+ *      unverified/effectiveStatus 与真实 sourceUrl 直跳；
  *   3. 所有文本插值统一经过 escapeHtml，严禁拼接 sourceDomain 伪造外链。
  */
 import { buildDetailHref } from "./router.mjs";
@@ -15,6 +16,14 @@ export const CATEGORY_ILLUSTRATIONS = Object.freeze({
   实务与工具: "/assets/illustrations/baseline-practice-v3.webp",
   判例与学术: "/assets/illustrations/baseline-cases-v3.webp",
   行业与资本: "/assets/illustrations/baseline-industry-v3.webp",
+});
+
+const CATEGORY_SLUG_MAP = Object.freeze({
+  监管与合规: "regulation",
+  模型与技术: "models",
+  实务与工具: "practice",
+  判例与学术: "cases",
+  行业与资本: "industry",
 });
 
 const EFFECTIVE_STATUS_LABEL = Object.freeze({
@@ -67,137 +76,181 @@ export function getIllustrationForCategory(category) {
 }
 
 /**
- * Web 列表卡片（D-019 红线：仅标题、摘要、分类、事实层级、信源名称与日期；
+ * V16 复古报刊卡片（D-019 红线：仅版画插画、编号、分类、角标、标题与摘要；
  * 零实务影响段落、零外部 https:// 链接）。
  */
-export function renderCardHtml(item, editionKey, { showEditionTag = false, editionLabel = "" } = {}) {
+export function renderCardHtml(
+  item,
+  editionKey,
+  { indexNum = 0, isRail = false, showEditionTag = false, editionLabel = "" } = {},
+) {
   const detailHref = buildDetailHref(editionKey, item.id);
   const coverSrc = getIllustrationForCategory(item.category);
+  const seq = item.seq || String(indexNum + 1).padStart(2, "0");
   const badgeHtml = item.badge
-    ? `<span class="${item.badgeOutline ? "badge-outline" : "badge-accent"}">${escapeHtml(item.badge)}</span>`
+    ? `<span class="m-badge${item.badgeOutline ? " outline" : ""}">${escapeHtml(item.badge)}</span>`
     : "";
-  const editionTagHtml = showEditionTag && editionLabel
-    ? `<span class="badge-fact">${escapeHtml(editionLabel)}</span>`
-    : "";
+  const editionTagHtml =
+    showEditionTag && editionLabel
+      ? `<span class="m-edition-tag">${escapeHtml(editionLabel)}</span>`
+      : "";
 
   return `
-    <article class="news-card${item.headline ? " is-headline" : ""}" data-edition-key="${escapeHtml(editionKey)}" data-item-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="查看详情：${escapeHtml(item.title)}">
-      <div class="card-cover-wrap">
-        <img class="card-cover" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(item.category)}主题插画（AI 生成）" loading="lazy" />
+    <article class="m-card" data-edition-key="${escapeHtml(editionKey)}" data-item-id="${escapeHtml(item.id)}" data-rail="${isRail ? "1" : "0"}" tabindex="0" role="button" aria-label="查看详情：${escapeHtml(item.title)}">
+      <div class="m-card-art-frame">
+        <img class="m-card-art-img" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(item.category)}主题插画（AI 生成）" loading="lazy" />
+        <span class="m-card-art-credit">插画由 AI 生成</span>
       </div>
-      <div class="card-meta-row">
-        ${badgeHtml}
-        <span class="badge-cat">${escapeHtml(item.category)}</span>
-        <span class="badge-fact">${escapeHtml(item.factLevel || "市场观点")}</span>
-        ${editionTagHtml}
+      <div class="m-card-kicker">
+        <div class="m-kicker-left">
+          <span class="m-kicker-num">NO.${escapeHtml(seq)}</span>
+          <span>·</span>
+          <span class="m-kicker-cat">${escapeHtml(item.category)}</span>
+          ${badgeHtml}
+          ${editionTagHtml}
+        </div>
       </div>
-      <h2 class="card-title">
-        <a class="card-title-link" href="${escapeHtml(detailHref)}" data-edition-key="${escapeHtml(editionKey)}" data-item-id="${escapeHtml(item.id)}">${escapeHtml(item.title)}</a>
-      </h2>
+      <h3 class="m-card-title">
+        <a class="m-card-title-link" href="${escapeHtml(detailHref)}" data-edition-key="${escapeHtml(editionKey)}" data-item-id="${escapeHtml(item.id)}">${escapeHtml(item.title)}</a>
+      </h3>
       <p class="m-card-summary">${escapeHtml(item.summary)}</p>
-      <div class="card-footer">
-        <span>${escapeHtml(item.sourceName)} · ${escapeHtml(item.date)}</span>
-        <span class="card-open-hint">查看深度解析 →</span>
-      </div>
     </article>
   `.trim();
 }
 
+export function renderDigestSlotHtml(edition) {
+  const heading = edition?.isWeekly ? "本周精选" : "今日综述";
+  return `
+    <div class="rail-item digest-rail-card">
+      <div class="digest-kicker-row">
+        <div class="digest-kicker">${escapeHtml(heading)}</div>
+        <span class="digest-draft-tag">AI 初稿</span>
+      </div>
+      <p class="digest-text">${escapeHtml(edition?.digest || "")}</p>
+      <div class="digest-tip"><strong>TIP!</strong>悬停暂停流动 · 左右拖拽或点击卡片查看详情</div>
+    </div>
+  `.trim();
+}
+
 /**
- * 详情弹窗（Option B detail_analysis + 实务影响 + 真实一手 sourceUrl 直跳）。
+ * V16 NYT 报刊风格详情阅读弹窗（Option B detail_analysis + 实务影响 + 真实一手 sourceUrl 直跳）。
  */
 export function renderModalHtml(item, edition) {
   const safeUrl = safeExternalHttpsUrl(item.sourceUrl);
   const impactIsAiDraft = item.practiceImpactIsAiDraft !== false;
   const da = item.detail_analysis || {};
   const detailIsAiDraft = da.ai_draft !== false;
-
-  const statusTag = item.effectiveStatus
-    ? `<span class="badge-cat">效力状态：${escapeHtml(EFFECTIVE_STATUS_LABEL[item.effectiveStatus] || item.effectiveStatus)}</span>`
+  const slug = CATEGORY_SLUG_MAP[item.category] || "regulation";
+  const coverSrc = getIllustrationForCategory(item.category);
+  const volPrefix =
+    edition?.vol && String(edition.vol).startsWith("VOL.")
+      ? String(edition.vol).split(" ")[0]
+      : edition?.vol || "LEXAI";
+  const seq = item.seq || "01";
+  const badgeHtml = item.badge
+    ? `<span class="m-badge${item.badgeOutline ? " outline" : ""}">${escapeHtml(item.badge)}</span>`
     : "";
+
+  const statusText = item.effectiveStatus
+    ? ` · 效力：${escapeHtml(EFFECTIVE_STATUS_LABEL[item.effectiveStatus] || item.effectiveStatus)}`
+    : "";
+
+  const bylineSourceHtml = safeUrl
+    ? `<a class="modal-source-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.sourceName)} ↗</a>`
+    : `<span>${escapeHtml(item.sourceName)}</span>`;
+
   const unverifiedHtml = item.unverified
-    ? `<div class="modal-section is-accent">
-        <div class="modal-section-head"><span>未核实提示</span><span class="ai-draft-pill">未核实</span></div>
-        <p style="margin:0;font-size:14px;">${escapeHtml(item.unverifiedReason || "该条信息尚待进一步一手核验，请以原始信源为准。")}</p>
-      </div>`
+    ? `<div class="unverified-box"><strong>未核实</strong>${escapeHtml(item.unverifiedReason || "该条信息尚待进一步一手核验，请以原始信源为准。")}</div>`
     : "";
 
-  const keyPointsHtml = Array.isArray(da.key_points) && da.key_points.length > 0
-    ? `<ul class="key-points-list">${da.key_points.map((kp) => `<li>${escapeHtml(kp)}</li>`).join("")}</ul>`
-    : `<p style="margin:0;font-size:14px;">暂无核心观点展开。</p>`;
+  const keyPointsHtml =
+    Array.isArray(da.key_points) && da.key_points.length > 0
+      ? `<ul class="key-points-list">${da.key_points.map((kp) => `<li>${escapeHtml(kp)}</li>`).join("")}</ul>`
+      : "";
 
-  const quotesHtml = Array.isArray(da.evidence_quotes) && da.evidence_quotes.length > 0
-    ? da.evidence_quotes
-        .map(
-          (q) => `<blockquote class="quote-block">${escapeHtml(q.text)}${
-            q.locator
-              ? `<span class="quote-locator">—— ${escapeHtml(q.locator)}</span>`
-              : ""
-          }</blockquote>`,
-        )
-        .join("")
-    : "";
+  const quotesHtml =
+    Array.isArray(da.evidence_quotes) && da.evidence_quotes.length > 0
+      ? da.evidence_quotes
+          .map(
+            (q) => `<blockquote class="quote-block">${escapeHtml(q.text)}${
+              q.locator
+                ? `<span class="quote-locator">—— ${escapeHtml(q.locator)}</span>`
+                : ""
+            }</blockquote>`,
+          )
+          .join("")
+      : "";
 
   const commentaryHtml = da.legal_commentary
-    ? `<p style="margin:10px 0 0;font-size:14.5px;line-height:1.75;">${escapeHtml(da.legal_commentary)}</p>`
+    ? `<p class="commentary-text">${escapeHtml(da.legal_commentary)}</p>`
     : "";
 
   const sourceActionHtml = safeUrl
     ? `<a class="primary-source-btn" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">阅读一手原文（${escapeHtml(item.sourceName)}）↗</a>`
-    : `<span class="badge-outline">一手原链不可用，已拦截非安全跳转</span>`;
+    : `<span class="m-badge outline">一手原链不可用</span>`;
 
   return `
-    <button type="button" class="modal-close" data-modal-close aria-label="关闭详情">关闭 ✕</button>
-    <div class="card-meta-row">
-      ${item.badge ? `<span class="${item.badgeOutline ? "badge-outline" : "badge-accent"}">${escapeHtml(item.badge)}</span>` : ""}
-      <span class="badge-cat">${escapeHtml(item.category)}</span>
-      <span class="badge-fact">${escapeHtml(item.factLevel || "市场观点")}</span>
-      ${statusTag}
+    <div class="modal-folio">
+      <div class="modal-folio-vol">
+        <span>${escapeHtml(volPrefix)} -NO.${escapeHtml(seq)}-<span class="modal-folio-cat">${escapeHtml(item.category)}</span></span>
+        ${badgeHtml}
+      </div>
+      <div class="modal-folio-brand">LEXAI DAILY</div>
+      <div class="modal-folio-right">
+        <button type="button" class="modal-close" data-modal-close aria-label="关闭详情">ESC / 关闭</button>
+      </div>
     </div>
-    <h2 class="modal-title" id="modal-title">${escapeHtml(item.title)}</h2>
-    <div class="modal-meta">
-      <span>来源：${escapeHtml(item.sourceName)}</span>
-      <span>发布日期：${escapeHtml(item.date)}</span>
-      ${edition?.vol ? `<span>期次：${escapeHtml(edition.vol)}</span>` : ""}
+    <div class="modal-double-rule" aria-hidden="true"></div>
+
+    <h2 class="modal-title" id="modalTitle">${escapeHtml(item.title)}</h2>
+    <div class="modal-byline">信源 ${bylineSourceHtml} · ${escapeHtml(item.date)} · ${escapeHtml(item.factLevel || "市场观点")}${statusText}</div>
+
+    <div class="modal-art-wrap">
+      <div class="modal-art">
+        <img class="m-card-art-img" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(item.category)}主题插画（AI 生成）" loading="lazy" />
+      </div>
+      <div class="modal-art-caption">${escapeHtml(item.category)}主题版画 · baseline-${escapeHtml(slug)}-v3.webp · 插画由 AI 生成</div>
     </div>
 
     ${unverifiedHtml}
 
-    <section class="modal-section">
-      <div class="modal-section-head"><span>情报摘要</span></div>
-      <p style="margin:0;font-size:14.5px;line-height:1.7;">${escapeHtml(item.summary)}</p>
-    </section>
+    <p class="modal-summary">${escapeHtml(item.summary)}</p>
 
-    <section class="modal-section is-accent">
-      <div class="modal-section-head">
-        <span>实务影响锚点</span>
-        ${impactIsAiDraft ? `<span class="ai-draft-pill">AI 初稿</span>` : ""}
+    <div class="impact-box">
+      <div class="impact-head">
+        <h4>实务影响锚点（执业律师与企业法务视角）</h4>
+        ${impactIsAiDraft ? `<span class="draft-inline">· AI 初稿</span>` : ""}
       </div>
-      <p style="margin:0;font-size:14.5px;line-height:1.7;">${escapeHtml(item.practiceImpactBrief || "")}</p>
-    </section>
+      <ul class="impact-list">
+        <li>${escapeHtml(item.practiceImpactBrief || "")}</li>
+      </ul>
+    </div>
 
-    <section class="modal-section">
-      <div class="modal-section-head">
-        <span>核心观点与法律实务深度评述</span>
-        ${detailIsAiDraft ? `<span class="ai-draft-pill">AI 初稿</span>` : ""}
+    <div class="detail-analysis-box">
+      <div class="impact-head">
+        <h4>核心观点与法律实务深度评述</h4>
+        ${detailIsAiDraft ? `<span class="draft-inline">· AI 初稿</span>` : ""}
       </div>
       ${keyPointsHtml}
       ${quotesHtml}
       ${commentaryHtml}
-    </section>
+    </div>
+
+    <div class="modal-ornament" aria-hidden="true">— ◆ —</div>
 
     <div class="modal-actions">
       ${sourceActionHtml}
-      <span style="font-size:12px;color:var(--ink-muted);">所有深度解析均标注 AI 初稿状态，请以一手原文为准。</span>
+      <button type="button" class="btn-outline" id="modalCopyBtn" data-copy-citation>复制法律人引用格式</button>
     </div>
+    <p class="modal-note">合规提示：本站所有情报均源自一手公开信源并保留原文直链；标有「AI 初稿」之实务影响与深度评述仅供初步研判，不构成正式法律意见。</p>
   `.trim();
 }
 
 export function renderEmptyStateHtml(title, hint) {
   return `
-    <div class="empty-state">
-      <h2>${escapeHtml(title)}</h2>
-      <p>${escapeHtml(hint)}</p>
+    <div class="empty-msg">
+      <strong>${escapeHtml(title)}</strong><br />
+      <span>${escapeHtml(hint)}</span>
     </div>
   `.trim();
 }

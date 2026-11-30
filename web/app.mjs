@@ -11,9 +11,13 @@ import {
 import {
   escapeHtml,
   renderCardHtml,
+  renderDigestSlotHtml,
   renderEmptyStateHtml,
   renderModalHtml,
+  safeExternalHttpsUrl,
 } from "./render.mjs";
+
+const ALL_CATEGORIES = ["全部", ...OFFICIAL_CATEGORIES];
 
 const state = {
   index: null,
@@ -21,321 +25,517 @@ const state = {
   category: "全部",
   query: "",
   activeItem: null,
+  activeEdition: null,
   bannerMessage: null,
 };
 
+let railOffset = 0;
+let isHovered = false;
+let isDragging = false;
+let dragStartX = 0;
+let dragStartOffset = 0;
+let totalDragDist = 0;
+let socialToastTimer = null;
+const DRIFT_SPEED = 0.42;
+
 const els = {
-  volLine: document.getElementById("vol-line"),
-  dateLine: document.getElementById("date-line"),
-  editionControls: document.getElementById("edition-controls"),
-  digestBox: document.getElementById("edition-digest"),
-  categoryBar: document.getElementById("category-bar"),
-  searchInput: document.getElementById("search-input"),
-  searchClear: document.getElementById("search-clear"),
-  statusBanner: document.getElementById("status-banner"),
-  newsGrid: document.getElementById("news-grid"),
-  modalBackdrop: document.getElementById("modal-backdrop"),
-  modalPanel: document.getElementById("modal-panel"),
-  footerDisclaimer: document.getElementById("footer-disclaimer"),
+  heroViewport: document.getElementById("heroViewport"),
+  heroTrack: document.getElementById("heroTrack"),
+  catList: document.getElementById("catList"),
+  recentDates: document.getElementById("recentDates"),
+  moreDatesBtn: document.getElementById("moreDatesBtn"),
+  archivePopover: document.getElementById("archivePopover"),
+  archiveList: document.getElementById("archiveList"),
+  searchInput: document.getElementById("searchInput"),
+  searchClear: document.getElementById("searchClear"),
+  statusBanner: document.getElementById("statusBanner"),
+  broadsheetGrid: document.getElementById("broadsheetGrid"),
+  modalBackdrop: document.getElementById("modalBackdrop"),
+  modalPanel: document.getElementById("modalPanel"),
+  socialToast: document.getElementById("socialToast"),
+  vpDesktop: document.getElementById("vpDesktop"),
+  vpMobile: document.getElementById("vpMobile"),
+  footerDisclaimer: document.getElementById("footerDisclaimer"),
 };
 
-function renderHeaderControls() {
+function closeArchivePopover() {
+  els.archivePopover?.classList.remove("open");
+  els.moreDatesBtn?.classList.remove("open");
+}
+
+function showSocialToast(msg) {
+  if (!els.socialToast) return;
+  els.socialToast.textContent = msg;
+  els.socialToast.classList.add("show");
+  clearTimeout(socialToastTimer);
+  socialToastTimer = setTimeout(() => {
+    els.socialToast?.classList.remove("show");
+  }, 1800);
+}
+
+function setViewport(mode) {
+  document.body.classList.toggle("mobile-preview", mode === "mobile");
+  els.vpDesktop?.classList.toggle("active", mode === "desktop");
+  els.vpMobile?.classList.toggle("active", mode === "mobile");
+  railOffset = 0;
+}
+
+function renderBanner(message) {
+  if (!els.statusBanner) return;
+  if (!message) {
+    els.statusBanner.hidden = true;
+    els.statusBanner.textContent = "";
+    return;
+  }
+  els.statusBanner.hidden = false;
+  els.statusBanner.textContent = message;
+}
+
+function renderHeroRail(edition) {
+  if (!els.heroTrack || !edition) return;
+  const items = Array.isArray(edition.items) ? edition.items : [];
+  const singleSetParts = [];
+  if (items[0]) {
+    singleSetParts.push(
+      `<div class="rail-item">${renderCardHtml(items[0], state.editionKey, { indexNum: 0, isRail: true })}</div>`,
+    );
+  }
+  singleSetParts.push(renderDigestSlotHtml(edition));
+  items.slice(1).forEach((item, idx) => {
+    singleSetParts.push(
+      `<div class="rail-item">${renderCardHtml(item, state.editionKey, { indexNum: idx + 1, isRail: true })}</div>`,
+    );
+  });
+  const setHtml = singleSetParts.join("");
+  els.heroTrack.innerHTML = setHtml + setHtml;
+  railOffset = 0;
+}
+
+function renderControls(edition) {
+  const items = Array.isArray(edition?.items) ? edition.items : [];
+  if (els.catList) {
+    els.catList.innerHTML = ALL_CATEGORIES.map((cat) => {
+      const count =
+        cat === "全部"
+          ? items.length
+          : items.filter((i) => i.category === cat).length;
+      const active = cat === state.category ? " active" : "";
+      return `<button type="button" class="cat-btn${active}" data-select-cat="${escapeHtml(cat)}">${escapeHtml(cat)}<span class="cat-num">${count}</span></button>`;
+    }).join("");
+  }
+
   const recentKeys = state.index?.recent_keys || [];
   const weeklyKeys = state.index?.weekly_archive_keys || [];
   const editions = state.index?.editions || {};
 
-  const recentBtns = recentKeys
-    .map((key) => {
-      const ed = editions[key];
-      const active = state.editionKey === key && !state.query ? " active" : "";
-      return `<button type="button" class="edition-btn${active}" data-switch-edition="${escapeHtml(key)}">${escapeHtml(ed?.label || key)}</button>`;
-    })
-    .join("");
+  if (els.recentDates) {
+    els.recentDates.innerHTML = recentKeys
+      .map((key) => {
+        const ed = editions[key];
+        const active = key === state.editionKey && !state.query ? " active" : "";
+        return `<button type="button" class="date-pill${active}" data-select-date="${escapeHtml(key)}">${escapeHtml(ed?.label || key)}</button>`;
+      })
+      .join("");
+  }
 
-  const weeklyMenu =
-    weeklyKeys.length > 0
-      ? `<div class="archive-wrap">
-          <button type="button" class="archive-trigger${weeklyKeys.includes(state.editionKey) && !state.query ? " active" : ""}" id="archive-trigger" aria-expanded="false">历史周度精选 ▾</button>
-          <div class="archive-popover" id="archive-popover" hidden>
-            ${weeklyKeys
-              .map((wk) => {
-                const ed = editions[wk];
-                const active = state.editionKey === wk ? " active" : "";
-                return `<button type="button" class="archive-item-btn${active}" data-switch-edition="${escapeHtml(wk)}">
-                  <span>${escapeHtml(ed?.label || wk)}</span>
-                  <span class="archive-range">${escapeHtml(ed?.rangeText || wk)}</span>
-                </button>`;
-              })
-              .join("")}
-          </div>
-        </div>`
-      : "";
+  const isWeeklySelected = weeklyKeys.includes(state.editionKey) && !state.query;
+  if (els.moreDatesBtn) {
+    els.moreDatesBtn.hidden = weeklyKeys.length === 0;
+    els.moreDatesBtn.classList.toggle("active", isWeeklySelected);
+    els.moreDatesBtn.textContent = isWeeklySelected
+      ? `${editions[state.editionKey]?.label || state.editionKey} ▾`
+      : "历史归档 ▾";
+  }
 
-  els.editionControls.innerHTML = `${recentBtns}${weeklyMenu}`;
-
-  const trigger = document.getElementById("archive-trigger");
-  const popover = document.getElementById("archive-popover");
-  if (trigger && popover) {
-    trigger.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const willOpen = popover.hidden;
-      popover.hidden = !willOpen;
-      trigger.setAttribute("aria-expanded", String(willOpen));
-    });
+  if (els.archiveList) {
+    els.archiveList.innerHTML = weeklyKeys
+      .map((wk) => {
+        const weekEd = editions[wk];
+        const active = wk === state.editionKey ? " active" : "";
+        return `<button type="button" class="archive-item${active}" data-select-date="${escapeHtml(wk)}"><span>${escapeHtml(weekEd?.rangeText || wk)}</span><span class="archive-count-tag">精选 ${weekEd?.items?.length || 0} 条</span></button>`;
+      })
+      .join("");
   }
 }
 
-function renderCategoryBar() {
-  const cats = ["全部", ...OFFICIAL_CATEGORIES];
-  els.categoryBar.innerHTML = cats
-    .map(
-      (cat) =>
-        `<button type="button" class="cat-btn${state.category === cat ? " active" : ""}" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`,
-    )
-    .join("");
-}
-
-function renderBanner() {
-  if (!state.bannerMessage) {
-    els.statusBanner.hidden = true;
-    els.statusBanner.innerHTML = "";
-    return;
-  }
-  els.statusBanner.hidden = false;
-  els.statusBanner.innerHTML = `
-    <span>${escapeHtml(state.bannerMessage)}</span>
-    <button type="button" class="status-banner-btn" id="dismiss-banner">知道了</button>
-  `;
-  const btn = document.getElementById("dismiss-banner");
-  if (btn) {
-    btn.addEventListener("click", () => {
-      state.bannerMessage = null;
-      renderBanner();
-    });
-  }
-}
-
-function renderGrid() {
-  const currentEdition = state.index?.editions?.[state.editionKey] || null;
-
-  if (currentEdition) {
-    els.volLine.textContent = currentEdition.vol || "LEXAIDAILY";
-    els.dateLine.textContent =
-      currentEdition.dateLine || currentEdition.rangeText || currentEdition.date;
-    els.digestBox.textContent = currentEdition.digest || "";
-    els.digestBox.hidden = !currentEdition.digest;
-    if (currentEdition.disclaimer) {
-      els.footerDisclaimer.textContent = currentEdition.disclaimer;
-    }
-  }
-
-  if (state.query) {
-    const { total, results } = searchAcrossEditions(state.index, {
+function renderGrid(edition) {
+  if (!els.broadsheetGrid) return;
+  if (state.query.trim()) {
+    const searchRes = searchAcrossEditions(state.index, {
       query: state.query,
       category: state.category,
     });
-    els.digestBox.hidden = false;
-    els.digestBox.textContent = `跨期检索「${state.query}」${state.category !== "全部" ? ` · 分类：${state.category}` : ""}：共命中 ${total} 条已终审情报。`;
-    if (results.length === 0) {
-      els.newsGrid.innerHTML = renderEmptyStateHtml(
-        "未找到匹配的已终审情报",
-        "请尝试更换关键词，或切换至「全部」分类浏览近 3 日日报与周度精选。",
+    renderBanner(
+      `跨期检索 “${state.query.trim()}”${state.category !== "全部" ? `（${state.category}）` : ""}：命中 ${searchRes.total} 条情报`,
+    );
+    if (searchRes.results.length === 0) {
+      els.broadsheetGrid.innerHTML = renderEmptyStateHtml(
+        "未找到匹配的跨期情报",
+        "可尝试缩短关键词、切换分类或清空检索词。",
       );
       return;
     }
-    els.newsGrid.innerHTML = results
-      .map((r) =>
-        renderCardHtml(r.item, r.editionKey, {
-          showEditionTag: true,
-          editionLabel: r.editionLabel,
-        }),
+    els.broadsheetGrid.innerHTML = searchRes.results
+      .map(
+        (hit, idx) =>
+          `<div class="grid-cell">${renderCardHtml(hit.item, hit.editionKey, {
+            indexNum: idx,
+            isRail: false,
+            showEditionTag: true,
+            editionLabel: hit.editionLabel,
+          })}</div>`,
       )
       .join("");
     return;
   }
 
-  if (!currentEdition) {
-    els.newsGrid.innerHTML = renderEmptyStateHtml(
-      "暂无可展示的日报数据",
-      "请稍后刷新重试，或检查静态数据包是否已发布。",
-    );
-    return;
-  }
-
-  const filtered = filterEditionItems(currentEdition.items, {
+  renderBanner(state.bannerMessage);
+  const filtered = filterEditionItems(edition?.items || [], {
     category: state.category,
   });
   if (filtered.length === 0) {
-    els.newsGrid.innerHTML = renderEmptyStateHtml(
-      `本期「${state.category}」暂无条目`,
-      "可切换其他分类或查看历史周度精选归档。",
+    els.broadsheetGrid.innerHTML = renderEmptyStateHtml(
+      "当前筛选条件下暂无情报",
+      "可切换其他分类或历史归档期次查看。",
     );
     return;
   }
-
-  els.newsGrid.innerHTML = filtered
-    .map((item) => renderCardHtml(item, state.editionKey))
+  els.broadsheetGrid.innerHTML = filtered
+    .map(
+      (item, idx) =>
+        `<div class="grid-cell">${renderCardHtml(item, state.editionKey, {
+          indexNum: idx,
+          isRail: false,
+        })}</div>`,
+    )
     .join("");
 }
 
-function openModal(editionKey, itemId, { pushHistory = true } = {}) {
-  const ed = state.index?.editions?.[editionKey];
-  const item = (ed?.items || []).find((i) => i.id === itemId);
-  if (!ed || !item) return;
+function renderAll() {
+  const edition = state.index?.editions?.[state.editionKey];
+  if (!edition) {
+    els.broadsheetGrid.innerHTML = renderEmptyStateHtml(
+      "暂无可展示期次",
+      "请稍后刷新重试。",
+    );
+    return;
+  }
+  if (edition.disclaimer && els.footerDisclaimer) {
+    els.footerDisclaimer.textContent = edition.disclaimer;
+  }
+  renderHeroRail(edition);
+  renderControls(edition);
+  renderGrid(edition);
+}
 
-  state.activeItem = { editionKey, item };
-  els.modalPanel.innerHTML = renderModalHtml(item, ed);
-  els.modalBackdrop.hidden = false;
-  document.body.style.overflow = "hidden";
+function openModal(editionKey, itemId, { pushUrl = true } = {}) {
+  const edition = state.index?.editions?.[editionKey];
+  const item = edition?.items?.find((i) => i.id === itemId);
+  if (!edition || !item) return;
 
-  if (pushHistory) {
-    const nextUrl = buildDetailHref(editionKey, item.id);
-    if (`${window.location.pathname}${window.location.hash}` !== nextUrl) {
-      window.history.pushState({ editionKey, itemId: item.id }, "", nextUrl);
+  state.activeItem = item;
+  state.activeEdition = edition;
+  if (els.modalPanel && els.modalBackdrop) {
+    els.modalPanel.innerHTML = renderModalHtml(item, edition);
+    els.modalBackdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  if (pushUrl) {
+    const href = buildDetailHref(editionKey, itemId);
+    if (`${window.location.pathname}${window.location.hash}` !== href) {
+      window.history.pushState({ editionKey, itemId }, "", href);
     }
   }
 }
 
-function closeModal({ pushHistory = true } = {}) {
-  if (!state.activeItem && els.modalBackdrop.hidden) return;
-  const edKey = state.activeItem?.editionKey || state.editionKey;
+function closeModal({ pushUrl = true } = {}) {
   state.activeItem = null;
-  els.modalBackdrop.hidden = true;
+  state.activeEdition = null;
+  els.modalBackdrop?.classList.remove("open");
   document.body.style.overflow = "";
-
-  if (pushHistory && edKey) {
-    const nextUrl = buildDetailHref(edKey, null);
-    if (`${window.location.pathname}${window.location.hash}` !== nextUrl) {
-      window.history.pushState({ editionKey: edKey, itemId: null }, "", nextUrl);
+  if (pushUrl && state.editionKey) {
+    const targetPath = `/d/${encodeURIComponent(state.editionKey)}`;
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState({ editionKey: state.editionKey }, "", targetPath);
     }
   }
 }
 
-function syncFromLocation({ replaceInvalid = false } = {}) {
+function copyActiveCitation(btn) {
+  if (!state.activeItem) return;
+  const safeUrl =
+    safeExternalHttpsUrl(state.activeItem.sourceUrl) ||
+    `https://${state.activeItem.sourceDomain || ""}`;
+  const cite = `【LexAIDaily ${state.activeItem.date}｜${state.activeItem.category}】${state.activeItem.title}（${state.activeItem.factLevel || "市场观点"}；一手信源：${safeUrl}）`;
+  navigator.clipboard?.writeText(cite).catch(() => {});
+  if (btn) {
+    btn.textContent = "已复制引用格式 ✓";
+    setTimeout(() => {
+      btn.textContent = "复制法律人引用格式";
+    }, 1800);
+  }
+}
+
+function applyCurrentRoute({ pushUrl = false } = {}) {
   const route = parseRoute(window.location.pathname, window.location.hash);
   const resolved = resolveRouteTarget(state.index, route);
   state.editionKey = resolved.editionKey;
-  state.bannerMessage = resolved.notFoundReason;
-
-  renderHeaderControls();
-  renderCategoryBar();
-  renderBanner();
-  renderGrid();
-
+  state.bannerMessage = resolved.notFoundReason || null;
+  renderAll();
   if (resolved.item) {
-    openModal(resolved.editionKey, resolved.item.id, { pushHistory: false });
+    openModal(resolved.editionKey, resolved.item.id, { pushUrl });
   } else {
-    closeModal({ pushHistory: false });
-    if (replaceInvalid && resolved.notFoundReason && resolved.editionKey) {
-      window.history.replaceState(
-        { editionKey: resolved.editionKey, itemId: null },
-        "",
-        buildDetailHref(resolved.editionKey, null),
-      );
-    }
+    closeModal({ pushUrl: false });
   }
 }
 
-function bindEvents() {
-  document.addEventListener("click", (e) => {
-    const popover = document.getElementById("archive-popover");
-    if (popover && !popover.hidden && !e.target.closest(".archive-wrap")) {
-      popover.hidden = true;
-    }
+function tickRail() {
+  const track = els.heroTrack;
+  if (
+    track &&
+    track.scrollWidth > 0 &&
+    !document.body.classList.contains("intro-playing")
+  ) {
+    const half = track.scrollWidth / 2;
+    if (!isHovered && !isDragging) railOffset += DRIFT_SPEED;
+    if (railOffset >= half) railOffset -= half;
+    if (railOffset < 0) railOffset += half;
+    track.style.transform = `translate3d(${-railOffset}px, 0, 0)`;
+  }
+  requestAnimationFrame(tickRail);
+}
 
-    const switchBtn = e.target.closest("[data-switch-edition]");
-    if (switchBtn) {
-      const nextKey = switchBtn.getAttribute("data-switch-edition");
-      state.editionKey = nextKey;
-      state.query = "";
-      state.bannerMessage = null;
-      els.searchInput.value = "";
-      els.searchClear.hidden = true;
-      window.history.pushState(
-        { editionKey: nextKey, itemId: null },
-        "",
-        buildDetailHref(nextKey, null),
-      );
-      renderHeaderControls();
-      renderBanner();
-      renderGrid();
+function runSmoothNewspaperIntro(skipForDeepLink) {
+  const cleanup = () => {
+    document.body.classList.remove("intro-playing", "intro-ready");
+  };
+  if (
+    skipForDeepLink ||
+    (window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+    !Element.prototype.animate
+  ) {
+    cleanup();
+    return;
+  }
+
+  const stage = document.getElementById("stageWrapper");
+  if (!stage) {
+    cleanup();
+    return;
+  }
+  const isNarrow = window.innerWidth <= 960;
+  const baseScale = isNarrow ? 0.54 : 0.4;
+  const breathScale = isNarrow ? 0.56 : 0.415;
+  const startY = isNarrow ? "88vh" : "94vh";
+  const midY = isNarrow ? "-2vh" : "-3vh";
+  const peakY = isNarrow ? "-3vh" : "-4.2vh";
+
+  const waitFonts =
+    document.fonts && document.fonts.ready
+      ? Promise.race([
+          document.fonts.ready,
+          new Promise((r) => setTimeout(r, 180)),
+        ])
+      : Promise.resolve();
+
+  waitFonts.then(() => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.body.classList.remove("intro-ready");
+        const anim = stage.animate(
+          [
+            {
+              offset: 0,
+              transform: `translate3d(0, ${startY}, 0) scale(${baseScale}) rotate(0deg)`,
+              easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            },
+            {
+              offset: 0.38,
+              transform: `translate3d(0, ${midY}, 0) scale(${baseScale}) rotate(0deg)`,
+              easing: "cubic-bezier(0.45, 0, 0.55, 1)",
+            },
+            {
+              offset: 0.52,
+              transform: `translate3d(0, ${peakY}, 0) scale(${breathScale}) rotate(0deg)`,
+              easing: "cubic-bezier(0.77, 0, 0.175, 1)",
+            },
+            {
+              offset: 1,
+              transform: "translate3d(0, 0, 0) scale(1) rotate(-360deg)",
+            },
+          ],
+          { duration: 4000, fill: "forwards" },
+        );
+        anim.finished
+          .then(() => {
+            anim.cancel();
+            cleanup();
+          })
+          .catch(cleanup);
+      });
+    });
+  });
+}
+
+function bindEvents() {
+  if (els.heroViewport) {
+    els.heroViewport.addEventListener("mouseenter", () => {
+      isHovered = true;
+    });
+    els.heroViewport.addEventListener("mouseleave", () => {
+      isHovered = false;
+      isDragging = false;
+      els.heroViewport.classList.remove("dragging");
+    });
+    els.heroViewport.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      dragStartX = e.clientX;
+      dragStartOffset = railOffset;
+      totalDragDist = 0;
+      els.heroViewport.classList.add("dragging");
+      els.heroViewport.setPointerCapture?.(e.pointerId);
+    });
+    els.heroViewport.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      totalDragDist = Math.abs(dx);
+      railOffset = dragStartOffset - dx;
+    });
+    els.heroViewport.addEventListener("pointerup", (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      els.heroViewport.classList.remove("dragging");
+      els.heroViewport.releasePointerCapture?.(e.pointerId);
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const socialLink = e.target.closest("[data-social-toast]");
+    if (socialLink) {
+      e.preventDefault();
+      showSocialToast(socialLink.dataset.socialToast || "");
       return;
     }
 
-    const catBtn = e.target.closest("[data-category]");
+    const vpBtn = e.target.closest("[data-viewport]");
+    if (vpBtn) {
+      setViewport(vpBtn.dataset.viewport);
+      return;
+    }
+
+    if (e.target.closest("#moreDatesBtn")) {
+      e.stopPropagation();
+      const next = !els.archivePopover?.classList.contains("open");
+      els.archivePopover?.classList.toggle("open", next);
+      els.moreDatesBtn?.classList.toggle("open", next);
+      return;
+    }
+
+    const catBtn = e.target.closest("[data-select-cat]");
     if (catBtn) {
-      state.category = catBtn.getAttribute("data-category") || "全部";
-      renderCategoryBar();
-      renderGrid();
+      state.category = catBtn.dataset.selectCat || "全部";
+      renderAll();
+      return;
+    }
+
+    const dateBtn = e.target.closest("[data-select-date]");
+    if (dateBtn) {
+      const nextKey = dateBtn.dataset.selectDate;
+      if (nextKey && state.index?.editions?.[nextKey]) {
+        state.editionKey = nextKey;
+        state.category = "全部";
+        state.query = "";
+        state.bannerMessage = null;
+        if (els.searchInput) els.searchInput.value = "";
+        if (els.searchClear) els.searchClear.hidden = true;
+        closeArchivePopover();
+        window.history.pushState({ editionKey: nextKey }, "", `/d/${encodeURIComponent(nextKey)}`);
+        renderAll();
+      }
       return;
     }
 
     if (e.target.closest("[data-modal-close]") || e.target === els.modalBackdrop) {
-      closeModal({ pushHistory: true });
+      closeModal({ pushUrl: true });
       return;
     }
 
-    const card = e.target.closest("[data-item-id]");
-    if (card) {
-      e.preventDefault();
-      const edKey = card.getAttribute("data-edition-key") || state.editionKey;
-      const itemId = card.getAttribute("data-item-id");
-      openModal(edKey, itemId, { pushHistory: true });
+    const copyBtn = e.target.closest("[data-copy-citation]");
+    if (copyBtn) {
+      copyActiveCitation(copyBtn);
+      return;
     }
-  });
 
-  els.newsGrid.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    const card = e.target.closest(".news-card[data-item-id]");
-    if (!card) return;
-    e.preventDefault();
-    openModal(
-      card.getAttribute("data-edition-key") || state.editionKey,
-      card.getAttribute("data-item-id"),
-      { pushHistory: true },
-    );
+    const card = e.target.closest(".m-card");
+    if (card) {
+      if (card.dataset.rail === "1" && totalDragDist > 6) {
+        e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      openModal(card.dataset.editionKey, card.dataset.itemId, { pushUrl: true });
+      return;
+    }
+
+    if (!e.target.closest(".edition-nav")) {
+      closeArchivePopover();
+    }
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal({ pushHistory: true });
+    if (e.key === "Escape") {
+      closeModal({ pushUrl: true });
+      closeArchivePopover();
+    } else if (e.key === "Enter" && e.target.classList?.contains("m-card")) {
+      openModal(e.target.dataset.editionKey, e.target.dataset.itemId, { pushUrl: true });
+    }
   });
 
-  els.searchInput.addEventListener("input", () => {
-    state.query = els.searchInput.value.trim();
-    els.searchClear.hidden = !state.query;
-    renderHeaderControls();
-    renderGrid();
-  });
+  if (els.searchInput) {
+    els.searchInput.addEventListener("input", () => {
+      state.query = els.searchInput.value;
+      if (els.searchClear) els.searchClear.hidden = !state.query.trim();
+      const edition = state.index?.editions?.[state.editionKey];
+      renderControls(edition);
+      renderGrid(edition);
+    });
+  }
 
-  els.searchClear.addEventListener("click", () => {
-    state.query = "";
-    els.searchInput.value = "";
-    els.searchClear.hidden = true;
-    renderHeaderControls();
-    renderGrid();
-  });
+  if (els.searchClear) {
+    els.searchClear.addEventListener("click", () => {
+      state.query = "";
+      if (els.searchInput) els.searchInput.value = "";
+      els.searchClear.hidden = true;
+      const edition = state.index?.editions?.[state.editionKey];
+      renderControls(edition);
+      renderGrid(edition);
+    });
+  }
 
-  window.addEventListener("popstate", () => syncFromLocation());
-  window.addEventListener("hashchange", () => syncFromLocation());
+  window.addEventListener("popstate", () => applyCurrentRoute({ pushUrl: false }));
+  window.addEventListener("hashchange", () => applyCurrentRoute({ pushUrl: false }));
 }
 
-async function boot() {
+async function bootstrap() {
   bindEvents();
+  const initialRoute = parseRoute(window.location.pathname, window.location.hash);
+  const isDeepLink = Boolean(initialRoute.itemId);
+
   try {
-    const res = await fetch("/data/editions-index.json", {
-      headers: { Accept: "application/json" },
-    });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
-    }
+    const res = await fetch("/data/editions-index.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.index = await res.json();
-    syncFromLocation({ replaceInvalid: false });
+    applyCurrentRoute({ pushUrl: false });
+    requestAnimationFrame(tickRail);
+    runSmoothNewspaperIntro(isDeepLink);
   } catch (err) {
-    els.newsGrid.innerHTML = renderEmptyStateHtml(
-      "日报数据加载失败",
-      `无法读取 /data/editions-index.json（${err?.message || "网络异常"}），请稍后刷新重试。`,
+    document.body.classList.remove("intro-playing", "intro-ready");
+    els.broadsheetGrid.innerHTML = renderEmptyStateHtml(
+      "加载日报数据失败",
+      `无法读取 /data/editions-index.json（${err?.message || err}），请稍后刷新重试。`,
     );
   }
 }
 
-boot();
+bootstrap();
