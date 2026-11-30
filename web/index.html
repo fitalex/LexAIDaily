@@ -3,59 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LexAIDaily｜法律 AI 每日情报站</title>
-  <meta name="description" content="LexAIDaily 面向法律从业者的双轨 AI 资讯日报：五大分类筛选、近 3 日完整日报、按周精选归档与一手信源溯源。" />
+  <title>LEXAI DAILY｜法律人的 AI 情报雷达</title>
+  <meta name="description" content="LexAIDaily 面向法律从业者的双轨 AI 资讯日报：复古报刊视觉、五大分类筛选、近 3 日完整日报、按周精选归档与一手信源溯源。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,800;0,6..96,900;1,6..96,500&family=JetBrains+Mono:wght@400;500&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
-  <div class="page-shell">
-    <header class="masthead">
-      <div class="masthead-top">
-        <span id="vol-line">LEXAIDAILY · LEGAL AI BRIEFING</span>
-        <span id="date-line">加载中…</span>
-      </div>
-      <div class="masthead-brand">
-        <div>
-          <h1 class="brand-title"><a href="/">LexAIDaily</a></h1>
-          <p class="brand-sub">法律 AI 每日情报 · 双轨信源核验 · 一手原链直达</p>
+<body class="intro-playing intro-ready">
+  <div class="stage-wrapper" id="stageWrapper">
+    <div class="paper-page">
+      <header class="top-bar">
+        <div class="social-bar" aria-label="媒体矩阵">
+          <a class="social-link" href="#media-wechat" data-social-toast="微信公众号链接待配置" title="微信公众号（待配置）" aria-label="微信">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9.5 4C5.36 4 2 6.82 2 10.3c0 1.98 1.09 3.74 2.79 4.9L4.1 17.6l2.63-1.32c.87.24 1.8.37 2.77.37.34 0 .68-.02 1.01-.06a5.4 5.4 0 0 1-.26-1.64c0-3.23 2.94-5.85 6.56-5.85.18 0 .35.01.53.02C16.73 6.22 13.45 4 9.5 4zm-2.4 5.1a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9zm4.8 0a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9zm4.9 1.5c-2.87 0-5.2 2-5.2 4.46 0 2.47 2.33 4.47 5.2 4.47.62 0 1.22-.1 1.77-.27l1.93.98-.52-1.76c1.22-.81 2.02-2.04 2.02-3.42 0-2.46-2.33-4.46-5.2-4.46zm-1.75 3.65a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm3.5 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/>
+            </svg>
+          </a>
+          <a class="social-link" href="#media-xiaohongshu" data-social-toast="小红书主页链接待配置" title="小红书主页（待配置）" aria-label="小红书">
+            <svg viewBox="0 0 38 22" fill="none" aria-hidden="true">
+              <rect x="1" y="1.5" width="36" height="19" rx="3.5" stroke="currentColor" stroke-width="1.6"/>
+              <text x="19" y="14.6" text-anchor="middle" fill="currentColor" font-family="'Noto Sans SC', sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.5">小红书</text>
+            </svg>
+          </a>
+          <a class="social-link" href="#media-douyin" data-social-toast="抖音主页链接待配置" title="抖音主页（待配置）" aria-label="抖音">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
+            </svg>
+          </a>
+          <a class="social-link" href="https://github.com/fitalex/LexAIDaily" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：fitalex/LexAIDaily" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
+            </svg>
+          </a>
+          <div class="social-toast" id="socialToast" role="status" aria-live="polite"></div>
         </div>
-        <nav class="edition-controls" id="edition-controls" aria-label="期次与周度归档切换"></nav>
-      </div>
-    </header>
 
-    <p class="edition-digest" id="edition-digest" hidden></p>
+        <div class="top-center">法律人的<span class="top-center-latin">AI</span>情报雷达</div>
 
-    <section class="toolbar" aria-label="分类筛选与跨期关键词检索">
-      <div class="category-bar" id="category-bar" role="tablist" aria-label="五大官方分类"></div>
-      <div class="search-box">
-        <input
-          type="search"
-          id="search-input"
-          class="search-input"
-          placeholder="跨期关键词检索（标题 / 摘要 / 评述）…"
-          aria-label="跨期关键词检索"
-        />
-        <button type="button" id="search-clear" class="search-clear" hidden>清除</button>
-      </div>
-    </section>
+        <div class="top-right">
+          <div class="viewport-mini" aria-label="视口切换">
+            <button type="button" class="vp-btn active" id="vpDesktop" data-viewport="desktop">桌面</button>
+            <button type="button" class="vp-btn" id="vpMobile" data-viewport="mobile">移动</button>
+          </div>
+          <button class="menu-btn" id="menuBtn" type="button" title="静态只读终审端点：/api/v1/approved-index.json" aria-label="更多板块入口">
+            <span></span><span></span>
+          </button>
+        </div>
+      </header>
 
-    <div class="status-banner" id="status-banner" role="status" hidden></div>
+      <section class="hero-section">
+        <div class="hero-rail-viewport" id="heroViewport" aria-label="首屏流动情报与今日综述">
+          <div class="hero-rail-track" id="heroTrack"></div>
+        </div>
 
-    <main class="news-grid" id="news-grid" aria-live="polite">
-      <div class="empty-state">
-        <h2>正在加载今日法律 AI 情报…</h2>
-        <p>首次打开正在读取静态终审数据包。</p>
-      </div>
-    </main>
+        <div class="masthead-black-band" aria-label="LEXAI DAILY 报头">
+          <svg class="masthead-svg" viewBox="0 0 1200 350" preserveAspectRatio="xMidYMid meet">
+            <text x="600" y="312" text-anchor="middle" fill="#D5C5AE"
+              font-family="'Bodoni Moda', Georgia, 'Times New Roman', serif"
+              font-weight="900" font-size="340" letter-spacing="-10"
+              textLength="1166" lengthAdjust="spacingAndGlyphs">LEXAI DAILY</text>
+          </svg>
+        </div>
+      </section>
 
-    <footer class="site-footer">
-      <span id="footer-disclaimer">本站所有法律 AI 情报均源自公开一手信源并保留原文直链；AI 辅助生成的实务影响与深度评述均标注「AI 初稿」，不构成正式法律意见。</span>
-      <span>静态只读终审端点：/api/v1/approved-index.json</span>
-    </footer>
+      <section class="feed-section">
+        <nav class="index-bar" aria-label="分类与期号筛选">
+          <div class="cat-list" id="catList"></div>
+          <div class="index-tools">
+            <div class="search-inline">
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="跨期关键词检索…"
+                aria-label="跨期关键词检索"
+              />
+              <button type="button" id="searchClear" class="search-clear" hidden>清除</button>
+            </div>
+            <div class="edition-nav" aria-label="近三日日报与按周历史归档">
+              <div class="recent-dates-wrap" id="recentDates"></div>
+              <button type="button" class="date-more-btn" id="moreDatesBtn">历史归档 ▾</button>
+              <div class="archive-popover" id="archivePopover">
+                <div class="archive-pop-title">
+                  <span>按周精选归档</span>
+                  <span>WEEKLY CURATED</span>
+                </div>
+                <div class="archive-list" id="archiveList"></div>
+                <p class="archive-note">归档规范：近 3 日保留完整日报；超期按周分类归档，每周仅留存高价值优质情报，其余信息直接清理。</p>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="status-banner" id="statusBanner" role="status" hidden></div>
+
+        <div class="broadsheet-grid" id="broadsheetGrid" aria-live="polite">
+          <div class="empty-msg">正在加载今日法律 AI 情报…</div>
+        </div>
+
+        <footer class="colophon">
+          <div><strong>LEXAI DAILY© 2026</strong> · 静态只读终审端点：<code>/api/v1/approved-index.json</code></div>
+          <div id="footerDisclaimer">本站所有法律 AI 情报均源自公开一手信源并保留原文直链；AI 辅助生成的实务影响与深度评述均标注「AI 初稿」，不构成正式法律意见。</div>
+        </footer>
+      </section>
+    </div>
   </div>
 
-  <div class="modal-backdrop" id="modal-backdrop" hidden>
-    <div class="modal-panel" id="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+  <!-- NYT 报刊文字排版风格详情阅读弹窗 -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet" id="modalPanel"></div>
   </div>
 
   <script type="module" src="/app.mjs"></script>
