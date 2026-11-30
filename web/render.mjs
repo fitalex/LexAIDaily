@@ -98,7 +98,7 @@ export function renderCardHtml(
   return `
     <article class="m-card" data-edition-key="${escapeHtml(editionKey)}" data-item-id="${escapeHtml(item.id)}" data-rail="${isRail ? "1" : "0"}" tabindex="0" role="button" aria-label="查看详情：${escapeHtml(item.title)}">
       <div class="m-card-art-frame">
-        <img class="m-card-art-img" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(item.category)}主题插画（AI 生成）" loading="lazy" />
+        <img class="m-card-art-img" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(item.category)}主题插画（AI 生成）" loading="lazy" draggable="false" />
         <span class="m-card-art-credit">插画由 AI 生成</span>
       </div>
       <div class="m-card-kicker">
@@ -133,7 +133,7 @@ export function renderDigestSlotHtml(edition) {
 }
 
 /**
- * V16 NYT 报刊风格详情阅读弹窗（Option B detail_analysis + 实务影响 + 真实一手 sourceUrl 直跳）。
+ * V16 NYT 报刊风格详情阅读弹窗（Option B detail_analysis + 实务影响 + 一键分享图片卡片）。
  */
 export function renderModalHtml(item, edition) {
   const safeUrl = safeExternalHttpsUrl(item.sourceUrl);
@@ -185,10 +185,6 @@ export function renderModalHtml(item, edition) {
     ? `<p class="commentary-text">${escapeHtml(da.legal_commentary)}</p>`
     : "";
 
-  const sourceActionHtml = safeUrl
-    ? `<a class="primary-source-btn" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">阅读一手原文（${escapeHtml(item.sourceName)}）↗</a>`
-    : `<span class="m-badge outline">一手原链不可用</span>`;
-
   return `
     <div class="modal-folio">
       <div class="modal-folio-vol">
@@ -239,8 +235,20 @@ export function renderModalHtml(item, edition) {
     <div class="modal-ornament" aria-hidden="true">— ◆ —</div>
 
     <div class="modal-actions">
-      ${sourceActionHtml}
-      <button type="button" class="btn-outline" id="modalCopyBtn" data-copy-citation>复制法律人引用格式</button>
+      <button type="button" class="primary-share-btn" id="modalShareBtn" data-generate-share-card>一键分享 · 生成分享图片卡片</button>
+    </div>
+    <div class="share-card-preview" id="shareCardPreview" hidden>
+      <div class="share-card-head">
+        <span class="share-card-status" id="shareCardStatus">分享卡片已生成（手机端可长按保存，桌面端可点击下方下载）</span>
+        <button type="button" class="share-card-close" data-close-share-preview aria-label="收起分享卡片">收起</button>
+      </div>
+      <div class="share-card-frame">
+        <img id="shareCardImg" class="share-card-img" alt="LexAIDaily 分享图片卡片" />
+      </div>
+      <div class="share-card-tools">
+        <a id="shareCardDownload" class="btn-outline share-tool-btn" download="lexaidaily-share-card.png">下载 PNG 卡片</a>
+        <button type="button" class="btn-outline share-tool-btn" id="shareCardSystemBtn" data-system-share hidden>系统分享</button>
+      </div>
     </div>
     <p class="modal-note">合规提示：本站所有情报均源自一手公开信源并保留原文直链；标有「AI 初稿」之实务影响与深度评述仅供初步研判，不构成正式法律意见。</p>
   `.trim();
