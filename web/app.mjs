@@ -262,240 +262,7 @@ function closeModal({ pushUrl = true } = {}) {
   }
 }
 
-/* ========== 零依赖 ISO/IEC 18004 QR Code (Byte Mode, ECC Level L, V1-V6) ========== */
-const QR_GF_EXP = new Uint8Array(512);
-const QR_GF_LOG = new Uint8Array(256);
-{
-  let x = 1;
-  for (let i = 0; i < 255; i += 1) {
-    QR_GF_EXP[i] = x;
-    QR_GF_LOG[x] = i;
-    x <<= 1;
-    if (x & 0x100) x ^= 0x11d;
-  }
-  for (let i = 255; i < 512; i += 1) QR_GF_EXP[i] = QR_GF_EXP[i - 255];
-}
-
-function qrGfMul(a, b) {
-  if (a === 0 || b === 0) return 0;
-  return QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]];
-}
-
-function qrRsCompute(data, ecCount) {
-  let gen = [1];
-  for (let i = 0; i < ecCount; i += 1) {
-    const next = new Array(gen.length + 1).fill(0);
-    const factor = QR_GF_EXP[i];
-    for (let j = 0; j < gen.length; j += 1) {
-      next[j] ^= gen[j];
-      next[j + 1] ^= qrGfMul(gen[j], factor);
-    }
-    gen = next;
-  }
-  const rem = new Uint8Array(ecCount);
-  for (const b of data) {
-    const factor = b ^ rem[0];
-    rem.copyWithin(0, 1);
-    rem[ecCount - 1] = 0;
-    if (factor !== 0) {
-      for (let j = 0; j < ecCount; j += 1) {
-        rem[j] ^= qrGfMul(gen[j + 1], factor);
-      }
-    }
-  }
-  return rem;
-}
-
-// Level L specs for Versions 1..6 (max 134 bytes — covers all LexAIDaily deep links)
-const QR_VERSIONS_L = [
-  null,
-  { size: 21, totalData: 19, ecPerBlock: 7, blocks: 1, align: [] },
-  { size: 25, totalData: 34, ecPerBlock: 10, blocks: 1, align: [6, 18] },
-  { size: 29, totalData: 55, ecPerBlock: 15, blocks: 1, align: [6, 22] },
-  { size: 33, totalData: 80, ecPerBlock: 20, blocks: 1, align: [6, 26] },
-  { size: 37, totalData: 108, ecPerBlock: 26, blocks: 1, align: [6, 30] },
-  { size: 41, totalData: 136, ecPerBlock: 18, blocks: 2, align: [6, 34] },
-];
-
-function buildQrMatrix(text) {
-  const bytes = new TextEncoder().encode(String(text || ""));
-  let ver = 1;
-  while (ver < QR_VERSIONS_L.length && bytes.length + 2 > QR_VERSIONS_L[ver].totalData) {
-    ver += 1;
-  }
-  if (ver >= QR_VERSIONS_L.length) return null;
-  const spec = QR_VERSIONS_L[ver];
-
-  // Bitstream: mode 0100 (byte), 8-bit length, payload, terminator, pad bytes
-  const bits = [];
-  const pushBits = (val, len) => {
-    for (let i = len - 1; i >= 0; i -= 1) bits.push((val >>> i) & 1);
-  };
-  pushBits(0b0100, 4);
-  pushBits(bytes.length, 8);
-  for (const b of bytes) pushBits(b, 8);
-  const maxBits = spec.totalData * 8;
-  for (let i = 0; i < 4 && bits.length < maxBits; i += 1) bits.push(0);
-  while (bits.length % 8 !== 0) bits.push(0);
-  const padBytes = [0xec, 0x11];
-  let padIdx = 0;
-  while (bits.length < maxBits) {
-    pushBits(padBytes[padIdx % 2], 8);
-    padIdx += 1;
-  }
-
-  const dataBytes = new Uint8Array(spec.totalData);
-  for (let i = 0; i < spec.totalData; i += 1) {
-    let val = 0;
-    for (let b = 0; b < 8; b += 1) val = (val << 1) | bits[i * 8 + b];
-    dataBytes[i] = val;
-  }
-
-  // Split into blocks (all V1..V6 Level L have equal-size blocks)
-  const blockSize = spec.totalData / spec.blocks;
-  const dataBlocks = [];
-  const ecBlocks = [];
-  for (let i = 0; i < spec.blocks; i += 1) {
-    const blk = dataBytes.subarray(i * blockSize, (i + 1) * blockSize);
-    dataBlocks.push(blk);
-    ecBlocks.push(qrRsCompute(blk, spec.ecPerBlock));
-  }
-
-  const codewords = [];
-  for (let i = 0; i < blockSize; i += 1) {
-    for (const blk of dataBlocks) codewords.push(blk[i]);
-  }
-  for (let i = 0; i < spec.ecPerBlock; i += 1) {
-    for (const ec of ecBlocks) codewords.push(ec[i]);
-  }
-
-  const N = spec.size;
-  const grid = Array.from({ length: N }, () => new Int8Array(N)); // 0=empty, 1=dark, -1=light
-  const isFunc = Array.from({ length: N }, () => new Uint8Array(N));
-  const setMod = (r, c, dark, fn = true) => {
-    if (r < 0 || c < 0 || r >= N || c >= N) return;
-    grid[r][c] = dark ? 1 : -1;
-    if (fn) isFunc[r][c] = 1;
-  };
-
-  // Finder patterns + separators
-  const drawFinder = (r0, c0) => {
-    for (let r = -1; r <= 7; r += 1) {
-      for (let c = -1; c <= 7; c += 1) {
-        const rr = r0 + r;
-        const cc = c0 + c;
-        if (rr < 0 || cc < 0 || rr >= N || cc >= N) continue;
-        const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-        const dark =
-          inOuter &&
-          (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
-        setMod(rr, cc, dark, true);
-      }
-    }
-  };
-  drawFinder(0, 0);
-  drawFinder(0, N - 7);
-  drawFinder(N - 7, 0);
-
-  // Alignment patterns
-  for (const ar of spec.align) {
-    for (const ac of spec.align) {
-      if (isFunc[ar][ac]) continue;
-      for (let r = -2; r <= 2; r += 1) {
-        for (let c = -2; c <= 2; c += 1) {
-          const dark = Math.max(Math.abs(r), Math.abs(c)) !== 1;
-          setMod(ar + r, ac + c, dark, true);
-        }
-      }
-    }
-  }
-
-  // Timing patterns & dark module
-  for (let i = 8; i < N - 8; i += 1) {
-    if (!isFunc[6][i]) setMod(6, i, i % 2 === 0, true);
-    if (!isFunc[i][6]) setMod(i, 6, i % 2 === 0, true);
-  }
-  setMod(N - 8, 8, true, true);
-
-  // Reserve format info areas
-  for (let i = 0; i <= 8; i += 1) {
-    if (i !== 6) {
-      isFunc[8][i] = 1;
-      isFunc[i][8] = 1;
-    }
-  }
-  for (let i = 0; i < 8; i += 1) {
-    isFunc[8][N - 1 - i] = 1;
-    if (i < 7) isFunc[N - 1 - i][8] = 1;
-  }
-
-  // Place data bits (zigzag) + mask 0 ((r + c) % 2 === 0)
-  let bitIdx = 0;
-  const totalBits = codewords.length * 8;
-  for (let right = N - 1; right >= 1; right -= 2) {
-    if (right === 6) right = 5;
-    const upward = ((N - 1 - right) >> 1) % 2 === 0;
-    for (let step = 0; step < N; step += 1) {
-      const r = upward ? N - 1 - step : step;
-      for (let j = 0; j < 2; j += 1) {
-        const c = right - j;
-        if (isFunc[r][c]) continue;
-        let bit = 0;
-        if (bitIdx < totalBits) {
-          bit = (codewords[bitIdx >> 3] >>> (7 - (bitIdx & 7))) & 1;
-          bitIdx += 1;
-        }
-        if ((r + c) % 2 === 0) bit ^= 1;
-        grid[r][c] = bit ? 1 : -1;
-      }
-    }
-  }
-
-  // Format bits for ECC Level L (01) + Mask 0 (000) -> 0b01000 -> BCH + XOR 0x5412 = 0x77C4
-  const fmt = 0x77c4;
-  for (let i = 0; i < 15; i += 1) {
-    const dark = ((fmt >>> i) & 1) === 1;
-    // Around top-left finder
-    if (i < 6) grid[i][8] = dark ? 1 : -1;
-    else if (i < 8) grid[i + 1][8] = dark ? 1 : -1;
-    else grid[N - 15 + i][8] = dark ? 1 : -1;
-
-    if (i < 8) grid[8][N - 1 - i] = dark ? 1 : -1;
-    else if (i < 9) grid[8][15 - i] = dark ? 1 : -1;
-    else grid[8][14 - i] = dark ? 1 : -1;
-  }
-
-  return grid;
-}
-
-function drawQrOnCanvas(ctx, text, x, y, boxSize) {
-  const grid = buildQrMatrix(text);
-  if (!grid) return false;
-  const N = grid.length;
-  const quiet = 2;
-  const cell = Math.floor(boxSize / (N + quiet * 2));
-  const actual = cell * (N + quiet * 2);
-  const ox = x + Math.floor((boxSize - actual) / 2);
-  const oy = y + Math.floor((boxSize - actual) / 2);
-
-  ctx.fillStyle = "#EBE2D4";
-  ctx.fillRect(ox, oy, actual, actual);
-  ctx.strokeStyle = "#1D1D1B";
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(ox, oy, actual, actual);
-
-  ctx.fillStyle = "#1D1D1B";
-  for (let r = 0; r < N; r += 1) {
-    for (let c = 0; c < N; c += 1) {
-      if (grid[r][c] === 1) {
-        ctx.fillRect(ox + (c + quiet) * cell, oy + (r + quiet) * cell, cell, cell);
-      }
-    }
-  }
-  return true;
-}
-
-function wrapCanvasText(ctx, text, maxWidth, maxLines = 6) {
+function wrapCanvasText(ctx, text, maxWidth, maxLines = 8) {
   const raw = String(text || "").replace(/\s+/g, " ").trim();
   if (!raw) return [];
   const lines = [];
@@ -530,8 +297,9 @@ function loadImage(src) {
 
 /**
  * 小红书 3:4 运营级复古欧陆报纸剪报分享卡片（1080 × 1440px，零外部依赖）：
- *   参考 Editorial × Swiss 4 横带密度均衡、字号对比、留白呼吸与手机可读下限规范，
- *   保留 100% V16 复古欧陆报纸剪报视觉，文字仅包含大标题与纯净摘要 + 16:7 复古版画。
+ *   - 100% 延续 V16 复古欧陆报纸剪报质感（暖新闻纸 + 纸粒 + 墨黑双细框 + 墨黑反白报头）；
+ *   - 放大标题（58px/52px）与摘要（38px/35px/32px）字号，无二维码，极简单行底栏；
+ *   - 标题+朱红短线+摘要区块在主图与底栏之间做视觉黄金比例垂直居中，避免头重脚轻或底部空洞。
  */
 async function renderShareCardBlob(item, edition, editionKey) {
   if (document.fonts?.ready) {
@@ -568,19 +336,20 @@ async function renderShareCardBlob(item, edition, editionKey) {
 
   let y = PAD;
 
-  // Band 1: 墨黑反白报头带 + 期号电头双线
-  const mastheadH = 114;
+  // 2. 顶部墨黑反白报头带
+  const mastheadH = 106;
   ctx.fillStyle = "#1D1D1B";
   ctx.fillRect(PAD, y, CONTENT_W, mastheadH);
   ctx.fillStyle = "#D5C5AE";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = '900 66px "Bodoni Moda", Georgia, "Times New Roman", serif';
-  ctx.fillText("LEXAI DAILY", W / 2, y + 48);
-  ctx.font = '500 19px "Noto Serif SC", "Songti SC", serif';
-  ctx.fillText("法 律 人 的  AI  情 报 雷 达", W / 2, y + 92);
-  y += mastheadH + 18;
+  ctx.font = '900 62px "Bodoni Moda", Georgia, "Times New Roman", serif';
+  ctx.fillText("LEXAI DAILY", W / 2, y + 44);
+  ctx.font = '500 18px "Noto Serif SC", "Songti SC", serif';
+  ctx.fillText("法 律 人 的  AI  情 报 雷 达", W / 2, y + 86);
+  y += mastheadH + 16;
 
+  // 3. 期号分类电头 + 报刊厚薄双线
   const volPrefix =
     edition?.vol && String(edition.vol).startsWith("VOL.")
       ? String(edition.vol).split(" ")[0]
@@ -609,7 +378,6 @@ async function renderShareCardBlob(item, edition, editionKey) {
   ctx.font = '500 22px "JetBrains Mono", monospace';
   ctx.fillText(String(item.date || editionKey || ""), W - PAD, y + 24);
 
-  // 报刊厚薄双线
   ctx.strokeStyle = "#1D1D1B";
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -621,11 +389,11 @@ async function renderShareCardBlob(item, edition, editionKey) {
   ctx.moveTo(PAD, y + 45);
   ctx.lineTo(W - PAD, y + 45);
   ctx.stroke();
-  y += 66;
+  y += 64;
 
-  // Band 2: 全宽 16:7 复古版画插画（零角标遮挡）
+  // 4. 全宽 16:7 复古版画插画（零角标遮挡）
   if (coverImg) {
-    const artH = 396;
+    const artH = 388;
     ctx.save();
     ctx.beginPath();
     ctx.rect(PAD, y, CONTENT_W, artH);
@@ -649,49 +417,76 @@ async function renderShareCardBlob(item, edition, editionKey) {
     ctx.strokeStyle = "#1D1D1B";
     ctx.lineWidth = 1.5;
     ctx.strokeRect(PAD, y, CONTENT_W, artH);
-    y += artH + 44;
+    y += artH;
   }
 
-  // Band 3: Editorial 大标题 + 朱红发丝线锚点 + 纯净摘要正文（仅摘要，零冗余块）
+  // 5. 预测量大标题 + 朱红发丝线 + 摘要总高度，并在主图与底栏之间做黄金比例垂直协调排版
+  const footerTop = H - PAD - 78;
+  const zoneTop = y + 36;
+  const zoneBottom = footerTop - 32;
+  const zoneH = zoneBottom - zoneTop;
+
   const rawTitle = String(item.title || "").trim();
-  const titleSize = rawTitle.length > 26 ? 44 : 50;
-  const titleLineH = titleSize === 50 ? 66 : 60;
+  const titleSize = rawTitle.length > 24 ? 52 : 58;
+  const titleLineH = titleSize === 58 ? 76 : 68;
+  ctx.font = `700 ${titleSize}px "Noto Serif SC", "Songti SC", Georgia, serif`;
+  const titleLines = wrapCanvasText(ctx, rawTitle, CONTENT_W, 3);
+  const titleBlockH = titleLines.length * titleLineH;
+  const dividerBlockH = 54; // 20px top gap + 4px rule + 30px bottom gap
+
+  // 摘要优先 38px 大字号，按可用空间阶梯自适应（38 -> 35 -> 32）确保 100% 完整不截断
+  const availForSummary = zoneH - titleBlockH - dividerBlockH;
+  const summaryCandidates = [
+    { size: 38, lineH: 64 },
+    { size: 35, lineH: 58 },
+    { size: 32, lineH: 52 },
+  ];
+  let chosenSum = summaryCandidates[summaryCandidates.length - 1];
+  let summaryLines = [];
+  for (const cand of summaryCandidates) {
+    ctx.font = `500 ${cand.size}px "Noto Serif SC", "Songti SC", Georgia, serif`;
+    const testLines = wrapCanvasText(ctx, item.summary, CONTENT_W, 10);
+    if (testLines.length * cand.lineH <= availForSummary) {
+      chosenSum = cand;
+      summaryLines = testLines;
+      break;
+    }
+    summaryLines = testLines;
+  }
+  const maxFitLines = Math.max(3, Math.floor(availForSummary / chosenSum.lineH));
+  if (summaryLines.length > maxFitLines) {
+    ctx.font = `500 ${chosenSum.size}px "Noto Serif SC", "Songti SC", Georgia, serif`;
+    summaryLines = wrapCanvasText(ctx, item.summary, CONTENT_W, maxFitLines);
+  }
+
+  const totalTextH = titleBlockH + dividerBlockH + summaryLines.length * chosenSum.lineH;
+  const extraSpace = Math.max(0, zoneH - totalTextH);
+  let ty = zoneTop + Math.round(extraSpace * 0.36);
+
+  // 绘制大标题
   ctx.textAlign = "left";
   ctx.fillStyle = "#1D1D1B";
   ctx.font = `700 ${titleSize}px "Noto Serif SC", "Songti SC", Georgia, serif`;
-  const titleLines = wrapCanvasText(ctx, rawTitle, CONTENT_W, 3);
   for (const line of titleLines) {
-    ctx.fillText(line, PAD, y + titleSize * 0.88);
-    y += titleLineH;
+    ctx.fillText(line, PAD, ty + titleSize * 0.88);
+    ty += titleLineH;
   }
 
-  // R9 标题呼吸间距 + 克制朱红短发丝线
-  y += 18;
+  // 朱红短发丝线锚点
+  ty += 20;
   ctx.fillStyle = "#C03F13";
-  ctx.fillRect(PAD, y, 72, 4);
-  y += 30;
+  ctx.fillRect(PAD, ty, 76, 4);
+  ty += 34;
 
-  // 手机信息流可读字号下限（33px / 29px 自适应，确保摘要完整显示不碰底栏）
-  const footerTop = H - PAD - 172;
-  const availSummaryH = footerTop - y - 24;
-  let sumSize = 33;
-  let sumLineH = 56;
-  ctx.font = `500 ${sumSize}px "Noto Serif SC", "Songti SC", Georgia, serif`;
-  let summaryLines = wrapCanvasText(ctx, item.summary, CONTENT_W, 7);
-  if (summaryLines.length * sumLineH > availSummaryH) {
-    sumSize = 29;
-    sumLineH = 49;
-    ctx.font = `500 ${sumSize}px "Noto Serif SC", "Songti SC", Georgia, serif`;
-    const maxFitLines = Math.max(3, Math.floor(availSummaryH / sumLineH));
-    summaryLines = wrapCanvasText(ctx, item.summary, CONTENT_W, maxFitLines);
-  }
+  // 绘制大号纯净摘要正文
   ctx.fillStyle = "#2A2825";
+  ctx.font = `500 ${chosenSum.size}px "Noto Serif SC", "Songti SC", Georgia, serif`;
   for (const line of summaryLines) {
-    ctx.fillText(line, PAD, y + sumSize * 0.92);
-    y += sumLineH;
+    ctx.fillText(line, PAD, ty + chosenSum.size * 0.9);
+    ty += chosenSum.lineH;
   }
 
-  // Band 4: 极简双栏底栏（左侧信源与品牌落款 + 右侧墨黑二维码，零碰撞）
+  // 6. 极简单行底栏（无二维码：左信源 + 右 LEXAI DAILY© 2026）
   ctx.strokeStyle = "#1D1D1B";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
@@ -699,30 +494,17 @@ async function renderShareCardBlob(item, edition, editionKey) {
   ctx.lineTo(W - PAD, footerTop);
   ctx.stroke();
 
-  const sharePageUrl = `${window.location.origin}${buildDetailHref(editionKey, item.id)}`;
+  const footerBaseline = footerTop + 52;
   ctx.textAlign = "left";
   ctx.fillStyle = "#524D46";
-  ctx.font = '500 22px "Noto Sans SC", sans-serif';
-  const sourceLine = `信源：${item.sourceName || ""}`;
-  const srcLines = wrapCanvasText(ctx, sourceLine, CONTENT_W - 200, 2);
-  let sy = footerTop + 54;
-  for (const sl of srcLines) {
-    ctx.fillText(sl, PAD, sy);
-    sy += 34;
-  }
+  ctx.font = '500 23px "Noto Sans SC", sans-serif';
+  const sourceLines = wrapCanvasText(ctx, `信源：${item.sourceName || ""}`, CONTENT_W - 340, 1);
+  if (sourceLines[0]) ctx.fillText(sourceLines[0], PAD, footerBaseline);
 
+  ctx.textAlign = "right";
   ctx.fillStyle = "#1D1D1B";
-  ctx.font = '800 32px "Bodoni Moda", Georgia, "Times New Roman", serif';
-  ctx.fillText("LEXAI DAILY© 2026", PAD, H - PAD - 12);
-
-  const qrSize = 132;
-  const qrX = W - PAD - qrSize;
-  const qrY = footerTop + 14;
-  drawQrOnCanvas(ctx, sharePageUrl, qrX, qrY, qrSize);
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#524D46";
-  ctx.font = '500 18px "Noto Sans SC", sans-serif';
-  ctx.fillText("扫码阅读全文", qrX + qrSize / 2, qrY + qrSize + 24);
+  ctx.font = '800 28px "Bodoni Moda", Georgia, "Times New Roman", serif';
+  ctx.fillText("LEXAI DAILY© 2026", W - PAD, footerBaseline);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(
