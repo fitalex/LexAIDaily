@@ -1,6 +1,6 @@
 ---
 spec_id: ld-g2-04-output-spec
-version: 1.1.0
+version: 1.2.0
 schema_ref: schemas/candidate-item.schema.json
 ---
 
@@ -17,9 +17,9 @@ schema_ref: schemas/candidate-item.schema.json
 | `unverified` | `boolean` | 是 | 未经官方一手核实或商业通稿/预印本时必须为 `true`（O4 兜底） |
 | `headline` | `boolean` | 是 | 恒为 `false`（D-019，仅人工终审勾选） |
 | `review_status` | `string` | 是 | 恒为 `"pending_review"` |
-| `detail_analysis.key_points` | `string[]` | 是 | **1–3 段**实质核心观点论证（按「观点→证据→解析→回应」展开，每段仅 1 句长句，严禁元标注标签），**各段合计 ≤600 字**（单段 8–600 字） |
+| `detail_analysis.key_points` | `string[]` | 是 | **1–3 段**实质核心观点论证（按「观点→融入原文证据→解析→回应」展开，每段仅 1 句长句，严禁元标注标签），**各段合计 ≤600 字**（单段 8–600 字） |
 | `detail_analysis.evidence_quotes` | `object[]` | 是 | **1–3 条**，每条含 `text`（**8–150 字**逐字短引文）与可选 `locator`（≤80 字） |
-| `detail_analysis.legal_commentary` | `string` | 是 | **200–400 字**（固定以 `【AI 初稿】` 开头、`本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。` 结尾，严禁下确定个案法律结论） |
+| `detail_analysis.legal_commentary` | `string` | 是 | **200–400 字**（纯净法律实务深度评述，严禁在正文内硬嵌 `【AI 初稿】` 开头或免责结尾，严禁下确定个案法律结论） |
 | `detail_analysis.ai_draft` | `boolean` | 是 | 恒为 `true`（全块标「AI 初稿」） |
 
 ### 严禁输出的禁用字段（ADR-0002）
@@ -40,7 +40,7 @@ schema_ref: schemas/candidate-item.schema.json
   "review_status": "pending_review",
   "detail_analysis": {
     "key_points": [
-      "核心观点段落1（观点→理由与原文证据→逻辑解析→回应质疑，仅1句长句，无元标注，全部段落合计≤600字）"
+      "核心观点段落1（观点→融入原文短引文证据→逻辑解析→回应质疑，仅1句长句，无元标注，全部段落合计≤600字）"
     ],
     "evidence_quotes": [
       {
@@ -48,7 +48,7 @@ schema_ref: schemas/candidate-item.schema.json
         "locator": "出处定位"
       }
     ],
-    "legal_commentary": "【AI 初稿】200-400字一线法律实务深度评述，聚焦工作流落地与合规排查。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+    "legal_commentary": "200-400字纯净一线法律实务深度评述，聚焦工作流落地与合规排查，不含开头标签与免责套话。",
     "ai_draft": true
   }
 }

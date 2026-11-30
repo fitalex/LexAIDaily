@@ -135,8 +135,8 @@ test("1. Prompt template pack, fence-injection guard, promptfoo config & SOP com
   const specTpl = loadPromptTemplate("output-spec.md");
 
   assert.equal(s1Tpl.meta.version, "1.0.0");
-  assert.equal(s2Tpl.meta.version, "1.1.0");
-  assert.equal(specTpl.meta.version, "1.1.0");
+  assert.equal(s2Tpl.meta.version, "1.2.0");
+  assert.equal(specTpl.meta.version, "1.2.0");
   assert.equal(s1Tpl.meta.schema_alignment, "candidate-item.schema.json#1.0");
   assert.equal(s2Tpl.meta.schema_alignment, "candidate-item.schema.json#1.0");
 
