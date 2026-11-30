@@ -189,6 +189,7 @@ test("build:web 确定性离线构建 dist/ 并验证五维筛选、周度归档
     // Required static & data & API files exist
     for (const rel of [
       "index.html",
+      "404.html",
       "styles.css",
       "app.mjs",
       "router.mjs",

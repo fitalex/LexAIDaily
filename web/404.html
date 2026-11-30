@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 · 未找到页面｜LEXAI DAILY</title>
+  <style>
+    :root {
+      --paper-bg: #D5C5AE;
+      --ink: #1D1D1B;
+      --ink-muted: #524D46;
+      --accent: #C03F13;
+      --accent-text: #F4EDE4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: var(--paper-bg);
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+    }
+    .sheet {
+      width: 100%;
+      max-width: 560px;
+      padding: 36px 32px;
+      border: 2px solid var(--ink);
+      background: rgba(235, 226, 212, 0.92);
+      text-align: center;
+    }
+    .brand {
+      display: inline-block;
+      padding: 6px 18px;
+      background: var(--ink);
+      color: var(--paper-bg);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      margin-bottom: 24px;
+    }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 22px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    p {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+    .home-btn {
+      display: inline-block;
+      padding: 10px 22px;
+      background: var(--ink);
+      color: var(--accent-text);
+      text-decoration: none;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+      font-size: 13.5px;
+      letter-spacing: 0.04em;
+    }
+    .home-btn:hover {
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="brand">LEXAI DAILY</div>
+    <div class="code">404</div>
+    <h1>未找到对应页面或期次数据</h1>
+    <p>您访问的地址不存在，或该期次尚未通过人工终审公开发布。已审核公开期次索引请见 <code>/api/v1/approved-index.json</code>。</p>
+    <a class="home-btn" href="/">返回 LEXAI DAILY 首页</a>
+  </main>
+</body>
+</html>

@@ -3,14 +3,14 @@
  * LexAIDaily 零构建静态站构建脚本（LD-G3-02｜Issue #72）
  *
  * 确定性汇总以下产物至输出目录（默认 dist/）：
- *   1. web/* 静态源码（index.html, styles.css, app.mjs, router.mjs, search.mjs, render.mjs, _redirects）
+ *   1. web/* 静态源码（index.html, 404.html, styles.css, app.mjs, router.mjs, search.mjs, render.mjs, _redirects）
  *   2. design/assets/illustrations/baseline-*-v3.webp 五类主题插画 -> dist/assets/illustrations/
  *   3. 基于 data/bundles/*.json 经 exportDualLayer 导出的 Web 数据包 -> dist/data/
  *   4. 基于 exportDualLayer 导出的静态只读终审端点 -> dist/api/v1/
  *   5. dist/build-manifest.json（含关键产物 SHA-256，支持确定性复现校验）
  *
  * 用法：
- *   node scripts/web/build-web.mjs [--in-dir data/bundles] [--out-dir dist] [--approved-only] [--public] [--skip-internal] [--web-base-url https://...]
+ *   node scripts/web/build-web.mjs [--in-dir data/bundles] [--out-dir dist] [--approved-only] [--public] [--web-base-url https://...]
  */
 import { createHash } from "node:crypto";
 import {
@@ -35,6 +35,7 @@ export const DEFAULT_REPO_ROOT = path.resolve(__dirname, "../..");
 
 const STATIC_WEB_FILES = Object.freeze([
   "index.html",
+  "404.html",
   "styles.css",
   "app.mjs",
   "router.mjs",
