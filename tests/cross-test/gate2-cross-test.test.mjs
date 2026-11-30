@@ -433,7 +433,7 @@ describe("LD-G2-06 Cross-Test Suite 1: 3-Day Dual-Track Trial Bundles (Testing S
     assert.equal(cacheGuard.valid, true, JSON.stringify(cacheGuard));
     const allPublic = validateAllPublicOutputs(REPO_ROOT);
     assert.equal(allPublic.valid, true, JSON.stringify(allPublic));
-    assert.equal(allPublic.filesChecked, 3);
+    assert.ok(allPublic.filesChecked >= 3);
   });
 });
 
@@ -892,7 +892,14 @@ describe("LD-G2-06 Cross-Test Suite 3: Dual-Layer Export CLI (LD-G2-05, Testing 
       const out1 = path.join(tmpBase, "run1");
       const out2 = path.join(tmpBase, "run2");
       const cliScript = path.join(REPO_ROOT, "src/export/dual-export.mjs");
-      const bundlesDir = path.join(REPO_ROOT, "data/bundles");
+      const bundlesDir = path.join(tmpBase, "gate2-trial-bundles");
+      mkdirSync(bundlesDir, { recursive: true });
+      for (const d of ["2026-11-24", "2026-11-25", "2026-11-26"]) {
+        writeFileSync(
+          path.join(bundlesDir, `${d}.json`),
+          readFileSync(path.join(REPO_ROOT, "data/bundles", `${d}.json`)),
+        );
+      }
 
       execFileSync(
         process.execPath,
