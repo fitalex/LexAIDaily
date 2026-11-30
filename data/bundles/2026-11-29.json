@@ -7,7 +7,7 @@
     "date": "2026-11-29",
     "date_line": "2026-11-29 · 星期日 · 第 001 期",
     "internal": false,
-    "digest": "本期聚焦 OpenAI 向全体 ChatGPT Enterprise 客户开放 Astra for Law，同时涵盖中央网信办《分布式数字身份互通互认应用规定》、美 BIS 跨境算力远程访问新规解读、298 起联邦法院案检出 ChatGPT 标签实证研究、Legora 5.5 亿美元 E 轮融资及 DeepSeek 全家桶 API 开放。",
+    "digest": "本期聚焦 OpenAI 向全体 ChatGPT Enterprise 客户开放 Astra for Law，涵盖中央网信办《分布式数字身份互通互认应用规定》、美 BIS 跨境算力新规解读、298 起联邦法院案检出 ChatGPT 标签实证研究、Legora 5.5 亿美元融资及 DeepSeek 全家桶 API。",
     "disclaimer": "本刊为 LexAIDaily 每日法律 AI 实务雷达正式公开版。标有「AI 初稿」之实务影响与深度评述仅供法律从业者初步研判，不构成正式法律意见；法规效力与日期请以一手原始出处为准。",
     "web_detail_url": "https://lexaidaily.pages.dev/d/2026-11-29",
     "generated_at": "2026-11-29T13:14:27Z"
@@ -23,9 +23,9 @@
       "published_at": "2026-11-19",
       "collected_at": "2026-11-29T13:12:12.439Z",
       "category": "实务与工具",
-      "title": "OpenAI 向全体 ChatGPT Enterprise 客户开放 Astra for Law 并公布新基准评测结果",
-      "summary": "据 LawSites 报道，继 9 月推出法律垂直产品 Astra for Law 后，OpenAI 现向全部 ChatGPT Enterprise 企业客户全面开放该工具，并同步发布最新法律任务基准评测数据，标志着头部通用模型厂商加速直切律所与法务核心场景。",
-      "practice_impact_brief": "已采购 ChatGPT Enterprise 的律所与企业法务可直接内测 Astra for Law，评估其与垂类法律 AI 工具的性价比与替代边界。",
+      "title": "OpenAI 向全体 ChatGPT Enterprise 客户开放 Astra for Law 并公布新基准评测",
+      "summary": "据 LawSites 报道，继 9 月推出法律垂直产品 Astra for Law 后，OpenAI 现向全部 ChatGPT Enterprise 客户全面开放该工具，并发布最新法律任务基准评测数据，通用模型厂商加速直切律所核心场景。",
+      "practice_impact_brief": "已购 ChatGPT Enterprise 的律所与法务可直接内测 Astra for Law，对比垂类工具性价比。",
       "practice_impact_is_ai_draft": false,
       "fact_tier": "market_opinion",
       "unverified": false,
@@ -36,7 +36,7 @@
       "detail_analysis": {
         "key_points": [
           "基础大模型厂商正在把法律专版能力直接打包进企业级通用订阅中。LawSites 报道显示，OpenAI 在 9 月推出 Astra for Law 后，已于 2026 年 11 月 19 日向全部 ChatGPT Enterprise 客户全面开放该法律专版，并公布了新一轮基准测试结果。",
-          "对已经部署企业级通用大模型的法务部与律所而言，法律 AI 的采购门槛正在从“单独采购垂类 SaaS”转向“复用现有底座 + 按需叠加工作流”。团队在续约垂类法律工具前，有必要结合本所合同审阅、法律检索与尽调样本做一次同题对照测试。"
+          "对已经部署企业级通用大模型的法务部与律所而言，法律 AI 的采购门槛正从单独采购垂类 SaaS 转向复用现有底座，续约前宜用本所合同与检索样本做同题对照测试。"
         ],
         "evidence_quotes": [
           {
@@ -59,8 +59,8 @@
       "collected_at": "2026-11-29T13:12:12.439Z",
       "category": "监管与合规",
       "title": "中央网信办等部门印发《分布式数字身份互通互认应用规定》（国信办发文〔2026〕9号）",
-      "summary": "中央网信办于 2026 年 11 月 27 日发布国信办发文〔2026〕9号通知，向各地网信、工信、公安、交通、市场监管、密码管理、人民银行及海关等部门印发《分布式数字身份互通互认应用规定》，规范数字身份跨场景核验与互通互认要求。",
-      "practice_impact_brief": "涉及电子签章、AI Agent 身份鉴权与跨境数字身份核验的企业法务，需核对新规适用范围与落地义务。",
+      "summary": "中央网信办于 2026 年 11 月 27 日发布国信办发文〔2026〕9号通知，向各地网信、工信、公安、交通、市场监管、密码管理、人民银行及海关等部门印发《分布式数字身份互通互认应用规定》，规范跨场景核验与互通要求。",
+      "practice_impact_brief": "涉及电子签章、AI Agent 身份鉴权与跨境核验的企业法务，需核对新规适用范围与义务。",
       "practice_impact_is_ai_draft": true,
       "fact_tier": "confirmed_fact",
       "unverified": false,
@@ -72,7 +72,7 @@
       "detail_analysis": {
         "key_points": [
           "我国分布式数字身份互通互认迎来跨部门规范性文件。中央网信办于 2026 年 11 月 27 日公布国信办发文〔2026〕9号通知，将《分布式数字身份互通互认应用规定》印发至各地网信、工信、公安、市场监管、密码管理、金融与海关等主管部门。",
-          "随着 AI Agent 自主调用接口与跨平台电子签章场景增多，数字身份的可信核验与密码合规成为底层基建。建议数据合规与网络安全律师第一时间通读全文，梳理客户在数字身份签发、核验及跨境互通环节的接口与密码管理义务。"
+          "随着 AI Agent 自主调用接口与跨平台电子签章场景增多，数字身份的可信核验与密码合规成为底层基建，数据合规律师需第一时间对照原文梳理落地义务。"
         ],
         "evidence_quotes": [
           {
@@ -80,7 +80,7 @@
             "locator": "中央网信办公文标题与文号（2026-11-27）"
           }
         ],
-        "legal_commentary": "【AI 初稿】国信办发文〔2026〕9号由多部门联合传导，覆盖范围贯穿通信、金融、交通、海关与密码管理等关键行业。对服务于互联网平台、电子认证机构、金融科技与 AI Agent 开发方的法律团队而言，建议重点关注三点：一是核查新规的施行日期与过渡期安排；二是比对客户现有实名认证、电子签名与商用密码评估（密评）流程是否需要改造；三是在用户协议与数据处理协议中补充分布式数字身份互通场景下的权责划分。本评述为 AI 初稿，请以原文条款为准，不构成正式法律意见。",
+        "legal_commentary": "【AI 初稿】国信办发文〔2026〕9号由多部门联合传导，覆盖范围贯穿通信、金融、交通、海关与密码管理等关键行业。对服务于互联网平台、电子认证机构、金融科技与 AI Agent 开发方的法律团队而言，建议重点关注三点：一是核查新规的施行日期与过渡期安排；二是比对客户现有实名认证、电子签名与商用密码评估流程是否需要改造；三是在用户协议与数据处理协议中补充分布式数字身份互通场景下的权责划分。本评述为 AI 初稿，请以原文条款为准，不构成正式法律意见。",
         "ai_draft": true
       }
     },
@@ -96,7 +96,7 @@
       "category": "监管与合规",
       "title": "汉坤解读美 BIS 先进芯片远程访问新规：跨境 AI 算力服务面临合规变局",
       "summary": "汉坤律师事务所发布实务解读，聚焦美国商务部产业与安全局（BIS）于 2026 年 11 月 16 日公布的《应对先进半导体远程访问》新规，分析中国企业通过境外数据中心远程获取算力所面临的新一轮出口管制合规挑战。",
-      "practice_impact_brief": "使用境外云端 GPU 训练或推理的 AI 企业法务，须立即排查算力供应商协议中的出口管制终止与合规条款。",
+      "practice_impact_brief": "使用境外云端 GPU 的 AI 企业法务，须立即排查算力合约中的出口管制终止与合规条款。",
       "practice_impact_is_ai_draft": true,
       "fact_tier": "market_opinion",
       "unverified": true,
@@ -107,8 +107,8 @@
       "review_status": "approved",
       "detail_analysis": {
         "key_points": [
-          "跨境远程租用境外先进算力的“合规灰色通道”正受到美方规则收紧。汉坤观点指出，当地时间 2026 年 11 月 16 日，美国商务部产业与安全局（BIS）公布《应对先进半导体远程访问》（Addressing Remote Access）相关规则，直接指向通过境外数据中心远程获取先进芯片算力的业务模式。",
-          "对于依赖海外云算力进行大模型训练、微调或高并发推理的中国科技与法律科技企业，出口管制合规已从硬件采购延伸至云端 IaaS 租赁与 API 调用层级。"
+          "跨境远程租用境外先进算力的合规通道正受到美方规则收紧。汉坤观点指出，当地时间 2026 年 11 月 16 日，美国商务部产业与安全局（BIS）公布《应对先进半导体远程访问》相关规则，直接指向通过境外数据中心远程获取先进芯片算力的业务模式。",
+          "对于依赖海外云算力进行大模型训练、微调或高并发推理的企业，出口管制合规已从硬件采购延伸至云端 IaaS 租赁与 API 调用层级。"
         ],
         "evidence_quotes": [
           {
@@ -116,7 +116,7 @@
             "locator": "汉坤观点文章首段"
           }
         ],
-        "legal_commentary": "【AI 初稿】BIS 针对先进半导体远程访问的新规，对跨境算力采购与大模型部署架构具有实质性影响。建议企业法务与涉外合规律师尽快开展三项排查：一是盘点公司及关联方正在使用的境外云算力合约，检查供应商单方合规终止权、不可抗力及预付款退还条款；二是评估国产算力替代与多云容灾方案的切换周期；三是对照 BIS 规则原文核验最终用户与最终用途声明义务，避免因下游客服或代理访问触发次级违规风险。本评述为 AI 初稿，不构成正式法律意见。",
+        "legal_commentary": "【AI 初稿】BIS 针对先进半导体远程访问的新规，对跨境算力采购与大模型部署架构具有实质性影响。建议企业法务与涉外合规律师尽快开展三项排查：一是盘点公司及关联方正在使用的境外云算力合约，检查供应商单方合规终止权、不可抗力及预付款退还条款；二是评估国产算力替代与多云容灾方案的切换周期；三是对照 BIS 规则原文核验最终用户与最终用途声明义务，避免因代理访问触发次级违规风险。本评述为 AI 初稿，不构成正式法律意见。",
         "ai_draft": true
       }
     },
@@ -130,9 +130,9 @@
       "published_at": "2026-11-18",
       "collected_at": "2026-11-29T13:12:12.439Z",
       "category": "判例与学术",
-      "title": "实证研究在 71 家美联邦法院 298 起案件及 133 份 SEC 文件中检出 ChatGPT 追踪标签",
-      "summary": "据 LawSites 报道，一项最新实证研究在全美 71 家联邦法院的 298 起案件文书以及 133 份美国证监会（SEC）披露文件中，检出了 ChatGPT 链接自动附带的来源追踪标签，直观揭示法律文书未做清洗直接粘贴 AI 输出的普遍隐患。",
-      "practice_impact_brief": "律所应将“清除 AI 链接追踪参数与人工逐链核验”纳入诉讼文书及证券披露提交前的强制质检清单。",
+      "title": "实证研究在 71 家美联邦法院 298 起案件及 133 份 SEC 文件中检出 ChatGPT 标签",
+      "summary": "据 LawSites 报道，一项实证研究在全美 71 家联邦法院的 298 起案件文书及 133 份 SEC 披露文件中，检出 ChatGPT 链接附带的追踪标签，直观揭示法律文书未经清洗直接粘贴 AI 输出的普遍隐患。",
+      "practice_impact_brief": "律所应将清除 AI 链接追踪参数与人工逐链核验，纳入诉讼及证券披露提交前强制质检。",
       "practice_impact_is_ai_draft": true,
       "fact_tier": "market_opinion",
       "unverified": false,
@@ -142,12 +142,12 @@
       "review_status": "approved",
       "detail_analysis": {
         "key_points": [
-          "法律从业者直接复制粘贴大模型输出，正在法院和监管公开档案中留下大量“数字指纹”。LawSites 2026 年 11 月 18 日报道显示，一项实证研究在 71 家美国联邦法院的 298 起案件以及 133 份 SEC 申报文件中，检索到了 ChatGPT 附带的链接追踪标签。",
-          "即便文书内容本身不存在编造判例，未清理的追踪参数也会直接暴露未经审校的 AI 使用痕迹，在要求强制披露生成式 AI 使用情况的法院或证券监管审查中引发执业合规质疑。"
+          "法律从业者直接复制粘贴大模型输出，正在法院和监管公开档案中留下大量数字指纹。LawSites 2026 年 11 月 18 日报道显示，一项实证研究在 71 家美国联邦法院的 298 起案件以及 133 份 SEC 申报文件中，检索到了 ChatGPT 附带的链接追踪标签。",
+          "即便文书内容本身不存在编造判例，未清理的追踪参数也会暴露未经审校的 AI 使用痕迹，在强制披露 AI 使用的法院或监管审查中引发合规质疑。"
         ],
         "evidence_quotes": [
           {
-            "text": "A study released today found ChatGPT’s link-tracking tag in 298 federal court cases across 71 courts, 133 filings with the U.S. Securities and Exchange Commission",
+            "text": "A study released today found ChatGPT’s link-tracking tag in 298 federal court cases across 71 courts, 133 filings with the SEC",
             "locator": "LawSites 报道导语（2026-11-18）"
           }
         ],
@@ -165,9 +165,9 @@
       "published_at": "2026-11-24",
       "collected_at": "2026-11-29T13:12:12.439Z",
       "category": "判例与学术",
-      "title": "美国律师惩戒判例 Cleveland Metro. Bar Assn. v. Wilson 审查律师使用 AI 起草答辩状",
-      "summary": "CourtListener 收录 2026 年 11 月 24 日裁判文书 Cleveland Metro. Bar Assn. v. Wilson，该律师协会纪律处分案专门审查了涉案律师是否在起草反对答辩状（opposition brief）过程中使用人工智能（AI）工具。",
-      "practice_impact_brief": "诉讼律师使用 AI 辅助起草代理词与答辩状时，须留存人工核验底稿以防触发执业纪律审查。",
+      "title": "美国律师惩戒判例 Cleveland Metro. Bar Assn. v. Wilson 审查 AI 起草答辩状",
+      "summary": "CourtListener 收录 2026 年 11 月 24 日裁判文书 Cleveland Metro. Bar Assn. v. Wilson，该律师协会纪律处分案专门审查了涉案律师是否在起草反对答辩状过程中使用人工智能（AI）工具。",
+      "practice_impact_brief": "诉讼律师使用 AI 辅助起草代理词与答辩状时，须留存人工核验底稿以防执业纪律审查。",
       "practice_impact_is_ai_draft": true,
       "fact_tier": "official_data",
       "unverified": false,
@@ -187,7 +187,7 @@
             "locator": "CourtListener 判例摘要（2026-11-24）"
           }
         ],
-        "legal_commentary": "【AI 初稿】本案再次印证，AI 辅助文书起草已进入律师执业纪律审查的核心视野。建议诉讼团队在内部 AI 使用指引中明确三项底线：一是签字律师对提交法庭的全部事实陈述与法律引证承担最终核验责任，不得以 AI 生成作为免责抗辩；二是当法庭或对方律师质询文书来源与核验过程时，应如实披露并能出示原始检索与复核记录；三是对低年资律师使用生成式 AI 起草初稿实行合伙人/主办律师双签复核。本评述为 AI 初稿，请以裁判文书原文为准，不构成正式法律意见。",
+        "legal_commentary": "【AI 初稿】本案再次印证，AI 辅助文书起草已进入律师执业纪律审查的核心视野。建议诉讼团队在内部 AI 使用指引中明确三项底线：一是签字律师对提交法庭的全部事实陈述与法律引证承担最终核验责任，不得以 AI 生成作为免责抗辩；二是当法庭或对方律师质询文书来源与核验过程时，应如实披露并能出示原始检索与复核记录；三是对低年资律师使用生成式 AI 起草初稿实行合伙人或主办律师双签复核。本评述为 AI 初稿，请以裁判文书原文为准，不构成正式法律意见。",
         "ai_draft": true
       }
     },
@@ -202,8 +202,8 @@
       "collected_at": "2026-11-29T13:12:12.439Z",
       "category": "行业与资本",
       "title": "法律 AI 平台 Legora 宣布完成 5.5 亿美元 E 轮融资，估值达 88 亿美元",
-      "summary": "法律 AI 平台 Legora 官方博客宣布完成 5.5 亿美元 E 轮融资，投后估值达到 88 亿美元。本轮融资由 Atreides 领投，并获得长期股东及战略投资方跟投，资金将用于加速全球律所与企业法务市场扩张。",
-      "practice_impact_brief": "头部法律 AI 独角兽估值迈向近百亿美元级，律所与法务选型需同步评估供应商长期生态与数据迁移能力。",
+      "summary": "法律 AI 平台 Legora 官方博客宣布完成 5.5 亿美元 E 轮融资，投后估值达 88 亿美元。本轮融资由 Atreides 领投并获长期及战略投资方跟投，资金将用于加速全球律所与企业法务市场扩张。",
+      "practice_impact_brief": "头部法律 AI 独角兽估值迈向近百亿美元级，律所选型需同步评估供应商生态与数据迁移能力。",
       "practice_impact_is_ai_draft": true,
       "fact_tier": "market_opinion",
       "unverified": true,
@@ -215,12 +215,12 @@
       "detail_analysis": {
         "key_points": [
           "全球法律 AI 赛道的资本集中度进一步抬升。Legora 官方博客披露，公司已完成 5.5 亿美元 E 轮融资，估值达到 88 亿美元，由 Atreides 领投并获现有长期及战略投资人参与。",
-          "在 Harvey、Legora 等头部平台持续获得巨额融资的同时，OpenAI 等基础模型厂商也在直接下场，法律科技市场正加速分化为“重资产全栈法律工作台”与“轻量垂直插件”两极。"
+          "在 Harvey、Legora 等头部平台持续获得巨额融资的同时，OpenAI 等基础模型厂商也在直接下场，法律科技市场正加速分化。"
         ],
         "evidence_quotes": [
           {
-            "text": "Legora raises $550 million Series E at $8.8 billion valuation to accelerate growth. Round led by Atreides with established long-term and strategic investors.",
-            "locator": "Legora 官方博客首段"
+            "text": "Legora raises $550 million Series E at $8.8 billion valuation to accelerate growth.",
+            "locator": "Legora 官方博客标题与首句"
           }
         ],
         "legal_commentary": "【AI 初稿】5.5 亿美元 E 轮融资与 88 亿美元估值表明，海外资本市场对法律 AI 商业化增速仍保持高预期。对国内律所合伙人与企业法务负责人而言，在规划未来 2–3 年的法律科技预算时，不应被单一厂商融资规模左右，而应重点考察三项实务指标：一是产品对中文法规、司法解释与本土合同范本的适配深度；二是多模型切换能力与知识库导出机制，避免高昂的平台锁定成本；三是按席位还是按用量计费的真实 ROI 测算。本评述为 AI 初稿，不构成正式法律意见或投资建议。",
@@ -237,9 +237,9 @@
       "published_at": "2026-11-20",
       "collected_at": "2026-11-29T13:12:12.439Z",
       "category": "行业与资本",
-      "title": "ROSS Intelligence 谋求重启之际，Clio 提起诉讼拒绝恢复判例库数据流供应",
-      "summary": "据 LawSites 报道，曾在 2021 年因 Thomson Reuters 版权诉讼关停的 ROSS Intelligence 正寻求重启，而法律科技巨头 Clio 已提起诉讼，力图避免被迫恢复向其提供判例法数据流，法律 AI 底层语料与判例数据争夺战再度升级。",
-      "practice_impact_brief": "法律 AI 产品底层判例语料的合法授权与断供风险，正成为企业采购法律检索工具时的关键尽调项。",
+      "title": "ROSS Intelligence 谋求重启之际，Clio 起诉拒绝恢复判例库数据流供应",
+      "summary": "据 LawSites 报道，曾在 2021 年因 Thomson Reuters 版权诉讼关停的 ROSS Intelligence 正寻求重启，而 Clio 已提起诉讼力图避免被迫恢复向其提供判例法数据流，法律 AI 底层语料争夺再度升级。",
+      "practice_impact_brief": "法律 AI 底层判例语料的合法授权与断供风险，已成为企业采购法律检索工具的关键尽调项。",
       "practice_impact_is_ai_draft": true,
       "fact_tier": "market_opinion",
       "unverified": false,
@@ -273,8 +273,8 @@
       "collected_at": "2026-11-29T13:12:12.439Z",
       "category": "实务与工具",
       "title": "Legora 分享百万级商事争议文档的 AI 推理实践：如何防范“静默失效”",
-      "summary": "Legora 官方博客于 2026 年 11 月 27 日发文探讨大型商事争议中的海量文档推理难题：当案卷达到数十万份文件、数千万页规模时，传统 AI 容易出现“静默失效”（表面给出有理有据的引用，却遗漏关键反证），文章拆解了面向超长案卷的工程应对思路。",
-      "practice_impact_brief": "办理大型商事仲裁、并购尽调与电子取证的律师，使用 AI 审阅海量案卷时须防范“有引用但漏关键文件”的静默失效。",
+      "summary": "Legora 官方博客于 2026 年 11 月 27 日探讨大型商事争议的海量文档推理难题：面对数十万份文件、数千万页案卷时，传统 AI 易出现表面带引用却漏检关键反证的静默失效，文章拆解了面向超长案卷的工程应对思路。",
+      "practice_impact_brief": "办理大型仲裁与并购尽调的律师，用 AI 审阅海量案卷时须防范有引用却漏关键文件的静默失效。",
       "practice_impact_is_ai_draft": true,
       "fact_tier": "market_opinion",
       "unverified": false,
@@ -284,7 +284,7 @@
       "review_status": "approved",
       "detail_analysis": {
         "key_points": [
-          "在超大规模商事争议与尽职调查中，AI 最危险的错误不是胡说八道，而是“静默漏检”。Legora 在 2026 年 11 月 27 日的技术博客中指出，面对数十万份文件、数千万页的卷宗规模，AI 可能给出看似附带引用的流畅结论，却悄无声息地漏掉决定案件走向的核心文档。",
+          "在超大规模商事争议与尽职调查中，AI 最危险的错误不是胡说八道，而是静默漏检。Legora 在 2026 年 11 月 27 日的技术博客中指出，面对数十万份文件、数千万页的卷宗规模，AI 可能给出看似附带引用的流畅结论，却悄无声息地漏掉决定案件走向的核心文档。",
           "这一观察点出了 RAG 检索召回上限与长上下文注意力衰减在法律实务中的真实瓶颈：单纯依赖单次问答很难保证尽调或证据开示的完备性。"
         ],
         "evidence_quotes": [
@@ -308,8 +308,8 @@
       "collected_at": "2026-11-29T13:12:12.439Z",
       "category": "实务与工具",
       "title": "OpenAI 联合 Cooley 与 LECG 探讨企业法务“互联智能”落地路径",
-      "summary": "OpenAI 于 2026 年 11 月 23 日发布企业法务专题研讨，邀请 LECG 与 Cooley 律所专家共同探讨如何通过“互联智能”将企业法务知识库、合同系统与外部律所协作流程打通，推动法务 AI 从单点问答迈向组织级工作流。",
-      "practice_impact_brief": "企业法务推进 AI 落地时，可优先从打通内部合同库与审批流入手，而非仅停留在单人聊天窗提效。",
+      "summary": "OpenAI 于 2026 年 11 月 23 日发布企业法务专题研讨，邀请 LECG 与 Cooley 律所专家探讨如何通过互联智能将企业法务知识库、合同系统与外部律所协作流程打通，推动法务 AI 迈向组织级工作流。",
+      "practice_impact_brief": "企业法务推进 AI 落地可优先打通内部合同库与审批流，而非仅停留在单人聊天窗提效。",
       "practice_impact_is_ai_draft": true,
       "fact_tier": "official_data",
       "unverified": false,
@@ -319,7 +319,7 @@
       "review_status": "approved",
       "detail_analysis": {
         "key_points": [
-          "企业法务部的 AI 建设重心正在从“给律师发账号”转向“连接业务与法务数据孤岛”。OpenAI 于 2026 年 11 月 23 日发布的专题研讨中，OpenAI 团队与 LECG、Cooley 律所嘉宾围绕企业法务互联智能（Connected Intelligence）展开了实务交流。",
+          "企业法务部的 AI 建设重心正在从给律师发账号转向连接业务与法务数据孤岛。OpenAI 于 2026 年 11 月 23 日发布的专题研讨中，OpenAI 团队与 LECG、Cooley 律所嘉宾围绕企业法务互联智能展开了实务交流。",
           "当法务 AI 能够按权限读取历史谈判条款、合规政策与业务工单时，重复性合同初审和业务合规咨询的响应速度才能真正产生组织级复利。"
         ],
         "evidence_quotes": [
@@ -343,8 +343,8 @@
       "collected_at": "2026-11-29T13:12:12.439Z",
       "category": "模型与技术",
       "title": "DeepSeek 开放全家桶应用 API：支持联网搜索、文件输入与阅读链接能力",
-      "summary": "DeepSeek 官方更新日志显示，其已于 2026 年 11 月 13 日向开发者开放“全家桶应用 API”，在原有 API 中开启对应参数即可直接调用联网搜索、文件输入、阅读链接、语音交互及安全能力，降低法律 Agent 集成多工具的开发门槛。",
-      "practice_impact_brief": "自建法律 AI 工作流与内部知识助手的律所技术团队，可直接复用官方文件解析与联网核验 API 缩短开发周期。",
+      "summary": "DeepSeek 官方更新日志显示，其于 2026 年 11 月 13 日向开发者开放全家桶应用 API，在原有接口开启参数即可直接调用联网搜索、文件输入、阅读链接、语音交互及安全能力，降低法律 Agent 集成门槛。",
+      "practice_impact_brief": "自建法律 AI 工作流的律所技术团队，可直接复用官方文件解析与联网核验 API 缩短周期。",
       "practice_impact_is_ai_draft": true,
       "fact_tier": "official_data",
       "unverified": false,
@@ -354,7 +354,7 @@
       "review_status": "approved",
       "detail_analysis": {
         "key_points": [
-          "国产高性价比推理底座正在把“应用层工具链”直接封装进官方 API。DeepSeek 官方更新日志（2026 年 11 月 13 日）宣布开放全家桶应用 API，开发者在既有接口中启用参数，即可使用与 DeepSeek App 同源的联网搜索、文件输入、阅读链接、语音交互及安全能力。",
+          "国产高性价比推理底座正在把应用层工具链直接封装进官方 API。DeepSeek 官方更新日志（2026 年 11 月 13 日）宣布开放全家桶应用 API，开发者在既有接口中启用参数，即可使用与 DeepSeek App 同源的联网搜索、文件输入、阅读链接与安全能力。",
           "对中小律所和法律科技团队而言，此前需要自行拼接 PDF 解析、网页抓取与搜索路由的法律研究 Agent，如今可以用更低工程成本实现原型验证。"
         ],
         "evidence_quotes": [
