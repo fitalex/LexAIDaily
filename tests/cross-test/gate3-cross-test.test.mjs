@@ -104,6 +104,19 @@ function isValidPrimaryHttpsUrl(urlStr) {
   }
 }
 
+function prepareTrialBundlesFixture(tmpRoot) {
+  const bundlesOut = path.join(tmpRoot, "trial-bundles");
+  mkdirSync(bundlesOut, { recursive: true });
+  for (const date of TRIAL_DATES) {
+    writeFileSync(
+      path.join(bundlesOut, `${date}.json`),
+      readFileSync(path.join(BUNDLES_DIR, `${date}.json`), "utf8"),
+      "utf8",
+    );
+  }
+  return bundlesOut;
+}
+
 function preparePublicBundlesFixture(tmpRoot, { injectMixedStatuses = false } = {}) {
   const bundlesOut = path.join(tmpRoot, "public-bundles");
   mkdirSync(bundlesOut, { recursive: true });
@@ -305,6 +318,7 @@ describe("LD-G3-06 Cross-Test Suite 2: Static Web Build, Routing, Filtering & Se
   it("deterministically builds dist/ with _redirects, 5 WebPs, editions-index.json & api/v1/, and enforces assertSafeOutDir guardrails", () => {
     const tmpRoot = mkdtempSync(path.join(os.tmpdir(), "lexai-g3-web-"));
     try {
+      const trialBundles = prepareTrialBundlesFixture(tmpRoot);
       const distA = path.join(tmpRoot, "dist-a");
       const distB = path.join(tmpRoot, "dist-b");
 
@@ -313,6 +327,8 @@ describe("LD-G3-06 Cross-Test Suite 2: Static Web Build, Routing, Filtering & Se
           process.execPath,
           [
             BUILD_WEB_CLI,
+            "--in-dir",
+            trialBundles,
             "--approved-only",
             "--web-base-url",
             PROD_BASE_URL,
@@ -372,9 +388,10 @@ describe("LD-G3-06 Cross-Test Suite 2: Static Web Build, Routing, Filtering & Se
   it("verifies 5-category filtering, weekly archive, cross-edition search, deep-link routing & XSS/D-019 rendering on built editions-index.json", () => {
     const tmpRoot = mkdtempSync(path.join(os.tmpdir(), "lexai-g3-web-logic-"));
     try {
+      const trialBundles = prepareTrialBundlesFixture(tmpRoot);
       const distDir = path.join(tmpRoot, "dist");
       buildWebSite({
-        inDir: BUNDLES_DIR,
+        inDir: trialBundles,
         outDir: distDir,
         approvedOnly: true,
         webBaseUrl: PROD_BASE_URL,
@@ -471,9 +488,10 @@ describe("LD-G3-06 Cross-Test Suite 3: LexAIDaily Skill Security, Queries & Prov
   it("verifies Skill offline & mocked-remote queries, SSRF/redirect/symlink guards, non-approved rejection, and AI 初稿/unverified preservation", async () => {
     const tmpRoot = mkdtempSync(path.join(os.tmpdir(), "lexai-g3-skill-"));
     try {
+      const trialBundles = prepareTrialBundlesFixture(tmpRoot);
       const distDir = path.join(tmpRoot, "dist");
       buildWebSite({
-        inDir: BUNDLES_DIR,
+        inDir: trialBundles,
         outDir: distDir,
         approvedOnly: true,
         webBaseUrl: PROD_BASE_URL,
