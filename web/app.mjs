@@ -57,7 +57,6 @@ const els = {
   modalBackdrop: document.getElementById("modalBackdrop"),
   modalPanel: document.getElementById("modalPanel"),
   socialToast: document.getElementById("socialToast"),
-  footerDisclaimer: document.getElementById("footerDisclaimer"),
 };
 
 function closeArchivePopover() {
@@ -214,9 +213,6 @@ function renderAll() {
       "请稍后刷新重试。",
     );
     return;
-  }
-  if (edition.disclaimer && els.footerDisclaimer) {
-    els.footerDisclaimer.textContent = edition.disclaimer;
   }
   renderHeroRail(edition);
   renderControls(edition);
