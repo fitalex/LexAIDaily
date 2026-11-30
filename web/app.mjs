@@ -495,25 +495,6 @@ function drawQrOnCanvas(ctx, text, x, y, boxSize) {
   return true;
 }
 
-function extractKeyPointTakeaways(item, maxItems = 2) {
-  const kps = Array.isArray(item?.detail_analysis?.key_points)
-    ? item.detail_analysis.key_points
-    : [];
-  const out = [];
-  for (const kp of kps) {
-    if (out.length >= maxItems) break;
-    const text = String(kp || "").trim();
-    if (!text) continue;
-    const idx = text.indexOf("。");
-    if (idx >= 4 && idx <= 28) {
-      out.push(text.slice(0, idx + 1));
-    } else {
-      out.push(text.length > 28 ? `${text.slice(0, 27)}…` : text);
-    }
-  }
-  return out;
-}
-
 function wrapCanvasText(ctx, text, maxWidth, maxLines = 6) {
   const raw = String(text || "").replace(/\s+/g, " ").trim();
   if (!raw) return [];
@@ -548,11 +529,9 @@ function loadImage(src) {
 }
 
 /**
- * 3:4 竖版 V16 复古欧陆报纸剪报分享卡片（1080 × 1440px，零外部依赖）：
- *   1. 暖纸底 #D5C5AE + 纸粒纹理 + 墨黑双细框 + 墨黑反白 LEXAI DAILY 报头；
- *   2. 期号/分类/朱红角标 + 16:7 复古版画（无冗余角标）；
- *   3. 大标题 + 精简导语（summary）+ 2 条核心观点速览首句 + 一句话加粗实务金句（朱红细竖线）；
- *   4. 极简双栏底栏：左侧信源/日期与 LEXAI DAILY© 2026，右侧原生墨黑二维码扫码直达详情页。
+ * 小红书 3:4 运营级复古欧陆报纸剪报分享卡片（1080 × 1440px，零外部依赖）：
+ *   参考 Editorial × Swiss 4 横带密度均衡、字号对比、留白呼吸与手机可读下限规范，
+ *   保留 100% V16 复古欧陆报纸剪报视觉，文字仅包含大标题与纯净摘要 + 16:7 复古版画。
  */
 async function renderShareCardBlob(item, edition, editionKey) {
   if (document.fonts?.ready) {
@@ -564,7 +543,7 @@ async function renderShareCardBlob(item, edition, editionKey) {
 
   const W = 1080;
   const H = 1440;
-  const PAD = 64;
+  const PAD = 76;
   const CONTENT_W = W - PAD * 2;
   const coverSrc = getIllustrationForCategory(item.category);
   const coverImg = await loadImage(coverSrc);
@@ -574,7 +553,7 @@ async function renderShareCardBlob(item, edition, editionKey) {
   canvas.height = H;
   const ctx = canvas.getContext("2d");
 
-  // 1. Warm newsprint paper background + subtle grain + double ink border
+  // 1. 欧陆暖新闻纸底色 + 哑光纸粒 + 墨黑双细框
   ctx.fillStyle = "#D5C5AE";
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = "rgba(29, 29, 27, 0.025)";
@@ -582,27 +561,26 @@ async function renderShareCardBlob(item, edition, editionKey) {
     ctx.fillRect((i * 7919) % W, (i * 6271) % H, 2, 2);
   }
   ctx.strokeStyle = "#1D1D1B";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(26, 26, W - 52, H - 52);
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(28, 28, W - 56, H - 56);
   ctx.lineWidth = 1;
-  ctx.strokeRect(34, 34, W - 68, H - 68);
+  ctx.strokeRect(36, 36, W - 72, H - 72);
 
   let y = PAD;
 
-  // 2. Black masthead band
-  const mastheadH = 126;
+  // Band 1: 墨黑反白报头带 + 期号电头双线
+  const mastheadH = 114;
   ctx.fillStyle = "#1D1D1B";
   ctx.fillRect(PAD, y, CONTENT_W, mastheadH);
   ctx.fillStyle = "#D5C5AE";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = '900 68px "Bodoni Moda", Georgia, "Times New Roman", serif';
-  ctx.fillText("LEXAI DAILY", W / 2, y + 52);
-  ctx.font = '500 20px "Noto Serif SC", "Songti SC", serif';
-  ctx.fillText("法 律 人 的  AI  情 报 雷 达", W / 2, y + 100);
-  y += mastheadH + 16;
+  ctx.font = '900 66px "Bodoni Moda", Georgia, "Times New Roman", serif';
+  ctx.fillText("LEXAI DAILY", W / 2, y + 48);
+  ctx.font = '500 19px "Noto Serif SC", "Songti SC", serif';
+  ctx.fillText("法 律 人 的  AI  情 报 雷 达", W / 2, y + 92);
+  y += mastheadH + 18;
 
-  // 3. Folio metadata line
   const volPrefix =
     edition?.vol && String(edition.vol).startsWith("VOL.")
       ? String(edition.vol).split(" ")[0]
@@ -611,37 +589,43 @@ async function renderShareCardBlob(item, edition, editionKey) {
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = "#1D1D1B";
-  ctx.font = '600 20px "JetBrains Mono", "Noto Sans SC", monospace';
+  ctx.font = '600 22px "JetBrains Mono", "Noto Sans SC", monospace';
   const folioLeft = `${volPrefix} · NO.${seq} · ${item.category}`;
   ctx.fillText(folioLeft, PAD, y + 24);
 
   if (item.badge) {
     const leftW = ctx.measureText(folioLeft).width;
     const bx = PAD + leftW + 14;
-    ctx.font = '600 17px "Noto Sans SC", sans-serif';
-    const bw = ctx.measureText(item.badge).width + 20;
+    ctx.font = '600 18px "Noto Sans SC", sans-serif';
+    const bw = ctx.measureText(item.badge).width + 22;
     ctx.fillStyle = "#C03F13";
-    ctx.fillRect(bx, y + 2, bw, 28);
+    ctx.fillRect(bx, y + 1, bw, 30);
     ctx.fillStyle = "#F4ECE0";
-    ctx.fillText(item.badge, bx + 10, y + 22);
+    ctx.fillText(item.badge, bx + 11, y + 22);
   }
 
   ctx.textAlign = "right";
   ctx.fillStyle = "#524D46";
-  ctx.font = '500 20px "JetBrains Mono", monospace';
+  ctx.font = '500 22px "JetBrains Mono", monospace';
   ctx.fillText(String(item.date || editionKey || ""), W - PAD, y + 24);
 
+  // 报刊厚薄双线
   ctx.strokeStyle = "#1D1D1B";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(PAD, y + 40);
   ctx.lineTo(W - PAD, y + 40);
   ctx.stroke();
-  y += 56;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(PAD, y + 45);
+  ctx.lineTo(W - PAD, y + 45);
+  ctx.stroke();
+  y += 66;
 
-  // 4. Clean 16:7 vintage illustration (no text overlay)
+  // Band 2: 全宽 16:7 复古版画插画（零角标遮挡）
   if (coverImg) {
-    const artH = 310;
+    const artH = 396;
     ctx.save();
     ctx.beginPath();
     ctx.rect(PAD, y, CONTENT_W, artH);
@@ -665,63 +649,49 @@ async function renderShareCardBlob(item, edition, editionKey) {
     ctx.strokeStyle = "#1D1D1B";
     ctx.lineWidth = 1.5;
     ctx.strokeRect(PAD, y, CONTENT_W, artH);
-    y += artH + 34;
+    y += artH + 44;
   }
 
-  // 5. Headline (max 3 lines)
+  // Band 3: Editorial 大标题 + 朱红发丝线锚点 + 纯净摘要正文（仅摘要，零冗余块）
+  const rawTitle = String(item.title || "").trim();
+  const titleSize = rawTitle.length > 26 ? 44 : 50;
+  const titleLineH = titleSize === 50 ? 66 : 60;
   ctx.textAlign = "left";
   ctx.fillStyle = "#1D1D1B";
-  ctx.font = '700 40px "Noto Serif SC", "Songti SC", Georgia, serif';
-  const titleLines = wrapCanvasText(ctx, item.title, CONTENT_W, 3);
+  ctx.font = `700 ${titleSize}px "Noto Serif SC", "Songti SC", Georgia, serif`;
+  const titleLines = wrapCanvasText(ctx, rawTitle, CONTENT_W, 3);
   for (const line of titleLines) {
-    ctx.fillText(line, PAD, y + 36);
-    y += 54;
+    ctx.fillText(line, PAD, y + titleSize * 0.88);
+    y += titleLineH;
   }
-  y += 14;
 
-  // 6. Event dateline summary (max 3 lines)
+  // R9 标题呼吸间距 + 克制朱红短发丝线
+  y += 18;
+  ctx.fillStyle = "#C03F13";
+  ctx.fillRect(PAD, y, 72, 4);
+  y += 30;
+
+  // 手机信息流可读字号下限（33px / 29px 自适应，确保摘要完整显示不碰底栏）
+  const footerTop = H - PAD - 172;
+  const availSummaryH = footerTop - y - 24;
+  let sumSize = 33;
+  let sumLineH = 56;
+  ctx.font = `500 ${sumSize}px "Noto Serif SC", "Songti SC", Georgia, serif`;
+  let summaryLines = wrapCanvasText(ctx, item.summary, CONTENT_W, 7);
+  if (summaryLines.length * sumLineH > availSummaryH) {
+    sumSize = 29;
+    sumLineH = 49;
+    ctx.font = `500 ${sumSize}px "Noto Serif SC", "Songti SC", Georgia, serif`;
+    const maxFitLines = Math.max(3, Math.floor(availSummaryH / sumLineH));
+    summaryLines = wrapCanvasText(ctx, item.summary, CONTENT_W, maxFitLines);
+  }
   ctx.fillStyle = "#2A2825";
-  ctx.font = '500 25px "Noto Serif SC", "Songti SC", Georgia, serif';
-  const summaryLines = wrapCanvasText(ctx, item.summary, CONTENT_W, 3);
   for (const line of summaryLines) {
-    ctx.fillText(line, PAD, y + 26);
-    y += 40;
-  }
-  y += 22;
-
-  // 7. Quick takeaways from key_points lead sentences (up to 2)
-  const takeaways = extractKeyPointTakeaways(item, 2);
-  if (takeaways.length > 0) {
-    ctx.font = '600 23px "Noto Sans SC", -apple-system, sans-serif';
-    for (const tk of takeaways) {
-      ctx.fillStyle = "#C03F13";
-      ctx.fillText("▪", PAD, y + 24);
-      ctx.fillStyle = "#1D1D1B";
-      const tkLines = wrapCanvasText(ctx, tk, CONTENT_W - 30, 1);
-      if (tkLines[0]) ctx.fillText(tkLines[0], PAD + 26, y + 24);
-      y += 38;
-    }
-    y += 16;
+    ctx.fillText(line, PAD, y + sumSize * 0.92);
+    y += sumLineH;
   }
 
-  // 8. One-sentence bold practice punchline (vermilion left hairline, zero heavy gray box)
-  const punchline = String(item.practiceImpactBrief || "").trim();
-  if (punchline) {
-    ctx.font = '700 25px "Noto Serif SC", "Songti SC", Georgia, serif';
-    const pLines = wrapCanvasText(ctx, punchline, CONTENT_W - 28, 2);
-    const pBlockH = pLines.length * 40 + 6;
-    ctx.fillStyle = "#C03F13";
-    ctx.fillRect(PAD, y + 4, 5, pBlockH - 6);
-    ctx.fillStyle = "#1D1D1B";
-    let py = y + 32;
-    for (const line of pLines) {
-      ctx.fillText(line, PAD + 22, py);
-      py += 40;
-    }
-  }
-
-  // 9. Minimal 2-column footer: left colophon + right native QR code
-  const footerTop = H - PAD - 196;
+  // Band 4: 极简双栏底栏（左侧信源与品牌落款 + 右侧墨黑二维码，零碰撞）
   ctx.strokeStyle = "#1D1D1B";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
@@ -729,32 +699,30 @@ async function renderShareCardBlob(item, edition, editionKey) {
   ctx.lineTo(W - PAD, footerTop);
   ctx.stroke();
 
-  // Left: Source & LEXAI DAILY© 2026
   const sharePageUrl = `${window.location.origin}${buildDetailHref(editionKey, item.id)}`;
   ctx.textAlign = "left";
   ctx.fillStyle = "#524D46";
-  ctx.font = '500 21px "Noto Sans SC", sans-serif';
-  const sourceLine = `信源：${item.sourceName || ""} · ${item.date || editionKey || ""}`;
-  const srcLines = wrapCanvasText(ctx, sourceLine, CONTENT_W - 220, 2);
-  let sy = footerTop + 58;
+  ctx.font = '500 22px "Noto Sans SC", sans-serif';
+  const sourceLine = `信源：${item.sourceName || ""}`;
+  const srcLines = wrapCanvasText(ctx, sourceLine, CONTENT_W - 200, 2);
+  let sy = footerTop + 54;
   for (const sl of srcLines) {
     ctx.fillText(sl, PAD, sy);
     sy += 34;
   }
 
   ctx.fillStyle = "#1D1D1B";
-  ctx.font = '800 30px "Bodoni Moda", Georgia, "Times New Roman", serif';
-  ctx.fillText("LEXAI DAILY© 2026", PAD, H - PAD - 22);
+  ctx.font = '800 32px "Bodoni Moda", Georgia, "Times New Roman", serif';
+  ctx.fillText("LEXAI DAILY© 2026", PAD, H - PAD - 12);
 
-  // Right: Native QR code + 6-char caption
-  const qrSize = 148;
+  const qrSize = 132;
   const qrX = W - PAD - qrSize;
-  const qrY = footerTop + 16;
+  const qrY = footerTop + 14;
   drawQrOnCanvas(ctx, sharePageUrl, qrX, qrY, qrSize);
   ctx.textAlign = "center";
   ctx.fillStyle = "#524D46";
-  ctx.font = '500 17px "Noto Sans SC", sans-serif';
-  ctx.fillText("扫码阅读深度评述", qrX + qrSize / 2, qrY + qrSize + 24);
+  ctx.font = '500 18px "Noto Sans SC", sans-serif';
+  ctx.fillText("扫码阅读全文", qrX + qrSize / 2, qrY + qrSize + 24);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(
