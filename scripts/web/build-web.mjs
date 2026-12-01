@@ -3,14 +3,14 @@
  * LexAIDaily 零构建静态站构建脚本（LD-G3-02｜Issue #72）
  *
  * 确定性汇总以下产物至输出目录（默认 dist/）：
- *   1. web/* 静态源码（index.html, styles.css, app.mjs, router.mjs, search.mjs, render.mjs, _redirects）
+ *   1. web/* 静态源码（index.html, 404.html, styles.css, app.mjs, router.mjs, search.mjs, render.mjs, highlights.mjs, _redirects）
  *   2. design/assets/illustrations/baseline-*-v3.webp 五类主题插画 -> dist/assets/illustrations/
  *   3. 基于 data/bundles/*.json 经 exportDualLayer 导出的 Web 数据包 -> dist/data/
  *   4. 基于 exportDualLayer 导出的静态只读终审端点 -> dist/api/v1/
  *   5. dist/build-manifest.json（含关键产物 SHA-256，支持确定性复现校验）
  *
  * 用法：
- *   node scripts/web/build-web.mjs [--in-dir data/bundles] [--out-dir dist] [--approved-only] [--public] [--web-base-url https://...]
+ *   node scripts/web/build-web.mjs [--in-dir data/bundles] [--out-dir dist] [--approved-only] [--public] [--skip-internal] [--web-base-url https://...]
  */
 import { createHash } from "node:crypto";
 import {
@@ -41,6 +41,7 @@ const STATIC_WEB_FILES = Object.freeze([
   "router.mjs",
   "search.mjs",
   "render.mjs",
+  "highlights.mjs",
   "_redirects",
 ]);
 
@@ -161,6 +162,7 @@ export function buildWebSite({
     const routerVer = sha256File(path.join(absOutDir, "router.mjs")).slice(0, 8);
     const searchVer = sha256File(path.join(absOutDir, "search.mjs")).slice(0, 8);
     const renderVer = sha256File(path.join(absOutDir, "render.mjs")).slice(0, 8);
+    const highlightsVer = sha256File(path.join(absOutDir, "highlights.mjs")).slice(0, 8);
 
     const outRenderPath = path.join(absOutDir, "render.mjs");
     writeFileSync(
@@ -174,7 +176,8 @@ export function buildWebSite({
       readFileSync(outAppPath, "utf8")
         .replaceAll(`"./router.mjs"`, `"./router.mjs?v=${routerVer}"`)
         .replaceAll(`"./search.mjs"`, `"./search.mjs?v=${searchVer}"`)
-        .replaceAll(`"./render.mjs"`, `"./render.mjs?v=${renderVer}"`),
+        .replaceAll(`"./render.mjs"`, `"./render.mjs?v=${renderVer}"`)
+        .replaceAll(`"./highlights.mjs"`, `"./highlights.mjs?v=${highlightsVer}"`),
       "utf8",
     );
     const appVer = sha256File(outAppPath).slice(0, 8);

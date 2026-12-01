@@ -1076,6 +1076,67 @@
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* ========== 详情页划词高亮与轻量操作浮条（V1 复古暖朱砂风格） ========== */
+.modal-hl-count {
+  color: var(--accent);
+  font-weight: 600;
+}
+.modal-hl-mark {
+  background: rgba(192, 63, 19, 0.15);
+  color: inherit;
+  border-bottom: 1.5px solid rgba(192, 63, 19, 0.65);
+  padding: 0 1px;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+.modal-hl-mark:hover,
+.modal-hl-mark.is-active {
+  background: rgba(192, 63, 19, 0.28);
+}
+.hl-toolbar {
+  position: fixed;
+  z-index: 360;
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper-modal);
+  border: 1px solid var(--ink);
+  box-shadow: 0 6px 20px rgba(29, 29, 27, 0.24);
+  font-family: var(--font-sans-cn);
+}
+.hl-toolbar[hidden] {
+  display: none;
+}
+.hl-toolbar.is-docked {
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  top: auto;
+  transform: translateX(-50%);
+}
+.hl-toolbar-btn {
+  background: transparent;
+  border: none;
+  color: var(--paper-modal);
+  font-family: var(--font-sans-cn);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 7px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.hl-toolbar-btn:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.hl-toolbar-sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(235, 226, 212, 0.28);
+}
+
 @media (max-width: 960px) {
   .index-tools {
     width: 100%;
