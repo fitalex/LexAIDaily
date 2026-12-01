@@ -16,6 +16,16 @@ import {
   renderEmptyStateHtml,
   renderModalHtml,
 } from "./render.mjs";
+import {
+  applyHighlightsToModal,
+  articleHighlightKey,
+  collectModalBlockTextMap,
+  extractSelectionAnchors,
+  loadHighlightsFromStorage,
+  mergeBlockHighlights,
+  removeHighlightById,
+  saveHighlightsToStorage,
+} from "./highlights.mjs";
 
 const ALL_CATEGORIES = ["全部", ...OFFICIAL_CATEGORIES];
 
@@ -26,9 +36,20 @@ const state = {
   query: "",
   activeItem: null,
   activeEdition: null,
+  activeEditionKey: null,
+  activeHighlights: [],
   activeShareFile: null,
   activeShareUrl: null,
   bannerMessage: null,
+};
+
+const hlUi = {
+  toolbar: null,
+  mode: null, // "add" | "remove"
+  pendingAnchors: [],
+  activeMarkId: null,
+  copyText: "",
+  selectionTimer: null,
 };
 
 let railOffset = 0;
@@ -58,6 +79,14 @@ const els = {
   modalPanel: document.getElementById("modalPanel"),
   socialToast: document.getElementById("socialToast"),
 };
+
+function getSafeLocalStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
 
 function closeArchivePopover() {
   els.archivePopover?.classList.remove("open");
@@ -219,6 +248,193 @@ function renderAll() {
   renderGrid(edition);
 }
 
+/* ========== 详情页划词高亮交互与浮条管理（V1 本机存储） ========== */
+
+function ensureHighlightToolbar() {
+  if (hlUi.toolbar) return hlUi.toolbar;
+  const bar = document.createElement("div");
+  bar.id = "hlToolbar";
+  bar.className = "hl-toolbar";
+  bar.setAttribute("role", "toolbar");
+  bar.setAttribute("aria-label", "划词操作");
+  bar.hidden = true;
+
+  const primaryBtn = document.createElement("button");
+  primaryBtn.type = "button";
+  primaryBtn.className = "hl-toolbar-btn hl-toolbar-primary";
+  primaryBtn.dataset.hlAction = "primary";
+
+  const sep = document.createElement("span");
+  sep.className = "hl-toolbar-sep";
+  sep.setAttribute("aria-hidden", "true");
+
+  const copyBtn = document.createElement("button");
+  copyBtn.type = "button";
+  copyBtn.className = "hl-toolbar-btn";
+  copyBtn.dataset.hlAction = "copy";
+  copyBtn.textContent = "复制";
+
+  bar.append(primaryBtn, sep, copyBtn);
+  bar.addEventListener("pointerdown", (e) => {
+    // Keep current text selection intact until click handler executes
+    e.preventDefault();
+  });
+  document.body.appendChild(bar);
+  hlUi.toolbar = bar;
+  return bar;
+}
+
+function clearActiveMarkStyle() {
+  if (!els.modalPanel) return;
+  for (const el of els.modalPanel.querySelectorAll("mark.modal-hl-mark.is-active")) {
+    el.classList.remove("is-active");
+  }
+}
+
+function hideHighlightToolbar() {
+  clearTimeout(hlUi.selectionTimer);
+  hlUi.mode = null;
+  hlUi.pendingAnchors = [];
+  hlUi.activeMarkId = null;
+  hlUi.copyText = "";
+  clearActiveMarkStyle();
+  if (hlUi.toolbar) {
+    hlUi.toolbar.hidden = true;
+    hlUi.toolbar.classList.remove("is-docked");
+  }
+}
+
+function isTouchDockViewport() {
+  return (
+    window.innerWidth <= 960 ||
+    Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches)
+  );
+}
+
+function showHighlightToolbar({ mode, rect, copyText, anchors = [], markId = null }) {
+  const bar = ensureHighlightToolbar();
+  hlUi.mode = mode;
+  hlUi.pendingAnchors = anchors;
+  hlUi.activeMarkId = markId;
+  hlUi.copyText = copyText || "";
+
+  const primaryBtn = bar.querySelector('[data-hl-action="primary"]');
+  if (primaryBtn) {
+    primaryBtn.textContent = mode === "remove" ? "取消划线" : "划线";
+  }
+
+  bar.hidden = false;
+
+  // Mobile / coarse pointer: dock cleanly at bottom safe area to avoid native iOS/WeChat selection menu
+  if (isTouchDockViewport()) {
+    bar.classList.add("is-docked");
+    bar.style.left = "";
+    bar.style.top = "";
+    return;
+  }
+
+  bar.classList.remove("is-docked");
+  const barRect = bar.getBoundingClientRect();
+  const margin = 10;
+  const targetCenterX = rect.left + rect.width / 2;
+  const clampedLeft = Math.max(
+    margin,
+    Math.min(window.innerWidth - barRect.width - margin, targetCenterX - barRect.width / 2),
+  );
+  let top = rect.top - barRect.height - 10;
+  if (top < margin) {
+    top = rect.bottom + 10;
+  }
+  bar.style.left = `${Math.round(clampedLeft)}px`;
+  bar.style.top = `${Math.round(top)}px`;
+}
+
+function updateHighlightCounter(renderedCount) {
+  const countEl = document.getElementById("modalHighlightCount");
+  if (!countEl) return;
+  if (renderedCount > 0) {
+    countEl.textContent = ` · 已划线 ${renderedCount} 处`;
+    countEl.hidden = false;
+  } else {
+    countEl.textContent = "";
+    countEl.hidden = true;
+  }
+}
+
+function syncModalHighlights() {
+  if (!els.modalPanel || !state.activeItem) return;
+  const renderedCount = applyHighlightsToModal(els.modalPanel, state.activeHighlights);
+  updateHighlightCounter(renderedCount);
+}
+
+function persistActiveHighlights() {
+  if (!state.activeItem || !state.activeEditionKey) return;
+  const key = articleHighlightKey(state.activeEditionKey, state.activeItem.id);
+  saveHighlightsToStorage(getSafeLocalStorage(), key, state.activeHighlights);
+}
+
+function evaluateModalSelection() {
+  if (!state.activeItem || !els.modalPanel || !els.modalBackdrop?.classList.contains("open")) {
+    hideHighlightToolbar();
+    return;
+  }
+  const sel = window.getSelection?.();
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+    if (hlUi.mode === "add") hideHighlightToolbar();
+    return;
+  }
+  const anchors = extractSelectionAnchors(sel, els.modalPanel);
+  if (anchors.length === 0) {
+    if (hlUi.mode === "add") hideHighlightToolbar();
+    return;
+  }
+  const rect = sel.getRangeAt(0).getBoundingClientRect();
+  if (!rect || (rect.width === 0 && rect.height === 0)) return;
+  const copyText = anchors.map((a) => a.quote).join("\n");
+  clearActiveMarkStyle();
+  showHighlightToolbar({
+    mode: "add",
+    rect,
+    copyText,
+    anchors,
+  });
+}
+
+function handleHighlightToolbarAction(action) {
+  if (action === "copy") {
+    const text = hlUi.copyText;
+    if (text && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    window.getSelection?.()?.removeAllRanges();
+    hideHighlightToolbar();
+    return;
+  }
+
+  if (action === "primary") {
+    if (hlUi.mode === "add" && hlUi.pendingAnchors.length > 0 && els.modalPanel) {
+      const blockTextMap = collectModalBlockTextMap(els.modalPanel);
+      state.activeHighlights = mergeBlockHighlights(
+        state.activeHighlights,
+        hlUi.pendingAnchors,
+        { blockTextMap },
+      );
+      persistActiveHighlights();
+      window.getSelection?.()?.removeAllRanges();
+      hideHighlightToolbar();
+      syncModalHighlights();
+      return;
+    }
+
+    if (hlUi.mode === "remove" && hlUi.activeMarkId) {
+      state.activeHighlights = removeHighlightById(state.activeHighlights, hlUi.activeMarkId);
+      persistActiveHighlights();
+      hideHighlightToolbar();
+      syncModalHighlights();
+    }
+  }
+}
+
 function revokeActiveShareUrl() {
   if (state.activeShareUrl) {
     URL.revokeObjectURL(state.activeShareUrl);
@@ -233,12 +449,20 @@ function openModal(editionKey, itemId, { pushUrl = true } = {}) {
   if (!edition || !item) return;
 
   revokeActiveShareUrl();
+  hideHighlightToolbar();
   state.activeItem = item;
   state.activeEdition = edition;
+  state.activeEditionKey = editionKey;
+  state.activeHighlights = loadHighlightsFromStorage(
+    getSafeLocalStorage(),
+    articleHighlightKey(editionKey, item.id),
+  );
+
   if (els.modalPanel && els.modalBackdrop) {
     els.modalPanel.innerHTML = renderModalHtml(item, edition);
     els.modalBackdrop.classList.add("open");
     document.body.style.overflow = "hidden";
+    syncModalHighlights();
   }
   if (pushUrl) {
     const href = buildDetailHref(editionKey, itemId);
@@ -250,8 +474,11 @@ function openModal(editionKey, itemId, { pushUrl = true } = {}) {
 
 function closeModal({ pushUrl = true } = {}) {
   revokeActiveShareUrl();
+  hideHighlightToolbar();
   state.activeItem = null;
   state.activeEdition = null;
+  state.activeEditionKey = null;
+  state.activeHighlights = [];
   els.modalBackdrop?.classList.remove("open");
   document.body.style.overflow = "";
   if (pushUrl && state.editionKey) {
@@ -738,7 +965,59 @@ function bindEvents() {
     els.heroViewport.addEventListener("pointercancel", finishPointer);
   }
 
+  // Highlight selection listeners (desktop mouseup/keyup + mobile debounced selectionchange)
+  if (els.modalPanel) {
+    els.modalPanel.addEventListener("mouseup", () => {
+      clearTimeout(hlUi.selectionTimer);
+      hlUi.selectionTimer = setTimeout(evaluateModalSelection, 40);
+    });
+    els.modalPanel.addEventListener("keyup", () => {
+      clearTimeout(hlUi.selectionTimer);
+      hlUi.selectionTimer = setTimeout(evaluateModalSelection, 40);
+    });
+    els.modalPanel.addEventListener("scroll", () => {
+      if (!isTouchDockViewport()) hideHighlightToolbar();
+    });
+  }
+
+  document.addEventListener("selectionchange", () => {
+    if (!state.activeItem || !els.modalBackdrop?.classList.contains("open")) return;
+    clearTimeout(hlUi.selectionTimer);
+    hlUi.selectionTimer = setTimeout(evaluateModalSelection, 180);
+  });
+
   document.addEventListener("click", (e) => {
+    const hlBtn = e.target.closest("[data-hl-action]");
+    if (hlBtn) {
+      e.stopPropagation();
+      handleHighlightToolbarAction(hlBtn.dataset.hlAction);
+      return;
+    }
+
+    const markEl = e.target.closest("mark.modal-hl-mark");
+    if (markEl && els.modalPanel?.contains(markEl)) {
+      const sel = window.getSelection?.();
+      if (!sel || sel.isCollapsed) {
+        const hlId = markEl.dataset.hlId;
+        if (hlId) {
+          clearActiveMarkStyle();
+          for (const piece of els.modalPanel.querySelectorAll("mark.modal-hl-mark")) {
+            if (piece.dataset.hlId === hlId) piece.classList.add("is-active");
+          }
+          const matched = state.activeHighlights.find((h) => h.id === hlId);
+          showHighlightToolbar({
+            mode: "remove",
+            rect: markEl.getBoundingClientRect(),
+            copyText: matched?.quote || markEl.textContent || "",
+            markId: hlId,
+          });
+          return;
+        }
+      }
+    } else if (hlUi.mode === "remove" && !e.target.closest("#hlToolbar")) {
+      hideHighlightToolbar();
+    }
+
     const socialLink = e.target.closest("[data-social-toast]");
     if (socialLink) {
       e.preventDefault();

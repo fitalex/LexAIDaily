@@ -21,47 +21,43 @@ const EFFECTIVE_STATUS_LABEL = Object.freeze({
   proposed: "拟议",
   enacted: "已颁布",
   in_force: "已生效",
-  amended: "已修订",
-  superseded: "已被替代",
   repealed: "已废止",
-  guidance: "指导意见",
-  not_applicable: "不适用",
+  unknown: "效力待核",
 });
 
-const DISCOVERY_ONLY_DOMAINS = Object.freeze(["aihot.news"]);
-
-export function escapeHtml(str) {
-  return String(str ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+export function escapeHtml(input) {
+  return String(input ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
-export function safeExternalHttpsUrl(urlStr) {
-  if (typeof urlStr !== "string" || !urlStr.trim()) return null;
-  let parsed;
+/**
+ * 仅允许安全公开的 https:// 外链，拒绝 javascript: / data: / http: 及聚合站域名。
+ */
+export function safeExternalHttpsUrl(rawUrl) {
+  if (typeof rawUrl !== "string") return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
   try {
-    parsed = new URL(urlStr.trim());
+    const u = new URL(trimmed);
+    if (u.protocol !== "https:") return null;
+    const host = u.hostname.toLowerCase().replace(/\.+$/, "");
+    if (!host || host === "localhost" || host === "aihot.news" || host.endsWith(".aihot.news")) {
+      return null;
+    }
+    return u.toString();
   } catch {
     return null;
   }
-  if (parsed.protocol !== "https:") return null;
-  if (parsed.username || parsed.password) return null;
-  const host = parsed.hostname.toLowerCase().replace(/\.+$/, "");
-  if (
-    DISCOVERY_ONLY_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`))
-  ) {
-    return null;
-  }
-  return parsed.toString();
 }
 
 export function getIllustrationForCategory(category) {
   return (
     CATEGORY_ILLUSTRATIONS[category] ||
-    "/assets/illustrations/baseline-regulation-v3.webp"
+    CATEGORY_ILLUSTRATIONS.监管与合规
   );
 }
 
@@ -125,15 +121,16 @@ export function renderDigestSlotHtml(edition) {
 /**
  * 将纯文本核心观点段首的 4–16 字结论短句（以「。」结尾）安全渲染为加粗扫读锚点。
  */
-export function renderKeyPointHtml(rawText) {
+export function renderKeyPointHtml(rawText, index = 0) {
   const text = String(rawText || "").trim();
+  const blockAttr = ` data-hl-block="kp-${index}"`;
   const idx = text.indexOf("。");
   if (idx >= 4 && idx <= 16 && idx < text.length - 1) {
     const lead = text.slice(0, idx + 1);
     const rest = text.slice(idx + 1).trimStart();
-    return `<p class="modal-kp-para"><strong class="modal-kp-lead">${escapeHtml(lead)}</strong>${escapeHtml(rest)}</p>`;
+    return `<p class="modal-kp-para"${blockAttr}><strong class="modal-kp-lead">${escapeHtml(lead)}</strong>${escapeHtml(rest)}</p>`;
   }
-  return `<p class="modal-kp-para">${escapeHtml(text)}</p>`;
+  return `<p class="modal-kp-para"${blockAttr}>${escapeHtml(text)}</p>`;
 }
 
 /**
@@ -183,7 +180,7 @@ export function renderModalHtml(item, edition) {
   const keyPointsHtml =
     Array.isArray(da.key_points) && da.key_points.length > 0
       ? da.key_points
-          .map((kp) => renderKeyPointHtml(kp))
+          .map((kp, idx) => renderKeyPointHtml(kp, idx))
           .join("\n    ")
       : "";
 
@@ -195,11 +192,11 @@ export function renderModalHtml(item, edition) {
   let commentaryHtml = "";
   if (shouldPrependImpact && cleanCommentary) {
     const lead = /[。！？.!?]$/.test(impactBrief) ? impactBrief : `${impactBrief}。`;
-    commentaryHtml = `<p class="modal-commentary-para"><strong class="modal-impact-lead">${escapeHtml(lead)}</strong>${escapeHtml(cleanCommentary)}</p>`;
+    commentaryHtml = `<p class="modal-commentary-para" data-hl-block="commentary-0"><strong class="modal-impact-lead">${escapeHtml(lead)}</strong>${escapeHtml(cleanCommentary)}</p>`;
   } else if (cleanCommentary) {
-    commentaryHtml = `<p class="modal-commentary-para">${escapeHtml(cleanCommentary)}</p>`;
+    commentaryHtml = `<p class="modal-commentary-para" data-hl-block="commentary-0">${escapeHtml(cleanCommentary)}</p>`;
   } else if (impactBrief) {
-    commentaryHtml = `<p class="modal-commentary-para">${escapeHtml(impactBrief)}</p>`;
+    commentaryHtml = `<p class="modal-commentary-para" data-hl-block="commentary-0">${escapeHtml(impactBrief)}</p>`;
   }
 
   return `
@@ -242,7 +239,7 @@ export function renderModalHtml(item, edition) {
     </div>
 
     <h2 class="modal-title" id="modalTitle">${escapeHtml(item.title)}</h2>
-    <div class="modal-byline">信源 ${bylineSourceHtml} · ${escapeHtml(item.date)} · ${escapeHtml(item.factLevel || "市场观点")}${statusText}</div>
+    <div class="modal-byline">信源 ${bylineSourceHtml} · ${escapeHtml(item.date)} · ${escapeHtml(item.factLevel || "市场观点")}${statusText}<span class="modal-hl-count" id="modalHighlightCount" hidden></span></div>
 
     <div class="modal-art-wrap">
       <div class="modal-art">
@@ -250,7 +247,7 @@ export function renderModalHtml(item, edition) {
       </div>
     </div>
 
-    <p class="modal-summary">${escapeHtml(item.summary)}</p>
+    <p class="modal-summary" data-hl-block="summary">${escapeHtml(item.summary)}</p>
 
     <div class="modal-article-body">
       ${keyPointsHtml}

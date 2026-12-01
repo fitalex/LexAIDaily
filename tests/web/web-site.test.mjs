@@ -23,6 +23,17 @@ import {
   renderModalHtml,
   safeExternalHttpsUrl,
 } from "../../web/render.mjs";
+import {
+  HIGHLIGHT_STORAGE_KEY,
+  MAX_HIGHLIGHTS_PER_ARTICLE,
+  articleHighlightKey,
+  buildHighlightAnchor,
+  loadHighlightsFromStorage,
+  mergeBlockHighlights,
+  removeHighlightById,
+  resolveAnchorInText,
+  saveHighlightsToStorage,
+} from "../../web/highlights.mjs";
 import { buildWebSite } from "../../scripts/web/build-web.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -121,10 +132,15 @@ test("渲染防 XSS 与 Gate 1 D-019 红线：列表隐去实务影响与外链�
   assert.doesNotMatch(cardHtml, /href="https?:\/\//i);
   assert.match(cardHtml, /href="\/d\/2026-11-26#item-xss-01"/);
 
-  // Detail modal: clean NYT editorial paragraphs, auto-bold lead sentence, merged practice impact, stripped inline AI draft boilerplate
+  // Detail modal: clean NYT editorial paragraphs, auto-bold lead sentence, merged practice impact, stripped inline AI draft boilerplate, highlight blocks & byline counter
   const modalHtml = renderModalHtml(xssItem, { vol: "VOL.01 NO.003" });
   assert.doesNotMatch(modalHtml, /<script>/i);
   assert.match(modalHtml, /<strong class="modal-kp-lead">算力跨境审查收紧。<\/strong>/);
+  assert.match(modalHtml, /data-hl-block="summary"/);
+  assert.match(modalHtml, /data-hl-block="kp-0"/);
+  assert.match(modalHtml, /data-hl-block="kp-1"/);
+  assert.match(modalHtml, /data-hl-block="commentary-0"/);
+  assert.match(modalHtml, /id="modalHighlightCount"/);
   assert.match(modalHtml, /面向律师与法务团队的深度评述内容/);
   assert.match(modalHtml, /绝不应出现在列表卡片中的实务影响文本/);
   assert.doesNotMatch(modalHtml, /【AI 初稿】/);
@@ -197,6 +213,7 @@ test("build:web 确定性离线构建 dist/ 并验证五维筛选、周度归档
       "router.mjs",
       "search.mjs",
       "render.mjs",
+      "highlights.mjs",
       "_redirects",
       "data/editions-index.json",
       "data/2026-11-26.json",
@@ -213,6 +230,8 @@ test("build:web 确定性离线构建 dist/ 并验证五维筛选、周度归档
 
     const redirects = readFileSync(path.join(outA, "_redirects"), "utf8");
     assert.match(redirects, /^\/d\/\*\s+\/index\.html\s+200$/m);
+    const builtApp = readFileSync(path.join(outA, "app.mjs"), "utf8");
+    assert.match(builtApp, /"\.\/highlights\.mjs\?v=[0-9a-f]{8}"/);
 
     // Exercise 5-category filter + weekly archive + cross-edition search on built editions-index.json
     const editionsIndex = JSON.parse(
@@ -244,4 +263,82 @@ test("build:web 确定性离线构建 dist/ 并验证五维筛选、周度归档
     rmSync(outA, { recursive: true, force: true });
     rmSync(outB, { recursive: true, force: true });
   }
+});
+
+test("划词高亮核心逻辑：锚点构造、重叠合并、上下文漂移回退、50 条上限与 localStorage 异常降级", () => {
+  const para = "算力跨境审查收紧。新规明确将远程云端训练纳入出口管制，要求企业在开展跨境训练前完成合规评估。";
+
+  // 1. Anchor creation trims whitespace and rejects empty selections
+  assert.equal(buildHighlightAnchor({ blockId: "kp-0", blockText: para, start: 5, end: 5 }), null);
+  assert.equal(buildHighlightAnchor({ blockId: "kp-0", blockText: "   ", start: 0, end: 3 }), null);
+  const a1 = buildHighlightAnchor({ blockId: "kp-0", blockText: para, start: 9, end: 21 });
+  assert.equal(a1.quote, "新规明确将远程云端训练纳");
+  assert.equal(a1.prefix, "算力跨境审查收紧。");
+
+  // 2. Overlapping & adjacent highlights merge into one flat continuous anchor
+  const a2 = buildHighlightAnchor({ blockId: "kp-0", blockText: para, start: 18, end: 26 });
+  const mergedOverlap = mergeBlockHighlights([a1], [a2], { blockTextMap: { "kp-0": para } });
+  assert.equal(mergedOverlap.length, 1);
+  assert.equal(mergedOverlap[0].start, 9);
+  assert.equal(mergedOverlap[0].end, 26);
+  assert.equal(mergedOverlap[0].quote, "新规明确将远程云端训练纳入出口管制");
+
+  const a3 = buildHighlightAnchor({ blockId: "kp-0", blockText: para, start: 26, end: 31 });
+  const mergedAdjacent = mergeBlockHighlights(mergedOverlap, [a3], { blockTextMap: { "kp-0": para } });
+  assert.equal(mergedAdjacent.length, 1);
+  assert.equal(mergedAdjacent[0].end, 31);
+
+  // 3. Context-scored fallback resolves drifted offsets after minor editorial copy edits
+  const editedPara = `【修订】${para}`;
+  const resolved = resolveAnchorInText(mergedOverlap[0], editedPara);
+  assert.deepEqual(resolved, { start: 13, end: 30 });
+
+  // Disambiguates repeated phrase using prefix/suffix context
+  const repeated = "监管要求合规评估，并且企业需定期复核合规评估结果。";
+  const secondOcc = buildHighlightAnchor({ blockId: "kp-1", blockText: repeated, start: 18, end: 22 });
+  const driftedRepeated = `前缀变动。${repeated}`;
+  const resolvedSecond = resolveAnchorInText(secondOcc, driftedRepeated);
+  assert.equal(driftedRepeated.slice(resolvedSecond.start, resolvedSecond.end), "合规评估");
+  assert.equal(resolvedSecond.start, 23);
+
+  // Unmatched anchor returns null cleanly
+  assert.equal(resolveAnchorInText(mergedOverlap[0], "完全替换为无关段落文本"), null);
+
+  // 4. Remove by id & per-article 50 cap
+  const afterRemove = removeHighlightById(mergedAdjacent, mergedAdjacent[0].id);
+  assert.equal(afterRemove.length, 0);
+
+  const many = Array.from({ length: 65 }, (_, i) => ({
+    id: `hl-kp-${i}-0-2`,
+    blockId: `kp-${i}`,
+    start: 0,
+    end: 2,
+    quote: "条款",
+    prefix: "",
+    suffix: "",
+  }));
+  assert.equal(mergeBlockHighlights([], many).length, MAX_HIGHLIGHTS_PER_ARTICLE);
+
+  // 5. Storage roundtrip + graceful degradation on QuotaExceededError / corrupt JSON
+  const mem = new Map();
+  const mockStorage = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+  };
+  const key = articleHighlightKey("2026-11-29", "item-01");
+  assert.equal(saveHighlightsToStorage(mockStorage, key, mergedOverlap), true);
+  const loaded = loadHighlightsFromStorage(mockStorage, key);
+  assert.equal(loaded.length, 1);
+  assert.equal(loaded[0].quote, mergedOverlap[0].quote);
+
+  mem.set(HIGHLIGHT_STORAGE_KEY, "{corrupt-json");
+  assert.deepEqual(loadHighlightsFromStorage(mockStorage, key), []);
+
+  const quotaStorage = {
+    getItem: () => null,
+    setItem: () => {
+      throw new Error("QuotaExceededError");
+    },
+  };
+  assert.equal(saveHighlightsToStorage(quotaStorage, key, mergedOverlap), false);
 });
