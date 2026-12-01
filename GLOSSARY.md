@@ -47,3 +47,11 @@ _Avoid_: 批注、评论、书签
 **文本锚点（Text Anchor）**:
 用于跨会话稳定还原 **划词高亮** 的轻量结构化定位契约，由段落标识（`blockId`）、字符偏移区间（`start`/`end`）、选中原文（`quote`）及前后各 12 字上下文（`prefix`/`suffix`）组成；正文微调时支持上下文回退定位，且天然兼容未来全站聚合升级。
 _Avoid_: DOM 路径、XPath、字符索引
+
+**周度深度选题素材库（Weekly Notebook Archive）**:
+按 ISO 周独立创建的 Gemini Notebook（`LexAIDaily YYYY-Www 深度选题素材库`），于每周五 22:00（北京时间）自动收录「上周六至本周五」窗口内全部人工勾选头条（`headline: true`）与 **人工加餐清单** 的一手原始网页链接，支撑每周深度长文与视频创作。
+_Avoid_: 全量原文库、年度大杂烩笔记本
+
+**人工加餐清单（Notebook Picks）**:
+仓库内独立维护的轻量白名单（`data/notebook-picks.json`），用于在不改动冻结数据契约 Schema 的前提下，按周登记非头条但值得深度创作的情报条目 ID（`item_ids`）与外部参考链接（`extra_urls`），供 **周度深度选题素材库** 自动合并去重同步。
+_Avoid_: 候选池草稿、临时书签

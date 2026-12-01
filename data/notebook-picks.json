@@ -1,0 +1,5 @@
+{
+  "schema_version": "1.0",
+  "description": "LexAIDaily 每周深度选题素材库（Gemini Notebook）人工加餐清单。每周五 22:00（北京时间）自动收录窗口内全部 headline=true 头条，并合并此处登记的 item_ids 与 extra_urls。",
+  "weeks": {}
+}
