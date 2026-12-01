@@ -3,7 +3,7 @@
  * LexAIDaily 零构建静态站构建脚本（LD-G3-02｜Issue #72）
  *
  * 确定性汇总以下产物至输出目录（默认 dist/）：
- *   1. web/* 静态源码（index.html, 404.html, styles.css, app.mjs, router.mjs, search.mjs, render.mjs, _redirects）
+ *   1. web/* 静态源码（index.html, styles.css, app.mjs, router.mjs, search.mjs, render.mjs, _redirects）
  *   2. design/assets/illustrations/baseline-*-v3.webp 五类主题插画 -> dist/assets/illustrations/
  *   3. 基于 data/bundles/*.json 经 exportDualLayer 导出的 Web 数据包 -> dist/data/
  *   4. 基于 exportDualLayer 导出的静态只读终审端点 -> dist/api/v1/
@@ -155,6 +155,37 @@ export function buildWebSite({
       }
       copyFileSync(src, path.join(absOutDir, file));
     }
+
+    // 1b. Deterministic content-hash cache busting for CSS & ESM modules (prevents stale browser/WeChat/CDN mismatch)
+    const cssVer = sha256File(path.join(absOutDir, "styles.css")).slice(0, 8);
+    const routerVer = sha256File(path.join(absOutDir, "router.mjs")).slice(0, 8);
+    const searchVer = sha256File(path.join(absOutDir, "search.mjs")).slice(0, 8);
+    const renderVer = sha256File(path.join(absOutDir, "render.mjs")).slice(0, 8);
+
+    const outRenderPath = path.join(absOutDir, "render.mjs");
+    writeFileSync(
+      outRenderPath,
+      readFileSync(outRenderPath, "utf8").replaceAll(`"./router.mjs"`, `"./router.mjs?v=${routerVer}"`),
+      "utf8",
+    );
+    const outAppPath = path.join(absOutDir, "app.mjs");
+    writeFileSync(
+      outAppPath,
+      readFileSync(outAppPath, "utf8")
+        .replaceAll(`"./router.mjs"`, `"./router.mjs?v=${routerVer}"`)
+        .replaceAll(`"./search.mjs"`, `"./search.mjs?v=${searchVer}"`)
+        .replaceAll(`"./render.mjs"`, `"./render.mjs?v=${renderVer}"`),
+      "utf8",
+    );
+    const appVer = sha256File(outAppPath).slice(0, 8);
+    const outIndexPath = path.join(absOutDir, "index.html");
+    writeFileSync(
+      outIndexPath,
+      readFileSync(outIndexPath, "utf8")
+        .replace(`href="/styles.css"`, `href="/styles.css?v=${cssVer}"`)
+        .replace(`src="/app.mjs"`, `src="/app.mjs?v=${appVer}"`),
+      "utf8",
+    );
 
     // 2. Copy WebP illustrations
     const dstIllusDir = path.join(absOutDir, "assets", "illustrations");

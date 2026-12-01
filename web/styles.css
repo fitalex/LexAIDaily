@@ -79,6 +79,8 @@
     }
 
     .stage-wrapper { width: 100%; transition: padding 0.35s var(--ease); }
+    body.mobile-preview { background: #262522; }
+    body.mobile-preview .stage-wrapper { padding: 24px 14px 56px; display: flex; justify-content: center; }
 
     /* 方案 A 暖调加颗粒版欧式复古新闻纸：压延木浆纤维（360px）+ 暖赭纸浆云影（512px） */
     .paper-page {
@@ -106,6 +108,10 @@
       mix-blend-mode: multiply;
       opacity: 0.095;
       transition: opacity 0.45s ease;
+    }
+    body.mobile-preview .paper-page {
+      max-width: 375px;
+      border: 1px solid #4C4842;
     }
 
     /* ========== 1. 顶部报眉 ========== */
@@ -559,6 +565,7 @@
     .modal-icon-btn {
       width: 32px;
       height: 32px;
+      overflow: hidden;
       padding: 0;
       display: inline-flex;
       align-items: center;
@@ -584,6 +591,12 @@
       opacity: 0.45;
       cursor: wait;
     }
+    .modal-close {
+      background: transparent; border: 1px solid var(--ink); color: var(--ink);
+      padding: 3px 11px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em;
+      cursor: pointer; flex-shrink: 0; transition: background 0.18s, color 0.18s;
+    }
+    .modal-close:hover { background: var(--ink); color: var(--paper-modal); }
     .modal-double-rule {
       border-top: 2px solid var(--ink);
       border-bottom: 1px solid var(--ink);
@@ -624,7 +637,7 @@
       text-decoration-color: var(--accent);
     }
 
-    /* 16:7 复古版画插画 */
+    /* 21:9 复古网点插画 + 右对齐图注 */
     .modal-art-wrap { margin-bottom: 20px; }
     .modal-art {
       width: 100%;
@@ -635,6 +648,14 @@
       background: #D5C5AE;
     }
     .modal-art .m-card-art-img { filter: none; }
+    .modal-art-caption {
+      margin-top: 6px;
+      font-family: var(--font-sans-cn);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: var(--ink-caption);
+      text-align: right;
+    }
 
     /* NYT 全衬线正文（左对齐避免中英混排河道） */
     .modal-summary {
@@ -642,9 +663,51 @@
       font-size: 16px;
       line-height: 1.9;
       color: var(--ink-reading);
-      margin-bottom: 18px;
+      margin-bottom: 22px;
       text-align: left;
     }
+
+    /* NYT 编者按式「实务影响锚点」（去除四边虚线，采用 3px 墨黑左竖线 + 暖纸衬底） */
+    .impact-box {
+      border: none;
+      border-left: 3px solid var(--ink);
+      background-color: var(--paper-modal-inset);
+      padding: 15px 18px;
+      margin-bottom: 22px;
+    }
+    .impact-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .impact-head h4 {
+      font-family: var(--font-sans-cn);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+    .draft-inline {
+      font-family: var(--font-sans-cn);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+    .impact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-serif-cn);
+      font-size: 14.5px;
+      line-height: 1.82;
+      color: var(--ink-reading);
+    }
+    .impact-list li { padding-left: 14px; position: relative; text-align: left; }
+    .impact-list li::before { content: "▪"; position: absolute; left: 0; color: var(--accent); }
 
     /* 报刊菱形分隔符 + 精简操作栏 + 低调合规底注 */
     .modal-ornament {
@@ -655,6 +718,7 @@
       text-align: center;
       margin: 0 0 18px;
     }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
     .btn-outline {
       background: transparent; color: var(--ink); border: 1px solid var(--ink);
       padding: 10px 18px; font-family: var(--font-sans-cn); font-size: 13px; letter-spacing: 0.03em;
@@ -669,6 +733,7 @@
       padding-top: 12px;
       line-height: 1.7;
     }
+
 
     @media (max-width: 960px) {
       .top-bar {
@@ -762,7 +827,7 @@
       .btn-outline { width: 100%; }
     }
 
-/* ========== Gate 3 生产扩展：跨期检索、报刊正文分段与一键分享图片卡片 ========== */
+/* ========== Gate 3 生产扩展：跨期检索、Option B 深度解析与一手原链按钮 ========== */
 .m-card-title-link {
   color: inherit;
   text-decoration: none;
@@ -826,6 +891,76 @@
   font-size: 13px;
   color: var(--ink-body);
 }
+.unverified-box {
+  margin: 0 0 22px;
+  padding: 12px 16px;
+  background: var(--paper-modal-inset);
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-sans-cn);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-reading);
+}
+.unverified-box strong {
+  color: var(--accent);
+  margin-right: 6px;
+}
+.detail-analysis-box {
+  margin: 22px 0 0;
+  padding: 18px 20px;
+  background: var(--paper-modal-inset);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.detail-analysis-box .impact-head {
+  margin-bottom: 12px;
+}
+.key-points-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.key-points-list li {
+  font-family: var(--font-serif-cn);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink-reading);
+  padding-left: 14px;
+  position: relative;
+}
+.key-points-list li::before {
+  content: "▪";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+.quote-block {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 2px solid var(--rule-strong);
+  background: rgba(29, 29, 27, 0.04);
+  font-family: var(--font-serif-cn);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-body);
+}
+.quote-locator {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-caption);
+}
+.commentary-text {
+  margin: 12px 0 0;
+  font-family: var(--font-serif-cn);
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink-reading);
+}
 .modal-article-body {
   display: flex;
   flex-direction: column;
@@ -855,8 +990,32 @@
   color: var(--ink);
   font-weight: 700;
 }
+.primary-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: var(--ink);
+  color: var(--accent-text);
+  border: 1px solid var(--ink);
+  font-family: var(--font-sans-cn);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), opacity 0.2s;
+}
+.primary-share-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.primary-share-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
 .share-card-preview {
-  margin: 4px 0 20px;
+  margin: 4px 0 18px;
   padding: 14px;
   border: 1px solid var(--rule-strong);
   background: rgba(213, 197, 174, 0.35);
@@ -913,6 +1072,10 @@
   padding: 8px 16px;
   font-size: 12.5px;
 }
+.modal-actions {
+  gap: 12px;
+  flex-wrap: wrap;
+}
 @media (max-width: 960px) {
   .index-tools {
     width: 100%;
@@ -923,5 +1086,8 @@
   }
   .m-card-summary {
     font-size: 14.5px;
+  }
+  .primary-share-btn {
+    width: 100%;
   }
 }
