@@ -432,7 +432,7 @@ async function renderShareCardBlob(item, edition, editionKey) {
   ctx.font = `700 ${titleSize}px "Noto Serif SC", "Songti SC", Georgia, serif`;
   const titleLines = wrapCanvasText(ctx, rawTitle, CONTENT_W, 3);
   const titleBlockH = titleLines.length * titleLineH;
-  const dividerBlockH = 54; // 20px top gap + 4px rule + 30px bottom gap
+  const dividerBlockH = 54;
 
   // 摘要优先 38px 大字号，按可用空间阶梯自适应（38 -> 35 -> 32）确保 100% 完整不截断
   const availForSummary = zoneH - titleBlockH - dividerBlockH;
@@ -526,11 +526,9 @@ async function handleGenerateShareCard(btn) {
   const statusEl = document.getElementById("shareCardStatus");
   const systemBtn = document.getElementById("shareCardSystemBtn");
 
-  const origText = btn?.textContent || "一键分享 · 生成分享图片卡片";
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = "正在生成复古报纸分享卡片…";
-  }
+  if (btn) btn.disabled = true;
+  if (statusEl) statusEl.textContent = "正在生成复古报纸分享卡片…";
+  if (preview) preview.hidden = false;
 
   try {
     const seq = state.activeItem.seq || "01";
@@ -565,13 +563,11 @@ async function handleGenerateShareCard(btn) {
       preview.hidden = false;
       preview.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-    if (btn) btn.textContent = "重新生成分享图片卡片";
   } catch (err) {
     if (statusEl) {
       statusEl.textContent = `生成分享卡片失败：${err?.message || err}`;
     }
     if (preview) preview.hidden = false;
-    if (btn) btn.textContent = origText;
   } finally {
     if (btn) btn.disabled = false;
   }
