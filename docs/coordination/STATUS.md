@@ -1,6 +1,6 @@
 # 状态看板
 
-最后更新：2026-11-28（Gemini）｜当前阶段：**Gate 2 已于 2026-11-28 正式验收通过（[#38](https://github.com/fitalex/LexAIDaily/issues/38) 已关闭），Gate 3 已解锁（待立项规划）**｜基准：`main`（`b037fc3`）
+最后更新：2026-12-01（Gemini）｜当前阶段：**Gate 3 全部开发、联调与首期上线已交付（待 Human 签署 `GATE3_ACCEPTANCE.md` 正式验收并解锁 Gate 4）**｜基准：`main`（`93d0671`）
 
 状态与分级的含义见 [AGENTS.md](../../AGENTS.md) 第 3 节。本文件是任务状态的唯一记录处，会话中的口头结论不算数。
 
@@ -38,8 +38,15 @@
 | LD-G2-05 | 双层差异化一键导出 CLI（`export:dual`）、V16 富数据包与连续 3 期 24 条试运行样本 | A | Gemini | DeepSeek Harness R1–R2 独立审计（R2 ACCEPT） | ✅ DONE（[PR #65](https://github.com/fitalex/LexAIDaily/pull/65) `c38786a`；[#43](https://github.com/fitalex/LexAIDaily/issues/43) 已关闭） | 审计归档：[PR #66](https://github.com/fitalex/LexAIDaily/pull/66)（`fc57d46`）；3/3 单测通过；`webIndexSha256` `c8e6f9aa…c8ecde` 确定性复现 |
 | LD-G2-06 | Gate 2 管线与双端导出独立交叉测试 + Gate 2 文档总索引同步 | A | Antigravity | Gemini 复核（ACCEPT） | ✅ DONE（[PR #67](https://github.com/fitalex/LexAIDaily/pull/67) `65f5641`；[#44](https://github.com/fitalex/LexAIDaily/issues/44) 已关闭） | 交叉测试 7/7 通过（`tests/cross-test/REPORT.md`）；总索引：[docs/gate2-index.md](../gate2-index.md)（89 条相对链接 0 断链） |
 | LD-G2-07 | Gate 2 验收清单（逐字转写 ROADMAP 既有标准，供 Human 签署） | A | Gemini | DeepSeek Harness R1 独立审计（ACCEPT）；Human 签署 | ✅ DONE（[PR #68](https://github.com/fitalex/LexAIDaily/pull/68) `b037fc3`；[#45](https://github.com/fitalex/LexAIDaily/issues/45) 与父 Issue [#38](https://github.com/fitalex/LexAIDaily/issues/38) 均已关闭） | [验收清单](GATE2_ACCEPTANCE.md)；Human 于 [PR #68 评论 #7240865870](https://github.com/fitalex/LexAIDaily/pull/68#issuecomment-7240865870) 正式签署通过 Gate 2 并解锁 Gate 3 |
+| LD-G3-01 | 收口 O1–O3、公开域名与 `aihot` 门禁及静态只读 `/api/v1/` 终审端点 | B（契约与门禁） | Gemini | DeepSeek Harness R1 审计后整改闭环 | ✅ DONE（[PR #79](https://github.com/fitalex/LexAIDaily/pull/79) `3ad4c5c`；[#71](https://github.com/fitalex/LexAIDaily/issues/71) 已关闭） | 静态 `/api/v1/approved-index.json` 与 `/api/v1/editions/YYYY-MM-DD.json` 仅暴露 `approved` 条目 |
+| LD-G3-02 | 零构建静态 Web 站、深链路由 `/d/YYYY-MM-DD#item-id` 与 `build:web` | B（前端与构建） | Gemini | `LD-G3-06` 独立交叉测试 + Human 线上视觉验收 | ✅ DONE（[PR #80](https://github.com/fitalex/LexAIDaily/pull/80) `cf2f7a3`；[#72](https://github.com/fitalex/LexAIDaily/issues/72) 已关闭） | 后续经 PR `#86`、`#88`–`#95` 完成 V16 1:1 还原、真实 404、3:4 分享卡片、页眉图标按钮与 `?v=<hash>` 防缓存 |
+| LD-G3-03 | GitHub Actions CI、每日 Draft PR、Cloudflare Pages 部署与回滚预案 | B（运维与流水线） | Gemini | DeepSeek Harness R1 审计后整改闭环 | ✅ DONE（[PR #82](https://github.com/fitalex/LexAIDaily/pull/82) `60a843a`；[#75](https://github.com/fitalex/LexAIDaily/issues/75) 已关闭） | 配套 [`docs/ops/DEPLOY_AND_ROLLBACK.md`](../ops/DEPLOY_AND_ROLLBACK.md)；PR `#84` 补齐 `--skip-internal` |
+| LD-G3-04 | LexAIDaily 只读 Skill（Gemini / Claude Code）与零依赖查询 CLI | B（对外接口） | Gemini | DeepSeek Harness R1 审计后整改闭环 + `LD-G3-06` 交叉测试 | ✅ DONE（[PR #81](https://github.com/fitalex/LexAIDaily/pull/81) `81eb946`；[#73](https://github.com/fitalex/LexAIDaily/issues/73) 已关闭） | [`skills/lexaidaily/SKILL.md`](../../skills/lexaidaily/SKILL.md) + SSRF/重定向/符号链接防线 |
+| LD-G3-05 | 双端联动生产联调与首轮正式发布演练（O4/O5：在线 LLM + 微信真机跳转） | A | Gemini + Human | Human 真机实操确认 | 👀 READY_FOR_REVIEW（随本 PR 关闭 [#76](https://github.com/fitalex/LexAIDaily/issues/76)） | 首期公开日报 [PR #85](https://github.com/fitalex/LexAIDaily/pull/85)（`6f683d0`）；演练归档：[`docs/ops/GATE3_E2E_DRILL.md`](../ops/GATE3_E2E_DRILL.md) |
+| LD-G3-06 | Gate 3 独立交叉测试与 Gate 3 文档总索引 | A | Antigravity | Gemini 复核（ACCEPT） | ✅ DONE（[PR #83](https://github.com/fitalex/LexAIDaily/pull/83) `2788e8c`；[#77](https://github.com/fitalex/LexAIDaily/issues/77) 已关闭） | 覆盖导出门禁、静态站构建、Skill 安全与全链路回归 |
+| LD-G3-07 | Gate 3 正式验收清单、决策台账刷新与结项收口 | A | Gemini | 待 Human 签署（及独立审计/豁免确认） | ⚖️ HUMAN_DECISION（随本 PR 待签署后关闭 [#78](https://github.com/fitalex/LexAIDaily/issues/78) 与 [#70](https://github.com/fitalex/LexAIDaily/issues/70)） | [验收清单](GATE3_ACCEPTANCE.md)；同阶段增量交付：[PR #96](https://github.com/fitalex/LexAIDaily/pull/96)（详情页划词高亮）与 [PR #97](https://github.com/fitalex/LexAIDaily/pull/97)（周度 Gemini Notebook 自动同步，关闭 `#49`） |
 
-Gate 严格串行（ROADMAP）：**Gate 0、Gate 1、Gate 2 均已正式验收通过**（底座 ADR-0001～0003 及 `LD-G2-01`–`LD-G2-07` 全部合入 `main` 且对应 Issue `#38`–`#46` 全部关闭）；现正式解锁 **Gate 3（MVP 开发与双端上线）**。
+Gate 严格串行（ROADMAP）：**Gate 0、Gate 1、Gate 2 均已正式验收通过**；**Gate 3（MVP 开发与双端上线）全部工程与联调交付已完成**，待 Human 签署 [`GATE3_ACCEPTANCE.md`](GATE3_ACCEPTANCE.md) 后正式解锁 **Gate 4（用户增长与商业模式验证）**。
 
 ## Human 待办
 
@@ -53,8 +60,8 @@ Gate 严格串行（ROADMAP）：**Gate 0、Gate 1、Gate 2 均已正式验收�
 - [x] （已完成，2026-11-26 [PR #35](https://github.com/fitalex/LexAIDaily/pull/35) `a6ee3d0`）审阅并签署 `LD-G1-05`（`docs/coordination/GATE1_ACCEPTANCE.md`），正式解锁 Gate 2
 - [x] （已完成，2026-11-26 `LD-G2-01` [PR #47](https://github.com/fitalex/LexAIDaily/pull/47)）确定“事实层级”（`fact_tier`）在 Gate 2 正式契约中为必填三档枚举，配 `unverified: boolean` 兜底
 - [x] （已完成，2026-11-28 [PR #68](https://github.com/fitalex/LexAIDaily/pull/68) `b037fc3`）审阅并正式签署 `LD-G2-07`（`docs/coordination/GATE2_ACCEPTANCE.md`），通过 Gate 2 并解锁 Gate 3
-- [ ] 启动 **Gate 3（MVP 开发与双端上线）** 架构对齐与 Spec 立项（含 Web 独立站点域名与部署方案、`editions-index.json` 动态接入、公众号「阅读原文」真机联调、LexAIDaily Skill 接口规范、GitHub Actions CI 配置，以及带入的 O1–O5 观察项收口）
-- [ ] （可选）最终抽检 `docs/audits/README.md` 归档文件 blob SHA 与原报告一致（AGENTS.md 6.2）
+- [x] （已完成，2026-11-29 [#70 评论 #7249826321](https://github.com/fitalex/LexAIDaily/issues/70#issuecomment-7249826321) 及 PR `#74`–`#97`）完成 Gate 3 架构立项、静态站点上线、首期公开日报、微信真机联调、Skill、划词高亮与周度 Notebook 自动同步
+- [ ] 审阅并正式签署 `LD-G3-07`（[`docs/coordination/GATE3_ACCEPTANCE.md`](GATE3_ACCEPTANCE.md)）及决策记录 `D-032`–`D-035`，关闭 `#76` / `#78` / `#70`，正式解锁 Gate 4
 - [ ] （可选）把仓库简介中的 “Leagal” 改为 “Legal”
 
 ## A 级授权台账
@@ -75,6 +82,8 @@ Gate 严格串行（ROADMAP）：**Gate 0、Gate 1、Gate 2 均已正式验收�
 | 2026-11-28 | LD-G2-05 | 整体目标：Gate 2 双层导出 CLI 与 3 期试运行样本（Gemini 实现，DSH R1–R2 独立审计通过，零新增依赖）；经 PR #65 合并 | 是 |
 | 2026-11-28 | LD-G2-06 | 整体目标：Gate 2 独立交叉测试与文档总索引（Antigravity 实现，Gemini 复核通过，零改业务代码）；经 PR #67 合并 | 是 |
 | 2026-11-28 | LD-G2-07 | 整体目标：Gate 2 验收清单（Gemini 逐字转写 ROADMAP 原文，DSH R1 独立审计 ACCEPT，Human 正式签署）；经 PR #68 合并 | 是 |
+| 2026-11-29 | LD-G3-06 | 整体目标：Gate 3 独立交叉测试与文档总索引（Antigravity 实现，Gemini 复核通过）；经 PR #83 合并 | 是 |
+| 2026-12-01 | LD-G3-05 / LD-G3-07 | 整体目标：归档生产联调记录 `GATE3_E2E_DRILL.md`、起草 `GATE3_ACCEPTANCE.md` 并刷新看板供 Human 最终签署 | 是 |
 
 ## 决策记录
 
@@ -97,7 +106,7 @@ Gate 严格串行（ROADMAP）：**Gate 0、Gate 1、Gate 2 均已正式验收�
 | D-015 | 2026-11-09 | `LD-G1-06` 交叉测试由 Antigravity 负责（仅限测试脚本，不改被测代码） | Human | [PR #11 评论](https://github.com/fitalex/LexAIDaily/pull/11#issuecomment-6735751050) |
 | D-016 | 2026-11-11 | 资讯卡片按单标签；采纳“事实层级”三档；README/ROADMAP 简称差异先不改 | Human | [PR #12 评论](https://github.com/fitalex/LexAIDaily/pull/12#issuecomment-6785145973) |
 | D-017 | 2026-11-11 | `LD-G1-02` 首版作废，按 `LD-G1-02A` 参考 iandaily.xyz 与 Canvas UI 返工 | Human | 2026-11-11 会话确认 |
-| D-018 | 2026-11-11 | Canvas UI（MIT + Commons Clause）留待 Gate 3 Web 前端使用；Gate 1 不引入代码 | Human | [PR #17 评论](https://github.com/fitalex/LexAIDaily/pull/17#issuecomment-6790808909) |
+| D-018 | 2026-11-11 | Canvas UI（MIT + Commons Clause）留待 Gate 3 Web 前端使用；Gate 1 不引入代码（后随 D-032 暂不引入） | Human | [PR #17 评论](https://github.com/fitalex/LexAIDaily/pull/17#issuecomment-6790808909) |
 | D-019 | 2026-11-11 | Web 列表卡片不展示实务影响（移至详情页）；“重要度（头条/常规）”由 Human 终审勾选，AI 不得自标 | Human | 2026-11-11 会话确认 |
 | D-020 | 2026-11-13 | 移动端卡片摘要字号不小于 14px、不超过 3 行；桌面端摘要 15px | Human | PR #16 评论 `6847634086` |
 | D-021 | 2026-11-14 | 示例数据口径：桌面端 11 条、移动端 6 条，全部标“示例” | Human | PR #16 评论 `6869545932` |
@@ -110,5 +119,9 @@ Gate 严格串行（ROADMAP）：**Gate 0、Gate 1、Gate 2 均已正式验收�
 | D-029 | 2026-11-24 | 历史归档规范：前端近 3 日保留完整日报，超期按 ISO 周归档高价值情报、剔除低价值堆积 | Human | PR #25 已合并 |
 | D-030 | 2026-11-24 | 公众号单条保留 1 句极简「实务影响」+「阅读原文」跳 Web 详情页；Web 主纸底采用 `#D5C5AE` | Human | PR #25 / #29 已合并 |
 | D-031 | 2026-11-28 | Gate 2 详情页 `key_points` 采纳 Option B 契约（1–3 段核心观点四步论证、合计 ≤600 字、每段最多 1 长句、去 AI 腔与零元标注），并在通过 DSH R1–R6 独立审计与 Antigravity 7/7 交叉测试后，正式签署验收 Gate 2（关闭 `#38`、`#40`、`#45`），解锁 Gate 3 | Human | PR #63 实测确认；[PR #68 评论 #7240865870](https://github.com/fitalex/LexAIDaily/pull/68#issuecomment-7240865870) 正式签署 |
+| D-032 | 2026-11-29 | Gate 3 采用 Cloudflare Pages 零构建纯静态托管 + 静态只读终审端点 `/api/v1/` + 零新增 npm 依赖 LexAIDaily Skill（ADR-0004），暂不引入 `Canvas UI`，线上默认关闭 `aihot-news-discovery` | Human | [#70 评论 #7249826321](https://github.com/fitalex/LexAIDaily/issues/70#issuecomment-7249826321) & [PR #74](https://github.com/fitalex/LexAIDaily/pull/74) 已合并 |
+| D-033 | 2026-11-30 | 锁定生产 Web 视觉红线：页脚仅保留 `LEXAI DAILY© 2026`、顶栏无视口切换按钮、详情页纯报刊阅读无冗余底框与 `【AI 初稿】` 首尾套话、页眉右侧紧凑 `32×32px` 分享与关闭图标、小红书 3:4 复古剪报分享卡片（仅插画+大标题+大摘要、无二维码）与 8 位 SHA-256 静态防缓存 | Human | [PR #90](https://github.com/fitalex/LexAIDaily/pull/90)–[PR #95](https://github.com/fitalex/LexAIDaily/pull/95) 已合并验收 |
+| D-034 | 2026-11-30 | 详情阅读页划词高亮 V1 采用纯前端 `localStorage` + 标准文本锚点结构（ADR-0005），零后端、零 `innerHTML`，计数低调展示于 `.modal-byline` 末尾，预留未来全站聚合升级空间 | Human | [PR #96](https://github.com/fitalex/LexAIDaily/pull/96) 已合并（`d7cc476`） |
+| D-035 | 2026-12-01 | 周度深度选题素材库采用按周分册（`LexAIDaily YYYY-Www 深度选题素材库`）+ Gemini 原生网页源直连 + 每周五 22:00（北京时间）定时同步（ADR-0006），入选口径为 7 天窗口内 `headline: true` 头条叠加 `data/notebook-picks.json` 人工加餐 | Human | [PR #97](https://github.com/fitalex/LexAIDaily/pull/97) 已合并（`93d0671`，关闭 `#49`） |
 
 决策记录须附 Human 原话或链接，并经 Human 在 PR 中确认后生效；协调者起草的记录不单独构成授权。
