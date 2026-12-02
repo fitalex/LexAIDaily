@@ -3,7 +3,9 @@
  * LexAIDaily 零构建静态站构建脚本（LD-G3-02｜Issue #72）
  *
  * 确定性汇总以下产物至输出目录（默认 dist/）：
- *   1. web/* 静态源码（index.html, 404.html, styles.css, app.mjs, router.mjs, search.mjs, render.mjs, highlights.mjs, _redirects）
+ *   1. web/* 静态源码（index.html, styles.css, app.mjs, router.mjs, search.mjs, render.mjs, highlights.mjs, _redirects）
+ *      注：根目录不输出 404.html，以保留 Cloudflare Pages 原生 SPA 回退（使 /d/* 返回 HTTP 200）；
+ *      改为将 web/404.html 复制到 api/、data/、assets/ 子目录，确保缺失 API/数据/静态资源返回真实 HTTP 404。
  *   2. design/assets/illustrations/baseline-*-v3.webp 五类主题插画 -> dist/assets/illustrations/
  *   3. 基于 data/bundles/*.json 经 exportDualLayer 导出的 Web 数据包 -> dist/data/
  *   4. 基于 exportDualLayer 导出的静态只读终审端点 -> dist/api/v1/
@@ -35,7 +37,6 @@ export const DEFAULT_REPO_ROOT = path.resolve(__dirname, "../..");
 
 const STATIC_WEB_FILES = Object.freeze([
   "index.html",
-  "404.html",
   "styles.css",
   "app.mjs",
   "router.mjs",
@@ -44,6 +45,8 @@ const STATIC_WEB_FILES = Object.freeze([
   "highlights.mjs",
   "_redirects",
 ]);
+
+const SCOPED_404_DIRS = Object.freeze(["api", "data", "assets"]);
 
 function sha256File(filePath) {
   return createHash("sha256").update(readFileSync(filePath)).digest("hex");
@@ -148,7 +151,7 @@ export function buildWebSite({
     rmSync(absOutDir, { recursive: true, force: true });
     mkdirSync(absOutDir, { recursive: true });
 
-    // 1. Copy static web files
+    // 1. Copy static web files (intentionally omitting root 404.html so Cloudflare Pages SPA fallback serves /d/* with HTTP 200)
     for (const file of STATIC_WEB_FILES) {
       const src = path.join(webSrcDir, file);
       if (!existsSync(src)) {
@@ -218,12 +221,27 @@ export function buildWebSite({
       path.join(apiV1Out, "editions"),
     );
 
+    // 4b. Place scoped 404.html under api/, data/, assets/ per Cloudflare Pages Serving Pages docs
+    // so missing API/data/asset requests return real HTTP 404 without disabling root SPA fallback for /d/*.
+    const src404 = path.join(webSrcDir, "404.html");
+    if (!existsSync(src404)) {
+      throw new Error(`缺少自定义 404 页面源文件：${src404}`);
+    }
+    const scoped404Files = [];
+    for (const subDir of SCOPED_404_DIRS) {
+      const dstSubDir = path.join(absOutDir, subDir);
+      mkdirSync(dstSubDir, { recursive: true });
+      copyFileSync(src404, path.join(dstSubDir, "404.html"));
+      scoped404Files.push(`${subDir}/404.html`);
+    }
+
     const manifest = {
       schema_version: "1.0",
       public_mode: Boolean(isPublic),
       approved_only: Boolean(approvedOnly || isPublic),
       editions_count: exportRes.editions.length,
       static_files: [...STATIC_WEB_FILES],
+      scoped_404_files: scoped404Files,
       illustrations: illustrationFiles,
       data_files: dataFiles,
       api_editions: apiEditions,
