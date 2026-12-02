@@ -1,6 +1,6 @@
 # 状态看板
 
-最后更新：2026-12-02（Gemini）｜当前阶段：**Gate 3 R2 独立审计整改完成（[PR #100](https://github.com/fitalex/LexAIDaily/pull/100) 已合并部署并实测通过，待 Antigravity Hydrogen R3 复审通过并由 Human 签署 `GATE3_ACCEPTANCE.md` 后解锁 Gate 4）**｜基准：`main`（`38a5a9c`）
+最后更新：2026-12-02（Gemini）｜当前阶段：**Gate 3 已通过 Antigravity Hydrogen R3 独立审计（`ACCEPT`），待 Human Maintainer 正式签署 `GATE3_ACCEPTANCE.md` 并合并 [PR #98](https://github.com/fitalex/LexAIDaily/pull/98) 解锁 Gate 4**｜基准：`main`（`38a5a9c`）
 
 状态与分级的含义见 [AGENTS.md](../../AGENTS.md) 第 3 节。本文件是任务状态的唯一记录处，会话中的口头结论不算数。
 
@@ -42,11 +42,11 @@
 | LD-G3-02 | 零构建静态 Web 站、深链路由 `/d/YYYY-MM-DD#item-id` 与 `build:web` | B（前端与构建） | Gemini | `LD-G3-06` 交叉测试 + Human 线上视觉验收 + Hydrogen R2 生产路由复测通过 | ✅ DONE（[PR #80](https://github.com/fitalex/LexAIDaily/pull/80) `cf2f7a3`；[#72](https://github.com/fitalex/LexAIDaily/issues/72) 已关闭） | 后续经 PR `#86 / #88–#95` 完成 V16 视觉、3:4 分享卡片、页眉图标与 `?v=<hash>` 防缓存；[PR #100](https://github.com/fitalex/LexAIDaily/pull/100)（`38a5a9c`）通过子目录 `404.html` 修复 `/d/*` 返回 `200` 且 API/数据/资源保持 `404` |
 | LD-G3-03 | GitHub Actions CI、每日 Draft PR、Cloudflare Pages 部署与回滚预案 | B（运维与流水线） | Gemini | `tests/ops/` 通过（PR #82 留有整改说明，无 `docs/audits/` 归档，待 Human 书面豁免） | ✅ DONE（[PR #82](https://github.com/fitalex/LexAIDaily/pull/82) `60a843a`；[#75](https://github.com/fitalex/LexAIDaily/issues/75) 已关闭） | 配套 [`docs/ops/DEPLOY_AND_ROLLBACK.md`](../ops/DEPLOY_AND_ROLLBACK.md)；PR `#84` 补齐 `--skip-internal`；`deploy-web.yml` Run `#46789760872` 已部署 `38a5a9c` |
 | LD-G3-04 | LexAIDaily 只读 Skill（Gemini / Claude Code）与零依赖查询 CLI | B（对外接口） | Gemini | `LD-G3-06` 交叉测试 + Hydrogen 远程实测通过（无 `docs/audits/` 归档，待 Human 书面豁免） | ✅ DONE（[PR #81](https://github.com/fitalex/LexAIDaily/pull/81) `81eb946`；[#73](https://github.com/fitalex/LexAIDaily/issues/73) 已关闭） | [`skills/lexaidaily/SKILL.md`](../../skills/lexaidaily/SKILL.md) + SSRF/重定向/符号链接防线 |
-| LD-G3-05 | 双端联动生产联调与首轮正式发布演练（O4/O5：在线 LLM + 微信真机跳转） | A | Gemini + Human | Hydrogen R2 实测生产 `200`/`404` 双通；审校耗时与真机体验待 Human 签署自核 | 👀 READY_FOR_REVIEW（随 [PR #98](https://github.com/fitalex/LexAIDaily/pull/98) 经 R3 复审与 Human 签署后关闭 [#76](https://github.com/fitalex/LexAIDaily/issues/76)） | 首期公开日报 [PR #85](https://github.com/fitalex/LexAIDaily/pull/85)（`6f683d0`）；路由修复 [PR #100](https://github.com/fitalex/LexAIDaily/pull/100)（`38a5a9c`）；演练归档：[`docs/ops/GATE3_E2E_DRILL.md`](../ops/GATE3_E2E_DRILL.md) |
+| LD-G3-05 | 双端联动生产联调与首轮正式发布演练（O4/O5：在线 LLM + 微信真机跳转） | A | Gemini + Human | Hydrogen R2/R3 核验通过；审校耗时与真机体验待 Human 签署自核 | ⚖️ HUMAN_DECISION（随 [PR #98](https://github.com/fitalex/LexAIDaily/pull/98) 经 Human 签署后关闭 [#76](https://github.com/fitalex/LexAIDaily/issues/76)） | 首期公开日报 [PR #85](https://github.com/fitalex/LexAIDaily/pull/85)（`6f683d0`）；路由修复 [PR #100](https://github.com/fitalex/LexAIDaily/pull/100)（`38a5a9c`）；演练归档：[`docs/ops/GATE3_E2E_DRILL.md`](../ops/GATE3_E2E_DRILL.md) |
 | LD-G3-06 | Gate 3 独立交叉测试与 Gate 3 文档总索引 | A | Antigravity | Gemini 复核（ACCEPT） | ✅ DONE（[PR #83](https://github.com/fitalex/LexAIDaily/pull/83) `2788e8c`；[#77](https://github.com/fitalex/LexAIDaily/issues/77) 已关闭） | 覆盖导出门禁、静态站构建、Skill 安全与全链路回归（13/13 通过） |
-| LD-G3-07 | Gate 3 正式验收清单、决策台账刷新与结项收口 | A | Gemini | Antigravity Hydrogen R1/R2 独立审计（均为 `REVISE`，均已原样归档）；整改后待 R3 复审与 Human 签署 | 🔍 IN_AUDIT（待 R3 `ACCEPT` + Human 签署后关闭 [#78](https://github.com/fitalex/LexAIDaily/issues/78) 与 [#70](https://github.com/fitalex/LexAIDaily/issues/70)） | [验收清单](GATE3_ACCEPTANCE.md)；归档：[`R1`](../audits/LD-G3-07-hydrogen-audit-r1.md)（`a5c9f0d`）、[`R2`](../audits/LD-G3-07-hydrogen-audit-r2.md)（`4648f10`）；同阶段增量交付：[PR #96](https://github.com/fitalex/LexAIDaily/pull/96) 与 [PR #97](https://github.com/fitalex/LexAIDaily/pull/97)（关闭 `#49`） |
+| LD-G3-07 | Gate 3 正式验收清单、决策台账刷新与结项收口 | A | Gemini | Antigravity Hydrogen R1–R3 独立审计（**R3 `ACCEPT`**，均已原样归档）；待 Human 签署 | ⚖️ HUMAN_DECISION（待 Human 签署并合并 [PR #98](https://github.com/fitalex/LexAIDaily/pull/98) 关闭 [#78](https://github.com/fitalex/LexAIDaily/issues/78) 与 [#70](https://github.com/fitalex/LexAIDaily/issues/70)） | [验收清单](GATE3_ACCEPTANCE.md)；归档：[`R1`](../audits/LD-G3-07-hydrogen-audit-r1.md)（`a5c9f0d`）、[`R2`](../audits/LD-G3-07-hydrogen-audit-r2.md)（`4648f10`）、[`R3`](../audits/LD-G3-07-hydrogen-audit-r3.md)（`f85ce52`）；同阶段增量交付：[PR #96](https://github.com/fitalex/LexAIDaily/pull/96) 与 [PR #97](https://github.com/fitalex/LexAIDaily/pull/97)（关闭 `#49`） |
 
-Gate 严格串行（ROADMAP）：**Gate 0、Gate 1、Gate 2 均已正式验收通过**（底座 ADR-0001～0003 及 `LD-G2-01`–`LD-G2-07` 全部合入 `main` 且对应 Issue `#38`–`#46` 全部关闭）；**Gate 3（MVP 开发与双端上线）已完成工程交付与 [PR #100](https://github.com/fitalex/LexAIDaily/pull/100) 生产路由修复部署（`main@38a5a9c`）**，待 Antigravity Hydrogen R3 复审通过并由 Human 签署 [`GATE3_ACCEPTANCE.md`](GATE3_ACCEPTANCE.md) 后正式解锁 **Gate 4（用户增长与商业模式验证）**。
+Gate 严格串行（ROADMAP）：**Gate 0、Gate 1、Gate 2 均已正式验收通过**（底座 ADR-0001～0003 及 `LD-G2-01`–`LD-G2-07` 全部合入 `main` 且对应 Issue `#38`–`#46` 全部关闭）；**Gate 3（MVP 开发与双端上线）已通过 Antigravity Hydrogen R3 独立审计（`ACCEPT`）**，待 Human 正式签署 [`GATE3_ACCEPTANCE.md`](GATE3_ACCEPTANCE.md) 后解锁 **Gate 4（用户增长与商业模式验证）**。
 
 ## Human 待办
 
@@ -62,7 +62,7 @@ Gate 严格串行（ROADMAP）：**Gate 0、Gate 1、Gate 2 均已正式验收�
 - [x] （已完成，2026-11-28 [PR #68](https://github.com/fitalex/LexAIDaily/pull/68) `b037fc3`）审阅并正式签署 `LD-G2-07`（`docs/coordination/GATE2_ACCEPTANCE.md`），通过 Gate 2 并解锁 Gate 3
 - [x] （已完成，2026-11-29 [#70 评论 #7249826321](https://github.com/fitalex/LexAIDaily/issues/70#issuecomment-7249826321) 及 PR `#74`–`#97`）完成 Gate 3 架构立项、静态站点上线、首期公开日报、微信真机联调、Skill、划词高亮与周度 Notebook 自动同步
 - [x] （已完成，2026-12-02 [PR #100](https://github.com/fitalex/LexAIDaily/pull/100) `38a5a9c` / `deploy-web.yml` Run `#46789760872`）合并并部署 Cloudflare Pages `/d/*` 路由修复，线上实测 `/d/2026-11-29` 返回 `HTTP 200` 且 `/api/v1/editions/2099-01-01.json` 保持 `HTTP 404`
-- [ ] 待 Antigravity Hydrogen 完成 R3 增量复审（`ACCEPT`）后，审阅并正式签署 `LD-G3-07`（[`docs/coordination/GATE3_ACCEPTANCE.md`](GATE3_ACCEPTANCE.md)）及决策记录 `D-032`–`D-035`，关闭 `#76` / `#78` / `#70`，正式解锁 Gate 4
+- [ ] （R3 审计已 `ACCEPT`）审阅自核项并正式签署 `LD-G3-07`（[`docs/coordination/GATE3_ACCEPTANCE.md`](GATE3_ACCEPTANCE.md)）及决策记录 `D-032`–`D-035`，合并 [PR #98](https://github.com/fitalex/LexAIDaily/pull/98) 关闭 `#76` / `#78` / `#70`，正式解锁 Gate 4
 - [ ] （可选）最终抽检 `docs/audits/README.md` 归档文件 blob SHA 与原报告一致（AGENTS.md 6.2）
 - [ ] （可选）把仓库简介中的 “Leagal” 改为 “Legal”
 

@@ -1,8 +1,8 @@
 # Gate 3 验收清单（LD-G3-07）
 
-> **状态：R2 独立审计整改完成（[PR #100](https://github.com/fitalex/LexAIDaily/pull/100) 已合并部署并实测双通，待 Antigravity Hydrogen R3 增量复审通过后，由 Human Maintainer 正式签署并解锁 Gate 4）。** 本清单严格逐字转写 [ROADMAP.md](../../ROADMAP.md) Gate 3 既有 4 项交付成果与 4 项验收标准，不新增、不降低、不改写。
+> **状态：Antigravity Hydrogen R3 独立审计已通过（`ACCEPT`），待 Human Maintainer 审阅自核项并正式签署（签署通过后解锁 Gate 4）。** 本清单严格逐字转写 [ROADMAP.md](../../ROADMAP.md) Gate 3 既有 4 项交付成果与 4 项验收标准，不新增、不降低、不改写。
 >
-> 基准：`main` @ `38a5a9c580d4dc76c9d8fce03d78311ceb2c3517`（含 PR #74 / #79–#86 / #88–#97 / [#100](https://github.com/fitalex/LexAIDaily/pull/100) 合并与部署结果）｜基线回归：`TZ=Asia/Shanghai npm test` **66/66**、`npm run test:cross` **13/13**、`npm run validate:contracts` **`valid: true, filesChecked: 9`**｜关联任务：Issue [#78](https://github.com/fitalex/LexAIDaily/issues/78)（Parent [#70](https://github.com/fitalex/LexAIDaily/issues/70)）｜编制：Gemini｜日期：2026-12-01（2026-12-02 按 R1/R2 审计修订）
+> 基准：`main` @ `38a5a9c580d4dc76c9d8fce03d78311ceb2c3517`（含 PR #74 / #79–#86 / #88–#97 / [#100](https://github.com/fitalex/LexAIDaily/pull/100) 合并与部署结果）｜基线回归：`TZ=Asia/Shanghai npm test` **66/66**、`npm run test:cross` **13/13**、`npm run validate:contracts` **`valid: true, filesChecked: 9`**｜关联任务：Issue [#78](https://github.com/fitalex/LexAIDaily/issues/78)（Parent [#70](https://github.com/fitalex/LexAIDaily/issues/70)）｜编制：Gemini｜日期：2026-12-01（2026-12-02 按 R1–R3 审计收口）
 
 ## 一、交付成果（ROADMAP 原文）
 
@@ -33,7 +33,7 @@
 | LD-G3-04（[#73](https://github.com/fitalex/LexAIDaily/issues/73)） | LexAIDaily 只读 Skill 与零依赖查询 CLI | ✅ CLOSED | [PR #81](https://github.com/fitalex/LexAIDaily/pull/81)（`81eb946`） | `LD-G3-06` Suite 3 通过，PR #81 留有 Owner 整改说明但无 `docs/audits/` 审计原文与 blob SHA（第五节请 Human 决定书面豁免） |
 | LD-G3-05（[#76](https://github.com/fitalex/LexAIDaily/issues/76)） | 双端联动生产联调与首轮正式发布演练（O4/O5） | 随本 PR 关闭 | [PR #84](https://github.com/fitalex/LexAIDaily/pull/84)–[#85](https://github.com/fitalex/LexAIDaily/pull/85) + [PR #100](https://github.com/fitalex/LexAIDaily/pull/100)（`38a5a9c`）+ [`GATE3_E2E_DRILL.md`](../ops/GATE3_E2E_DRILL.md) | R2 生产 HTTP `200`/`404` 探针已通过；审校耗时与真机体验待 Human 签署自核 |
 | LD-G3-06（[#77](https://github.com/fitalex/LexAIDaily/issues/77)） | Gate 3 独立交叉测试与 Gate 3 文档总索引 | ✅ CLOSED | [PR #83](https://github.com/fitalex/LexAIDaily/pull/83)（`2788e8c`） | Antigravity 独立交叉测试 13/13 全绿 + Gemini 复核通过 |
-| LD-G3-07（[#78](https://github.com/fitalex/LexAIDaily/issues/78)） | Gate 3 正式验收清单、决策台账刷新与结项收口 | 随本 PR 关闭 | [PR #98](https://github.com/fitalex/LexAIDaily/pull/98) | Antigravity Hydrogen R1（[`LD-G3-07-hydrogen-audit-r1.md`](../audits/LD-G3-07-hydrogen-audit-r1.md)，blob SHA `a5c9f0d113d4ea6cf61273b993b599ec7094ef0c`）与 R2（[`LD-G3-07-hydrogen-audit-r2.md`](../audits/LD-G3-07-hydrogen-audit-r2.md)，blob SHA `4648f10275d768f27e9a1eabf858a117e357374f`）均已原文归档，待 R3 增量复审 |
+| LD-G3-07（[#78](https://github.com/fitalex/LexAIDaily/issues/78)） | Gate 3 正式验收清单、决策台账刷新与结项收口 | 随本 PR 关闭 | [PR #98](https://github.com/fitalex/LexAIDaily/pull/98) | Antigravity Hydrogen R1（[`R1`](../audits/LD-G3-07-hydrogen-audit-r1.md) `a5c9f0d`）、R2（[`R2`](../audits/LD-G3-07-hydrogen-audit-r2.md) `4648f10`）与 **R3 `ACCEPT`**（[`R3`](../audits/LD-G3-07-hydrogen-audit-r3.md) `f85ce52`）均已原文归档，待 Human 签署 |
 | 增量交付 1 | 详情阅读页纯前端划词高亮与计数（ADR-0005） | ✅ MERGED | [PR #96](https://github.com/fitalex/LexAIDaily/pull/96)（`d7cc476`） | `npm test` 通过；无独立审计归档（第五节请 Human 决定书面豁免） |
 | 增量交付 2（[#49](https://github.com/fitalex/LexAIDaily/issues/49)） | 每周 Gemini Notebook 深度选题自动同步（ADR-0006） | ✅ CLOSED | [PR #97](https://github.com/fitalex/LexAIDaily/pull/97)（`93d0671`） | `npm test` 66/66 通过；无独立审计归档（第五节请 Human 决定书面豁免；个人工作区定时任务由 Human 自核） |
 
@@ -47,20 +47,20 @@
 
 ## 五、Human 签署（按 AGENTS.md 第 11 节指引）
 
-- **工作目标**：在 Antigravity Hydrogen 完成 R3 增量复审（`ACCEPT`）后，由 Human Maintainer 正式签署 Gate 3 验收清单，关闭 Issue `#76`、`#78`、`#70`，并解锁 Gate 4。
+- **工作目标**：Antigravity Hydrogen R3 独立审计已通过（`ACCEPT`），由 Human Maintainer 审阅自核项后正式签署 Gate 3 验收清单，合并 [PR #98](https://github.com/fitalex/LexAIDaily/pull/98) 关闭 Issue `#76`、`#78`、`#70`，并正式解锁 Gate 4。
 - **工作链接**：
   - 路由修复 PR（已合并部署 `38a5a9c`）：[PR #100](https://github.com/fitalex/LexAIDaily/pull/100) / [`deploy-web.yml` #46789760872](https://github.com/fitalex/LexAIDaily/actions/runs/46789760872)
   - 结项验收 PR：[PR #98](https://github.com/fitalex/LexAIDaily/pull/98)
-  - R1 / R2 独立审计原文：[`LD-G3-07-hydrogen-audit-r1.md`](../audits/LD-G3-07-hydrogen-audit-r1.md)（`a5c9f0d113d4ea6cf61273b993b599ec7094ef0c`）、[`LD-G3-07-hydrogen-audit-r2.md`](../audits/LD-G3-07-hydrogen-audit-r2.md)（`4648f10275d768f27e9a1eabf858a117e357374f`）
+  - R1–R3 独立审计原文：[`R1`](../audits/LD-G3-07-hydrogen-audit-r1.md)（`a5c9f0d113d4ea6cf61273b993b599ec7094ef0c`）、[`R2`](../audits/LD-G3-07-hydrogen-audit-r2.md)（`4648f10275d768f27e9a1eabf858a117e357374f`）、[`R3 (ACCEPT)`](../audits/LD-G3-07-hydrogen-audit-r3.md)（`f85ce52b002e8396f1c78b60d3c7af60aeaef346`）
   - 生产演练记录：[`docs/ops/GATE3_E2E_DRILL.md`](../ops/GATE3_E2E_DRILL.md)
 - **执行步骤**：
-  1. 由 Antigravity Hydrogen 基于本 PR 最新 HEAD 执行 R3 增量复审并输出 `ACCEPT` 结论（归档 R3 报告）。
-  2. 核对下方复选框并在 [PR #98](https://github.com/fitalex/LexAIDaily/pull/98) 评论区书面回复确认（AI 严禁代签）。
+  1. 核对线下自核项（`2026-11-29` 审校耗时体验、微信真机跳转、Gemini Notebook 个人工作区状态）。
+  2. 确认下方 5 项复选框并在 [PR #98](https://github.com/fitalex/LexAIDaily/pull/98) 评论区或会话中书面回复确认（AI 严禁代签）。
 
 以下由 Human Maintainer 本人书面确认（在本 PR 评论区回复确认后即生效，AI 严禁代签）：
 
 - [ ] 我已阅读第二节与 [`GATE3_E2E_DRILL.md`](../ops/GATE3_E2E_DRILL.md)（并自核审校耗时体验、微信真机跳转与 Gemini Notebook 个人工作区状态），对 A1–A4 的判断为：**全部验收通过**
-- [ ] 对 `LD-G3-07` 独立审计（AGENTS.md 6.1(d)）的确认：已收到 **Antigravity Hydrogen** R1（`a5c9f0d113d4ea6cf61273b993b599ec7094ef0c`）、R2（`4648f10275d768f27e9a1eabf858a117e357374f`）及 R3 复审（待补记 R3 文件与 blob SHA）
+- [ ] 对 `LD-G3-07` 独立审计（AGENTS.md 6.1(d)）的确认：已收到 **Antigravity Hydrogen** R1（`a5c9f0d113d4ea6cf61273b993b599ec7094ef0c`）、R2（`4648f10275d768f27e9a1eabf858a117e357374f`）及 **R3 `ACCEPT`**（[`LD-G3-07-hydrogen-audit-r3.md`](../audits/LD-G3-07-hydrogen-audit-r3.md)，blob SHA `f85ce52b002e8396f1c78b60d3c7af60aeaef346`）
 - [ ] 对 Gate 3 既有子任务（`LD-G3-01`–`04` 及增量 PR `#96`/`#97`）缺少仓库内 `docs/audits/` 独立审计原文归档的决定：**书面豁免补档**（依据 `AGENTS.md` 6.1(d)）
 - [ ] 对 `docs/coordination/STATUS.md` 中新增 Gate 3 决策记录 `D-032`–`D-035`（含 `D-033` 详情弹窗底部统一 AI 合规提示口径）及同步关闭 Issue `#76`、`#78`、`#70` 的决定：**同意**
 - [ ] **同意** 正式验收 Gate 3 并解锁 Gate 4
