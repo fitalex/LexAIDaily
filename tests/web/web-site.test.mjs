@@ -238,7 +238,7 @@ test("build:web 确定性离线构建 dist/ 并验证五维筛选、周度归档
     }
 
     const redirects = readFileSync(path.join(outA, "_redirects"), "utf8");
-    assert.match(redirects, /^\/d\/\*\s+\/\s+200$/m);
+    assert.match(redirects, /^\/d\/\*\s+\/index\.html\s+200$/m);
     const builtApp = readFileSync(path.join(outA, "app.mjs"), "utf8");
     assert.match(builtApp, /"\.\/highlights\.mjs\?v=[0-9a-f]{8}"/);
 
