@@ -34,8 +34,8 @@
    - 确认正式数据包就绪后，再次运行（`dry_run: false`）或合并终审 PR 至 `main` 完成首次正式发布。
 5. 线上冒烟核验：
    - 访问首页确认五大分类、近 3 日日报与周度精选正常加载；
-   - 访问 `/d/YYYY-MM-DD#<item-id>` 确认 `_redirects`（`/d/* /index.html 200`）直接定位期次并弹出详情；
-   - 访问 `/api/v1/approved-index.json` 确认返回 `200 JSON` 且 `approved_only: true`；访问不存在的 `/api/v1/editions/1999-01-01.json` 确认返回 `404`（未被 `_redirects` 劫持）。
+   - 访问 `/d/YYYY-MM-DD#<item-id>` 确认无根目录 `404.html` 时 Cloudflare Pages 原生 SPA 回退配合 `_redirects`（`/d/* / 200`）返回 `HTTP 200` 并直接定位期次弹出详情；
+   - 访问 `/api/v1/approved-index.json` 确认返回 `200 JSON` 且 `approved_only: true`；访问不存在的 `/api/v1/editions/1999-01-01.json` 确认由子目录 `api/404.html` 返回真实 `HTTP 404`（未被 SPA 回退劫持）。
 
 ## 3. 域名无缝切换步骤（`*.pages.dev` → 自定义域名）
 

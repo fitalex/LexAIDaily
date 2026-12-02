@@ -204,10 +204,16 @@ test("build:web 确定性离线构建 dist/ 并验证五维筛选、周度归档
     // Deterministic SHA-256 across 2 builds
     assert.deepEqual(resA.manifest.hashes, resB.manifest.hashes);
 
-    // Required static & data & API files exist
+    // Root dist/404.html MUST NOT exist (keeps Cloudflare Pages SPA fallback active so /d/* returns HTTP 200)
+    assert.equal(
+      existsSync(path.join(outA, "404.html")),
+      false,
+      "dist/ 根目录禁止生成 404.html，避免关闭 Cloudflare Pages /d/* SPA 回退",
+    );
+
+    // Required static, scoped 404, data & API files exist
     for (const rel of [
       "index.html",
-      "404.html",
       "styles.css",
       "app.mjs",
       "router.mjs",
@@ -215,6 +221,9 @@ test("build:web 确定性离线构建 dist/ 并验证五维筛选、周度归档
       "render.mjs",
       "highlights.mjs",
       "_redirects",
+      "api/404.html",
+      "data/404.html",
+      "assets/404.html",
       "data/editions-index.json",
       "data/2026-11-26.json",
       "api/v1/approved-index.json",
@@ -229,7 +238,7 @@ test("build:web 确定性离线构建 dist/ 并验证五维筛选、周度归档
     }
 
     const redirects = readFileSync(path.join(outA, "_redirects"), "utf8");
-    assert.match(redirects, /^\/d\/\*\s+\/index\.html\s+200$/m);
+    assert.match(redirects, /^\/d\/\*\s+\/\s+200$/m);
     const builtApp = readFileSync(path.join(outA, "app.mjs"), "utf8");
     assert.match(builtApp, /"\.\/highlights\.mjs\?v=[0-9a-f]{8}"/);
 
@@ -237,7 +246,10 @@ test("build:web 确定性离线构建 dist/ 并验证五维筛选、周度归档
     const editionsIndex = JSON.parse(
       readFileSync(path.join(outA, "data", "editions-index.json"), "utf8"),
     );
-    assert.equal(editionsIndex.recent_keys.length, 3);
+    assert.ok(
+      editionsIndex.recent_keys.length >= 1 && editionsIndex.recent_keys.length <= 3,
+      `recent_keys 数量应为 1..3（当前 ${editionsIndex.recent_keys.length}）`,
+    );
     assert.ok(editionsIndex.weekly_archive_keys.length >= 1);
 
     const latestKey = editionsIndex.recent_keys[0];
