@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "run_id": "collect-cn-20261203-55e78f",
+  "region": "cn",
+  "started_at": "2026-12-02T17:14:43.126Z",
+  "finished_at": "2026-12-02T17:15:06.457Z",
+  "status": "partial",
+  "sources_attempted": 11,
+  "sources_succeeded": 10,
+  "sources_failed": 1,
+  "items_fetched": 72,
+  "items_deduped": 0,
+  "cache_ttl_days": 7,
+  "cache_pruned_count": 0,
+  "source_results": [
+    {
+      "source_id": "cn-spc-fabu",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-cac-wxzw",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-kwm-cli",
+      "status": "ok",
+      "items_count": 7,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-junhe-reviews",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-hankun-insights",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-pkulaw-mcp",
+      "status": "ok",
+      "items_count": 4,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-tongyi-farui",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-zhipu-releases",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-sspai-home",
+      "status": "ok",
+      "items_count": 5,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-ruanyifeng-blog",
+      "status": "error",
+      "items_count": 0,
+      "http_status": 403,
+      "error_message": "HTTP 403 fetching list https://www.ruanyifeng.com/blog/"
+    },
+    {
+      "source_id": "cn-deepseek-updates",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "aihot-news-discovery",
+      "status": "skipped",
+      "items_count": 0,
+      "error_message": "Skipped by default in public production pipeline until written permission is confirmed (enableDiscoverySources=false)."
+    }
+  ]
+}
