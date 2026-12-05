@@ -1,0 +1,870 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+
+import { buildWebSite } from "../../scripts/web/build-web.mjs";
+import { exportDualLayer } from "../../src/export/dual-export.mjs";
+import {
+  removeAssetRecordsByPaths,
+  upsertDailyAssetRecords,
+} from "../../scripts/ops/assets-ledger.mjs";
+import {
+  assertPersistentRepoDir,
+  installAutomationSidecars,
+  renderAutomationConfigs,
+  validateSidecarConfig,
+} from "../../scripts/ops/automations.mjs";
+import {
+  formatDraftPrPreviewComment,
+  generateViralTitles,
+  prepareDailyVisualPrompts,
+  pushVisualsToDraftPr,
+  runDailyVisuals,
+} from "../../scripts/ops/daily-visuals.mjs";
+import {
+  assembleV3Prompt,
+  baselineRelativePath,
+  baselineWebUrl,
+  categoryToSlug,
+  dailyIllustrationFilename,
+  generateSubjectMetaphor,
+  loadIllustrationSpecV3,
+  OFFICIAL_CATEGORIES,
+  validateSubjectMetaphor,
+} from "../../scripts/ops/illustration-v3.mjs";
+import {
+  detectLocalImageCapabilities,
+  inspectJpeg,
+  inspectWebp,
+  processArticleIllustration,
+  processWechatCover,
+} from "../../scripts/ops/image-processor.mjs";
+import { pruneNonCuratedVisuals } from "../../scripts/ops/prune-visuals.mjs";
+import {
+  assertAllowedWechatEndpoint,
+  checkBranchMergeStatus,
+  parseCliArgs as parseWechatCliArgs,
+  runWechatDraftSync,
+} from "../../scripts/ops/wechat-draft.mjs";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const REPO_ROOT = path.resolve(__dirname, "../..");
+
+function createTempRepoFixture(tmpPrefix = "lexai-g4-02-") {
+  const tmpRepo = mkdtempSync(path.join(os.tmpdir(), tmpPrefix));
+  mkdirSync(path.join(tmpRepo, "design", "assets", "illustrations"), { recursive: true });
+  mkdirSync(path.join(tmpRepo, "design", "assets", "covers"), { recursive: true });
+  mkdirSync(path.join(tmpRepo, "design", "wechat"), { recursive: true });
+  mkdirSync(path.join(tmpRepo, "data", "bundles"), { recursive: true });
+  mkdirSync(path.join(tmpRepo, "data", "sources"), { recursive: true });
+
+  cpSync(
+    path.join(REPO_ROOT, "design", "illustration-spec.md"),
+    path.join(tmpRepo, "design", "illustration-spec.md"),
+  );
+  cpSync(
+    path.join(REPO_ROOT, "design", "ASSETS.md"),
+    path.join(tmpRepo, "design", "ASSETS.md"),
+  );
+  cpSync(
+    path.join(REPO_ROOT, "design", "assets", "illustrations"),
+    path.join(tmpRepo, "design", "assets", "illustrations"),
+    { recursive: true },
+  );
+  cpSync(
+    path.join(REPO_ROOT, "design", "wechat", "template.html"),
+    path.join(tmpRepo, "design", "wechat", "template.html"),
+  );
+  cpSync(
+    path.join(REPO_ROOT, "data", "sources"),
+    path.join(tmpRepo, "data", "sources"),
+    { recursive: true },
+  );
+  cpSync(
+    path.join(REPO_ROOT, "data", "notebook-picks.json"),
+    path.join(tmpRepo, "data", "notebook-picks.json"),
+  );
+  cpSync(
+    path.join(REPO_ROOT, "data", "bundles", "2026-11-29.json"),
+    path.join(tmpRepo, "data", "bundles", "2026-11-29.json"),
+  );
+  cpSync(path.join(REPO_ROOT, "web"), path.join(tmpRepo, "web"), { recursive: true });
+  return tmpRepo;
+}
+
+describe("LD-G4-02 Suite 1: v3.0 Illustration Spec Parsing, Metaphor Validation & Binary Spec Readers", () => {
+  it("parses design/illustration-spec.md v3.0 directly and assembles compliant English prompts for all 5 categories", async () => {
+    const spec = loadIllustrationSpecV3(REPO_ROOT);
+    assert.equal(spec.version, "v3.0");
+    assert.equal(Object.keys(spec.categories).length, 5);
+
+    for (const cat of OFFICIAL_CATEGORIES) {
+      const { subjectMetaphor, source, wordCount } = await generateSubjectMetaphor(
+        { category: cat, title: "AI 法规与企业合规新进展", summary: "聚焦数据跨境与大模型评测" },
+        { offline: true },
+      );
+      assert.equal(source, "deterministic-fallback");
+      assert.ok(wordCount >= 15 && wordCount <= 28, `${cat} 词数 ${wordCount} 超界`);
+
+      const assembled = assembleV3Prompt(spec, { category: cat, subjectMetaphor });
+      assert.match(assembled.prompt, /#D5C5AE/);
+      assert.match(assembled.prompt, /#1D1D1B/);
+      assert.match(assembled.prompt, /#C03F13/);
+      assert.match(assembled.prompt, /21:9/);
+      assert.match(assembled.prompt, /Strictly no text/);
+      assert.equal(/\{[A-Z_]+\}/.test(assembled.prompt), false);
+    }
+
+    assert.equal(
+      dailyIllustrationFilename("2026-12-05", "监管与合规", "prod-20261205-01"),
+      "2026-12-05-regulation-prod-20261205-01.webp",
+    );
+  });
+
+  it("rejects out-of-range word counts, non-ASCII text, and banned sci-fi/text keywords in SUBJECT_METAPHOR", () => {
+    assert.equal(validateSubjectMetaphor("too short phrase").valid, false);
+    assert.equal(
+      validateSubjectMetaphor(
+        "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twentyone twentytwo twentythree twentyfour twentyfive twentysix twentyseven twentyeight twentynine",
+      ).valid,
+      false,
+    );
+    assert.equal(
+      validateSubjectMetaphor(
+        "classic stone courthouse columns framing a glowing neon computer screen and robot face with crisp watermark",
+      ).valid,
+      false,
+    );
+    assert.equal(
+      validateSubjectMetaphor(
+        "grand neoclassical courthouse stone colonnade with marble pillars and sunlit geometric shadows across vintage paper",
+      ).valid,
+      true,
+    );
+  });
+
+  it("reads exact 1584x672 dimensions and <=120KB sizes on all 5 committed baseline v3 WebPs", () => {
+    for (const cat of OFFICIAL_CATEGORIES) {
+      const slug = categoryToSlug(cat);
+      const file = path.join(REPO_ROOT, baselineRelativePath(cat));
+      const meta = inspectWebp(file);
+      assert.equal(meta.width, 1584, `${slug} 宽度应为 1584`);
+      assert.equal(meta.height, 672, `${slug} 高度应为 672`);
+      assert.ok(meta.bytes <= 122_880, `${slug} 体积超限：${meta.bytes}`);
+    }
+  });
+});
+
+describe("LD-G4-02 Suite 2: Task A (Daily Visuals, 900x383 Cover, 3 Viral Titles, Fallback & D-014 ASSETS.md)", () => {
+  it("runs --dry-run without mutating disk, prepares prompts, and enforces <=32 char viral titles", async () => {
+    const tmpRepo = createTempRepoFixture("lexai-g4-taska-dry-");
+    try {
+      const plan = await prepareDailyVisualPrompts({
+        repoRoot: tmpRepo,
+        date: "2026-11-29",
+        maxItems: 4,
+        offline: true,
+      });
+      assert.equal(plan.items.length, 4);
+
+      const assetsBefore = readFileSync(path.join(tmpRepo, "design", "ASSETS.md"), "utf8");
+      const dryRes = await runDailyVisuals({
+        repoRoot: tmpRepo,
+        date: "2026-11-29",
+        maxItems: 4,
+        offline: true,
+        dryRun: true,
+      });
+      assert.equal(dryRes.dryRun, true);
+      assert.equal(existsSync(dryRes.manifestPath), false);
+      assert.equal(readFileSync(path.join(tmpRepo, "design", "ASSETS.md"), "utf8"), assetsBefore);
+
+      assert.equal(dryRes.manifest.title_candidates.length, 3);
+      assert.equal(dryRes.manifest.title_candidates[0].recommended, true);
+      for (const tc of dryRes.manifest.title_candidates) {
+        assert.ok([...tc.title].length >= 6 && [...tc.title].length <= 32, `标题超长：${tc.title}`);
+      }
+    } finally {
+      rmSync(tmpRepo, { recursive: true, force: true });
+    }
+  });
+
+  it("generates item WebPs (1584x672 <=120KB), falls back to baseline-{slug}-v3.webp on single failure, creates 900x383 cover & logs D-014 ASSETS.md", async () => {
+    const tmpRepo = createTempRepoFixture("lexai-g4-taska-run-");
+    try {
+      const sampleBaseline = path.join(tmpRepo, baselineRelativePath("监管与合规"));
+      const fakeJpegHeader = Buffer.from([
+        0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01,
+        0x00, 0x01, 0x00, 0x00, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x01, 0x7f, 0x03, 0x84, 0x03, 0x01, 0x22,
+        0x00, 0x02, 0x11, 0x01, 0x03, 0x11, 0x01, 0xff, 0xd9,
+      ]);
+
+      const imageProcessor = {
+        processArticleIllustration({ outputPath }) {
+          mkdirSync(path.dirname(outputPath), { recursive: true });
+          cpSync(sampleBaseline, outputPath);
+          const meta = inspectWebp(outputPath);
+          return { outputPath, ...meta };
+        },
+        processWechatCover({ outputPath }) {
+          mkdirSync(path.dirname(outputPath), { recursive: true });
+          writeFileSync(outputPath, fakeJpegHeader);
+          return { outputPath, ...inspectJpeg(outputPath) };
+        },
+        inspectWebp,
+        inspectJpeg,
+      };
+
+      let callIdx = 0;
+      const res = await runDailyVisuals({
+        repoRoot: tmpRepo,
+        date: "2026-11-29",
+        maxItems: 3,
+        offline: true,
+        imageGenerator: async ({ item, rawOutPath }) => {
+          callIdx += 1;
+          if (callIdx === 2) {
+            throw new Error(`模拟生图拦截：${item.id}`);
+          }
+          const rawOut = `${rawOutPath}.webp`;
+          cpSync(sampleBaseline, rawOut);
+          return { rawPath: rawOut, tool: "Mock Nano Banana v3" };
+        },
+        imageProcessor,
+      });
+
+      const entries = Object.values(res.manifest.items);
+      assert.equal(entries.length, 3);
+      assert.equal(entries[0].fallback, false);
+      assert.match(entries[0].image_path, /^design\/assets\/illustrations\/2026-11-29-/);
+      assert.ok(existsSync(path.join(tmpRepo, entries[0].image_path)));
+      const artMeta = inspectWebp(path.join(tmpRepo, entries[0].image_path));
+      assert.equal(artMeta.width, 1584);
+      assert.equal(artMeta.height, 672);
+      assert.ok(artMeta.bytes <= 120_000);
+
+      // Second item failed -> must fall back cleanly to baseline-{slug}-v3.webp
+      assert.equal(entries[1].fallback, true);
+      assert.equal(entries[1].image_path, baselineRelativePath(entries[1].category));
+      assert.equal(entries[1].imageUrl, baselineWebUrl(entries[1].category));
+
+      // Cover 900x383 JPEG must exist
+      const coverPath = path.join(tmpRepo, res.manifest.cover.path);
+      assert.equal(existsSync(coverPath), true);
+      const coverMeta = inspectJpeg(coverPath);
+      assert.equal(coverMeta.width, 900);
+      assert.equal(coverMeta.height, 383);
+
+      // D-014 ASSETS.md must record newly generated items & cover idempotently without losing Gate 1 section
+      const assetsMd = readFileSync(path.join(tmpRepo, "design", "ASSETS.md"), "utf8");
+      assert.match(assetsMd, /LD-G1-02C v3\.0/);
+      const dailyLedger = assetsMd.split("<!-- DAILY_ASSETS_START -->")[1] || "";
+      assert.ok(dailyLedger.includes(entries[0].image_path));
+      assert.ok(dailyLedger.includes(res.manifest.cover.path));
+      assert.ok(dailyLedger.includes(entries[0].prompt));
+      assert.equal(dailyLedger.includes(entries[1].image_path), false); // fallback baseline not duplicated into Gate 4 daily ledger
+
+      // Re-running upsert on same record must not duplicate entries
+      const repeatUpsert = upsertDailyAssetRecords(tmpRepo, [
+        {
+          path: entries[0].image_path,
+          category: entries[0].category,
+          categorySlug: entries[0].category_slug,
+          width: 1584,
+          height: 672,
+          bytes: entries[0].bytes,
+          tool: entries[0].tool,
+          date: "2026-11-29",
+          prompt: entries[0].prompt,
+        },
+      ]);
+      assert.equal(repeatUpsert.added, 0);
+
+      // PR preview comment formatting & main-branch push guard
+      const comment = formatDraftPrPreviewComment(res);
+      assert.match(comment, /推荐首选/);
+      assert.match(comment, /回退基准图/);
+      assert.throws(
+        () => pushVisualsToDraftPr({ repoRoot: tmpRepo, date: "2026-11-29", branchName: "main" }),
+        /红线拦截/,
+      );
+    } finally {
+      rmSync(tmpRepo, { recursive: true, force: true });
+    }
+  });
+
+  if (detectLocalImageCapabilities().hasPillow && detectLocalImageCapabilities().hasCwebp) {
+    it("real local Pillow+cwebp converts and compresses to exact 1584x672 WebP <=120KB and 900x383 JPEG", () => {
+      const tmpDir = mkdtempSync(path.join(os.tmpdir(), "lexai-g4-real-img-"));
+      try {
+        const src = path.join(REPO_ROOT, baselineRelativePath("模型与技术"));
+        const outWebp = path.join(tmpDir, "2026-12-05-models-test.webp");
+        const outCover = path.join(tmpDir, "2026-12-05-wechat-cover.jpg");
+        const webpRes = processArticleIllustration({ inputPath: src, outputPath: outWebp });
+        const coverRes = processWechatCover({ inputPath: src, outputPath: outCover });
+        assert.equal(webpRes.width, 1584);
+        assert.equal(webpRes.height, 672);
+        assert.ok(webpRes.bytes <= 120_000);
+        assert.equal(coverRes.width, 900);
+        assert.equal(coverRes.height, 383);
+      } finally {
+        rmSync(tmpDir, { recursive: true, force: true });
+      }
+    });
+  }
+});
+
+describe("LD-G4-02 Suite 3: Task B (WeChat Draft Box API Contract, Zero Mass-Publish Guard & Idempotency Lock)", () => {
+  it("explicitly blocks freepublish/submit, message/mass/*, and unapproved WeChat endpoints", () => {
+    for (const forbidden of [
+      "https://api.weixin.qq.com/cgi-bin/freepublish/submit?access_token=abc",
+      "https://api.weixin.qq.com/cgi-bin/message/mass/sendall?access_token=abc",
+      "https://api.weixin.qq.com/cgi-bin/message/mass/send?access_token=abc",
+      "https://api.weixin.qq.com/cgi-bin/message/mass/preview?access_token=abc",
+      "https://api.weixin.qq.com/cgi-bin/draft/publish?access_token=abc",
+    ]) {
+      assert.throws(() => assertAllowedWechatEndpoint(forbidden), /红线拦截/);
+    }
+    assert.throws(
+      () => assertAllowedWechatEndpoint("https://evil.example/cgi-bin/draft/add"),
+      /非预期微信 API 域名/,
+    );
+    assert.doesNotThrow(() =>
+      assertAllowedWechatEndpoint("https://api.weixin.qq.com/cgi-bin/stable_token"),
+    );
+    assert.doesNotThrow(() =>
+      assertAllowedWechatEndpoint("https://api.weixin.qq.com/cgi-bin/material/add_material?access_token=x&type=image"),
+    );
+    assert.doesNotThrow(() =>
+      assertAllowedWechatEndpoint("https://api.weixin.qq.com/cgi-bin/draft/add?access_token=x"),
+    );
+  });
+
+  it("supports --date=YYYY-MM-DD --dry-run and --allow-missing-creds-dry-run with zero HTTP calls", async () => {
+    const parsed = parseWechatCliArgs(["--date=2026-11-29", "--dry-run", "--skip-git-check"]);
+    assert.equal(parsed.date, "2026-11-29");
+    assert.equal(parsed.dryRun, true);
+    assert.equal(parsed.skipGitCheck, true);
+
+    const tmpRepo = createTempRepoFixture("lexai-g4-wx-dry-");
+    try {
+      let fetchCount = 0;
+      const spyFetch = async () => {
+        fetchCount += 1;
+        return new Response("{}");
+      };
+
+      const res = await runWechatDraftSync({
+        repoRoot: tmpRepo,
+        date: "2026-11-29",
+        dryRun: true,
+        skipGitCheck: true,
+        env: {},
+        fetchImpl: spyFetch,
+      });
+      assert.equal(res.status, "dry_run_ready");
+      assert.equal(fetchCount, 0);
+      assert.equal(res.payload.articles.length, 1);
+      const art = res.payload.articles[0];
+      assert.ok([...art.title].length <= 32);
+      assert.ok([...art.author].length <= 16);
+      assert.ok([...art.digest].length <= 120);
+      assert.equal(art.content_source_url, "https://lexaidaily.pages.dev/d/2026-11-29");
+      assert.equal(/<table[\s>]/i.test(art.content), false);
+      assert.equal(/<a\b[^>]*href/i.test(art.content), false);
+
+      const autoDry = await runWechatDraftSync({
+        repoRoot: tmpRepo,
+        date: "2026-11-29",
+        dryRun: false,
+        allowMissingCredsDryRun: true,
+        skipGitCheck: true,
+        env: {},
+        fetchImpl: spyFetch,
+      });
+      assert.equal(autoDry.status, "dry_run_ready");
+      assert.equal(autoDry.dryRunReason, "missing_wechat_credentials_auto_dry_run");
+      assert.equal(fetchCount, 0);
+
+      // Strict mode without --dry-run or --allow-missing-creds-dry-run must fail closed
+      await assert.rejects(
+        () =>
+          runWechatDraftSync({
+            repoRoot: tmpRepo,
+            date: "2026-11-29",
+            dryRun: false,
+            skipGitCheck: true,
+            env: {},
+            fetchImpl: spyFetch,
+          }),
+        /WECHAT_APPID/,
+      );
+    } finally {
+      rmSync(tmpRepo, { recursive: true, force: true });
+    }
+  });
+
+  it("executes mocked stable_token -> material/add_material -> (uploadimg) -> draft/add, asserts zero mass-publish calls & enforces idempotency lock", async () => {
+    const tmpRepo = createTempRepoFixture("lexai-g4-wx-mock-");
+    try {
+      const coverPath = path.join(tmpRepo, "design", "assets", "covers", "2026-11-29-wechat-cover.jpg");
+      writeFileSync(coverPath, Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
+
+      const recordedRequests = [];
+      let uploadedDraftBody = null;
+      const mockFetch = async (url, init = {}) => {
+        const u = new URL(String(url));
+        assert.equal(init.redirect, "error");
+        recordedRequests.push({
+          pathname: u.pathname,
+          method: init.method,
+          query: Object.fromEntries(u.searchParams.entries()),
+        });
+
+        if (u.pathname === "/cgi-bin/stable_token") {
+          const parsedBody = JSON.parse(init.body);
+          assert.equal(parsedBody.grant_type, "client_credential");
+          assert.equal(parsedBody.appid, "wx_test_appid_123");
+          assert.equal(parsedBody.secret, "secret_never_leak_999");
+          return new Response(
+            JSON.stringify({ access_token: "token_secret_abc", expires_in: 7200 }),
+            { status: 200 },
+          );
+        }
+        if (u.pathname === "/cgi-bin/material/add_material") {
+          assert.equal(u.searchParams.get("type"), "image");
+          assert.ok(init.body instanceof FormData);
+          assert.ok(init.body.get("media"));
+          return new Response(
+            JSON.stringify({ media_id: "MEDIA_COVER_001", url: "https://mmbiz.qpic.cn/cover.jpg" }),
+            { status: 200 },
+          );
+        }
+        if (u.pathname === "/cgi-bin/media/uploadimg") {
+          assert.ok(init.body instanceof FormData);
+          return new Response(
+            JSON.stringify({ url: "https://mmbiz.qpic.cn/body-img.jpg" }),
+            { status: 200 },
+          );
+        }
+        if (u.pathname === "/cgi-bin/draft/add") {
+          uploadedDraftBody = JSON.parse(init.body);
+          return new Response(JSON.stringify({ media_id: "DRAFT_ID_20261129" }), {
+            status: 200,
+          });
+        }
+        throw new Error(`Unexpected endpoint: ${u.pathname}`);
+      };
+
+      const fakeConverter = ({ outputPath }) => {
+        mkdirSync(path.dirname(outputPath), { recursive: true });
+        writeFileSync(outputPath, Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
+        return { outputPath, mimeType: "image/jpeg", bytes: 4 };
+      };
+
+      const res1 = await runWechatDraftSync({
+        repoRoot: tmpRepo,
+        date: "2026-11-29",
+        skipGitCheck: true,
+        env: { WECHAT_APPID: "wx_test_appid_123", WECHAT_APPSECRET: "secret_never_leak_999" },
+        fetchImpl: mockFetch,
+        imageProcessor: { convertToJpegForWechat: fakeConverter },
+      });
+
+      assert.equal(res1.status, "pushed");
+      assert.equal(res1.receipt.draftMediaId, "DRAFT_ID_20261129");
+      assert.equal(recordedRequests[0].pathname, "/cgi-bin/stable_token");
+      assert.equal(recordedRequests[1].pathname, "/cgi-bin/material/add_material");
+      assert.ok(recordedRequests.some((r) => r.pathname === "/cgi-bin/media/uploadimg"));
+      assert.equal(recordedRequests[recordedRequests.length - 1].pathname, "/cgi-bin/draft/add");
+
+      for (const req of recordedRequests) {
+        assert.equal(/(?:freepublish|message\/mass|\/sendall|\/publish)/i.test(req.pathname), false);
+      }
+
+      assert.equal(uploadedDraftBody.articles[0].thumb_media_id, "MEDIA_COVER_001");
+      assert.match(uploadedDraftBody.articles[0].content, /https:\/\/mmbiz\.qpic\.cn\/body-img\.jpg/);
+      assert.equal(
+        readFileSync(res1.receiptPath, "utf8").includes("secret_never_leak_999"),
+        false,
+      );
+
+      // Second call hits idempotency lock -> ZERO API calls
+      const callsBeforeSecondRun = recordedRequests.length;
+      const res2 = await runWechatDraftSync({
+        repoRoot: tmpRepo,
+        date: "2026-11-29",
+        skipGitCheck: true,
+        env: { WECHAT_APPID: "wx_test_appid_123", WECHAT_APPSECRET: "secret_never_leak_999" },
+        fetchImpl: mockFetch,
+        imageProcessor: { convertToJpegForWechat: fakeConverter },
+      });
+      assert.equal(res2.status, "already_pushed");
+      assert.equal(recordedRequests.length, callsBeforeSecondRun);
+
+      // Also verify direct 3-step chain (uploadBodyImages: false)
+      const res3 = await runWechatDraftSync({
+        repoRoot: tmpRepo,
+        date: "2026-11-29",
+        skipGitCheck: true,
+        force: true,
+        uploadBodyImages: false,
+        env: { WECHAT_APPID: "wx_test_appid_123", WECHAT_APPSECRET: "secret_never_leak_999" },
+        fetchImpl: mockFetch,
+      });
+      assert.equal(res3.status, "pushed");
+      assert.deepEqual(
+        recordedRequests.slice(callsBeforeSecondRun).map((r) => r.pathname),
+        ["/cgi-bin/stable_token", "/cgi-bin/material/add_material", "/cgi-bin/draft/add"],
+      );
+    } finally {
+      rmSync(tmpRepo, { recursive: true, force: true });
+    }
+  });
+
+  it("enforces local branch lag guard and returns pending_merge when edition is not merged into main", () => {
+    const tmpRepo = createTempRepoFixture("lexai-g4-wx-git-");
+    try {
+      const lagExec = (_cmd, args) => {
+        if (args[0] === "branch") return "main\n";
+        if (args[0] === "fetch") return "";
+        if (args[0] === "rev-list") return "3\n";
+        return "";
+      };
+      assert.throws(
+        () => checkBranchMergeStatus({ repoRoot: tmpRepo, date: "2026-11-29", execImpl: lagExec }),
+        /落后 origin\/main 3 个提交/,
+      );
+
+      const unmergedExec = (_cmd, args) => {
+        if (args[0] === "branch") return "main\n";
+        if (args[0] === "fetch") return "";
+        if (args[0] === "rev-list") return "0\n";
+        if (args[0] === "ls-tree") return "";
+        return "";
+      };
+      const pending = checkBranchMergeStatus({
+        repoRoot: tmpRepo,
+        date: "2026-11-29",
+        execImpl: unmergedExec,
+      });
+      assert.equal(pending.ready, false);
+      assert.equal(pending.status, "pending_merge");
+    } finally {
+      rmSync(tmpRepo, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("LD-G4-02 Suite 4: Weekly Non-Picked Image Pruning & Zero-404 Fallback", () => {
+  it("retains notebook-picks.json curated picks + 5 baseline v3 WebPs, deletes non-picked files, updates imageUrl & ASSETS.md, and builds web cleanly", () => {
+    const tmpRepo = createTempRepoFixture("lexai-g4-prune-");
+    try {
+      const illusDir = path.join(tmpRepo, "design", "assets", "illustrations");
+      const visualsDir = path.join(tmpRepo, "data", "visuals");
+      mkdirSync(visualsDir, { recursive: true });
+
+      const keptFile = "2026-11-29-practice-prod-20261129-01.webp";
+      const prunedFileA = "2026-11-29-regulation-prod-20261129-02.webp";
+      const prunedFileB = "2026-11-29-cases-prod-20261129-04.webp";
+      cpSync(path.join(illusDir, "baseline-practice-v3.webp"), path.join(illusDir, keptFile));
+      cpSync(path.join(illusDir, "baseline-regulation-v3.webp"), path.join(illusDir, prunedFileA));
+      cpSync(path.join(illusDir, "baseline-cases-v3.webp"), path.join(illusDir, prunedFileB));
+
+      // Curated pick allowlist only retains prod-20261129-01
+      writeFileSync(
+        path.join(tmpRepo, "data", "notebook-picks.json"),
+        JSON.stringify(
+          {
+            schema_version: "1.0",
+            weeks: {
+              "2026-W48": {
+                item_ids: ["prod-20261129-01"],
+                extra_urls: [],
+              },
+            },
+          },
+          null,
+          2,
+        ),
+      );
+
+      const visualManifest = {
+        schema_version: "1.0",
+        date: "2026-11-29",
+        items: {
+          "prod-20261129-01": {
+            item_id: "prod-20261129-01",
+            category: "实务与工具",
+            category_slug: "practice",
+            image_path: `design/assets/illustrations/${keptFile}`,
+            imageUrl: `/assets/illustrations/${keptFile}`,
+            fallback: false,
+          },
+          "prod-20261129-02": {
+            item_id: "prod-20261129-02",
+            category: "监管与合规",
+            category_slug: "regulation",
+            image_path: `design/assets/illustrations/${prunedFileA}`,
+            imageUrl: `/assets/illustrations/${prunedFileA}`,
+            fallback: false,
+          },
+          "prod-20261129-04": {
+            item_id: "prod-20261129-04",
+            category: "判例与学术",
+            category_slug: "cases",
+            image_path: `design/assets/illustrations/${prunedFileB}`,
+            imageUrl: `/assets/illustrations/${prunedFileB}`,
+            fallback: false,
+          },
+        },
+      };
+      writeFileSync(
+        path.join(visualsDir, "2026-11-29.json"),
+        `${JSON.stringify(visualManifest, null, 2)}\n`,
+      );
+
+      upsertDailyAssetRecords(tmpRepo, [
+        {
+          path: `design/assets/illustrations/${keptFile}`,
+          category: "实务与工具",
+          categorySlug: "practice",
+          width: 1584,
+          height: 672,
+          bytes: 108480,
+          date: "2026-11-29",
+          prompt: "test prompt kept",
+        },
+        {
+          path: `design/assets/illustrations/${prunedFileA}`,
+          category: "监管与合规",
+          categorySlug: "regulation",
+          width: 1584,
+          height: 672,
+          bytes: 112676,
+          date: "2026-11-29",
+          prompt: "test prompt pruned A",
+        },
+        {
+          path: `design/assets/illustrations/${prunedFileB}`,
+          category: "判例与学术",
+          categorySlug: "cases",
+          width: 1584,
+          height: 672,
+          bytes: 116132,
+          date: "2026-11-29",
+          prompt: "test prompt pruned B",
+        },
+      ]);
+
+      // 1. Dry-run must leave all files & manifests untouched
+      const dryPrune = pruneNonCuratedVisuals({ repoRoot: tmpRepo, dryRun: true });
+      assert.equal(dryPrune.deletedFiles.length, 2);
+      assert.equal(existsSync(path.join(illusDir, prunedFileA)), true);
+      assert.equal(existsSync(path.join(illusDir, prunedFileB)), true);
+
+      // 2. Execute pruning
+      const pruneRes = pruneNonCuratedVisuals({ repoRoot: tmpRepo, dryRun: false });
+      assert.equal(pruneRes.keptBaselines.length, 5);
+      assert.equal(pruneRes.keptCurated.length, 1);
+      assert.equal(pruneRes.keptCurated[0].itemId, "prod-20261129-01");
+      assert.equal(pruneRes.deletedFiles.length, 2);
+
+      // Verify disk state
+      assert.equal(existsSync(path.join(illusDir, keptFile)), true);
+      assert.equal(existsSync(path.join(illusDir, prunedFileA)), false);
+      assert.equal(existsSync(path.join(illusDir, prunedFileB)), false);
+      for (const cat of OFFICIAL_CATEGORIES) {
+        assert.equal(existsSync(path.join(tmpRepo, baselineRelativePath(cat))), true);
+      }
+
+      // Verify manifest imageUrl fallback (zero 404s)
+      const updatedManifest = JSON.parse(
+        readFileSync(path.join(visualsDir, "2026-11-29.json"), "utf8"),
+      );
+      assert.equal(
+        updatedManifest.items["prod-20261129-01"].imageUrl,
+        `/assets/illustrations/${keptFile}`,
+      );
+      assert.equal(
+        updatedManifest.items["prod-20261129-02"].imageUrl,
+        "/assets/illustrations/baseline-regulation-v3.webp",
+      );
+      assert.equal(updatedManifest.items["prod-20261129-02"].fallback, true);
+      assert.equal(
+        updatedManifest.items["prod-20261129-04"].imageUrl,
+        "/assets/illustrations/baseline-cases-v3.webp",
+      );
+
+      // Verify ASSETS.md keeps curated & Gate 1 baselines while removing deleted files
+      const assetsAfter = readFileSync(path.join(tmpRepo, "design", "ASSETS.md"), "utf8");
+      assert.equal(assetsAfter.includes(keptFile), true);
+      assert.equal(assetsAfter.includes(prunedFileA), false);
+      assert.equal(assetsAfter.includes(prunedFileB), false);
+      assert.match(assetsAfter, /baseline-regulation-v3\.webp/);
+
+      // Verify dual-export & static web build work cleanly with pruned visuals (zero 404 refs)
+      const distOut = path.join(tmpRepo, "dist-check");
+      const built = buildWebSite({
+        inDir: path.join(tmpRepo, "data", "bundles"),
+        outDir: distOut,
+        approvedOnly: true,
+        isPublic: true,
+        webBaseUrl: "https://lexaidaily.pages.dev",
+        repoRoot: tmpRepo,
+      });
+      const builtEdition = JSON.parse(
+        readFileSync(path.join(built.outDir, "data", "2026-11-29.json"), "utf8"),
+      );
+      for (const item of builtEdition.items) {
+        if (item.imageUrl) {
+          const relAsset = item.imageUrl.replace(/^\/+/, "");
+          assert.equal(
+            existsSync(path.join(built.outDir, relAsset)),
+            true,
+            `构建产物缺少引用的图片（404 裂图）：${item.imageUrl}`,
+          );
+        }
+      }
+      assert.equal(
+        builtEdition.items.find((i) => i.id === "prod-20261129-01")?.imageUrl,
+        `/assets/illustrations/${keptFile}`,
+      );
+      assert.equal(
+        builtEdition.items.find((i) => i.id === "prod-20261129-02")?.imageUrl,
+        "/assets/illustrations/baseline-regulation-v3.webp",
+      );
+    } finally {
+      rmSync(tmpRepo, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("LD-G4-02 Suite 5: Antigravity Sidecar Schedules, Frozen Baselines & Zero New Dependencies", () => {
+  it("renders valid Antigravity sidecar configs for 07:35, 08:10-12:00 polling, and Fri 22:30 pruning without wildcards", () => {
+    const tmpDir = mkdtempSync(path.join(os.tmpdir(), "lexai-g4-sidecars-"));
+    const persistentRepo = path.join(tmpDir, "LexAIDaily-main");
+    const fakeConfigDir = path.join(tmpDir, "config");
+    mkdirSync(persistentRepo, { recursive: true });
+    mkdirSync(fakeConfigDir, { recursive: true });
+
+    try {
+      const rendered = renderAutomationConfigs({
+        repoDir: persistentRepo,
+        allowEphemeralPath: true,
+      });
+      assert.equal(rendered.length, 3);
+      assert.equal(rendered[0].config.args[0], "CRON_TZ=Asia/Shanghai 35 7 * * *");
+      assert.equal(rendered[1].config.args[0], "CRON_TZ=Asia/Shanghai 10,25,40,55 8-12 * * *");
+      assert.equal(rendered[2].config.args[0], "CRON_TZ=Asia/Shanghai 30 22 * * 5");
+
+      for (const item of rendered) {
+        validateSidecarConfig(item.id, item.config);
+      }
+
+      const installed = installAutomationSidecars({
+        repoDir: persistentRepo,
+        configDir: fakeConfigDir,
+        dryRun: false,
+        allowEphemeralPath: true,
+      });
+      assert.equal(installed.installed.length, 3);
+      for (const item of installed.installed) {
+        assert.equal(existsSync(item.targetPath), true);
+      }
+      assert.equal(existsSync(path.join(fakeConfigDir, "user_config.json")), false);
+
+      assert.throws(
+        () => assertPersistentRepoDir(persistentRepo),
+        /临时工作区/,
+      );
+      assert.throws(
+        () =>
+          assertPersistentRepoDir(
+            "/Users/example/.gemini/antigravity/worktrees/LexAIDaily/issue106",
+          ),
+        /临时工作区/,
+      );
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("preserves all 5 frozen baseline files and keeps package.json / package-lock.json dependencies untouched", () => {
+    const pkg = JSON.parse(readFileSync(path.join(REPO_ROOT, "package.json"), "utf8"));
+    assert.equal(Object.keys(pkg.dependencies).length, 8);
+    assert.equal(pkg.devDependencies, undefined);
+    assert.equal(pkg.optionalDependencies, undefined);
+
+    const frozenFiles = [
+      "README.md",
+      "ROADMAP.md",
+      "AGENTS.md",
+      "design/prototype/index.html",
+      "schemas/candidate-item.schema.json",
+    ];
+    const dirtyFrozen = execFileSync(
+      "git",
+      ["status", "--porcelain", "--", ...frozenFiles],
+      { cwd: REPO_ROOT, encoding: "utf8" },
+    ).trim();
+    assert.equal(dirtyFrozen, "", `冻结基线文件存在未提交变更：${dirtyFrozen}`);
+
+    // When main or origin/main ref exists (local dev), also verify committed diff against base
+    let baseRef = null;
+    for (const candidateRef of ["main", "origin/main"]) {
+      try {
+        execFileSync("git", ["rev-parse", "--verify", candidateRef], {
+          cwd: REPO_ROOT,
+          stdio: "ignore",
+        });
+        baseRef = candidateRef;
+        break;
+      } catch {
+        // Shallow CI checkouts may omit local main ref
+      }
+    }
+    if (baseRef) {
+      const diffFiles = execFileSync(
+        "git",
+        ["diff", "--name-only", baseRef, "--", ...frozenFiles],
+        { cwd: REPO_ROOT, encoding: "utf8" },
+      ).trim();
+      assert.equal(diffFiles, "", `冻结基线文件被意外修改：${diffFiles}`);
+    }
+
+    const candidateSchema = JSON.parse(
+      readFileSync(path.join(REPO_ROOT, "schemas", "candidate-item.schema.json"), "utf8"),
+    );
+    assert.equal(candidateSchema.additionalProperties, false);
+    assert.equal("imageUrl" in candidateSchema.properties, false);
+
+    // Sanity check CLI help commands exit cleanly
+    for (const script of [
+      "scripts/ops/daily-visuals.mjs",
+      "scripts/ops/wechat-draft.mjs",
+      "scripts/ops/prune-visuals.mjs",
+      "scripts/ops/automations.mjs",
+    ]) {
+      const p = spawnSync(process.execPath, [path.join(REPO_ROOT, script), "--help"], {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+      });
+      assert.equal(p.status, 0, `${script} --help 应退出码 0`);
+    }
+  });
+});
