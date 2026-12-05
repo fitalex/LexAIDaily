@@ -51,7 +51,7 @@ class FakeSmtpSocket extends EventEmitter {
     }
     const reply = this.responder(text, this.written.length);
     if (reply) {
-      queueMicrotask(() => {
+      setImmediate(() => {
         if (!this.destroyed) {
           this.emit("data", Buffer.from(reply, "utf8"));
         }
@@ -247,7 +247,7 @@ test("SMTP 发送成功与失败降级：验证完整协议交互、安全降级
         return "250 OK\r\n";
       });
       capturedCommands = sock.written;
-      queueMicrotask(() => sock.emit("data", Buffer.from("220 smtp.example.test ESMTP\r\n", "utf8")));
+      setImmediate(() => sock.emit("data", Buffer.from("220 smtp.example.test ESMTP\r\n", "utf8")));
       return sock;
     },
   });
@@ -297,7 +297,7 @@ test("SMTP 发送成功与失败降级：验证完整协议交互、安全降级
         }
         return "250 OK\r\n";
       });
-      queueMicrotask(() => sock.emit("data", Buffer.from("220 smtp.example.test ESMTP\r\n", "utf8")));
+      setImmediate(() => sock.emit("data", Buffer.from("220 smtp.example.test ESMTP\r\n", "utf8")));
       return sock;
     },
   });
