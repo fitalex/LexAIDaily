@@ -48,6 +48,10 @@ jobs:
       - name: Smoke-test deterministic static Web build
         run: |
           npm run build:web -- --approved-only --web-base-url https://lexaidaily.pages.dev --out-dir /tmp/lexai-ci-dist
+          test ! -e /tmp/lexai-ci-dist/404.html
+          test -f /tmp/lexai-ci-dist/api/404.html
+          test -f /tmp/lexai-ci-dist/data/404.html
+          test -f /tmp/lexai-ci-dist/assets/404.html
           test -f /tmp/lexai-ci-dist/index.html
           test -f /tmp/lexai-ci-dist/_redirects
           test -f /tmp/lexai-ci-dist/data/editions-index.json

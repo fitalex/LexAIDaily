@@ -80,6 +80,19 @@ jobs:
           rm -rf /tmp/lexai-deploy-export
 
       - name: Build production static site (dist/ with --public)
+        env:
+          LEXAI_CF_ANALYTICS_TOKEN: ${{ vars.LEXAI_CF_ANALYTICS_TOKEN || secrets.LEXAI_CF_ANALYTICS_TOKEN }}
+          LEXAI_SOCIAL_WECHAT_URL: ${{ vars.LEXAI_SOCIAL_WECHAT_URL }}
+          LEXAI_SOCIAL_WECHAT_HANDLE: ${{ vars.LEXAI_SOCIAL_WECHAT_HANDLE }}
+          LEXAI_SOCIAL_VIDEO_URL: ${{ vars.LEXAI_SOCIAL_VIDEO_URL }}
+          LEXAI_SOCIAL_VIDEO_HANDLE: ${{ vars.LEXAI_SOCIAL_VIDEO_HANDLE }}
+          LEXAI_SOCIAL_XHS_URL: ${{ vars.LEXAI_SOCIAL_XHS_URL }}
+          LEXAI_SOCIAL_XHS_HANDLE: ${{ vars.LEXAI_SOCIAL_XHS_HANDLE }}
+          LEXAI_SOCIAL_DOUYIN_URL: ${{ vars.LEXAI_SOCIAL_DOUYIN_URL }}
+          LEXAI_SOCIAL_DOUYIN_HANDLE: ${{ vars.LEXAI_SOCIAL_DOUYIN_HANDLE }}
+          LEXAI_COOPERATION_URL: ${{ vars.LEXAI_COOPERATION_URL }}
+          LEXAI_COOPERATION_EMAIL: ${{ vars.LEXAI_COOPERATION_EMAIL }}
+          LEXAI_COOPERATION_NOTE: ${{ vars.LEXAI_COOPERATION_NOTE }}
         run: |
           npm run build:web -- \
             --in-dir data/bundles \
@@ -87,6 +100,10 @@ jobs:
             --public \
             --skip-internal \
             --web-base-url "$LEXAI_WEB_BASE_URL"
+          test ! -e dist/404.html
+          test -f dist/api/404.html
+          test -f dist/data/404.html
+          test -f dist/assets/404.html
           test -f dist/index.html
           test -f dist/_redirects
           test -f dist/data/editions-index.json
