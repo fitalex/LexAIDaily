@@ -85,6 +85,7 @@ jobs:
           retention-days: 14
 
       - name: Open Draft PR for Human review (never auto-merge or auto-approve)
+        id: create_pr
         uses: peter-evans/create-pull-request@v7
         with:
           branch: daily/candidates-${{ steps.resolve_date.outputs.date }}
@@ -104,3 +105,23 @@ jobs:
             1. 可从本次 Actions 运行构件 `daily-review-brief-${{ steps.resolve_date.outputs.date }}` 下载审校简报，核验候选条目事实层级（`fact_tier`）、法规效力状态（`effective_status`）与 `needs_human_check` 告警；
             2. 精选定稿并写入 `data/bundles/${{ steps.resolve_date.outputs.date }}.json`（将发布条目设为 `review_status: "approved"`、`meta.internal: false`）；
             3. 确认 CI 全绿后转为 Ready for review 并由 Human Maintainer 拍板合并，合并至 `main` 后将自动触发 `deploy-web.yml` 公开构建与部署。
+
+      - name: Send Draft PR review email alert (non-blocking)
+        if: steps.create_pr.outputs.pull-request-url != ''
+        continue-on-error: true
+        env:
+          TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
+          PR_URL: ${{ steps.create_pr.outputs.pull-request-url }}
+          PR_NUMBER: ${{ steps.create_pr.outputs.pull-request-number }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          SMTP_SECURE: ${{ vars.SMTP_SECURE }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          NOTIFY_EMAIL_TO: ${{ secrets.NOTIFY_EMAIL_TO }}
+          NOTIFY_EMAIL_FROM: ${{ secrets.NOTIFY_EMAIL_FROM }}
+        run: |
+          TZ=Asia/Shanghai node scripts/ops/notify-daily-pr.mjs \
+            --date "$TARGET_DATE" \
+            --pr-url "$PR_URL" \
+            --pr-number "$PR_NUMBER"
