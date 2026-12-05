@@ -793,7 +793,10 @@ describe("LD-G4-02 Suite 5: Antigravity Sidecar Schedules, Frozen Baselines & Ze
         /临时工作区/,
       );
       assert.throws(
-        () => assertPersistentRepoDir(REPO_ROOT),
+        () =>
+          assertPersistentRepoDir(
+            "/Users/example/.gemini/antigravity/worktrees/LexAIDaily/issue106",
+          ),
         /临时工作区/,
       );
     } finally {
@@ -807,22 +810,48 @@ describe("LD-G4-02 Suite 5: Antigravity Sidecar Schedules, Frozen Baselines & Ze
     assert.equal(pkg.devDependencies, undefined);
     assert.equal(pkg.optionalDependencies, undefined);
 
-    const diffFiles = execFileSync(
+    const frozenFiles = [
+      "README.md",
+      "ROADMAP.md",
+      "AGENTS.md",
+      "design/prototype/index.html",
+      "schemas/candidate-item.schema.json",
+    ];
+    const dirtyFrozen = execFileSync(
       "git",
-      [
-        "diff",
-        "--name-only",
-        "main",
-        "--",
-        "README.md",
-        "ROADMAP.md",
-        "AGENTS.md",
-        "design/prototype/index.html",
-        "schemas/candidate-item.schema.json",
-      ],
+      ["status", "--porcelain", "--", ...frozenFiles],
       { cwd: REPO_ROOT, encoding: "utf8" },
     ).trim();
-    assert.equal(diffFiles, "", `冻结基线文件被意外修改：${diffFiles}`);
+    assert.equal(dirtyFrozen, "", `冻结基线文件存在未提交变更：${dirtyFrozen}`);
+
+    // When main or origin/main ref exists (local dev), also verify committed diff against base
+    let baseRef = null;
+    for (const candidateRef of ["main", "origin/main"]) {
+      try {
+        execFileSync("git", ["rev-parse", "--verify", candidateRef], {
+          cwd: REPO_ROOT,
+          stdio: "ignore",
+        });
+        baseRef = candidateRef;
+        break;
+      } catch {
+        // Shallow CI checkouts may omit local main ref
+      }
+    }
+    if (baseRef) {
+      const diffFiles = execFileSync(
+        "git",
+        ["diff", "--name-only", baseRef, "--", ...frozenFiles],
+        { cwd: REPO_ROOT, encoding: "utf8" },
+      ).trim();
+      assert.equal(diffFiles, "", `冻结基线文件被意外修改：${diffFiles}`);
+    }
+
+    const candidateSchema = JSON.parse(
+      readFileSync(path.join(REPO_ROOT, "schemas", "candidate-item.schema.json"), "utf8"),
+    );
+    assert.equal(candidateSchema.additionalProperties, false);
+    assert.equal("imageUrl" in candidateSchema.properties, false);
 
     // Sanity check CLI help commands exit cleanly
     for (const script of [
