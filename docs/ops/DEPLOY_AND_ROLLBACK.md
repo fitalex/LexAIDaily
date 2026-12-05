@@ -21,6 +21,9 @@
 | `WE_MP_RSS_FEEDS_JSON` | Secret | 采集可选 | 国内公众号 RSS 扩展信源 JSON 配置 |
 | `MONID_API_KEY` | Secret | 采集可选 | 监控信源 API 密钥 |
 | `MONID_API_ENDPOINT` | Variable | 采集可选 | 监控信源 API 端点地址 |
+| `LEXAI_CF_ANALYTICS_TOKEN` | Variable / Secret | 埋点可选（Gate 4） | Cloudflare Web Analytics 零 Cookie Beacon Token（未配置时构建自动跳过） |
+| `LEXAI_SOCIAL_{WECHAT,VIDEO,XHS,DOUYIN}_{URL,HANDLE}` | Variable | 矩阵可选（Gate 4） | Web 顶栏社媒矩阵链接与账号名（亦可直接维护 `web/site-config.json`） |
+| `LEXAI_COOPERATION_{URL,EMAIL,NOTE}` | Variable | 合作可选（Gate 4） | 顶栏「内训·合作」轻量入口直链、邮箱与说明文案 |
 
 > **安全边界**：严禁将上述 Secrets 写入仓库任何文件或日志；`daily-collect.yml` 默认锁定 `LEXAI_ENABLE_AIHOT_DISCOVERY=false`，严禁自动合并 PR 或自动设置 `review_status: "approved"`。若未配置 `DEEPSEEK_API_KEY` 或 `OPENAI_API_KEY`，`npm run daily` 将自动回退为离线确定性桩摘要。
 

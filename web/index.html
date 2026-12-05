@@ -15,23 +15,29 @@
     <div class="paper-page">
       <header class="top-bar">
         <div class="social-bar" aria-label="媒体矩阵">
-          <a class="social-link" href="#media-wechat" data-social-toast="微信公众号链接待配置" title="微信公众号（待配置）" aria-label="微信">
+          <a class="social-link" data-social-channel="wechat" href="#media-wechat" data-social-toast="微信公众号链接待配置" title="微信公众号（待配置）" aria-label="微信公众号">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M9.5 4C5.36 4 2 6.82 2 10.3c0 1.98 1.09 3.74 2.79 4.9L4.1 17.6l2.63-1.32c.87.24 1.8.37 2.77.37.34 0 .68-.02 1.01-.06a5.4 5.4 0 0 1-.26-1.64c0-3.23 2.94-5.85 6.56-5.85.18 0 .35.01.53.02C16.73 6.22 13.45 4 9.5 4zm-2.4 5.1a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9zm4.8 0a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9zm4.9 1.5c-2.87 0-5.2 2-5.2 4.46 0 2.47 2.33 4.47 5.2 4.47.62 0 1.22-.1 1.77-.27l1.93.98-.52-1.76c1.22-.81 2.02-2.04 2.02-3.42 0-2.46-2.33-4.46-5.2-4.46zm-1.75 3.65a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm3.5 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"/>
             </svg>
           </a>
-          <a class="social-link" href="#media-xiaohongshu" data-social-toast="小红书主页链接待配置" title="小红书主页（待配置）" aria-label="小红书">
+          <a class="social-link" data-social-channel="video" href="#media-video" data-social-toast="微信视频号主页待配置" title="微信视频号（待配置）" aria-label="微信视频号">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.5" y="4" width="19" height="16" rx="3.2" stroke="currentColor" stroke-width="1.8"/>
+              <polygon points="10,8.5 16.2,12 10,15.5" fill="currentColor"/>
+            </svg>
+          </a>
+          <a class="social-link" data-social-channel="xiaohongshu" href="#media-xiaohongshu" data-social-toast="小红书主页链接待配置" title="小红书主页（待配置）" aria-label="小红书">
             <svg viewBox="0 0 38 22" fill="none" aria-hidden="true">
               <rect x="1" y="1.5" width="36" height="19" rx="3.5" stroke="currentColor" stroke-width="1.6"/>
               <text x="19" y="14.6" text-anchor="middle" fill="currentColor" font-family="'Noto Sans SC', sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.5">小红书</text>
             </svg>
           </a>
-          <a class="social-link" href="#media-douyin" data-social-toast="抖音主页链接待配置" title="抖音主页（待配置）" aria-label="抖音">
+          <a class="social-link" data-social-channel="douyin" href="#media-douyin" data-social-toast="抖音主页链接待配置" title="抖音主页（待配置）" aria-label="抖音">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
             </svg>
           </a>
-          <a class="social-link" href="https://github.com/fitalex/LexAIDaily" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：fitalex/LexAIDaily" aria-label="GitHub">
+          <a class="social-link" data-social-channel="github" href="https://github.com/fitalex/LexAIDaily" target="_blank" rel="noopener noreferrer" title="GitHub 仓库：fitalex/LexAIDaily" aria-label="GitHub">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/>
             </svg>
@@ -42,6 +48,26 @@
         <div class="top-center">法律人的<span class="top-center-latin">AI</span>情报雷达</div>
 
         <div class="top-right">
+          <div class="cooperation-wrap" id="cooperationWrap">
+            <a
+              class="coop-entry-btn"
+              id="coopEntryBtn"
+              data-cooperation-entry
+              href="#cooperation"
+              title="律所 AI 内训 / 咨询合作"
+              aria-label="律所 AI 内训与咨询合作"
+              aria-expanded="false"
+              aria-controls="coopPopover"
+            >内训·合作</a>
+            <div class="coop-popover" id="coopPopover" role="dialog" aria-label="律所 AI 内训与咨询合作" hidden>
+              <div class="coop-pop-head">
+                <span id="coopPopTitle">律所 AI 内训 / 咨询合作</span>
+                <button type="button" class="coop-pop-close" data-close-coop aria-label="关闭合作说明">×</button>
+              </div>
+              <p class="coop-pop-note" id="coopPopNote">面向律所与企业法务提供 AI 工作流内训与合规咨询，联系入口待配置。</p>
+              <div class="coop-pop-actions" id="coopPopActions"></div>
+            </div>
+          </div>
           <button class="menu-btn" id="menuBtn" type="button" title="静态只读终审端点：/api/v1/approved-index.json" aria-label="更多板块入口">
             <span></span><span></span>
           </button>

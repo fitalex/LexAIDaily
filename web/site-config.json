@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "social": {
+    "wechat": {
+      "label": "微信公众号",
+      "url": "",
+      "handle": "",
+      "hint": "微信公众号链接待配置"
+    },
+    "video": {
+      "label": "微信视频号",
+      "url": "",
+      "handle": "",
+      "hint": "微信视频号主页待配置"
+    },
+    "xiaohongshu": {
+      "label": "小红书",
+      "url": "",
+      "handle": "",
+      "hint": "小红书主页链接待配置"
+    },
+    "douyin": {
+      "label": "抖音",
+      "url": "",
+      "handle": "",
+      "hint": "抖音主页链接待配置"
+    }
+  },
+  "cooperation": {
+    "enabled": true,
+    "label": "内训·合作",
+    "title": "律所 AI 内训 / 咨询合作",
+    "url": "",
+    "email": "",
+    "note": "面向律所与企业法务提供 AI 工作流内训与合规咨询，联系入口待配置。"
+  }
+}

@@ -10,11 +10,12 @@ import {
 } from "./search.mjs";
 import {
   escapeHtml,
-  getIllustrationForCategory,
   renderCardHtml,
   renderDigestSlotHtml,
   renderEmptyStateHtml,
   renderModalHtml,
+  resolveItemIllustration,
+  safeExternalHttpsUrl,
 } from "./render.mjs";
 import {
   applyHighlightsToModal,
@@ -78,6 +79,12 @@ const els = {
   modalBackdrop: document.getElementById("modalBackdrop"),
   modalPanel: document.getElementById("modalPanel"),
   socialToast: document.getElementById("socialToast"),
+  coopWrap: document.getElementById("cooperationWrap"),
+  coopEntryBtn: document.getElementById("coopEntryBtn"),
+  coopPopover: document.getElementById("coopPopover"),
+  coopPopTitle: document.getElementById("coopPopTitle"),
+  coopPopNote: document.getElementById("coopPopNote"),
+  coopPopActions: document.getElementById("coopPopActions"),
 };
 
 function getSafeLocalStorage() {
@@ -91,6 +98,96 @@ function getSafeLocalStorage() {
 function closeArchivePopover() {
   els.archivePopover?.classList.remove("open");
   els.moreDatesBtn?.classList.remove("open");
+}
+
+function closeCoopPopover() {
+  if (els.coopPopover) els.coopPopover.hidden = true;
+  if (els.coopEntryBtn) els.coopEntryBtn.setAttribute("aria-expanded", "false");
+}
+
+function isSafeMailtoEmail(email) {
+  return typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}
+
+function applySiteConfig() {
+  const rawEl = document.getElementById("lexaiSiteConfig");
+  if (!rawEl) return;
+  let cfg;
+  try {
+    cfg = JSON.parse(rawEl.textContent || "{}");
+  } catch {
+    return;
+  }
+
+  const social = cfg?.social || {};
+  for (const key of ["wechat", "video", "xiaohongshu", "douyin"]) {
+    const el = document.querySelector(`.social-link[data-social-channel="${key}"]`);
+    const entry = social[key];
+    if (!el || !entry) continue;
+    const safeUrl = safeExternalHttpsUrl(entry.url);
+    const label = String(entry.label || el.getAttribute("aria-label") || key);
+    if (safeUrl) {
+      el.setAttribute("href", safeUrl);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+      el.removeAttribute("data-social-toast");
+      el.setAttribute("title", entry.handle ? `${label}：${entry.handle}` : label);
+    } else if (entry.handle || entry.hint) {
+      const msg = entry.handle ? `${label}：${entry.handle}` : String(entry.hint);
+      el.setAttribute("data-social-toast", msg);
+      el.setAttribute("title", msg);
+    }
+  }
+
+  const coop = cfg?.cooperation;
+  if (coop && els.coopWrap && els.coopEntryBtn) {
+    if (coop.enabled === false) {
+      els.coopWrap.hidden = true;
+      return;
+    }
+    els.coopWrap.hidden = false;
+    if (coop.label) els.coopEntryBtn.textContent = String(coop.label);
+    if (coop.title) {
+      els.coopEntryBtn.setAttribute("title", String(coop.title));
+      if (els.coopPopTitle) els.coopPopTitle.textContent = String(coop.title);
+    }
+    if (coop.note && els.coopPopNote) {
+      els.coopPopNote.textContent = String(coop.note);
+    }
+
+    const safeCoopUrl = safeExternalHttpsUrl(coop.url);
+    const safeEmail = isSafeMailtoEmail(coop.email) ? coop.email.trim() : "";
+
+    if (els.coopPopActions) {
+      els.coopPopActions.replaceChildren();
+      if (safeCoopUrl) {
+        const link = document.createElement("a");
+        link.className = "coop-pop-link";
+        link.href = safeCoopUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "前往合作预约 ↗";
+        els.coopPopActions.appendChild(link);
+      }
+      if (safeEmail) {
+        const mailLink = document.createElement("a");
+        mailLink.className = "coop-pop-link";
+        mailLink.href = `mailto:${safeEmail}`;
+        mailLink.textContent = `邮件联系：${safeEmail}`;
+        els.coopPopActions.appendChild(mailLink);
+      }
+    }
+
+    if (safeCoopUrl && !safeEmail) {
+      els.coopEntryBtn.setAttribute("href", safeCoopUrl);
+      els.coopEntryBtn.setAttribute("target", "_blank");
+      els.coopEntryBtn.setAttribute("rel", "noopener noreferrer");
+    } else {
+      els.coopEntryBtn.setAttribute("href", "#cooperation");
+      els.coopEntryBtn.removeAttribute("target");
+      els.coopEntryBtn.removeAttribute("rel");
+    }
+  }
 }
 
 function showSocialToast(msg) {
@@ -540,8 +637,14 @@ async function renderShareCardBlob(item, edition, editionKey) {
   const H = 1440;
   const PAD = 76;
   const CONTENT_W = W - PAD * 2;
-  const coverSrc = getIllustrationForCategory(item.category);
-  const coverImg = await loadImage(coverSrc);
+  const art = resolveItemIllustration(item);
+  let coverImg = null;
+  if (!art.isTextOnly && art.src) {
+    coverImg = await loadImage(art.src);
+    if (!coverImg && art.fallbackSrc && art.fallbackSrc !== art.src) {
+      coverImg = await loadImage(art.fallbackSrc);
+    }
+  }
 
   const canvas = document.createElement("canvas");
   canvas.width = W;
@@ -1025,8 +1128,30 @@ function bindEvents() {
       return;
     }
 
+    const coopBtn = e.target.closest("[data-cooperation-entry]");
+    if (coopBtn) {
+      const href = coopBtn.getAttribute("href") || "";
+      if (href.startsWith("#")) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeArchivePopover();
+        if (els.coopPopover) {
+          const nextOpen = els.coopPopover.hidden;
+          els.coopPopover.hidden = !nextOpen;
+          coopBtn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+        }
+      }
+      return;
+    }
+
+    if (e.target.closest("[data-close-coop]")) {
+      closeCoopPopover();
+      return;
+    }
+
     if (e.target.closest("#moreDatesBtn")) {
       e.stopPropagation();
+      closeCoopPopover();
       const next = !els.archivePopover?.classList.contains("open");
       els.archivePopover?.classList.toggle("open", next);
       els.moreDatesBtn?.classList.toggle("open", next);
@@ -1095,12 +1220,44 @@ function bindEvents() {
     if (!e.target.closest(".edition-nav")) {
       closeArchivePopover();
     }
+    if (!e.target.closest(".cooperation-wrap")) {
+      closeCoopPopover();
+    }
   });
+
+  // Capture-phase fallback for any illustration load error -> category baseline -> pure typographic card
+  document.addEventListener(
+    "error",
+    (e) => {
+      const img = e.target;
+      if (!img || img.tagName !== "IMG" || !img.classList?.contains("m-card-art-img")) {
+        return;
+      }
+      const fallbackSrc = img.dataset.fallbackSrc;
+      if (
+        fallbackSrc &&
+        !img.dataset.fallbackTried &&
+        img.getAttribute("src") !== fallbackSrc
+      ) {
+        img.dataset.fallbackTried = "1";
+        img.src = fallbackSrc;
+        return;
+      }
+      const card = img.closest(".m-card");
+      const cardFrame = img.closest(".m-card-art-frame");
+      if (cardFrame) cardFrame.classList.add("is-text-only");
+      if (card) card.classList.add("m-card--text-only");
+      const modalWrap = img.closest(".modal-art-wrap");
+      if (modalWrap) modalWrap.classList.add("is-text-only");
+    },
+    true,
+  );
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeModal({ pushUrl: true });
       closeArchivePopover();
+      closeCoopPopover();
     } else if (e.key === "Enter" && e.target.classList?.contains("m-card")) {
       openModal(e.target.dataset.editionKey, e.target.dataset.itemId, { pushUrl: true });
     }
@@ -1132,6 +1289,7 @@ function bindEvents() {
 }
 
 async function bootstrap() {
+  applySiteConfig();
   bindEvents();
   const initialRoute = parseRoute(window.location.pathname, window.location.hash);
   const isDeepLink = Boolean(initialRoute.itemId);
