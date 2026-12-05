@@ -1,0 +1,33 @@
+{
+  "builtin": "schedule",
+  "restart_policy": "always",
+  "args": [
+    "CRON_TZ=Asia/Shanghai 30 22 * * 5",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "执行 LexAIDaily 周度非精选配图清理（每周五 22:30 CST，衔接 22:00 周度 Notebook 同步）：\n\n1. 在仓库根目录 `{{REPO_DIR}}` 同步最新 `main`：`TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)`，`git fetch origin main && git checkout main && git pull --ff-only origin main`。\n2. 先执行演练校验：`npm run visuals:prune -- --up-to-window --date $TODAY --dry-run --json`。\n3. 执行正式清理：`npm run visuals:prune -- --up-to-window --date $TODAY --json`（读取 `data/notebook-picks.json` 精选白名单，仅保留每周精选沉淀资讯配图与 5 张 `baseline-{category_slug}-v3.webp` 基准图，删除其余非精选历史配图并回退 `imageUrl` 与更新 `design/ASSETS.md`）。\n4. 运行 `npm run validate:contracts && npm run build:web -- --approved-only --out-dir /tmp/lexai-prune-dist` 校验零 404 与零契约破坏。\n5. 若仓库存在变更，切新分支 `chore/weekly-visuals-prune-$TODAY` 提交并开 PR（严禁直接推送 `main` 或自动合并），向 Human 汇报清理汇总。"
+  ],
+  "display_name": "LexAIDaily — Weekly Non-Picked Visuals Prune (Fri 22:30 CST)",
+  "description": "Every Friday at 22:30 Asia/Shanghai (after 22:00 Notebook sync), prunes non-curated article illustrations against data/notebook-picks.json, resets imageUrl references to baseline v3 WebPs, and updates design/ASSETS.md.",
+  "agent_permissions": {
+    "workspace_uris": [
+      "{{REPO_URI}}"
+    ],
+    "access_grants": [
+      "command(git fetch)",
+      "command(git checkout)",
+      "command(git pull)",
+      "command(git add)",
+      "command(git commit)",
+      "command(git push)",
+      "command(gh pr create)",
+      "command(npm run visuals:prune)",
+      "command(npm run validate:contracts)",
+      "command(npm run build:web)",
+      "read_file({{REPO_DIR}})",
+      "write_file({{REPO_DIR}}/design)",
+      "write_file({{REPO_DIR}}/data/visuals)"
+    ]
+  }
+}

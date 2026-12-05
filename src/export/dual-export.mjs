@@ -52,6 +52,57 @@ const DEFAULT_BUILD_SCRIPT = path.join(
 );
 const DEFAULT_IMAGE_BASE = "../../design/assets/illustrations";
 
+const CATEGORY_SLUGS = Object.freeze({
+  监管与合规: "regulation",
+  模型与技术: "models",
+  实务与工具: "practice",
+  判例与学术: "cases",
+  行业与资本: "industry",
+});
+
+function loadVisualsManifestForDate(
+  date,
+  { repoRoot = DEFAULT_REPO_ROOT, visualsDir = null } = {},
+) {
+  if (!date) return null;
+  const dir = visualsDir || path.join(repoRoot, "data", "visuals");
+  const filePath = path.join(dir, `${date}.json`);
+  if (!existsSync(filePath)) return null;
+  try {
+    return JSON.parse(readFileSync(filePath, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function resolveItemIllustrationAsset(
+  item,
+  visualsManifest,
+  { repoRoot = DEFAULT_REPO_ROOT } = {},
+) {
+  if (!visualsManifest || !visualsManifest.items) return null;
+  const entry = visualsManifest.items[item.id];
+  if (!entry) return null;
+  const slug = CATEGORY_SLUGS[item.category] || "regulation";
+  const baselineUrl = `/assets/illustrations/baseline-${slug}-v3.webp`;
+  const baselineRel = `design/assets/illustrations/baseline-${slug}-v3.webp`;
+
+  const relPath = typeof entry.image_path === "string" ? entry.image_path.trim() : "";
+  const isBaseline = !relPath || path.basename(relPath).startsWith("baseline-") || Boolean(entry.fallback);
+  if (!isBaseline && existsSync(path.join(repoRoot, relPath))) {
+    return {
+      isCustom: true,
+      filename: path.basename(relPath),
+      webUrl: entry.imageUrl || `/assets/illustrations/${path.basename(relPath)}`,
+    };
+  }
+  return {
+    isCustom: false,
+    filename: path.basename(baselineRel),
+    webUrl: baselineUrl,
+  };
+}
+
 const FACT_TIER_LABEL = Object.freeze({
   official_data: "官方数据",
   confirmed_fact: "已证实事实",
@@ -243,7 +294,15 @@ function selectPublishableItems(bundle, { approvedOnly = false } = {}) {
  */
 export function mapBundleToWechatSample(
   bundle,
-  { approvedOnly = false, webBaseUrl = null, isPublic = false } = {},
+  {
+    approvedOnly = false,
+    webBaseUrl = null,
+    isPublic = false,
+    imageBase = DEFAULT_IMAGE_BASE,
+    repoRoot = DEFAULT_REPO_ROOT,
+    visualsDir = null,
+    visualsManifest = undefined,
+  } = {},
 ) {
   const effectiveApprovedOnly = Boolean(approvedOnly || isPublic);
   const items = selectPublishableItems(bundle, { approvedOnly: effectiveApprovedOnly });
@@ -252,6 +311,11 @@ export function mapBundleToWechatSample(
   }
 
   const webDetailUrl = resolveWebDetailUrl(bundle, { webBaseUrl, isPublic });
+  const resolvedVisuals =
+    visualsManifest !== undefined
+      ? visualsManifest
+      : loadVisualsManifestForDate(bundle?.meta?.date, { repoRoot, visualsDir });
+  const normalizedImageBase = String(imageBase || DEFAULT_IMAGE_BASE).replace(/\/+$/, "");
 
   return {
     meta: {
@@ -268,22 +332,26 @@ export function mapBundleToWechatSample(
       readOriginalNote:
         "点击左下角「阅读原文」跳转 Web 详情页，查看核心观点论证、原文短引文与法律实务深度评述",
     },
-    items: items.map((item, idx) => ({
-      num: String(idx + 1).padStart(2, "0"),
-      category: item.category,
-      factLevel: mapFactTierToLabel(item.fact_tier),
-      ...(item.fact_tier_note ? { factLevelNote: item.fact_tier_note } : {}),
-      headline: Boolean(item.headline),
-      unverified: Boolean(item.unverified),
-      impactIsAiDraft: item.practice_impact_is_ai_draft !== false,
-      title: item.title,
-      summary: item.summary,
-      impactBrief: item.practice_impact_brief,
-      sourceName: item.source_name,
-      sourceDate: item.published_at,
-      sourceDomain: deriveSourceDomain(item),
-      sourceUrl: item.source_url,
-    })),
+    items: items.map((item, idx) => {
+      const resolvedImg = resolveItemIllustrationAsset(item, resolvedVisuals, { repoRoot });
+      return {
+        num: String(idx + 1).padStart(2, "0"),
+        category: item.category,
+        factLevel: mapFactTierToLabel(item.fact_tier),
+        ...(item.fact_tier_note ? { factLevelNote: item.fact_tier_note } : {}),
+        headline: Boolean(item.headline),
+        unverified: Boolean(item.unverified),
+        impactIsAiDraft: item.practice_impact_is_ai_draft !== false,
+        title: item.title,
+        summary: item.summary,
+        impactBrief: item.practice_impact_brief,
+        sourceName: item.source_name,
+        sourceDate: item.published_at,
+        sourceDomain: deriveSourceDomain(item),
+        sourceUrl: item.source_url,
+        ...(resolvedImg?.isCustom ? { image: `${normalizedImageBase}/${resolvedImg.filename}` } : {}),
+      };
+    }),
   };
 }
 
@@ -293,7 +361,15 @@ export function mapBundleToWechatSample(
  */
 export function mapBundleToWebEdition(
   bundle,
-  { approvedOnly = false, dayLabel = "", webBaseUrl = null, isPublic = false } = {},
+  {
+    approvedOnly = false,
+    dayLabel = "",
+    webBaseUrl = null,
+    isPublic = false,
+    repoRoot = DEFAULT_REPO_ROOT,
+    visualsDir = null,
+    visualsManifest = undefined,
+  } = {},
 ) {
   const effectiveApprovedOnly = Boolean(approvedOnly || isPublic);
   const items = selectPublishableItems(bundle, { approvedOnly: effectiveApprovedOnly });
@@ -304,6 +380,10 @@ export function mapBundleToWebEdition(
   const issueNum = (bundle.meta.issue || "").replace(/[^\d]/g, "") || "001";
   const mmdd = String(bundle.meta.date || "").slice(5);
   const webDetailUrl = resolveWebDetailUrl(bundle, { webBaseUrl, isPublic });
+  const resolvedVisuals =
+    visualsManifest !== undefined
+      ? visualsManifest
+      : loadVisualsManifestForDate(bundle?.meta?.date, { repoRoot, visualsDir });
 
   return {
     schema_version: bundle.schema_version || "1.0",
@@ -320,6 +400,7 @@ export function mapBundleToWebEdition(
     generatedAt: bundle.meta.generated_at,
     items: items.map((item, idx) => {
       const badge = item.headline ? "头条" : item.unverified ? "未核实" : "";
+      const resolvedImg = resolveItemIllustrationAsset(item, resolvedVisuals, { repoRoot });
       return {
         id: item.id,
         seq: String(idx + 1).padStart(2, "0"),
@@ -347,6 +428,7 @@ export function mapBundleToWebEdition(
         ...(item.unverified_reason ? { unverifiedReason: item.unverified_reason } : {}),
         headline: Boolean(item.headline),
         reviewStatus: item.review_status,
+        ...(resolvedImg?.webUrl ? { imageUrl: resolvedImg.webUrl } : {}),
         detail_analysis: {
           key_points: [...item.detail_analysis.key_points],
           evidence_quotes: item.detail_analysis.evidence_quotes.map((q) => ({
@@ -368,7 +450,13 @@ export function mapBundleToWebEdition(
  */
 export function buildWebEditionsIndex(
   bundles,
-  { approvedOnly = false, webBaseUrl = null, isPublic = false } = {},
+  {
+    approvedOnly = false,
+    webBaseUrl = null,
+    isPublic = false,
+    repoRoot = DEFAULT_REPO_ROOT,
+    visualsDir = null,
+  } = {},
 ) {
   const sorted = [...bundles].sort((a, b) =>
     String(b.meta.date).localeCompare(String(a.meta.date)),
@@ -386,6 +474,8 @@ export function buildWebEditionsIndex(
       dayLabel: label,
       webBaseUrl,
       isPublic,
+      repoRoot,
+      visualsDir,
     });
     recentKeys.push(bundle.meta.date);
   });
@@ -402,6 +492,8 @@ export function buildWebEditionsIndex(
       approvedOnly,
       webBaseUrl,
       isPublic,
+      repoRoot,
+      visualsDir,
     });
     const curated = webEd.items.filter((it) => it.headline || it.highRiskLegal);
     for (const it of curated) {
@@ -652,7 +744,8 @@ export function exportDualLayer({
   emitApi = true,
   repoRoot = DEFAULT_REPO_ROOT,
   buildScriptPath = DEFAULT_BUILD_SCRIPT,
-}) {
+  visualsDir = null,
+} = {}) {
   if (!Array.isArray(bundlePaths) || bundlePaths.length === 0) {
     throw new Error("必须至少提供一个 DailyBundle JSON 输入路径");
   }
@@ -713,6 +806,9 @@ export function exportDualLayer({
         approvedOnly,
         webBaseUrl,
         isPublic,
+        imageBase,
+        repoRoot,
+        visualsDir,
       });
       const tmpWechatJson = path.join(tmpDir, `${date}-wechat-input.json`);
       const wechatHtmlPath = path.join(wechatOutDir, `${date}.html`);
@@ -739,6 +835,8 @@ export function exportDualLayer({
         approvedOnly,
         webBaseUrl,
         isPublic,
+        repoRoot,
+        visualsDir,
       });
       if (scanForbiddenFulltextKeys(webEdition).length > 0) {
         throw new Error(`Web 导出产物 (${date}) 检测到禁用全文字段`);
@@ -763,7 +861,7 @@ export function exportDualLayer({
 
   const indexObj = buildWebEditionsIndex(
     loadedBundles.map((x) => x.bundle),
-    { approvedOnly, webBaseUrl, isPublic },
+    { approvedOnly, webBaseUrl, isPublic, repoRoot, visualsDir },
   );
   if (scanForbiddenFulltextKeys(indexObj).length > 0) {
     throw new Error("Web editions-index.json 检测到禁用全文字段");
