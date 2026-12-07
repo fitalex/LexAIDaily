@@ -8,6 +8,14 @@
  */
 import { buildDetailHref } from "./router.mjs";
 
+export const CATEGORY_SLUG_MAP = Object.freeze({
+  监管与合规: "regulation",
+  模型与技术: "models",
+  实务与工具: "practice",
+  判例与学术: "cases",
+  行业与资本: "industry",
+});
+
 export const CATEGORY_ILLUSTRATIONS = Object.freeze({
   监管与合规: "/assets/illustrations/baseline-regulation-v3.webp",
   模型与技术: "/assets/illustrations/baseline-models-v3.webp",
@@ -54,6 +62,23 @@ export function safeExternalHttpsUrl(rawUrl) {
   }
 }
 
+const LOCAL_ILLUSTRATION_PATH_RE =
+  /^\/assets\/illustrations\/[a-zA-Z0-9._-]+\.(?:webp|jpe?g|png)$/i;
+
+/**
+ * 仅允许本站 /assets/illustrations/* 安全静态路径或合法 https:// 外链，
+ * 拦截 ../ 路径穿越、javascript:、data:、http:// 与聚合站域名。
+ */
+export function safeIllustrationUrl(rawUrl) {
+  if (typeof rawUrl !== "string") return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.includes("..")) return null;
+  if (LOCAL_ILLUSTRATION_PATH_RE.test(trimmed)) {
+    return trimmed;
+  }
+  return safeExternalHttpsUrl(trimmed);
+}
+
 export function getIllustrationForCategory(category) {
   return (
     CATEGORY_ILLUSTRATIONS[category] ||
@@ -62,16 +87,78 @@ export function getIllustrationForCategory(category) {
 }
 
 /**
+ * 解析单条资讯配图（v3.0）：
+ *   1. 若显式指定 text-only 模式（noIllustration / imageFallback === "text-only" / imageUrl === false），
+ *      返回纯报刊文字排版标记（isTextOnly: true）；
+ *   2. 若存在合法 imageUrl（或 image），优先渲染单条配图并携带分类 baselineSrc 作为兜底；
+ *   3. 无 imageUrl 或被周度清理移除时，自动回退对应分类 baseline-{category_slug}-v3.webp（零 404）。
+ */
+export function resolveItemIllustration(
+  item,
+  { imageFallback = "baseline" } = {},
+) {
+  const baselineSrc = getIllustrationForCategory(item?.category);
+  const explicitTextOnly =
+    imageFallback === "text-only" ||
+    item?.imageFallback === "text-only" ||
+    item?.imageMode === "text-only" ||
+    item?.imageUrl === false ||
+    item?.noIllustration === true;
+
+  if (explicitTextOnly) {
+    return {
+      src: null,
+      fallbackSrc: null,
+      isCustom: false,
+      isTextOnly: true,
+    };
+  }
+
+  const rawCandidate = item?.imageUrl ?? item?.image ?? null;
+  const safeCustom = safeIllustrationUrl(rawCandidate);
+  if (safeCustom) {
+    return {
+      src: safeCustom,
+      fallbackSrc: baselineSrc,
+      isCustom: safeCustom !== baselineSrc,
+      isTextOnly: false,
+    };
+  }
+
+  if (imageFallback === "none") {
+    return {
+      src: null,
+      fallbackSrc: null,
+      isCustom: false,
+      isTextOnly: true,
+    };
+  }
+
+  return {
+    src: baselineSrc,
+    fallbackSrc: baselineSrc,
+    isCustom: false,
+    isTextOnly: false,
+  };
+}
+
+/**
  * V16 复古报刊卡片（D-019 红线：仅版画插画、编号、分类、角标、标题与摘要；
- * 零实务影响段落、零外部 https:// 链接）。
+ * 零实务影响段落、零外部 https:// 链接；支持 v3.0 单条配图与无图回退）。
  */
 export function renderCardHtml(
   item,
   editionKey,
-  { indexNum = 0, isRail = false, showEditionTag = false, editionLabel = "" } = {},
+  {
+    indexNum = 0,
+    isRail = false,
+    showEditionTag = false,
+    editionLabel = "",
+    imageFallback = "baseline",
+  } = {},
 ) {
   const detailHref = buildDetailHref(editionKey, item.id);
-  const coverSrc = getIllustrationForCategory(item.category);
+  const art = resolveItemIllustration(item, { imageFallback });
   const seq = item.seq || String(indexNum + 1).padStart(2, "0");
   const badgeHtml = item.badge
     ? `<span class="m-badge${item.badgeOutline ? " outline" : ""}">${escapeHtml(item.badge)}</span>`
@@ -80,13 +167,17 @@ export function renderCardHtml(
     showEditionTag && editionLabel
       ? `<span class="m-edition-tag">${escapeHtml(editionLabel)}</span>`
       : "";
+  const artFrameHtml = art.isTextOnly
+    ? ""
+    : `
+      <div class="m-card-art-frame">
+        <img class="m-card-art-img" src="${escapeHtml(art.src)}" data-fallback-src="${escapeHtml(art.fallbackSrc)}" alt="${escapeHtml(item.category)}主题插画（AI 生成）" loading="lazy" draggable="false" />
+        <span class="m-card-art-credit">插画由 AI 生成</span>
+      </div>`;
+  const cardClasses = art.isTextOnly ? "m-card m-card--text-only" : "m-card";
 
   return `
-    <article class="m-card" data-edition-key="${escapeHtml(editionKey)}" data-item-id="${escapeHtml(item.id)}" data-rail="${isRail ? "1" : "0"}" tabindex="0" role="button" aria-label="查看详情：${escapeHtml(item.title)}">
-      <div class="m-card-art-frame">
-        <img class="m-card-art-img" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(item.category)}主题插画（AI 生成）" loading="lazy" draggable="false" />
-        <span class="m-card-art-credit">插画由 AI 生成</span>
-      </div>
+    <article class="${cardClasses}" data-edition-key="${escapeHtml(editionKey)}" data-item-id="${escapeHtml(item.id)}" data-rail="${isRail ? "1" : "0"}" tabindex="0" role="button" aria-label="查看详情：${escapeHtml(item.title)}">${artFrameHtml}
       <div class="m-card-kicker">
         <div class="m-kicker-left">
           <span class="m-kicker-num">NO.${escapeHtml(seq)}</span>
@@ -149,17 +240,21 @@ export function cleanCommentaryForDisplay(rawText) {
 /**
  * V16 NYT 报刊风格详情阅读弹窗：
  *   1. 报眉（右侧集成简洁分享图标 + 叉号关闭图标）+ 标题 + 一手信源电头栏；
- *   2. 仅保留 16:7 版画插画（无图注小字）；
+ *   2. 16:7 版画插画（1px solid #1D1D1B 直角黑框 + D-014「插画由 AI 生成」说明；无图模式平滑退化为纯报刊排版）；
  *   3. 不在网站展示未核实提示框（仅留存数据层供人工审校）；
  *   4. 摘要导语；
  *   5. 无外框/无分割线，直接按核心观点自然分段（段首短句自动加粗，原文引文融入段落不单列）；
  *   6. 将实务影响合并至纯净实务评述段；
  *   7. 底部极简菱形分隔符与唯一低调合规底注。
  */
-export function renderModalHtml(item, edition) {
+export function renderModalHtml(
+  item,
+  edition,
+  { imageFallback = "baseline" } = {},
+) {
   const safeUrl = safeExternalHttpsUrl(item.sourceUrl);
   const da = item.detail_analysis || {};
-  const coverSrc = getIllustrationForCategory(item.category);
+  const art = resolveItemIllustration(item, { imageFallback });
   const volPrefix =
     edition?.vol && String(edition.vol).startsWith("VOL.")
       ? String(edition.vol).split(" ")[0]
@@ -198,6 +293,16 @@ export function renderModalHtml(item, edition) {
   } else if (impactBrief) {
     commentaryHtml = `<p class="modal-commentary-para" data-hl-block="commentary-0">${escapeHtml(impactBrief)}</p>`;
   }
+
+  const modalArtHtml = art.isTextOnly
+    ? ""
+    : `
+    <div class="modal-art-wrap">
+      <div class="modal-art">
+        <img class="m-card-art-img" src="${escapeHtml(art.src)}" data-fallback-src="${escapeHtml(art.fallbackSrc)}" alt="${escapeHtml(item.category)}主题插画（AI 生成）" loading="lazy" />
+      </div>
+      <div class="modal-art-credit">插画由 AI 生成</div>
+    </div>`;
 
   return `
     <div class="modal-folio">
@@ -241,11 +346,7 @@ export function renderModalHtml(item, edition) {
     <h2 class="modal-title" id="modalTitle">${escapeHtml(item.title)}</h2>
     <div class="modal-byline">信源 ${bylineSourceHtml} · ${escapeHtml(item.date)} · ${escapeHtml(item.factLevel || "市场观点")}${statusText}<span class="modal-hl-count" id="modalHighlightCount" hidden></span></div>
 
-    <div class="modal-art-wrap">
-      <div class="modal-art">
-        <img class="m-card-art-img" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(item.category)}主题插画（AI 生成）" loading="lazy" />
-      </div>
-    </div>
+    ${modalArtHtml}
 
     <p class="modal-summary" data-hl-block="summary">${escapeHtml(item.summary)}</p>
 

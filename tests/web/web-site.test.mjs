@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,8 +22,18 @@ import {
   renderCardHtml,
   renderEmptyStateHtml,
   renderModalHtml,
+  resolveItemIllustration,
   safeExternalHttpsUrl,
+  safeIllustrationUrl,
 } from "../../web/render.mjs";
+import {
+  UTM_MEDIUMS,
+  UTM_SOURCES,
+  buildChannelShareLinks,
+  buildUtmUrl,
+  parseUtmParams,
+  readCurrentPageUtm,
+} from "../../web/utm.mjs";
 import {
   HIGHLIGHT_STORAGE_KEY,
   MAX_HIGHLIGHTS_PER_ARTICLE,
@@ -35,6 +46,7 @@ import {
   saveHighlightsToStorage,
 } from "../../web/highlights.mjs";
 import { buildWebSite } from "../../scripts/web/build-web.mjs";
+import { resolveAndSanitizeWebDataIllustrations } from "../../scripts/web/site-build-config.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -149,6 +161,8 @@ test("渲染防 XSS 与 Gate 1 D-019 红线：列表隐去实务影响与外链�
   assert.doesNotMatch(modalHtml, /quote-block/);
   assert.doesNotMatch(modalHtml, /impact-box/);
   assert.match(modalHtml, /已生效/);
+  assert.match(modalHtml, /插画由 AI 生成/);
+  assert.match(modalHtml, /modal-art-credit/);
   assert.match(modalHtml, /href="https:\/\/cac\.gov\.cn\/2026\/notice\.html"/);
 
   // safeExternalHttpsUrl blocks javascript:, http://, aihot.news.
@@ -220,6 +234,8 @@ test("build:web 确定性离线构建 dist/ 并验证五维筛选、周度归档
       "search.mjs",
       "render.mjs",
       "highlights.mjs",
+      "utm.mjs",
+      "site-config.json",
       "_redirects",
       "api/404.html",
       "data/404.html",
@@ -353,4 +369,430 @@ test("划词高亮核心逻辑：锚点构造、重叠合并、上下文漂移�
     },
   };
   assert.equal(saveHighlightsToStorage(quotaStorage, key, mergedOverlap), false);
+});
+
+test("LD-G4-03 (1): v3.0 配图容器规范、D-014 标识、有图/无图回退与 XSS 防护", () => {
+  const css = readFileSync(path.join(REPO_ROOT, "web", "styles.css"), "utf8");
+  assert.match(css, /\.m-card-art-frame\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*7/);
+  assert.match(css, /\.m-card-art-frame\s*\{[^}]*border:\s*1px solid #1D1D1B/i);
+  assert.match(css, /\.m-card-art-frame\s*\{[^}]*border-radius:\s*0/);
+  assert.match(css, /\.m-card-art-img\s*\{[^}]*object-fit:\s*cover/);
+  assert.match(css, /\.modal-art\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*7/);
+  assert.match(css, /\.modal-art\s*\{[^}]*border:\s*1px solid #1D1D1B/i);
+  assert.match(css, /\.modal-art\s*\{[^}]*border-radius:\s*0/);
+
+  const baseItem = {
+    id: "item-v3-01",
+    category: "模型与技术",
+    sourceName: "Anthropic",
+    sourceUrl: HTTPS("anthropic.com", "/news/test"),
+    date: "2026-12-05",
+    title: "有配图与无图回退测试条目",
+    summary: "测试单条 v3.0 配图渲染及周度清理后的自动回退表现。",
+    practiceImpactBrief: "关注配图渲染规范与零 404 回退行为。",
+    detail_analysis: {
+      key_points: ["核心观点论证测试段落。"],
+      evidence_quotes: [{ text: "引文测试内容" }],
+      legal_commentary: "实务评述正文内容测试。",
+      ai_draft: true,
+    },
+  };
+
+  // 1. Custom per-item v3.0 illustration
+  const withImage = {
+    ...baseItem,
+    imageUrl: "/assets/illustrations/2026-12-05-models-item-v3-01.webp",
+  };
+  const customArt = resolveItemIllustration(withImage);
+  assert.equal(customArt.src, "/assets/illustrations/2026-12-05-models-item-v3-01.webp");
+  assert.equal(customArt.fallbackSrc, "/assets/illustrations/baseline-models-v3.webp");
+  assert.equal(customArt.isCustom, true);
+  assert.equal(customArt.isTextOnly, false);
+
+  const customCard = renderCardHtml(withImage, "2026-12-05");
+  assert.match(customCard, /src="\/assets\/illustrations\/2026-12-05-models-item-v3-01\.webp"/);
+  assert.match(customCard, /data-fallback-src="\/assets\/illustrations\/baseline-models-v3\.webp"/);
+
+  const customModal = renderModalHtml(withImage, { vol: "VOL.01 NO.010" });
+  assert.match(customModal, /src="\/assets\/illustrations\/2026-12-05-models-item-v3-01\.webp"/);
+  assert.match(customModal, /插画由 AI 生成/);
+
+  // 2. Missing imageUrl -> automatic fallback to baseline-{category_slug}-v3.webp
+  const noImageArt = resolveItemIllustration(baseItem);
+  assert.equal(noImageArt.src, "/assets/illustrations/baseline-models-v3.webp");
+  assert.equal(noImageArt.isCustom, false);
+  assert.equal(noImageArt.isTextOnly, false);
+  const fallbackCard = renderCardHtml(baseItem, "2026-12-05");
+  assert.match(fallbackCard, /src="\/assets\/illustrations\/baseline-models-v3\.webp"/);
+
+  // 3. Explicit pure-newspaper text-only fallback
+  const textOnlyCard = renderCardHtml(baseItem, "2026-12-05", {
+    imageFallback: "text-only",
+  });
+  assert.match(textOnlyCard, /m-card--text-only/);
+  assert.doesNotMatch(textOnlyCard, /<img\b/i);
+  const textOnlyModal = renderModalHtml(
+    { ...baseItem, imageMode: "text-only" },
+    { vol: "VOL.01 NO.010" },
+  );
+  assert.doesNotMatch(textOnlyModal, /m-card-art-img/);
+  assert.doesNotMatch(textOnlyModal, /modal-art-wrap/);
+  assert.doesNotMatch(textOnlyModal, /modal-art-credit/);
+
+  // 4. Rejects malicious / traversal / http imageUrl values
+  assert.equal(safeIllustrationUrl("javascript:alert(1)"), null);
+  assert.equal(safeIllustrationUrl("/assets/illustrations/../../secret.webp"), null);
+  assert.equal(safeIllustrationUrl(HTTP("example.com", "/a.webp")), null);
+  assert.equal(
+    safeIllustrationUrl("/assets/illustrations/2026-12-05-models-item-v3-01.webp"),
+    "/assets/illustrations/2026-12-05-models-item-v3-01.webp",
+  );
+  const xssArt = resolveItemIllustration({ ...baseItem, imageUrl: "javascript:alert(1)" });
+  assert.equal(xssArt.src, "/assets/illustrations/baseline-models-v3.webp");
+});
+
+test("LD-G4-03 (2): 顶栏 G3-O3 社媒矩阵/合作入口、Cloudflare Web Analytics 零 Cookie 注入与 D-033/路由红线", () => {
+  // Confirm zero cookie operations across all web/*.mjs modules
+  for (const file of readdirSync(path.join(REPO_ROOT, "web")).filter((f) => f.endsWith(".mjs"))) {
+    const src = readFileSync(path.join(REPO_ROOT, "web", file), "utf8");
+    assert.doesNotMatch(src, /document\.cookie/, `web/${file} 严禁读写 Cookie`);
+  }
+
+  // Confirm Xiaohongshu 3:4 share card keeps zero QR code and uses resolveItemIllustration
+  const appSrc = readFileSync(path.join(REPO_ROOT, "web", "app.mjs"), "utf8");
+  assert.match(appSrc, /const W = 1080;\s*const H = 1440;/);
+  assert.match(appSrc, /resolveItemIllustration\(item\)/);
+  assert.doesNotMatch(appSrc, /qrcode|QRCode|扫码/i, "小红书 3:4 分享卡片严禁包含二维码");
+
+  const tmpRoot = mkdtempSync(path.join(os.tmpdir(), "lexai-g4-03-build-"));
+  try {
+    // Build A: default unconfigured (gracefully skips CF beacon, keeps matrix & cooperation entry)
+    const distDefault = path.join(tmpRoot, "dist-default");
+    const resDefault = buildWebSite({
+      inDir: path.join(REPO_ROOT, "data", "bundles"),
+      outDir: distDefault,
+      approvedOnly: true,
+      webBaseUrl: HTTPS("lexaidaily.pages.dev"),
+      repoRoot: REPO_ROOT,
+    });
+    assert.equal(resDefault.manifest.analytics_enabled, false);
+    assert.equal(existsSync(path.join(distDefault, "404.html")), false, "禁止生成 dist/404.html");
+    assert.equal(existsSync(path.join(distDefault, "api", "404.html")), true);
+    assert.equal(existsSync(path.join(distDefault, "data", "404.html")), true);
+    assert.equal(existsSync(path.join(distDefault, "assets", "404.html")), true);
+
+    const defaultHtml = readFileSync(path.join(distDefault, "index.html"), "utf8");
+    assert.doesNotMatch(defaultHtml, /cloudflareinsights\.com\/beacon\.min\.js/);
+    assert.doesNotMatch(defaultHtml, /data-cf-beacon/);
+    assert.doesNotMatch(defaultHtml, /viewport-mini|vp-btn|mobile-preview/);
+
+    // Footer redline: colophon contains ONLY "LEXAI DAILY© 2026"
+    const footerMatch = defaultHtml.match(/<footer class="colophon">([\s\S]*?)<\/footer>/);
+    assert.ok(footerMatch, "必须保留 footer.colophon");
+    const footerText = footerMatch[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    assert.equal(footerText, "LEXAI DAILY© 2026");
+
+    // All 4 social channels + GitHub + cooperation entry present
+    for (const ch of ["wechat", "video", "xiaohongshu", "douyin", "github"]) {
+      assert.match(defaultHtml, new RegExp(`data-social-channel="${ch}"`));
+    }
+    assert.match(defaultHtml, /id="coopEntryBtn"[^>]*>内训·合作<\/a>/);
+
+    // Build B: configured env vars (CF Web Analytics + social URLs + cooperation URL/email)
+    const distConfigured = path.join(tmpRoot, "dist-configured");
+    const fakeToken = "0123456789abcdef0123456789abcdef";
+    const resConfigured = buildWebSite({
+      inDir: path.join(REPO_ROOT, "data", "bundles"),
+      outDir: distConfigured,
+      approvedOnly: true,
+      webBaseUrl: HTTPS("lexaidaily.pages.dev"),
+      env: {
+        LEXAI_CF_ANALYTICS_TOKEN: fakeToken,
+        LEXAI_SOCIAL_WECHAT_URL: HTTPS("mp.weixin.qq.com", "/s/lexai-wechat"),
+        LEXAI_SOCIAL_VIDEO_URL: HTTPS("channels.weixin.qq.com", "/lexai-video"),
+        LEXAI_SOCIAL_XHS_URL: HTTPS("www.xiaohongshu.com", "/user/profile/lexai"),
+        LEXAI_SOCIAL_DOUYIN_URL: HTTPS("www.douyin.com", "/user/lexai"),
+        LEXAI_COOPERATION_URL: HTTPS("cal.example.org", "/lexai-advisory"),
+        LEXAI_COOPERATION_EMAIL: "advisory@lexaidaily.example",
+      },
+      repoRoot: REPO_ROOT,
+    });
+    assert.equal(resConfigured.manifest.analytics_enabled, true);
+    const cfgHtml = readFileSync(path.join(distConfigured, "index.html"), "utf8");
+    assert.match(
+      cfgHtml,
+      new RegExp(
+        `<script defer src="https://static\\.cloudflareinsights\\.com/beacon\\.min\\.js" data-cf-beacon='\\{"token":"${fakeToken}","spa":true\\}'></script>`,
+      ),
+    );
+    assert.match(cfgHtml, /href="https:\/\/mp\.weixin\.qq\.com\/s\/lexai-wechat"/);
+    assert.match(cfgHtml, /href="https:\/\/channels\.weixin\.qq\.com\/lexai-video"/);
+    assert.match(cfgHtml, /href="https:\/\/www\.xiaohongshu\.com\/user\/profile\/lexai"/);
+    assert.match(cfgHtml, /href="https:\/\/www\.douyin\.com\/user\/lexai"/);
+    assert.match(cfgHtml, /href="https:\/\/cal\.example\.org\/lexai-advisory"/);
+    assert.match(cfgHtml, /href="mailto:advisory@lexaidaily\.example"/);
+
+    // Public site-config.json never leaks analytics token
+    const emittedCfg = readFileSync(path.join(distConfigured, "site-config.json"), "utf8");
+    assert.equal(emittedCfg.includes(fakeToken), false);
+
+    // CLI invocation with env vars verifies build:web CLI token & matrix injection
+    const distCli = path.join(tmpRoot, "dist-cli");
+    execFileSync(
+      process.execPath,
+      [
+        path.join(REPO_ROOT, "scripts", "web", "build-web.mjs"),
+        "--in-dir",
+        path.join(REPO_ROOT, "data", "bundles"),
+        "--out-dir",
+        distCli,
+        "--approved-only",
+        "--web-base-url",
+        HTTPS("lexaidaily.pages.dev"),
+      ],
+      {
+        cwd: REPO_ROOT,
+        env: {
+          ...process.env,
+          LEXAI_CF_ANALYTICS_TOKEN: fakeToken,
+          LEXAI_SOCIAL_VIDEO_URL: HTTPS("channels.weixin.qq.com", "/cli-video"),
+        },
+        encoding: "utf8",
+      },
+    );
+    const cliHtml = readFileSync(path.join(distCli, "index.html"), "utf8");
+    assert.match(cliHtml, new RegExp(fakeToken));
+    assert.match(cliHtml, /href="https:\/\/channels\.weixin\.qq\.com\/cli-video"/);
+    assert.equal(existsSync(path.join(distCli, "404.html")), false);
+
+    // Reject malformed CF analytics token and non-HTTPS social URLs fail-closed
+    assert.throws(
+      () =>
+        buildWebSite({
+          inDir: path.join(REPO_ROOT, "data", "bundles"),
+          outDir: path.join(tmpRoot, "dist-bad-token"),
+          cfAnalyticsToken: "<script>alert(1)</script>",
+          repoRoot: REPO_ROOT,
+        }),
+      /Token 格式非法/,
+    );
+    assert.throws(
+      () =>
+        buildWebSite({
+          inDir: path.join(REPO_ROOT, "data", "bundles"),
+          outDir: path.join(tmpRoot, "dist-bad-social"),
+          env: { LEXAI_SOCIAL_XHS_URL: "javascript:alert(1)" },
+          repoRoot: REPO_ROOT,
+        }),
+      /必须使用 https:\/\//,
+    );
+  } finally {
+    rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test("LD-G4-03 (3): 构建期自动绑定单条配图并在 LD-G4-02 周度清理后优雅回退 baseline（零 404）", () => {
+  const tmpRoot = mkdtempSync(path.join(os.tmpdir(), "lexai-g4-03-pruning-"));
+  try {
+    // Stage minimal repo clone in tmpRoot to simulate LD-G4-02 adding & pruning item WebPs
+    const fakeRepo = path.join(tmpRoot, "repo");
+    const webDir = path.join(fakeRepo, "web");
+    const sourcesDir = path.join(fakeRepo, "data", "sources");
+    const illusDir = path.join(fakeRepo, "design", "assets", "illustrations");
+    const bundlesDir = path.join(fakeRepo, "data", "bundles");
+    mkdirSync(webDir, { recursive: true });
+    mkdirSync(sourcesDir, { recursive: true });
+    mkdirSync(illusDir, { recursive: true });
+    mkdirSync(bundlesDir, { recursive: true });
+
+    for (const f of readdirSync(path.join(REPO_ROOT, "web"))) {
+      writeFileSync(path.join(webDir, f), readFileSync(path.join(REPO_ROOT, "web", f)));
+    }
+    for (const f of ["whitelist-cn.yaml", "whitelist-global.yaml"]) {
+      writeFileSync(
+        path.join(sourcesDir, f),
+        readFileSync(path.join(REPO_ROOT, "data", "sources", f)),
+      );
+    }
+    for (const f of readdirSync(path.join(REPO_ROOT, "design", "assets", "illustrations"))) {
+      writeFileSync(
+        path.join(illusDir, f),
+        readFileSync(path.join(REPO_ROOT, "design", "assets", "illustrations", f)),
+      );
+    }
+    writeFileSync(
+      path.join(bundlesDir, "2026-11-29.json"),
+      readFileSync(path.join(REPO_ROOT, "data", "bundles", "2026-11-29.json")),
+    );
+
+    // 1. Simulate LD-G4-02 Task A creating custom per-item illustration for headline item prod-20261129-01
+    const customWebpName = "2026-11-29-practice-prod-20261129-01.webp";
+    writeFileSync(path.join(illusDir, customWebpName), Buffer.from("RIFFWEBPTEST"));
+
+    const distWithCustom = path.join(tmpRoot, "dist-with-custom");
+    const res1 = buildWebSite({
+      inDir: bundlesDir,
+      outDir: distWithCustom,
+      isPublic: true,
+      webBaseUrl: HTTPS("lexaidaily.pages.dev"),
+      repoRoot: fakeRepo,
+    });
+    assert.ok(res1.manifest.illustrations.includes(customWebpName));
+    assert.ok(res1.manifest.illustration_stats.custom_bound >= 1);
+    assert.equal(existsSync(path.join(distWithCustom, "assets", "illustrations", customWebpName)), true);
+
+    const builtIndex1 = JSON.parse(
+      readFileSync(path.join(distWithCustom, "data", "editions-index.json"), "utf8"),
+    );
+    const dailyItem1 = builtIndex1.editions["2026-11-29"].items.find(
+      (i) => i.id === "prod-20261129-01",
+    );
+    assert.equal(dailyItem1.imageUrl, `/assets/illustrations/${customWebpName}`);
+    const weeklyItem1 = builtIndex1.editions["2026-W48"].items.find(
+      (i) => i.id === "prod-20261129-01",
+    );
+    assert.equal(weeklyItem1.imageUrl, `/assets/illustrations/${customWebpName}`);
+
+    // 2. Simulate LD-G4-02 weekly pruning removing the custom WebP file
+    rmSync(path.join(illusDir, customWebpName));
+    const distAfterPrune = path.join(tmpRoot, "dist-after-prune");
+    const res2 = buildWebSite({
+      inDir: bundlesDir,
+      outDir: distAfterPrune,
+      isPublic: true,
+      webBaseUrl: HTTPS("lexaidaily.pages.dev"),
+      repoRoot: fakeRepo,
+    });
+    assert.equal(res2.manifest.illustrations.includes(customWebpName), false);
+    const builtIndex2 = JSON.parse(
+      readFileSync(path.join(distAfterPrune, "data", "editions-index.json"), "utf8"),
+    );
+    const prunedItem = builtIndex2.editions["2026-11-29"].items.find(
+      (i) => i.id === "prod-20261129-01",
+    );
+    assert.equal(prunedItem.imageUrl, undefined);
+    assert.equal(
+      resolveItemIllustration(prunedItem).src,
+      "/assets/illustrations/baseline-practice-v3.webp",
+    );
+
+    // 3. Also test dangling imageUrl sanitization when a JSON still references a deleted file
+    const danglingDataDir = path.join(tmpRoot, "dangling-data");
+    mkdirSync(danglingDataDir, { recursive: true });
+    writeFileSync(
+      path.join(danglingDataDir, "2026-11-29.json"),
+      JSON.stringify({
+        date: "2026-11-29",
+        items: [
+          {
+            id: "prod-20261129-01",
+            category: "实务与工具",
+            imageUrl: `/assets/illustrations/${customWebpName}`,
+          },
+        ],
+      }),
+    );
+    writeFileSync(
+      path.join(danglingDataDir, "editions-index.json"),
+      JSON.stringify({
+        recent_keys: ["2026-11-29"],
+        weekly_archive_keys: [],
+        editions: {
+          "2026-11-29": {
+            date: "2026-11-29",
+            isWeekly: false,
+            items: [
+              {
+                id: "prod-20261129-01",
+                category: "实务与工具",
+                imageUrl: `/assets/illustrations/${customWebpName}`,
+              },
+            ],
+          },
+        },
+      }),
+    );
+    const repairRes = resolveAndSanitizeWebDataIllustrations({
+      dataDir: danglingDataDir,
+      dataFiles: ["2026-11-29.json", "editions-index.json"],
+      copiedIllustrations: ["baseline-practice-v3.webp"],
+    });
+    assert.equal(repairRes.pruned_fallbacks, 2);
+    const repairedIndex = JSON.parse(
+      readFileSync(path.join(danglingDataDir, "editions-index.json"), "utf8"),
+    );
+    assert.equal(
+      repairedIndex.editions["2026-11-29"].items[0].imageUrl,
+      "/assets/illustrations/baseline-practice-v3.webp",
+    );
+  } finally {
+    rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test("LD-G4-03 (4): 统一 UTM 渠道工具函数（wechat|video|xhs|douyin × daily|weekly|bio + 锚点保留）", () => {
+  assert.deepEqual(UTM_SOURCES, ["wechat", "video", "xhs", "douyin"]);
+  assert.deepEqual(UTM_MEDIUMS, ["daily", "weekly", "bio"]);
+
+  // Preserves #item-id hash strictly AFTER query parameters
+  const full = buildUtmUrl(HTTPS("lexaidaily.pages.dev", "/d/2026-11-29#prod-20261129-01"), {
+    source: "wechat",
+    medium: "daily",
+    campaign: "2026-11-29",
+    content: "prod-20261129-01",
+  });
+  assert.equal(
+    full,
+    `${HTTPS("lexaidaily.pages.dev", "/d/2026-11-29")}?utm_source=wechat&utm_medium=daily&utm_campaign=2026-11-29&utm_content=prod-20261129-01#prod-20261129-01`,
+  );
+
+  // Relative path preserves relative format
+  const rel = buildUtmUrl("/d/2026-W48#item-01", {
+    source: "xhs",
+    medium: "weekly",
+    campaign: "2026-W48",
+  });
+  assert.equal(rel, "/d/2026-W48?utm_source=xhs&utm_medium=weekly&utm_campaign=2026-W48#item-01");
+
+  const parsed = parseUtmParams(full);
+  assert.deepEqual(parsed, {
+    utm_source: "wechat",
+    utm_medium: "daily",
+    utm_campaign: "2026-11-29",
+    utm_content: "prod-20261129-01",
+    utm_term: null,
+    isValidSource: true,
+    isValidMedium: true,
+  });
+
+  const fromLoc = readCurrentPageUtm({ search: "?utm_source=video&utm_medium=bio" });
+  assert.equal(fromLoc.utm_source, "video");
+  assert.equal(fromLoc.utm_medium, "bio");
+  assert.equal(fromLoc.isValidSource, true);
+  assert.equal(fromLoc.isValidMedium, true);
+
+  const matrix = buildChannelShareLinks(HTTPS("lexaidaily.pages.dev", "/d/2026-12-05"), {
+    medium: "daily",
+    campaign: "2026-12-05",
+  });
+  assert.deepEqual(Object.keys(matrix), ["wechat", "video", "xhs", "douyin"]);
+  assert.match(matrix.douyin.url, /utm_source=douyin&utm_medium=daily/);
+
+  // Rejects invalid sources, mediums & unsafe URLs
+  assert.throws(
+    () => buildUtmUrl(HTTPS("lexaidaily.pages.dev", "/"), { source: "weibo", medium: "daily" }),
+    /无效 utm_source/,
+  );
+  assert.throws(
+    () => buildUtmUrl(HTTPS("lexaidaily.pages.dev", "/"), { source: "xhs", medium: "ads" }),
+    /无效 utm_medium/,
+  );
+  assert.throws(
+    () => buildUtmUrl("javascript:alert(1)", { source: "wechat", medium: "daily" }),
+    /https:\/\//,
+  );
+  assert.throws(
+    () => buildUtmUrl(HTTP("lexaidaily.pages.dev", "/"), { source: "wechat", medium: "daily" }),
+    /https:\/\//,
+  );
 });

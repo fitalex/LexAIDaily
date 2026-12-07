@@ -98,6 +98,17 @@ test("deploy-web.yml：先执行全量回归与 --public 公开门禁，再部�
   assert.ok(idxBuildPublic > idxExportPublic);
   assert.ok(idxDeploy > idxBuildPublic, "部署步骤必须严格位于全部测试与 --public 构建门禁之后");
   assert.match(steps[idxDeploy].with.command, /pages deploy dist/);
+
+  // Gate 4: optional Cloudflare Web Analytics & social/cooperation config passed to build:web without blocking deploy
+  const buildStep = steps[idxBuildPublic];
+  assert.ok(buildStep.env && "LEXAI_CF_ANALYTICS_TOKEN" in buildStep.env);
+  assert.ok("LEXAI_SOCIAL_WECHAT_URL" in buildStep.env);
+  assert.ok("LEXAI_SOCIAL_VIDEO_URL" in buildStep.env);
+  assert.ok("LEXAI_SOCIAL_XHS_URL" in buildStep.env);
+  assert.ok("LEXAI_SOCIAL_DOUYIN_URL" in buildStep.env);
+  assert.ok("LEXAI_COOPERATION_URL" in buildStep.env);
+  assert.match(buildStep.run, /test ! -e dist\/404\.html/);
+  assert.match(buildStep.run, /test -f dist\/api\/404\.html/);
 });
 
 test("DEPLOY_AND_ROLLBACK.md 完整覆盖真实 Secrets 清单、internal 样稿提示、域名切换与双层分钟级回滚预案", () => {

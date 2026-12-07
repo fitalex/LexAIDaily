@@ -30,6 +30,12 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { exportDualLayer } from "../../src/export/dual-export.mjs";
+import {
+  hydrateIndexHtml,
+  resolveAndSanitizeWebDataIllustrations,
+  resolveCfAnalyticsToken,
+  resolveSiteConfig,
+} from "./site-build-config.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -43,6 +49,8 @@ const STATIC_WEB_FILES = Object.freeze([
   "search.mjs",
   "render.mjs",
   "highlights.mjs",
+  "utm.mjs",
+  "site-config.json",
   "_redirects",
 ]);
 
@@ -114,6 +122,10 @@ export function buildWebSite({
   isPublic = false,
   skipInternal = false,
   webBaseUrl = null,
+  cfAnalyticsToken = null,
+  siteConfigPath = null,
+  siteConfig = null,
+  env = {},
   repoRoot = DEFAULT_REPO_ROOT,
 } = {}) {
   const absInDir = path.resolve(inDir);
@@ -121,6 +133,18 @@ export function buildWebSite({
   assertSafeOutDir(absOutDir, repoRoot);
   const webSrcDir = path.join(repoRoot, "web");
   const assetsSrcDir = path.join(repoRoot, "design", "assets", "illustrations");
+
+  const resolvedSiteConfig = resolveSiteConfig({
+    webSrcDir,
+    siteConfigPath,
+    siteConfig,
+    env,
+  });
+  const resolvedCfToken = resolveCfAnalyticsToken({
+    cfAnalyticsToken,
+    siteConfig: siteConfig || resolvedSiteConfig,
+    env,
+  });
 
   if (!existsSync(absInDir)) {
     throw new Error(`数据包输入目录不存在：${absInDir}`);
@@ -184,30 +208,46 @@ export function buildWebSite({
       "utf8",
     );
     const appVer = sha256File(outAppPath).slice(0, 8);
+    const outSiteConfigPath = path.join(absOutDir, "site-config.json");
+    writeFileSync(
+      outSiteConfigPath,
+      `${JSON.stringify(resolvedSiteConfig, null, 2)}\n`,
+      "utf8",
+    );
     const outIndexPath = path.join(absOutDir, "index.html");
     writeFileSync(
       outIndexPath,
-      readFileSync(outIndexPath, "utf8")
-        .replace(`href="/styles.css"`, `href="/styles.css?v=${cssVer}"`)
-        .replace(`src="/app.mjs"`, `src="/app.mjs?v=${appVer}"`),
+      hydrateIndexHtml({
+        html: readFileSync(outIndexPath, "utf8"),
+        cssVer,
+        appVer,
+        siteConfig: resolvedSiteConfig,
+        cfAnalyticsToken: resolvedCfToken,
+      }),
       "utf8",
     );
 
-    // 2. Copy WebP illustrations
+    // 2. Copy WebP/JPG illustrations
     const dstIllusDir = path.join(absOutDir, "assets", "illustrations");
     mkdirSync(dstIllusDir, { recursive: true });
     const illustrationFiles = readdirSync(assetsSrcDir)
-      .filter((f) => f.endsWith(".webp"))
+      .filter((f) => /\.(webp|jpe?g)$/i.test(f))
       .sort();
     for (const file of illustrationFiles) {
       copyFileSync(path.join(assetsSrcDir, file), path.join(dstIllusDir, file));
     }
 
-    // 3. Copy Web JSON data -> dist/data/
+    // 3. Copy Web JSON data -> dist/data/ & resolve/prune v3.0 item illustrations (zero 404)
+    const dstDataDir = path.join(absOutDir, "data");
     const dataFiles = copyDirJsonFiles(
       path.join(stageDir, "web"),
-      path.join(absOutDir, "data"),
+      dstDataDir,
     );
+    const illustrationStats = resolveAndSanitizeWebDataIllustrations({
+      dataDir: dstDataDir,
+      dataFiles,
+      copiedIllustrations: illustrationFiles,
+    });
 
     // 4. Copy static read-only approved API v1 -> dist/api/v1/
     const apiV1Out = path.join(absOutDir, "api", "v1");
@@ -239,10 +279,12 @@ export function buildWebSite({
       schema_version: "1.0",
       public_mode: Boolean(isPublic),
       approved_only: Boolean(approvedOnly || isPublic),
+      analytics_enabled: Boolean(resolvedCfToken),
       editions_count: exportRes.editions.length,
       static_files: [...STATIC_WEB_FILES],
       scoped_404_files: scoped404Files,
       illustrations: illustrationFiles,
+      illustration_stats: illustrationStats,
       data_files: dataFiles,
       api_editions: apiEditions,
       hashes: {
@@ -269,6 +311,8 @@ export function parseCliArgs(argv) {
     isPublic: false,
     skipInternal: false,
     webBaseUrl: null,
+    cfAnalyticsToken: null,
+    siteConfigPath: null,
     help: false,
   };
   for (let i = 0; i < argv.length; i += 1) {
@@ -284,7 +328,9 @@ export function parseCliArgs(argv) {
     } else if (
       token === "--in-dir" ||
       token === "--out-dir" ||
-      token === "--web-base-url"
+      token === "--web-base-url" ||
+      token === "--cf-analytics-token" ||
+      token === "--site-config"
     ) {
       const val = argv[(i += 1)];
       if (!val || val.startsWith("--")) {
@@ -293,6 +339,8 @@ export function parseCliArgs(argv) {
       if (token === "--in-dir") args.inDir = val;
       if (token === "--out-dir") args.outDir = val;
       if (token === "--web-base-url") args.webBaseUrl = val;
+      if (token === "--cf-analytics-token") args.cfAnalyticsToken = val;
+      if (token === "--site-config") args.siteConfigPath = val;
     } else {
       throw new Error(`未知参数：${token}`);
     }
@@ -304,7 +352,7 @@ function runCli() {
   const args = parseCliArgs(process.argv.slice(2));
   if (args.help) {
     console.log(
-      "用法：node scripts/web/build-web.mjs [--in-dir data/bundles] [--out-dir dist] [--approved-only] [--public] [--skip-internal] [--web-base-url https://...]",
+      "用法：node scripts/web/build-web.mjs [--in-dir data/bundles] [--out-dir dist] [--approved-only] [--public] [--skip-internal] [--web-base-url https://...] [--cf-analytics-token <token>] [--site-config <path>]",
     );
     return;
   }
@@ -321,9 +369,14 @@ function runCli() {
     isPublic: args.isPublic,
     skipInternal: args.skipInternal,
     webBaseUrl: effectiveWebBaseUrl,
+    cfAnalyticsToken: args.cfAnalyticsToken,
+    siteConfigPath: args.siteConfigPath
+      ? path.resolve(process.cwd(), args.siteConfigPath)
+      : null,
+    env: process.env,
   });
   console.log(
-    `[build:web] built=${res.outDir} | editions=${res.manifest.editions_count} | editionsIndexSha256=${res.manifest.hashes.editionsIndexSha256.slice(0, 12)} | approvedIndexSha256=${res.manifest.hashes.approvedIndexSha256.slice(0, 12)}`,
+    `[build:web] built=${res.outDir} | editions=${res.manifest.editions_count} | analytics=${res.manifest.analytics_enabled} | editionsIndexSha256=${res.manifest.hashes.editionsIndexSha256.slice(0, 12)} | approvedIndexSha256=${res.manifest.hashes.approvedIndexSha256.slice(0, 12)}`,
   );
 }
 
