@@ -1,0 +1,26 @@
+{
+  "builtin": "schedule",
+  "restart_policy": "always",
+  "args": [
+    "CRON_TZ=Asia/Shanghai 10,25,40,55 8-12 * * *",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "执行 LexAIDaily Task B（08:10–12:00 每 15 分钟轮询，兼容 12:15 午休档 — 微信草稿箱自动写入）：\n\n1. 在仓库根目录 `{{REPO_DIR}}` 确保处于 `main` 分支并同步远端：`TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)`，`git fetch origin main`。\n2. 运行 `npm run wechat:draft -- --date=$TODAY --auto-pull --allow-missing-creds-dry-run --json`：\n   - 若返回 `status=pending_merge`，说明当日 Draft PR 尚未由 Human 合并进 `main`，安静退出等待下次 15 分钟轮询；\n   - 若返回 `status=already_pushed`，说明今日已命中幂等锁推送过草稿，直接退出；\n   - 若 `WECHAT_APPID`/`WECHAT_APPSECRET` 尚未配置，自动执行 `--dry-run` 校验并输出检查结果；\n   - 若凭据已就绪且当日已合并 `main`，自动执行 `stable_token` → `material/add_material` → `media/uploadimg` → `draft/add` 写入公众号草稿箱。\n3. 严禁调用任何公众号群发/发布接口（`freepublish/submit`、`message/mass/*` 等），汇报最终状态与 `draftMediaId`。"
+  ],
+  "display_name": "LexAIDaily — WeChat Draft Box Sync (08:10 CST)",
+  "description": "Every 15 minutes from 08:10 to 12:55 Asia/Shanghai (covering the 08:30 golden window and 12:15 fallback), checks if today's edition is merged into main and pushes cover + HTML to the WeChat Official Account Draft Box (never mass-publishing).",
+  "agent_permissions": {
+    "workspace_uris": [
+      "{{REPO_URI}}"
+    ],
+    "access_grants": [
+      "command(git fetch)",
+      "command(git pull)",
+      "command(npm run wechat:draft)",
+      "command(node scripts/ops/wechat-draft.mjs)",
+      "read_file({{REPO_DIR}})",
+      "write_file({{REPO_DIR}}/.local/wechat-draft-locks)"
+    ]
+  }
+}
