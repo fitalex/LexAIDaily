@@ -66,11 +66,28 @@ test("daily-collect.yml：支持 schedule+workflow_dispatch、默认关闭 aihot
   }
 
   // Must open Draft PR and never auto-merge or auto-approve
-  const prStep = job.steps.find((s) => String(s.uses || "").startsWith("peter-evans/create-pull-request@"));
-  assert.ok(prStep, "必须使用 peter-evans/create-pull-request 创建 Draft PR");
+  const idxPr = job.steps.findIndex((s) =>
+    String(s.uses || "").startsWith("peter-evans/create-pull-request@"),
+  );
+  assert.ok(idxPr >= 0, "必须使用 peter-evans/create-pull-request 创建 Draft PR");
+  const prStep = job.steps[idxPr];
+  assert.equal(prStep.id, "create_pr", "Draft PR 步骤必须声明 id: create_pr 以供下游邮件提醒引用");
   assert.equal(prStep.with.draft, true);
   assert.doesNotMatch(raw, /gh pr merge|--auto/i);
   assert.doesNotMatch(raw, /review_status.*approved.*sed|jq.*approved/i);
+
+  // LD-G4-01: Must trigger non-blocking Draft PR email alert after PR creation with env-injected secrets
+  const idxNotify = job.steps.findIndex((s) =>
+    /scripts\/ops\/notify-daily-pr\.mjs/.test(s.run || ""),
+  );
+  assert.ok(idxNotify > idxPr, "邮件提醒步骤必须严格位于创建 Draft PR 步骤之后");
+  const notifyStep = job.steps[idxNotify];
+  assert.equal(notifyStep["continue-on-error"], true, "邮件提醒步骤必须配置 continue-on-error: true");
+  assert.match(String(notifyStep.if || ""), /steps\.create_pr\.outputs\.pull-request-url/);
+  for (const key of ["TARGET_DATE", "PR_URL", "PR_NUMBER", "SMTP_HOST", "SMTP_USER", "SMTP_PASS", "NOTIFY_EMAIL_TO"]) {
+    assert.ok(key in (notifyStep.env || {}), `邮件提醒步骤缺少环境变量注入 ${key}`);
+  }
+  assert.doesNotMatch(notifyStep.run || "", /\$\{\{\s*secrets\./, "run 块禁止直接插值 secrets.*");
 });
 
 test("deploy-web.yml：先执行全量回归与 --public 公开门禁，再部署 dist/ 至 Cloudflare Pages", () => {
