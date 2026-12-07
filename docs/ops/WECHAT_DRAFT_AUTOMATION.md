@@ -47,17 +47,17 @@
 - **执行步骤**：
   1. 确认持久化主仓库（非 `.gemini/antigravity/worktrees/` 临时工作区）已合入最新 `main`：
      ```bash
-     cd "/Users/feilu/Desktop/ALL in AI/Antigravity/LexAIDaily"
+     cd "<YOUR_LOCAL_REPO_DIR>"
      git checkout main && git pull --ff-only origin main
      npm ci
      ```
   2. 先演练渲染配置确认路径无误：
      ```bash
-     npm run automations:install -- --repo-dir "/Users/feilu/Desktop/ALL in AI/Antigravity/LexAIDaily" --dry-run
+     npm run automations:install -- --repo-dir "<YOUR_LOCAL_REPO_DIR>" --dry-run
      ```
   3. 写入 `~/.gemini/config/sidecars/`（脚本只写 `sidecar.json`，绝不自动修改 `user_config.json`）：
      ```bash
-     npm run automations:install -- --repo-dir "/Users/feilu/Desktop/ALL in AI/Antigravity/LexAIDaily"
+     npm run automations:install -- --repo-dir "<YOUR_LOCAL_REPO_DIR>"
      ```
   4. 打开 Antigravity **Automations** 面板，逐一启用以下 3 条任务：
      - `LexAIDaily — Daily Visuals & Viral Titles (07:35 CST)`（每日 `07:35`）

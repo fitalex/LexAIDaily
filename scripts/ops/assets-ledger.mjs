@@ -93,6 +93,23 @@ function splitAssetsMarkdown(raw) {
   };
 }
 
+function stripTrailingHorizontalRules(text) {
+  let trimmed = String(text || "").trimEnd();
+  while (/(?:^|\n)---\s*$/.test(trimmed)) {
+    trimmed = trimmed.replace(/(?:^|\n)---\s*$/, "").trimEnd();
+  }
+  return trimmed;
+}
+
+function assembleAssetsDocument(prefix, managedSection, suffix) {
+  const cleanPrefix = stripTrailingHorizontalRules(prefix);
+  const parts = cleanPrefix
+    ? [cleanPrefix, "", "---", "", managedSection]
+    : [managedSection];
+  if (suffix) parts.push("", suffix);
+  return `${parts.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd()}\n`;
+}
+
 /**
  * Idempotently records newly generated illustrations/covers into `design/ASSETS.md` per D-014.
  */
@@ -126,11 +143,7 @@ export function upsertDailyAssetRecords(
   const nextSection = renderManagedSection(parsed.entryMap, {
     lastPrunedAt: parsed.lastPrunedAt,
   });
-  const nextDoc = [parsed.prefix, "", "---", "", nextSection, parsed.suffix]
-    .filter((part, idx) => !(idx === 5 && !part))
-    .join("\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trimEnd() + "\n";
+  const nextDoc = assembleAssetsDocument(parsed.prefix, nextSection, parsed.suffix);
 
   const changed = nextDoc !== raw.replace(/\r\n/g, "\n");
   if (!dryRun && changed) {
@@ -178,11 +191,7 @@ export function removeAssetRecordsByPaths(
   const nextSection = renderManagedSection(parsed.entryMap, {
     lastPrunedAt: removed.length > 0 ? prunedAt : parsed.lastPrunedAt,
   });
-  const nextDoc = [parsed.prefix, "", "---", "", nextSection, parsed.suffix]
-    .filter((part, idx) => !(idx === 5 && !part))
-    .join("\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trimEnd() + "\n";
+  const nextDoc = assembleAssetsDocument(parsed.prefix, nextSection, parsed.suffix);
 
   const changed = nextDoc !== raw.replace(/\r\n/g, "\n");
   if (!dryRun && changed) {

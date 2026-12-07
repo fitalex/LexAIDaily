@@ -278,7 +278,11 @@ describe("LD-G4-02 Suite 2: Task A (Daily Visuals, 900x383 Cover, 3 Viral Titles
       assert.ok(dailyLedger.includes(entries[0].prompt));
       assert.equal(dailyLedger.includes(entries[1].image_path), false); // fallback baseline not duplicated into Gate 4 daily ledger
 
-      // Re-running upsert on same record must not duplicate entries
+      // Re-running upsert on same record & adding/removing records must stay idempotent with zero duplicate "---" separators
+      const countHrLines = (md) => (md.match(/^---$/gm) || []).length;
+      const hrAfterFirstWrite = countHrLines(assetsMd);
+      assert.doesNotMatch(assetsMd, /---\n\n---/);
+
       const repeatUpsert = upsertDailyAssetRecords(tmpRepo, [
         {
           path: entries[0].image_path,
@@ -293,6 +297,42 @@ describe("LD-G4-02 Suite 2: Task A (Daily Visuals, 900x383 Cover, 3 Viral Titles
         },
       ]);
       assert.equal(repeatUpsert.added, 0);
+      assert.equal(repeatUpsert.changed, false);
+
+      // Consecutive upserts + consecutive removals must never accumulate "---"
+      upsertDailyAssetRecords(tmpRepo, [
+        {
+          path: "design/assets/illustrations/2026-11-30-models-extra-01.webp",
+          category: "模型与技术",
+          categorySlug: "models",
+          width: 1584,
+          height: 672,
+          bytes: 102400,
+          date: "2026-11-30",
+          prompt: "test extra prompt",
+        },
+      ]);
+      upsertDailyAssetRecords(tmpRepo, [
+        {
+          path: "design/assets/illustrations/2026-11-30-models-extra-02.webp",
+          category: "模型与技术",
+          categorySlug: "models",
+          width: 1584,
+          height: 672,
+          bytes: 102400,
+          date: "2026-11-30",
+          prompt: "test extra prompt 2",
+        },
+      ]);
+      removeAssetRecordsByPaths(tmpRepo, ["design/assets/illustrations/2026-11-30-models-extra-01.webp"], {
+        prunedAt: "2026-12-05T14:30:00.000Z",
+      });
+      removeAssetRecordsByPaths(tmpRepo, ["design/assets/illustrations/2026-11-30-models-extra-02.webp"], {
+        prunedAt: "2026-12-06T14:30:00.000Z",
+      });
+      const assetsAfterMultiOps = readFileSync(path.join(tmpRepo, "design", "ASSETS.md"), "utf8");
+      assert.equal(countHrLines(assetsAfterMultiOps), hrAfterFirstWrite);
+      assert.doesNotMatch(assetsAfterMultiOps, /---\n\n---/);
 
       // PR preview comment formatting & main-branch push guard
       const comment = formatDraftPrPreviewComment(res);
@@ -710,12 +750,22 @@ describe("LD-G4-02 Suite 4: Weekly Non-Picked Image Pruning & Zero-404 Fallback"
         "/assets/illustrations/baseline-cases-v3.webp",
       );
 
-      // Verify ASSETS.md keeps curated & Gate 1 baselines while removing deleted files
+      // Verify ASSETS.md keeps curated & Gate 1 baselines while removing deleted files without duplicate "---"
       const assetsAfter = readFileSync(path.join(tmpRepo, "design", "ASSETS.md"), "utf8");
       assert.equal(assetsAfter.includes(keptFile), true);
       assert.equal(assetsAfter.includes(prunedFileA), false);
       assert.equal(assetsAfter.includes(prunedFileB), false);
       assert.match(assetsAfter, /baseline-regulation-v3\.webp/);
+      assert.doesNotMatch(assetsAfter, /---\n\n---/);
+
+      // Second consecutive removeAssetRecordsByPaths call keeps identical separator count
+      const hrBeforeSecondPrune = (assetsAfter.match(/^---$/gm) || []).length;
+      removeAssetRecordsByPaths(tmpRepo, ["non-existent-file.webp"], {
+        prunedAt: "2026-12-06T14:30:00.000Z",
+      });
+      const assetsAfterSecondPrune = readFileSync(path.join(tmpRepo, "design", "ASSETS.md"), "utf8");
+      assert.equal((assetsAfterSecondPrune.match(/^---$/gm) || []).length, hrBeforeSecondPrune);
+      assert.doesNotMatch(assetsAfterSecondPrune, /---\n\n---/);
 
       // Verify dual-export & static web build work cleanly with pruned visuals (zero 404 refs)
       const distOut = path.join(tmpRepo, "dist-check");
