@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-09T06:24:30.883Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261209-1e843831",
+      "title": "Европейска служба по ИИ",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag",
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-eu-ai-office-1e843831ff"
+      ],
+      "primary_source_urls": [
+        "https://digital-strategy.ec.europa.eu/bg/policies/ai-office"
+      ],
+      "angle_brief": "围绕「Европейска служба по ИИ」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag, long_regulation_split）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-91c723f0",
+      "title": "Oficina Europea de IA",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag",
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-eu-ai-office-91c723f0c1"
+      ],
+      "primary_source_urls": [
+        "https://digital-strategy.ec.europa.eu/es/policies/ai-office"
+      ],
+      "angle_brief": "围绕「Oficina Europea de IA」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag, long_regulation_split）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-3ff4a6fa",
+      "title": "Evropský úřad pro umělou inteligenci",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag",
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-eu-ai-office-3ff4a6faba"
+      ],
+      "primary_source_urls": [
+        "https://digital-strategy.ec.europa.eu/cs/policies/ai-office"
+      ],
+      "angle_brief": "围绕「Evropský úřad pro umělou inteligenci」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag, long_regulation_split）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-0cd3f848",
+      "title": "Det Europæiske Kontor for Kunstig Intelligens",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag",
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-eu-ai-office-0cd3f84834"
+      ],
+      "primary_source_urls": [
+        "https://digital-strategy.ec.europa.eu/da/policies/ai-office"
+      ],
+      "angle_brief": "围绕「Det Europæiske Kontor for Kunstig Intelligens」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag, long_regulation_split）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-ea630ca7",
+      "title": "Europäisches Amt für künstliche Intelligenz",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag",
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-eu-ai-office-ea630ca712"
+      ],
+      "primary_source_urls": [
+        "https://digital-strategy.ec.europa.eu/de/policies/ai-office"
+      ],
+      "angle_brief": "围绕「Europäisches Amt für künstliche Intelligenz」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag, long_regulation_split）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-72587682",
+      "title": "Euroopa tehisintellektiamet",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag",
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-eu-ai-office-7258768251"
+      ],
+      "primary_source_urls": [
+        "https://digital-strategy.ec.europa.eu/et/policies/ai-office"
+      ],
+      "angle_brief": "围绕「Euroopa tehisintellektiamet」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag, long_regulation_split）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-c3a4e934",
+      "title": "Ευρωπαϊκή Υπηρεσία ΤΝ",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag",
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-eu-ai-office-c3a4e9342a"
+      ],
+      "primary_source_urls": [
+        "https://digital-strategy.ec.europa.eu/el/policies/ai-office"
+      ],
+      "angle_brief": "围绕「Ευρωπαϊκή Υπηρεσία ΤΝ」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag, long_regulation_split）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-11a645e6",
+      "title": "Bureau européen de l’IA",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag",
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-eu-ai-office-11a645e67e"
+      ],
+      "primary_source_urls": [
+        "https://digital-strategy.ec.europa.eu/fr/policies/ai-office"
+      ],
+      "angle_brief": "围绕「Bureau européen de l’IA」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag, long_regulation_split）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-687fb30a",
+      "title": "For the public",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-uk-ico-news-687fb30ab2"
+      ],
+      "primary_source_urls": [
+        "https://ico.org.uk/for-the-public"
+      ],
+      "angle_brief": "围绕「For the public」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-9b58ec8e",
+      "title": "For organisations",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-uk-ico-news-9b58ec8e6d"
+      ],
+      "primary_source_urls": [
+        "https://ico.org.uk/for-organisations"
+      ],
+      "angle_brief": "围绕「For organisations」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-d3cc94da",
+      "title": "Make a complaint",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-uk-ico-news-d3cc94da3c"
+      ],
+      "primary_source_urls": [
+        "https://ico.org.uk/make-a-complaint"
+      ],
+      "angle_brief": "围绕「Make a complaint」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-84c6c780",
+      "title": "Action we've taken",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-uk-ico-news-84c6c7802f"
+      ],
+      "primary_source_urls": [
+        "https://ico.org.uk/action-weve-taken"
+      ],
+      "angle_brief": "围绕「Action we've taken」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-d4bcfc26",
+      "title": "About the ICO",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-uk-ico-news-d4bcfc26af"
+      ],
+      "primary_source_urls": [
+        "https://ico.org.uk/about-the-ico"
+      ],
+      "angle_brief": "围绕「About the ICO」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-4165a80f",
+      "title": "Media centre",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-uk-ico-news-4165a80fca"
+      ],
+      "primary_source_urls": [
+        "https://ico.org.uk/about-the-ico/media-centre"
+      ],
+      "angle_brief": "围绕「Media centre」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-9eac4d9a",
+      "title": "How to access information from a public authority",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-uk-ico-news-9eac4d9a09"
+      ],
+      "primary_source_urls": [
+        "https://ico.org.uk/for-the-public/official-information"
+      ],
+      "angle_brief": "围绕「How to access information from a public authority」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-8825d27f",
+      "title": "12月1日起，个人境外投资“ODI”新规施行",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-hankun-insights-8825d27f04"
+      ],
+      "primary_source_urls": [
+        "https://www.hankunlaw.com/portal/article/index/cid/8/id/17479.html"
+      ],
+      "angle_brief": "围绕「12月1日起，个人境外投资“ODI”新规施行」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    },
+    {
+      "topic_id": "topic-20261209-a3a10850",
+      "title": "两用物项出口管制执法新动向：《两用物项出口管制调查执法办法（征求意见稿）》要点解读",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-hankun-insights-a3a10850d9"
+      ],
+      "primary_source_urls": [
+        "https://www.hankunlaw.com/portal/article/index/cid/8/id/17437.html"
+      ],
+      "angle_brief": "围绕「两用物项出口管制执法新动向：《两用物项出口管制调查执法办法（征求意见稿）》要点解读」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-09T06:24:30.883Z"
+    }
+  ]
+}

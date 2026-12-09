@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "run_id": "collect-global-20261209-63b65a",
+  "region": "global",
+  "started_at": "2026-12-09T06:24:30.883Z",
+  "finished_at": "2026-12-09T06:25:45.379Z",
+  "status": "success",
+  "sources_attempted": 14,
+  "sources_succeeded": 14,
+  "sources_failed": 0,
+  "items_fetched": 98,
+  "items_deduped": 0,
+  "cache_ttl_days": 7,
+  "cache_pruned_count": 0,
+  "source_results": [
+    {
+      "source_id": "eu-ai-office",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "uk-ico-news",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "us-courtlistener",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "global-harvey-blog",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "global-legora-blog",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "global-tr-legal-blog",
+      "status": "ok",
+      "items_count": 7,
+      "http_status": 200
+    },
+    {
+      "source_id": "artificial-lawyer",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "lawsites-blog",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "thomson-reuters-institute",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "ms-copilot-blog",
+      "status": "ok",
+      "items_count": 5,
+      "http_status": 200
+    },
+    {
+      "source_id": "anthropic-news",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "openai-news-rss",
+      "status": "ok",
+      "items_count": 6,
+      "http_status": 200
+    },
+    {
+      "source_id": "stanford-hai-news",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "arxiv-cs-ai-rss",
+      "status": "ok",
+      "items_count": 0,
+      "http_status": 200
+    }
+  ]
+}
