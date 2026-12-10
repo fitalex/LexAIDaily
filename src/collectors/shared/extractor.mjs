@@ -212,39 +212,230 @@ export function extractArticleFromHtml(html, url = "https://example.com/") {
   };
 }
 
-export function extractLinksFromListHtml(html, baseUrl, expectedDomain, maxLinks = 8) {
-  const { document } = parseHTML(String(html ?? ""));
-  const anchors = Array.from(document.querySelectorAll("a[href]"));
-  const seen = new Set();
-  const results = [];
+const CHROME_CONTAINER_SELECTOR = [
+  "header",
+  "nav",
+  "footer",
+  "aside",
+  "[role='navigation']",
+  "[role='banner']",
+  "[role='contentinfo']",
+  ".header",
+  ".site-header",
+  ".navbar",
+  ".nav",
+  ".menu",
+  ".footer",
+  ".site-footer",
+  ".breadcrumb",
+  ".breadcrumbs",
+  ".pagination",
+  ".pager",
+  ".language-switcher",
+  ".lang-switcher",
+].join(", ");
 
-  for (const a of anchors) {
-    const href = a.getAttribute("href");
-    const title = stripHtmlToPlainText(a.textContent);
-    if (!href || title.length < 6) {
-      continue;
-    }
-    const fetchUrl = normalizeCandidateUrl(href, baseUrl, { preserveHttp: true });
-    const canonicalUrl = normalizeCandidateUrl(href, baseUrl);
-    if (!fetchUrl || !canonicalUrl) {
-      continue;
-    }
-    if (canonicalUrl === normalizeCandidateUrl(baseUrl)) {
-      continue;
-    }
-    if (expectedDomain && !isDomainAllowed(fetchUrl, expectedDomain)) {
-      continue;
-    }
-    if (seen.has(canonicalUrl)) {
-      continue;
-    }
-    seen.add(canonicalUrl);
-    results.push({ url: fetchUrl, canonicalUrl, title });
-    if (results.length >= maxLinks) {
-      break;
+const MAIN_CONTENT_CONTAINER_SELECTOR = [
+  "main",
+  "[role='main']",
+  "article",
+  ".article-list",
+  ".news-list",
+  ".post-list",
+  ".list-content",
+  ".insight-list",
+  "#main-content",
+  "#main",
+  "#content",
+  ".content",
+].join(", ");
+
+const BOILERPLATE_TITLE_RE =
+  /^(?:home|about(?:\s+us)?|contact(?:\s+us)?|services|practice\s+areas|careers|people|our\s+team|media\s+centre|announcements|uncategorized|english|中文|简体中文|繁體中文|首页|网站首页|关于我们|联系我们|专业人员|业务领域|律师团队|加入我们|更多|查看更多|阅读更多|read\s+more|learn\s+more|\/llms\.txt)$/i;
+
+/**
+ * LD-G4-09 (ADR-0009): Filters out corporate chrome, top-level navigation hubs,
+ * practice-area directories, and non-English EU overview language-switcher duplicates.
+ */
+export function isBoilerplateListLink(urlStr, title = "", baseUrl = "") {
+  const cleanTitle = String(title ?? "").trim();
+  if (!cleanTitle || BOILERPLATE_TITLE_RE.test(cleanTitle)) {
+    return true;
+  }
+
+  let parsed;
+  try {
+    parsed = new URL(urlStr);
+  } catch {
+    return true;
+  }
+
+  const rawPath = parsed.pathname || "/";
+  const pathNoSlash = rawPath.replace(/\/+$/, "") || "/";
+  if (pathNoSlash === "/") {
+    return true;
+  }
+
+  // File/feed/meta endpoints that are not news articles
+  if (/\/(?:llms\.txt|robots\.txt|sitemap\.xml|feed|rss(?:\.xml)?|atom\.xml)$/i.test(pathNoSlash)) {
+    return true;
+  }
+
+  // Generic corporate / account / taxonomy / index paths (with optional leading locale like /en or /zh-cn)
+  if (
+    /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:about|about-us|contact|contact-us|careers|jobs|services|practice-areas|practices|people|team|partners|offices|privacy|privacy-policy|terms|terms-of-use|cookies?|login|signin|signup|register|search|sitemap|tags?|categories|category|authors?|archive|archives|security)(?:\/|$)/i.test(
+      pathNoSlash,
+    )
+  ) {
+    return true;
+  }
+
+  // KWM / WordPress uncategorized index, JunHe year filter index, SPC static portals, HanKun cid/1 practice-area pages, PKULaw static hubs
+  if (
+    /^\/articles\/uncategorized$/i.test(pathNoSlash) ||
+    /^\/legal-updates$/i.test(pathNoSlash) ||
+    /^\/susong\.html$/i.test(pathNoSlash) ||
+    /^\/fabu\/gengduo(?:\/|$)/i.test(pathNoSlash) ||
+    /^\/portal\/article\/index\/cid\/1(?:\/|$)/i.test(pathNoSlash) ||
+    /^\/(?:apis|growth)$/i.test(pathNoSlash)
+  ) {
+    return true;
+  }
+
+  // EU Digital Strategy language-switcher duplicates of the /en/policies/ai-office hub (e.g. /bg/policies/ai-office)
+  if (/^\/(?!en\/)[a-z]{2}\/policies\/ai-office$/i.test(pathNoSlash)) {
+    return true;
+  }
+  if (baseUrl) {
+    try {
+      const baseParsed = new URL(baseUrl);
+      const basePath = (baseParsed.pathname || "/").replace(/\/+$/, "");
+      const stripLocale = (p) => p.replace(/^\/[a-z]{2}(?:-[a-z]{2})?(?=\/)/i, "");
+      if (
+        parsed.hostname === baseParsed.hostname &&
+        stripLocale(pathNoSlash) === stripLocale(basePath) &&
+        pathNoSlash !== basePath
+      ) {
+        return true;
+      }
+    } catch {
+      // Ignore malformed baseUrl
     }
   }
-  return results;
+
+  // UK ICO top-level static navigation hubs (while preserving /about-the-ico/media-centre/news-and-blogs/<year>/<month>/<slug>)
+  if (
+    parsed.hostname.endsWith("ico.org.uk") &&
+    /^\/(?:for-the-public|for-organisations|make-a-complaint|action-weve-taken|about-the-ico)(?:\/(?:official-information|nuisance-calls|media-centre|news-and-blogs))?$/i.test(
+      pathNoSlash,
+    )
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+function isInsideChromeContainer(anchor) {
+  let curr = anchor?.parentElement || null;
+  while (curr) {
+    const tag = String(curr.tagName || "").toLowerCase();
+    if (tag === "header" || tag === "nav" || tag === "footer" || tag === "aside") {
+      return true;
+    }
+    const role = String(curr.getAttribute?.("role") || "").toLowerCase();
+    if (role === "navigation" || role === "banner" || role === "contentinfo") {
+      return true;
+    }
+    const clsId = `${curr.className || ""} ${curr.id || ""}`.toLowerCase();
+    if (
+      /\b(?:site-header|navbar|nav-menu|top-nav|main-nav|site-footer|breadcrumb|breadcrumbs|pagination|pager|language-switcher|lang-switcher)\b/.test(
+        clsId,
+      )
+    ) {
+      return true;
+    }
+    curr = curr.parentElement || null;
+  }
+  return false;
+}
+
+export function extractLinksFromListHtml(html, baseUrl, expectedDomain, maxLinks = 8) {
+  const { document } = parseHTML(String(html ?? ""));
+  for (const el of document.querySelectorAll("script, style, noscript, iframe")) {
+    el.remove();
+  }
+
+  const normalizedBase = baseUrl ? normalizeCandidateUrl(baseUrl) : null;
+
+  const collectFromAnchors = (anchors) => {
+    const seen = new Set();
+    const out = [];
+    for (const a of anchors) {
+      if (isInsideChromeContainer(a)) continue;
+      const href = a.getAttribute("href");
+      const title = stripHtmlToPlainText(a.textContent);
+      if (!href || title.length < 6) {
+        continue;
+      }
+      const fetchUrl = normalizeCandidateUrl(href, baseUrl, { preserveHttp: true });
+      const canonicalUrl = normalizeCandidateUrl(href, baseUrl);
+      if (!fetchUrl || !canonicalUrl) {
+        continue;
+      }
+      if (normalizedBase && canonicalUrl === normalizedBase) {
+        continue;
+      }
+      if (expectedDomain && !isDomainAllowed(fetchUrl, expectedDomain)) {
+        continue;
+      }
+      if (isBoilerplateListLink(canonicalUrl, title, baseUrl)) {
+        continue;
+      }
+      if (seen.has(canonicalUrl)) {
+        continue;
+      }
+      seen.add(canonicalUrl);
+      out.push({ url: fetchUrl, canonicalUrl, title });
+      if (out.length >= maxLinks) {
+        break;
+      }
+    }
+    return out;
+  };
+
+  // 1. Prioritize links inside <main> / <article> / primary list containers so header/nav menus never starve real articles
+  const contentContainers = Array.from(
+    document.querySelectorAll(MAIN_CONTENT_CONTAINER_SELECTOR),
+  ).filter((el) => !isInsideChromeContainer(el));
+
+  if (contentContainers.length > 0) {
+    const scopedAnchors = [];
+    for (const container of contentContainers) {
+      scopedAnchors.push(...Array.from(container.querySelectorAll("a[href]")));
+    }
+    const scopedResults = collectFromAnchors(scopedAnchors);
+    if (scopedResults.length >= maxLinks) {
+      return scopedResults.slice(0, maxLinks);
+    }
+    // Supplement with remaining non-chrome body links if main container had fewer than maxLinks
+    const allNonChromeResults = collectFromAnchors(
+      Array.from(document.querySelectorAll("a[href]")),
+    );
+    const merged = [...scopedResults];
+    const seenUrls = new Set(scopedResults.map((r) => r.canonicalUrl));
+    for (const r of allNonChromeResults) {
+      if (merged.length >= maxLinks) break;
+      if (!seenUrls.has(r.canonicalUrl)) {
+        seenUrls.add(r.canonicalUrl);
+        merged.push(r);
+      }
+    }
+    return merged;
+  }
+
+  // 2. Fallback for minimal HTML fragments without semantic <main>/<article> wrappers
+  return collectFromAnchors(Array.from(document.querySelectorAll("a[href]")));
 }
 
 export async function parseFeedXml(xmlString, baseUrl = undefined) {

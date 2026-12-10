@@ -349,7 +349,14 @@ export function validateAllPublicOutputs(repoRoot = DEFAULT_REPO_ROOT) {
   const fileErrors = [];
 
   const targets = [
-    { dir: path.join(repoRoot, "data", "candidates"), inferSchema: (f) => (f.endsWith("-meta.json") ? "collect-meta" : "candidate-item") },
+    {
+      dir: path.join(repoRoot, "data", "candidates"),
+      inferSchema: (f) => {
+        if (f.endsWith("-meta.json")) return "collect-meta";
+        if (f === "curated-draft.json") return "daily-bundle";
+        return "candidate-item";
+      },
+    },
     { dir: path.join(repoRoot, "data", "bundles"), inferSchema: () => "daily-bundle" },
     { dir: path.join(repoRoot, "data", "topic-pool"), inferSchema: () => "wechat-topic-pool" },
   ];
