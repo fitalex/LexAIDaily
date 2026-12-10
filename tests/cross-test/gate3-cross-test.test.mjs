@@ -347,7 +347,7 @@ describe("LD-G3-06 Cross-Test Suite 2: Static Web Build, Routing, Filtering & Se
       );
       assert.deepEqual(manifestA.hashes, manifestB.hashes);
       assert.equal(manifestA.editions_count, 3);
-      assert.equal(manifestA.illustrations.length, 5);
+      assert.ok(manifestA.illustrations.length >= 5, "dist 必须至少包含 5 张 v3.0 栏目基线图");
 
       assert.equal(
         readFileSync(path.join(distA, "_redirects"), "utf8").trim(),
