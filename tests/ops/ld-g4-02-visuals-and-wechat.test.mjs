@@ -80,11 +80,10 @@ function createTempRepoFixture(tmpPrefix = "lexai-g4-02-") {
     path.join(REPO_ROOT, "design", "ASSETS.md"),
     path.join(tmpRepo, "design", "ASSETS.md"),
   );
-  cpSync(
-    path.join(REPO_ROOT, "design", "assets", "illustrations"),
-    path.join(tmpRepo, "design", "assets", "illustrations"),
-    { recursive: true },
-  );
+  for (const cat of OFFICIAL_CATEGORIES) {
+    const rel = baselineRelativePath(cat);
+    cpSync(path.join(REPO_ROOT, rel), path.join(tmpRepo, rel));
+  }
   cpSync(
     path.join(REPO_ROOT, "design", "wechat", "template.html"),
     path.join(tmpRepo, "design", "wechat", "template.html"),
