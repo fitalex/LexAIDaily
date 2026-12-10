@@ -6,10 +6,10 @@
     "agentapi",
     "new-conversation",
     "--",
-    "执行 LexAIDaily Task A（07:35 CST 每日图文加工与爆款标题）：\n\n1. 在仓库根目录 `{{REPO_DIR}}` 同步今日 `06:00` Draft PR 分支：`TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)`，`git fetch origin && git checkout daily/candidates-$TODAY && git pull --ff-only origin daily/candidates-$TODAY`（若当日 Draft PR 尚不存在则直接汇报并结束）。\n2. 运行 `node scripts/ops/daily-visuals.mjs --date $TODAY --prepare-prompts` 获取当日入选条目的 v3.0 实体隐喻与固定英文底座 Prompt；如环境可用内置 `image-generator`（Nano Banana），逐条生成原图到 `/tmp/lexai-raw-$TODAY/<item_id>.png`（并基于头条图派生或生成 `cover.png`）。\n3. 运行 `node scripts/ops/daily-visuals.mjs --date $TODAY --pre-generated-dir /tmp/lexai-raw-$TODAY --push --comment-pr`，自动完成 21:9 WebP（≤ 120 KB）压缩、失败自动回退 `baseline-{category_slug}-v3.webp`、`900×383` 封面图制作、3 个爆款标题生成（≤ 32 字）、D-014 `design/ASSETS.md` 登记、回推 Draft PR 分支并在 PR 评论区贴出预览。\n4. 严禁自动合并 PR 或直接推送 `main`，汇报产物路径与 PR 预览状态。"
+    "执行 LexAIDaily Task A（07:35 CST 开机兜底触发、Top-10 v3.0 预配图与爆款标题）：\n\n1. 在仓库根目录 `{{REPO_DIR}}` 检查并同步今日 Draft PR 分支：`TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)`，`git fetch origin --prune`。\n   - 若远端尚不存在 `origin/daily/candidates-$TODAY`（云端 `00:17 CST` 定时排队延迟或被跳过），立即执行兜底触发：`gh workflow run daily-collect.yml -f date=$TODAY`，等待数秒后通过 `gh run list --workflow=daily-collect.yml --limit 1` 获取最新运行 ID 并执行 `gh run watch <runId> --exit-status`（约 95 秒完赛），随后再次 `git fetch origin`；\n   - 检出并同步分支：`git checkout daily/candidates-$TODAY && git pull --ff-only origin daily/candidates-$TODAY`（若兜底触发仍失败则如实汇报错误并结束）。\n2. 运行 `node scripts/ops/daily-visuals.mjs --date $TODAY --max-items 10 --prepare-prompts`（优先读取 `data/candidates/$TODAY/curated-draft.json` 前 10 条，保持 `cand-*` ID 不变）获取 v3.0 实体隐喻与固定英文底座 Prompt；如环境可用内置 `image-generator`（Nano Banana），逐条生成原图到 `/tmp/lexai-raw-$TODAY/<item_id>.png`（并基于头条图派生或生成 `cover.png`）。\n3. 运行 `node scripts/ops/daily-visuals.mjs --date $TODAY --max-items 10 --pre-generated-dir /tmp/lexai-raw-$TODAY --push --comment-pr`，自动完成 21:9 WebP（≤ 120 KB）压缩、失败自动回退 `baseline-{category_slug}-v3.webp`、`900×383` 封面图制作、3 个爆款标题生成（≤ 32 字）、D-014 `design/ASSETS.md` 登记、回推 Draft PR 分支并在 PR 评论区贴出预览。\n4. 严禁自动合并 PR 或直接推送 `main`，汇报产物路径与 PR 预览状态。"
   ],
   "display_name": "LexAIDaily — Daily Visuals & Viral Titles (07:35 CST)",
-  "description": "Every day at 07:35 Asia/Shanghai (post-boot), pulls the 06:00 Draft PR branch, generates v3.0 illustrations (WebP <= 120KB with baseline fallback), 900x383 cover, and 3 viral titles, logs D-014 ASSETS.md, and pushes preview back to the Draft PR.",
+  "description": "Every day at 07:35 Asia/Shanghai (post-boot), verifies today's Draft PR exists (triggering workflow_dispatch fallback if cloud cron delayed), pre-generates Top-10 v3.0 illustrations (WebP <= 120KB with baseline fallback), 900x383 cover, and 3 viral titles, logs D-014 ASSETS.md, and pushes preview back to the Draft PR.",
   "agent_permissions": {
     "workspace_uris": [
       "{{REPO_URI}}"
@@ -23,6 +23,9 @@
       "command(git push)",
       "command(gh pr list)",
       "command(gh pr comment)",
+      "command(gh workflow run)",
+      "command(gh run list)",
+      "command(gh run watch)",
       "command(node scripts/ops/daily-visuals.mjs)",
       "read_file({{REPO_DIR}})",
       "write_file({{REPO_DIR}}/design)",

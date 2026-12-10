@@ -15,6 +15,7 @@ export async function runDailyPipeline(options = {}) {
   const nowIso = options.nowIso || new Date().toISOString();
   const date = options.date || getLocalDateString(nowIso, options.env?.TZ || process.env.TZ || "Asia/Shanghai");
   const enableDiscoverySources = resolveEnableDiscoverySources(options, options.env || process.env);
+  const maxAgeDays = options.maxAgeDays ?? 7;
   const results = { cn: null, global: null, errors: [] };
 
   const verbose = Boolean(options.verbose);
@@ -23,14 +24,14 @@ export async function runDailyPipeline(options = {}) {
   }
 
   await Promise.all([
-    runCnCollector({ ...options, date, nowIso, enableDiscoverySources })
+    runCnCollector({ ...options, date, nowIso, maxAgeDays, enableDiscoverySources })
       .then((res) => {
         results.cn = res;
       })
       .catch((err) => {
         results.errors.push({ stage: "collect:cn", message: String(err?.message ?? err) });
       }),
-    runGlobalCollector({ ...options, date, nowIso, enableDiscoverySources })
+    runGlobalCollector({ ...options, date, nowIso, maxAgeDays, enableDiscoverySources })
       .then((res) => {
         results.global = res;
       })
@@ -45,7 +46,7 @@ export async function runDailyPipeline(options = {}) {
     );
   }
 
-  const curated = await runCuratePipeline({ ...options, date, nowIso });
+  const curated = await runCuratePipeline({ ...options, date, nowIso, maxAgeDays });
   const cnFailed = !results.cn || results.cn.meta?.status === "failed";
   const globalFailed = !results.global || results.global.meta?.status === "failed";
   const itemCount = curated.bundle?.items.length ?? 0;

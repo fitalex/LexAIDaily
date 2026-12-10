@@ -128,6 +128,7 @@ export async function fetchRssOrAtomSource(source, ctx) {
 
     const rel = evaluateLegalRelevance({
       sourceId: source.source_id,
+      sourceType: source.source_type,
       title: entry.title,
       text: rawText,
     });
@@ -211,6 +212,7 @@ export async function fetchStaticHtmlSource(source, ctx) {
 
       const rel = evaluateLegalRelevance({
         sourceId: source.source_id,
+        sourceType: source.source_type,
         title,
         text: rawText,
       });
