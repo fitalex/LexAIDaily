@@ -204,7 +204,7 @@ export function renderDigestSlotHtml(edition) {
         <span class="digest-draft-tag">AI 初稿</span>
       </div>
       <p class="digest-text">${escapeHtml(edition?.digest || "")}</p>
-      <div class="digest-tip"><strong>TIP!</strong>悬停暂停流动 · 左右拖拽或点击卡片查看详情</div>
+      <div class="digest-tip"><strong>TIP!</strong><span class="digest-tip-pointer">悬停暂停流动 · </span>左右拖拽或点击卡片查看详情</div>
     </div>
   `.trim();
 }
