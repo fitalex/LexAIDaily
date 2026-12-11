@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "The Legal AI Daily",
+    "column": "每日固定栏目",
+    "issue": "第 003 期",
+    "date": "2026-12-11",
+    "date_line": "2026-12-11 · 星期五 · 第 003 期",
+    "internal": false,
+    "digest": "本期聚焦 Proskauer 推出 AI 产品化基金法律服务「Capital Counsel」，同步追踪汤森路透研究院规模化 AI 问责治理、Spellbook 2026 法务合同审查提效实证、LexisNexis 机构知识单点故障剖析及两起美国法院涉生成式 AI 司法动态等 6 条一手情报。",
+    "disclaimer": "本刊为 LexAIDaily 每日法律 AI 实务雷达正式公开版。标有「AI 初稿」之实务影响与深度评述仅供法律从业者初步研判，不构成正式法律意见；法规效力与日期请以一手原始出处为准。",
+    "web_detail_url": "https://lexaidaily.pages.dev/d/2026-12-11",
+    "generated_at": "2026-12-11T02:57:01.301Z"
+  },
+  "items": [
+    {
+      "id": "global-artificial-lawyer-de51d1596e",
+      "region": "global",
+      "source_id": "artificial-lawyer",
+      "source_name": "Artificial Lawyer",
+      "source_domain": "www.artificiallawyer.com",
+      "source_url": "https://www.artificiallawyer.com/2026/12/10/proskauer-joins-ai-enabled-services-trend",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "实务与工具",
+      "title": "Proskauer 推出 AI 产品化服务「Capital Counsel」，大所自研专属模块成趋势",
+      "summary": "Artificial Lawyer 报道，越来越多律所正在开发 AI 赋能的专属模块或产品化服务线。Proskauer 推出「Capital Counsel」服务，依托其同时服务基金管理人与投资人的双边视角，对标同类基金条款并直接融入新草稿，让律师聚焦投资人特定的法律、税务与监管需求。",
+      "practice_impact_brief": "律所可将高频非诉条款对标封装为 AI 产品化模块，释放律师聚焦复杂定制需求。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "开发 AI 赋能的专属业务模块或产品化服务线正在大型律所中快速普及，Proskauer 正式推出「Capital Counsel」加入这一趋势。",
+          "该服务将客户条款与同类基金进行市场对标，结合律所同时代表基金管理人与投资人的双边经验，清晰定位条款所处的市场水位。",
+          "系统支持将既有条款直接融入新协议草稿，使律师能够将核心精力集中在每位投资人特有的法律、税务及监管合规要求上。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "The list of law firms now developing AI-enabled special modules or productised service lines is growing rapidly, with Proskauer joining in with the la",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "terms compares a client’s terms with those of similar funds to show where they sit in the market, and the Firm’s work for both fund managers and inves",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "eements directly into new drafts, so lawyers can focus on each investor’s specific legal, tax, and regulatory requirements.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Proskauer 推出「Capital Counsel」折射出头部律所落地 AI 的关键转向：从单纯采购通用大模型工具，迈向围绕核心优势业务打造“专有数据+工作流封装”的产品化服务线。对私募基金、并购、资本市场等条款高度结构化的非诉团队而言，真正构成护城河的并非通用对话能力，而是律所长期积累的双向交易口径与市场基准数据。通过 AI 自动完成同类条款比对与初稿拼装，高年级律师得以从重复性文本搬运中解放，转而处理高附加值的税务架构、监管适配与商业谈判。国内律所团队在借鉴时，可优先挑选标准化程度高、历史案卷沉淀丰富的细分业务切入，但须同步建立客户数据脱敏与利益冲突隔离机制，确保跨项目对标符合执业保密义务。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-thomson-reuters-institute-7fb9583b44",
+      "region": "global",
+      "source_id": "thomson-reuters-institute",
+      "source_name": "Thomson Reuters Institute",
+      "source_domain": "www.thomsonreuters.com",
+      "source_url": "https://www.thomsonreuters.com/en/institute/articles/designing-judgment-retaining-accountability",
+      "published_at": "2026-12-11",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "行业与资本",
+      "title": "汤森路透研究院：规模化 AI 协作中，如何守住律师判断权与问责制",
+      "summary": "Thomson Reuters Institute 撰文指出，问责制是 AI 辅助法律工作的核心治理难题。若缺乏清晰的判断归属、核验机制与刻意设计的人工检查点，“人在回路（human in the loop）”模式将会失效，法律审查也可能退化为机械加工而非法律推理。",
+      "practice_impact_brief": "律所与法务规模化用 AI 时，应在关键节点设显式人工签核与推理留痕，防责任悬空。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "问责制（Accountability）是 AI 辅助法律实务的核心治理挑战，缺乏判断归属、核验与显式人工检查点时，“人在回路”模式将流于形式。",
+          "表面上合规受控的流程，可能导致组织在事后无法还原某项法律结论究竟是如何得出的。",
+          "在规模化审查场景下，复核容易退化为“流程处理”而非“法律推理”，真正的问责要求在明确节点上由特定个人对结论承担责任。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Accountability is the central governance challenge of AI-assisted legal work, and the \"human in the loop\" model fails without ownership of judgment, v",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "pears appropriately governed, yet the organization may be unable to reconstruct how its conclusions were reached.You can see the entire Designing judg",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "n review risks becoming a processing step rather than a reasoning step.Indeed, accountability requires explicit moments at which specific individuals",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】汤森路透研究院的这一观点直击当前律所与企业法务 AI 治理的盲区。许多团队在引入 AI 审查合同或检索法规时，习惯以“最终由律师看一遍”作为风控兜底，但当 AI 输出速度极快且文本看似工整时，人工复核极易因自动化偏见退化为走过场的点击确认。一旦出现合规漏判或执业过失，组织往往无法追溯判断链条。实务落地中，管理合伙人与法务负责人需要将“人在回路”转化为可执行的制度设计：在风险分级、关键条款偏离、核心法条引用等高风险节点设置强制人工检查点，要求承办人记录修改理由与核验依据，而非仅对 AI 终稿签字。需注意本条一手页面未检出明确发布日期，引用时请先核对原页时间。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-artificial-lawyer-bf40409f61",
+      "region": "global",
+      "source_id": "artificial-lawyer",
+      "source_name": "Artificial Lawyer",
+      "source_domain": "www.artificiallawyer.com",
+      "source_url": "https://www.artificiallawyer.com/2026/12/10/proof-that-ai-is-changing-how-inhouse-lawyers-work",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "实务与工具",
+      "title": "Spellbook 报告：2026 年法务 AI 合同审查量增 40%，单份耗时降 37%",
+      "summary": "Artificial Lawyer 援引 Spellbook 最新报告称，AI 正在实质改变企业法务的工作方式。数据显示，2026 年使用该平台的企业法务借助 AI 审查的合同数量同比增加 40%，且单份合同审查耗时减少 37%，整体周转效率明显加快。",
+      "practice_impact_brief": "企业法务可将单份合同审查耗时与人均吞吐量设为 AI 试点期核心量化验收指标。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Spellbook 发布报告指出，已有实质证据表明 AI 正在改变企业内部法务的日常工作模式。",
+          "2026 年使用其平台的法务人员通过 AI 软件审查的合同数量较去年增加 40%。",
+          "与此同时，合同审查平均耗时缩短 37%，合同 AI 的深入使用正直接转化为更快的业务周转速度。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "A major report by Spellbook provides solid proof that AI is changing how inhouse lawyers work.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "The pioneering company noted that lawyers using the platform in 2026 reviewed 40% more contracts with its AI software than last year, and importantly",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "So, more contract AI in play and that is resulting in a faster turnaround.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Spellbook 披露的“审查量增 40%、耗时降 37%”为企业法务部门评估合同 AI 投资回报率（ROI）提供了直观的行业参照。与律所按小时计费的商业模式不同，企业内部法务的核心痛点在于以有限编制承接业务部门高频、紧迫的商业合同需求，周转速度直接影响签约与回款周期。不过，法律从业者在参考厂商发布的平台数据时也需保持审慎：此类统计通常基于活跃用户样本，且未区分标准保密协议（NDA）、常规采购合同与复杂定制交易的难度差异。法务团队在内部立项或开展 PoC 测试时，建议按合同类型分层设立基线，同步追踪“初审耗时”与“漏检率/返工率”，确保提速不以牺牲风控质量为代价。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-artificial-lawyer-ccf11bb0fe",
+      "region": "global",
+      "source_id": "artificial-lawyer",
+      "source_name": "Artificial Lawyer",
+      "source_domain": "www.artificiallawyer.com",
+      "source_url": "https://www.artificiallawyer.com/2026/12/10/when-institutional-knowledge-becomes-a-single-point-of-failure",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "实务与工具",
+      "title": "LexisNexis 高管撰文：当法务机构知识沦为“单点故障”",
+      "summary": "LexisNexis 企业法务副总裁兼总经理 Robb Hern 在 Artificial Lawyer 撰文，以销售负责人周二急需在周五前完成客户协议审查的典型场景切入，探讨当企业法务与律所的核心机构知识过度依赖个别资深人员时所面临的单点故障风险。",
+      "practice_impact_brief": "法务与律所应先将分散的审查口径沉淀为结构化知识库，再接入 AI 放大复用价值。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "文章由 LexisNexis 企业法务副总裁兼总经理 Robb Hern 撰写，聚焦法律团队的机构知识管理难题。",
+          "作者以“繁忙周二，销售负责人要求在周五前审完一份客户协议”的日常高频场景切入。",
+          "核心警示在于：若历史谈判口径、底线条款与先例经验仅留存于个别资深法务脑中，组织在人员流动或高并发需求下极易触发单点故障。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "By Robb Hern, VP & General Manager, Corporate Legal, LexisNexis.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Picture a busy Tuesday.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "A sales leader needs a customer agreement reviewed by Friday.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】这篇文章点出了法律团队在引入 AI 前最容易忽视的底层前提：知识资产化。无论是企业法务部还是律所专业组，日常审合同之所以卡壳，往往不是因为缺乏通用法律知识，而是因为不知道“公司上次给类似客户让步的赔偿上限是多少”或“某类合规条款的历史审批口径是什么”。如果这些机构知识只停留在个别资深律师的个人记忆或零散邮件中，即便部署了最先进的法律 AI，也只能输出泛泛而谈的通用修改意见。实务中，团队可从高频合同的审查指引（Playbook）与历史谈判妥协清单入手，将隐性经验转化为可检索、可版本管理的结构化语料，既能消除人员依赖带来的单点故障，也为后续 AI 合同审查提供真正贴合本机构风险偏好的上下文底座。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-us-courtlistener-409cefcfa6",
+      "region": "global",
+      "source_id": "us-courtlistener",
+      "source_name": "CourtListener AI 判例订阅源（合规哨兵）",
+      "source_domain": "www.courtlistener.com",
+      "source_url": "https://www.courtlistener.com/opinion/11431461/in-re-certification-of-need-for-additional-judges",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "判例与学术",
+      "title": "美国法院评估增设法官需求：多位首席法官提及生成式 AI 对司法工作量的影响",
+      "summary": "CourtListener 收录的司法意见《In Re: Certification of Need for Additional Judges》显示，法院在评估增设法官编制需求时，明确提及生成式人工智能（AI）对司法工作负荷的影响，多位首席法官在原始文件中就此作出了反馈。",
+      "practice_impact_brief": "诉讼律师应关注法院对 AI 影响案件负荷的评估，提前适配 AI 使用披露与核验规则。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": true,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "该司法文件标题为《In Re: Certification of Need for Additional Judges》，属法院就增设法官需求出具的官方认证意见。",
+          "文件内容明确讨论了生成式人工智能（generative AI）对司法工作量（judicial workload）的影响。",
+          "多位首席法官在原始文件中就此反馈了司法一线观察（完整细节需结合一手原件核对）。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "In Re: Certification of Need for Additional Judges",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "the effect of generative artificial intelligence (AI) on judicial workload.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Several chief judges reported Original document",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】生成式 AI 正在从“法庭上的个案合规问题”演变为影响司法资源配置的宏观变量。此次美国法院在评估增设法官编制需求时专门记录多位首席法官对生成式 AI 影响司法工作量的反馈，说明司法机关已开始从系统层面衡量 AI 带来的双向效应——例如，AI 辅助生成诉讼材料可能增加低质量或冗余提交的审查负担，同时法院内部也可能评估 AI 工具在案件管理中的作用。对涉美诉讼及跨境争议解决律师而言，此类官方意见往往是后续地方法院修订诉讼规则、强化 AI 引用核查或披露义务的前兆。由于本条涉及司法官方文件且高风险标注为“需人工复核”，实务引用前务必通过一手链接核对完整原文及所属司法辖区。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-us-courtlistener-395bbe2683",
+      "region": "global",
+      "source_id": "us-courtlistener",
+      "source_name": "CourtListener AI 判例订阅源（合规哨兵）",
+      "source_domain": "www.courtlistener.com",
+      "source_url": "https://www.courtlistener.com/opinion/11431069/trax-international-corporation-v-united-states",
+      "published_at": "2026-12-08",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "判例与学术",
+      "title": "Trax International Corp. v. United States：诉讼简报阶段涉疑似 AI 生成材料争议",
+      "summary": "CourtListener 收录的《Trax International Corporation v. United States》司法文件显示，案件在简报（briefing）及相关补充动议（Mot. to Complete, ECF）阶段出现涉案内容被指控由人工智能（AI）生成的争议。",
+      "practice_impact_brief": "出庭文书须对 AI 辅助内容与判例引用逐项人工核验，防范程序动议攻击与制裁风险。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "涉案美国法院文书为《Trax International Corporation v. United States》，发布日期为 2026-12-08。",
+          "文书记录了案件中出现部分内容被指控由人工智能（AI）生成（alleged were generated by Artificial Intelligence）的情形。",
+          "相关争议出现在诉讼简报（During briefing）及 ECF 补充动议（Mot. to Complete）环节，具体裁判结果需查阅一手原件。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "alleged were generated by Artificial Intelligence (“AI”).",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Mot. to Complete, ECF No.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "During briefing",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】在对抗制诉讼中，“指控对方提交的简报或证据材料由 AI 生成”正日益成为程序性博弈的常见抓手。本案《Trax International Corporation v. United States》再次提示争议解决律师，AI 生成内容不仅可能触发法官的职权审查，更可能被对方律师在简报和动议阶段放大为质疑己方专业可信度或申请排除材料的突破口。诉讼团队在日常办案中应建立刚性的出庭前核验清单：凡使用大模型辅助起草代理词、梳理证据或检索先例的，必须由主办律师对照权威数据库逐一核验引文真实性、页码与裁判要旨，并留存人工核对记录。因本条属高风险司法文书且摘要引文较短，切勿脱离原件推断法院最终认定，建议点击一手链接核实完整裁定。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-11T01:13:11.737Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261211-de51d159",
+      "title": "Proskauer Joins AI-Enabled Services Trend",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-artificial-lawyer-de51d1596e"
+      ],
+      "primary_source_urls": [
+        "https://www.artificiallawyer.com/2026/12/10/proskauer-joins-ai-enabled-services-trend"
+      ],
+      "angle_brief": "围绕「Proskauer Joins AI-Enabled Services Trend」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-11T01:13:11.737Z"
+    },
+    {
+      "topic_id": "topic-20261211-4009cd96",
+      "title": "Reconstructing molecular structures with AI",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-4009cd96dd"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/reconstructing-molecular-structures-with-ai"
+      ],
+      "angle_brief": "围绕「Reconstructing molecular structures with AI」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-11T01:13:11.737Z"
+    },
+    {
+      "topic_id": "topic-20261211-409cefcf",
+      "title": "In Re: Certification of Need for Additional Judges",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-409cefcfa6",
+        "global-us-courtlistener-3e95c03a5a"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11431461/in-re-certification-of-need-for-additional-judges",
+        "https://www.courtlistener.com/opinion/11431088/in-re-certification-of-need-for-additional-judges"
+      ],
+      "angle_brief": "围绕「In Re: Certification of Need for Additional Judges」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-11T01:13:11.737Z"
+    },
+    {
+      "topic_id": "topic-20261211-395bbe26",
+      "title": "Trax International Corporation v. United States",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-395bbe2683"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11431069/trax-international-corporation-v-united-states"
+      ],
+      "angle_brief": "围绕「Trax International Corporation v. United States」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-11T01:13:11.737Z"
+    }
+  ]
+}
