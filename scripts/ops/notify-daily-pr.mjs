@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * LD-G4-01: Daily 06:00 CST Draft PR review email alert script.
+ * LD-G4-01: Daily Draft PR review email alert script.
  *
  * Pure Node.js built-ins only (zero external npm dependencies).
  * Supports:
@@ -191,7 +191,7 @@ export function renderAlertEmail({ date, prUrl, prNumber = "", stats, nowIso = n
     stats.curatedCount != null ? `；初筛精选：${stats.curatedCount} 条` : "";
 
   const lines = [
-    `LexAIDaily 每日 06:00 自动采集已完成，已为您创建待审 Draft PR：`,
+    `LexAIDaily 每日自动采集已完成，已为您创建待审 Draft PR：`,
     ``,
     `- 期号日期：${date}`,
     `- 候选资讯条数：共 ${stats.totalCandidates} 条（国内 CN：${stats.cnCount} 条，海外 Global：${stats.globalCount} 条${curatedLine}）`,
