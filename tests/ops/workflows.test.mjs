@@ -65,6 +65,16 @@ test("daily-collect.yml：支持 schedule+workflow_dispatch、默认关闭 aihot
     }
   }
 
+  // Idempotency guard: skip delayed schedule run when today's bundle is already published on main
+  const idxGuard = job.steps.findIndex((s) => s.id === "published_guard");
+  const idxDaily = job.steps.findIndex((s) => /npm run daily/.test(s.run || ""));
+  assert.ok(idxGuard >= 0 && idxGuard < idxDaily, "必须在执行每日采集前检查当日 bundle 是否已发布");
+  const guardStep = job.steps[idxGuard];
+  assert.equal(guardStep.env?.EVENT_NAME, "${{ github.event_name }}");
+  assert.match(guardStep.run || "", /"\$EVENT_NAME" = "schedule"/);
+  assert.match(guardStep.run || "", /data\/bundles\/\$\{TARGET_DATE\}\.json/);
+  assert.match(String(job.steps[idxDaily].if || ""), /steps\.published_guard\.outputs\.skip != 'true'/);
+
   // Must open Draft PR and never auto-merge or auto-approve
   const idxPr = job.steps.findIndex((s) =>
     String(s.uses || "").startsWith("peter-evans/create-pull-request@"),
@@ -72,6 +82,7 @@ test("daily-collect.yml：支持 schedule+workflow_dispatch、默认关闭 aihot
   assert.ok(idxPr >= 0, "必须使用 peter-evans/create-pull-request 创建 Draft PR");
   const prStep = job.steps[idxPr];
   assert.equal(prStep.id, "create_pr", "Draft PR 步骤必须声明 id: create_pr 以供下游邮件提醒引用");
+  assert.match(String(prStep.if || ""), /steps\.published_guard\.outputs\.skip != 'true'/);
   assert.equal(prStep.with.draft, true);
   assert.doesNotMatch(raw, /gh pr merge|--auto/i);
   assert.doesNotMatch(raw, /review_status.*approved.*sed|jq.*approved/i);
@@ -83,6 +94,7 @@ test("daily-collect.yml：支持 schedule+workflow_dispatch、默认关闭 aihot
   assert.ok(idxNotify > idxPr, "邮件提醒步骤必须严格位于创建 Draft PR 步骤之后");
   const notifyStep = job.steps[idxNotify];
   assert.equal(notifyStep["continue-on-error"], true, "邮件提醒步骤必须配置 continue-on-error: true");
+  assert.match(String(notifyStep.if || ""), /steps\.published_guard\.outputs\.skip != 'true'/);
   assert.match(String(notifyStep.if || ""), /steps\.create_pr\.outputs\.pull-request-url/);
   for (const key of ["TARGET_DATE", "PR_URL", "PR_NUMBER", "SMTP_HOST", "SMTP_USER", "SMTP_PASS", "NOTIFY_EMAIL_TO"]) {
     assert.ok(key in (notifyStep.env || {}), `邮件提醒步骤缺少环境变量注入 ${key}`);

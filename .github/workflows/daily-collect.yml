@@ -44,15 +44,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-
-      - name: Install locked dependencies
-        run: npm ci
-
       - name: Resolve and validate target date
         id: resolve_date
         run: |
@@ -67,7 +58,33 @@ jobs:
           fi
           echo "date=$TARGET_DATE" >> "$GITHUB_OUTPUT"
 
+      - name: Skip delayed schedule if edition is already published on main
+        id: published_guard
+        env:
+          TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          BUNDLE_PATH="data/bundles/${TARGET_DATE}.json"
+          if [ "$EVENT_NAME" = "schedule" ] && [ -f "$BUNDLE_PATH" ]; then
+            echo "::notice::${TARGET_DATE} 期已定稿发布（${BUNDLE_PATH} 已存在于 main），跳过延迟触发的 schedule 采集，不再重复创建 Draft PR 或发送提醒邮件。"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js 22
+        if: steps.published_guard.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install locked dependencies
+        if: steps.published_guard.outputs.skip != 'true'
+        run: npm ci
+
       - name: Restore rolling 7-day private raw cache (non-tracked per ADR-0002)
+        if: steps.published_guard.outputs.skip != 'true'
         uses: actions/cache@v4
         with:
           path: .cache/raw
@@ -76,15 +93,18 @@ jobs:
             lexai-raw-cache-
 
       - name: Run dual-track daily collection & curation
+        if: steps.published_guard.outputs.skip != 'true'
         env:
           TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
         run: |
           TZ=Asia/Shanghai npm run daily -- --date "$TARGET_DATE"
 
       - name: Validate generated public candidate contracts
+        if: steps.published_guard.outputs.skip != 'true'
         run: npm run validate:contracts
 
       - name: Upload daily review brief artifact (non-committed)
+        if: steps.published_guard.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: daily-review-brief-${{ steps.resolve_date.outputs.date }}
@@ -93,6 +113,7 @@ jobs:
           retention-days: 14
 
       - name: Capture candidate & curated counts before PR branch switch
+        if: steps.published_guard.outputs.skip != 'true'
         id: candidate_stats
         env:
           TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
@@ -122,6 +143,7 @@ jobs:
           '
 
       - name: Open Draft PR for Human review (never auto-merge or auto-approve)
+        if: steps.published_guard.outputs.skip != 'true'
         id: create_pr
         uses: peter-evans/create-pull-request@v7
         with:
@@ -144,7 +166,7 @@ jobs:
             3. 确认 CI 全绿后转为 Ready for review 并由 Human Maintainer 拍板合并，合并至 `main` 后将自动触发 `deploy-web.yml` 公开构建与部署。
 
       - name: Send Draft PR review email alert (non-blocking)
-        if: steps.create_pr.outputs.pull-request-url != ''
+        if: steps.published_guard.outputs.skip != 'true' && steps.create_pr.outputs.pull-request-url != ''
         continue-on-error: true
         env:
           TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
