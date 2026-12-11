@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
-  "run_id": "collect-global-20261211-7a1f07",
+  "run_id": "collect-global-20261211-41178e",
   "region": "global",
-  "started_at": "2026-12-11T01:13:11.737Z",
-  "finished_at": "2026-12-11T01:13:32.101Z",
+  "started_at": "2026-12-11T08:06:35.338Z",
+  "finished_at": "2026-12-11T08:06:48.579Z",
   "status": "success",
   "sources_attempted": 14,
   "sources_succeeded": 14,
   "sources_failed": 0,
-  "items_fetched": 78,
+  "items_fetched": 77,
   "items_deduped": 51,
   "cache_ttl_days": 7,
   "cache_pruned_count": 0,
@@ -28,7 +28,7 @@
     {
       "source_id": "us-courtlistener",
       "status": "ok",
-      "items_count": 7,
+      "items_count": 6,
       "http_status": 200
     },
     {

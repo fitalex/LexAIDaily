@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
-  "run_id": "collect-cn-20261211-7a1f07",
+  "run_id": "collect-cn-20261211-41178e",
   "region": "cn",
-  "started_at": "2026-12-11T01:13:11.737Z",
-  "finished_at": "2026-12-11T01:13:44.891Z",
+  "started_at": "2026-12-11T08:06:35.338Z",
+  "finished_at": "2026-12-11T08:07:02.484Z",
   "status": "partial",
   "sources_attempted": 11,
-  "sources_succeeded": 10,
-  "sources_failed": 1,
-  "items_fetched": 24,
-  "items_deduped": 21,
+  "sources_succeeded": 9,
+  "sources_failed": 2,
+  "items_fetched": 21,
+  "items_deduped": 19,
   "cache_ttl_days": 7,
   "cache_pruned_count": 0,
   "source_results": [
@@ -21,9 +21,9 @@
     },
     {
       "source_id": "cn-cac-wxzw",
-      "status": "ok",
-      "items_count": 3,
-      "http_status": 200
+      "status": "error",
+      "items_count": 0,
+      "error_message": "fetch failed"
     },
     {
       "source_id": "cn-kwm-cli",

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-11T01:13:11.737Z",
+  "updated_at": "2026-12-11T08:06:35.338Z",
   "topics": [
     {
       "topic_id": "topic-20261211-de51d159",
@@ -19,7 +19,7 @@
       "angle_brief": "围绕「Proskauer Joins AI-Enabled Services Trend」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
       "high_risk_legal": false,
       "status": "queued",
-      "created_at": "2026-12-11T01:13:11.737Z"
+      "created_at": "2026-12-11T08:06:35.338Z"
     },
     {
       "topic_id": "topic-20261211-4009cd96",
@@ -38,7 +38,7 @@
       "angle_brief": "围绕「Reconstructing molecular structures with AI」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
       "high_risk_legal": false,
       "status": "queued",
-      "created_at": "2026-12-11T01:13:11.737Z"
+      "created_at": "2026-12-11T08:06:35.338Z"
     },
     {
       "topic_id": "topic-20261211-409cefcf",
@@ -49,17 +49,15 @@
       ],
       "cross_source_count": 1,
       "candidate_ids": [
-        "global-us-courtlistener-409cefcfa6",
-        "global-us-courtlistener-3e95c03a5a"
+        "global-us-courtlistener-409cefcfa6"
       ],
       "primary_source_urls": [
-        "https://www.courtlistener.com/opinion/11431461/in-re-certification-of-need-for-additional-judges",
-        "https://www.courtlistener.com/opinion/11431088/in-re-certification-of-need-for-additional-judges"
+        "https://www.courtlistener.com/opinion/11431461/in-re-certification-of-need-for-additional-judges"
       ],
       "angle_brief": "围绕「In Re: Certification of Need for Additional Judges」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
       "high_risk_legal": true,
       "status": "queued",
-      "created_at": "2026-12-11T01:13:11.737Z"
+      "created_at": "2026-12-11T08:06:35.338Z"
     },
     {
       "topic_id": "topic-20261211-395bbe26",
@@ -78,7 +76,7 @@
       "angle_brief": "围绕「Trax International Corporation v. United States」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
       "high_risk_legal": true,
       "status": "queued",
-      "created_at": "2026-12-11T01:13:11.737Z"
+      "created_at": "2026-12-11T08:06:35.338Z"
     }
   ]
 }
