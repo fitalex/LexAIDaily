@@ -1,0 +1,534 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "LexAIDaily",
+    "column": "法律 AI 每日实务雷达",
+    "issue": "Issue-2026-12-11",
+    "date": "2026-12-11",
+    "date_line": "2026-12-11 · 双轨汇流 AI 初稿",
+    "internal": true,
+    "internal_note": "Gate 2 自动汇流初稿，未经人工终审不得对外发布",
+    "digest": "LexAIDaily 2026-12-11 法律 AI 实务雷达：共汇流 12 条一手候选，4 条入深度选题池。（降级提示：异常源=cn-ruanyifeng-blog(error)；缓存缺失=1条；LLM降级=12条）",
+    "disclaimer": "本简报摘要与实务评述均为 AI 初稿，仅作法律从业者信息参考，不构成正式法律意见；请以一手原始出处为准。",
+    "generated_at": "2026-12-11T01:13:11.737Z"
+  },
+  "items": [
+    {
+      "id": "global-artificial-lawyer-bf40409f61",
+      "region": "global",
+      "source_id": "artificial-lawyer",
+      "source_name": "Artificial Lawyer",
+      "source_domain": "www.artificiallawyer.com",
+      "source_url": "https://www.artificiallawyer.com/2026/12/10/proof-that-ai-is-changing-how-inhouse-lawyers-work",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "实务与工具",
+      "title": "Proof That AI Is Changing How Inhouse Lawyers Work",
+      "summary": "A major report by Spellbook provides solid proof that AI is changing how inhouse lawyers work.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "A major report by Spellbook provides solid proof that AI is changing how inhouse lawyers work.",
+          "The pioneering company noted that lawyers using the platform in 2026 reviewed 40% more contracts with its AI software than last year, and importantly those reviews now take 37% less time.",
+          "So, more contract AI in play and that is resulting in a faster turnaround."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "A major report by Spellbook provides solid proof that AI is changing how inhouse lawyers work.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "The pioneering company noted that lawyers using the platform in 2026 reviewed 40% more contracts with its AI software than last year, and importantly",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "So, more contract AI in play and that is resulting in a faster turnaround.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Artificial Lawyer 于 2026-12-10 披露，聚焦「Proof That AI Is Changing How Inhouse Lawyers Work」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-artificial-lawyer-ccf11bb0fe",
+      "region": "global",
+      "source_id": "artificial-lawyer",
+      "source_name": "Artificial Lawyer",
+      "source_domain": "www.artificiallawyer.com",
+      "source_url": "https://www.artificiallawyer.com/2026/12/10/when-institutional-knowledge-becomes-a-single-point-of-failure",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "实务与工具",
+      "title": "When Institutional Knowledge Becomes a Single Point of Failure",
+      "summary": "By Robb Hern, VP & General Manager, Corporate Legal, LexisNexis.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "By Robb Hern, VP & General Manager, Corporate Legal, LexisNexis.",
+          "Picture a busy Tuesday.",
+          "A sales leader needs a customer agreement reviewed by Friday."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "By Robb Hern, VP & General Manager, Corporate Legal, LexisNexis.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Picture a busy Tuesday.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "A sales leader needs a customer agreement reviewed by Friday.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Artificial Lawyer 于 2026-12-10 披露，聚焦「When Institutional Knowledge Becomes a Single Point of Failure」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-artificial-lawyer-de51d1596e",
+      "region": "global",
+      "source_id": "artificial-lawyer",
+      "source_name": "Artificial Lawyer",
+      "source_domain": "www.artificiallawyer.com",
+      "source_url": "https://www.artificiallawyer.com/2026/12/10/proskauer-joins-ai-enabled-services-trend",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "实务与工具",
+      "title": "Proskauer Joins AI-Enabled Services Trend",
+      "summary": "The list of law firms now developing AI-enabled special modules or productised service lines is growing rapidly, with Proskauer joining in with the launch of th",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "The list of law firms now developing AI-enabled special modules or productised service lines is growing rapidly, with Proskauer joining in with the launch of their ‘Capital Counsel’ offering, which –",
+          "terms compares a client’s terms with those of similar funds to show where they sit in the market, and the Firm’s work for both fund managers and investors gives its lawyers a perspective from both sid",
+          "eements directly into new drafts, so lawyers can focus on each investor’s specific legal, tax, and regulatory requirements."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "The list of law firms now developing AI-enabled special modules or productised service lines is growing rapidly, with Proskauer joining in with the la",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "terms compares a client’s terms with those of similar funds to show where they sit in the market, and the Firm’s work for both fund managers and inves",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "eements directly into new drafts, so lawyers can focus on each investor’s specific legal, tax, and regulatory requirements.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Artificial Lawyer 于 2026-12-10 披露，聚焦「Proskauer Joins AI-Enabled Services Trend」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-lawsites-blog-44c714bf7d",
+      "region": "global",
+      "source_id": "lawsites-blog",
+      "source_name": "LawSites (Bob Ambrogi)",
+      "source_domain": "www.lawnext.com",
+      "source_url": "https://www.lawnext.com/2026/12/introhive-adds-new-task-specific-relationship-tools-to-its-mcp-server-for-faster-answers-in-claude-and-copilot.html",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "实务与工具",
+      "title": "Introhive Adds New Task-Specific Relationship Tools to Its MCP Server, for Faster Answers in Claude and Copilot",
+      "summary": "Introhive, a relationship-intelligence platform for professional services firms, has added new workflow capabilities to its Model Context Protocol (MCP) server",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Introhive, a relationship-intelligence platform for professional services firms, has added new workflow capabilities to its Model Context Protocol (MCP) server designed to more specifically address th",
+          "The new capabilities are designed to enable lawyers and business development teams to get answers about firm relationships quickly, without leaving Microsoft Copilot or […]"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Introhive, a relationship-intelligence platform for professional services firms, has added new workflow capabilities to its Model Context Protocol (MC",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "The new capabilities are designed to enable lawyers and business development teams to get answers about firm relationships quickly, without leaving Mi",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 LawSites (Bob Ambrogi) 于 2026-12-10 披露，聚焦「Introhive Adds New Task-Specific Relationship Tools to Its MCP Server, for Faster Answers in Claude and Copilot」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-262bf506e3",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/policies/au-privacy-information",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "实务与工具",
+      "title": "Additional privacy information for Australian users",
+      "summary": "We have provided the following information to give our Australian users transparency about our management of their personal information in accordance with Austr",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "We have provided the following information to give our Australian users transparency about our management of their personal information in accordance with Australian privacy law.Your personal informat"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "We have provided the following information to give our Australian users transparency about our management of their personal information in accordance",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-10 披露，聚焦「Additional privacy information for Australian users」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-4009cd96dd",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "实务与工具",
+      "title": "Reconstructing molecular structures with AI",
+      "summary": "Accelerating breakthroughs across life sciences will be a defining impact of AGI.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Accelerating breakthroughs across life sciences will be a defining impact of AGI.",
+          "ds noisy, two-dimensional images of particles in different orientations.",
+          "s given an instruction, data, and a set of scientific tools."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Accelerating breakthroughs across life sciences will be a defining impact of AGI.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "ds noisy, two-dimensional images of particles in different orientations.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "s given an instruction, data, and a set of scientific tools.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-10 披露，聚焦「Reconstructing molecular structures with AI」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-cf030aa2cf",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/index/honoring-human-rights-defenders",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "实务与工具",
+      "title": "Honoring human rights defenders",
+      "summary": "OpenAI’s mission is to ensure that artificial general intelligence (AGI) benefits all of humanity.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "OpenAI’s mission is to ensure that artificial general intelligence (AGI) benefits all of humanity.",
+          "We believe AI should expand what people can do while keeping them in control of the future it helps shape⁠.",
+          "Human rights are foundational to this mission, and this Human Rights Day, we’re recognizing the work of human rights defenders.Human rights defenders⁠(opens in a new window) are people who work peacef"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "OpenAI’s mission is to ensure that artificial general intelligence (AGI) benefits all of humanity.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "We believe AI should expand what people can do while keeping them in control of the future it helps shape⁠.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Human rights are foundational to this mission, and this Human Rights Day, we’re recognizing the work of human rights defenders.Human rights defenders⁠",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-10 披露，聚焦「Honoring human rights defenders」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-us-courtlistener-409cefcfa6",
+      "region": "global",
+      "source_id": "us-courtlistener",
+      "source_name": "CourtListener AI 判例订阅源（合规哨兵）",
+      "source_domain": "www.courtlistener.com",
+      "source_url": "https://www.courtlistener.com/opinion/11431461/in-re-certification-of-need-for-additional-judges",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "判例与学术",
+      "title": "In Re: Certification of Need for Additional Judges",
+      "summary": "In Re: Certification of Need for Additional Judges",
+      "practice_impact_brief": "诉讼与合规律师应关注裁判尺度及实证结论对办案策略的提示。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": true,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "In Re: Certification of Need for Additional Judges",
+          "the effect of generative artificial intelligence (AI) on judicial workload.",
+          "Several chief judges reported Original document"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "In Re: Certification of Need for Additional Judges",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "the effect of generative artificial intelligence (AI) on judicial workload.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Several chief judges reported Original document",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 CourtListener AI 判例订阅源（合规哨兵） 于 2026-12-10 披露，聚焦「In Re: Certification of Need for Additional Judges」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-global-legora-blog-4740c95f21",
+      "region": "global",
+      "source_id": "global-legora-blog",
+      "source_name": "Legora 官方博客",
+      "source_domain": "legora.com",
+      "source_url": "https://legora.com/blog/introducing-the-excel-add-in",
+      "published_at": "2026-12-09",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "实务与工具",
+      "title": "Introducing the Excel Add-In | Legora",
+      "summary": "We’re introducing the Excel Add-in, bringing the power of the Agent into your workbook.You can ask it to analyze information, build calculations, and update you",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "We’re introducing the Excel Add-in, bringing the power of the Agent into your workbook.You can ask it to analyze information, build calculations, and update your workbook using the project documents,",
+          "The Agent proposes changes for you to review and approve, then applies them in Excel.Why we built thisEven when a spreadsheet is where you’re recording the work, a lot of it happens elsewhere.",
+          "Preparing a tax calculation can involve reviewing company accounts and researching how particular expenses should be treated."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "We’re introducing the Excel Add-in, bringing the power of the Agent into your workbook.You can ask it to analyze information, build calculations, and",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "The Agent proposes changes for you to review and approve, then applies them in Excel.Why we built thisEven when a spreadsheet is where you’re recordin",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Preparing a tax calculation can involve reviewing company accounts and researching how particular expenses should be treated.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Legora 官方博客 于 2026-12-09 披露，聚焦「Introducing the Excel Add-In | Legora」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-us-courtlistener-395bbe2683",
+      "region": "global",
+      "source_id": "us-courtlistener",
+      "source_name": "CourtListener AI 判例订阅源（合规哨兵）",
+      "source_domain": "www.courtlistener.com",
+      "source_url": "https://www.courtlistener.com/opinion/11431069/trax-international-corporation-v-united-states",
+      "published_at": "2026-12-08",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "判例与学术",
+      "title": "Trax International Corporation v. United States",
+      "summary": "alleged were generated by Artificial Intelligence (“AI”).",
+      "practice_impact_brief": "诉讼与合规律师应关注裁判尺度及实证结论对办案策略的提示。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "alleged were generated by Artificial Intelligence (“AI”).",
+          "Mot. to Complete, ECF No.",
+          "During briefing"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "alleged were generated by Artificial Intelligence (“AI”).",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Mot. to Complete, ECF No.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "During briefing",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 CourtListener AI 判例订阅源（合规哨兵） 于 2026-12-08 披露，聚焦「Trax International Corporation v. United States」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-global-harvey-blog-c5b09272c7",
+      "region": "global",
+      "source_id": "global-harvey-blog",
+      "source_name": "Harvey AI 官方博客",
+      "source_domain": "www.harvey.ai",
+      "source_url": "https://www.harvey.ai/blog/the-feature-effect-kicking-off-work-from-email",
+      "published_at": "2026-12-11",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "实务与工具",
+      "title": "The Feature Effect: Kicking off Work From Your Inbox",
+      "summary": "A lot of legal work starts with an email.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "A lot of legal work starts with an email.",
+          "A client asks a question.",
+          "Opposing counsel sends a markup."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "A lot of legal work starts with an email.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "A client asks a question.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Opposing counsel sends a markup.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Harvey AI 官方博客 于 2026-12-11 披露，聚焦「The Feature Effect: Kicking off Work From Your Inbox」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-thomson-reuters-institute-7fb9583b44",
+      "region": "global",
+      "source_id": "thomson-reuters-institute",
+      "source_name": "Thomson Reuters Institute",
+      "source_domain": "www.thomsonreuters.com",
+      "source_url": "https://www.thomsonreuters.com/en/institute/articles/designing-judgment-retaining-accountability",
+      "published_at": "2026-12-11",
+      "collected_at": "2026-12-11T01:13:11.737Z",
+      "category": "行业与资本",
+      "title": "Designing judgment: How to retain accountability in AI collaboration as review scales | Thomson Reuters Institute",
+      "summary": "Accountability is the central governance challenge of AI-assisted legal work, and the \"human in the loop\" model fails without ownership of judgment, verificatio",
+      "practice_impact_brief": "关注头部法律科技产品演进与律所采购趋势，辅助工具选型决策。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Accountability is the central governance challenge of AI-assisted legal work, and the \"human in the loop\" model fails without ownership of judgment, verification, and intentional human checkpoints bui",
+          "pears appropriately governed, yet the organization may be unable to reconstruct how its conclusions were reached.You can see the entire Designing judgment series here‍Traditional legal workflows gener",
+          "n review risks becoming a processing step rather than a reasoning step.Indeed, accountability requires explicit moments at which specific individuals can take responsibility for conclusions."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Accountability is the central governance challenge of AI-assisted legal work, and the \"human in the loop\" model fails without ownership of judgment, v",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "pears appropriately governed, yet the organization may be unable to reconstruct how its conclusions were reached.You can see the entire Designing judg",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "n review risks becoming a processing step rather than a reasoning step.Indeed, accountability requires explicit moments at which specific individuals",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Thomson Reuters Institute 于 2026-12-11 披露，聚焦「Designing judgment: How to retain accountability in AI collaboration as review scales | Thomson Reuters Institute」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
