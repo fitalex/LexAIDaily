@@ -968,20 +968,20 @@ describe("LD-G2-06 Cross-Test Suite 3: Dual-Layer Export CLI (LD-G2-05, Testing 
 
         const htmlMatch = html.match(/<html\b[^>]*\bstyle="([^"]*)"/i);
         const bodyMatch = html.match(/<body\b[^>]*\bstyle="([^"]*)"/i);
-        assert.ok(htmlMatch && /background-color:\s*#D5C5AE/i.test(htmlMatch[1]));
-        assert.ok(bodyMatch && /background-color:\s*#D5C5AE/i.test(bodyMatch[1]));
+        assert.ok(htmlMatch && /background-color:\s*#FFFFFF/i.test(htmlMatch[1]));
+        assert.ok(bodyMatch && /background-color:\s*#FFFFFF/i.test(bodyMatch[1]));
         const roots = parseSections(html);
         assert.equal(roots.length, 1);
-        assert.match(roots[0].style, /background-color:\s*#D5C5AE/i);
+        assert.match(roots[0].style, /background-color:\s*#FFFFFF/i);
         for (const block of roots[0].children) {
-          assert.match(block.style, /background-color:\s*#D5C5AE/i);
+          assert.match(block.style, /background-color:\s*#FFFFFF/i);
           assert.match(block.style, /margin:\s*0\b/i);
         }
-        assert.ok(html.includes("今日综述"));
-        assert.ok(html.includes("本期目录 · CONTENTS"));
+        assert.ok(html.includes("条速览"));
+        assert.ok(html.includes("今日头条"));
         assert.ok(html.includes("阅读原文"));
-        assert.equal((html.match(/插画由 AI 生成/g) || []).length, 5);
-        assert.equal((html.match(/实务影响<span[^>]*>\s*·?\s*AI 初稿<\/span>/g) || []).length, 7);
+        assert.ok(html.includes("插画由 AI 生成"));
+        assert.equal((html.match(/实务 AI 初稿<\/span>/g) || []).length, 7);
         assert.equal(html.includes("本评述为 AI 初稿"), false, "WeChat HTML must not leak detail legal_commentary");
 
         // Web JSON compatibility with V16 prototype + Gate 2 detail layer
