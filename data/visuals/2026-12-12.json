@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T01:31:58.531Z",
+  "spec_version": "v3.0",
+  "source_kind": "bundle",
+  "cover": {
+    "path": "design/assets/covers/2026-12-12-wechat-cover.jpg",
+    "imageUrl": "/assets/covers/2026-12-12-wechat-cover.jpg",
+    "width": 900,
+    "height": 383,
+    "format": "jpg",
+    "bytes": 122577,
+    "lead_item_id": "global-artificial-lawyer-dd861a6d14",
+    "fallback": false
+  },
+  "title_candidates": [
+    {
+      "rank": 1,
+      "recommended": true,
+      "angle": "实务痛点/头条聚焦（推荐首选）",
+      "title": "大所2028缩减初级律师招聘：律所法务必看3条情报"
+    },
+    {
+      "rank": 2,
+      "recommended": false,
+      "angle": "行业风向/工具落地",
+      "title": "12-12法律AI早报｜大所招人骤变、Legora公益开放、GPT-6.3发布"
+    },
+    {
+      "rank": 3,
+      "recommended": false,
+      "angle": "一线实务/组织变革",
+      "title": "法律AI实务雷达：AI重塑大所梯队与小时计费模式"
+    }
+  ],
+  "selected_title": "大所2028缩减初级律师招聘：律所法务必看3条情报",
+  "items": {
+    "global-openai-news-rss-c530ccf189": {
+      "item_id": "global-openai-news-rss-c530ccf189",
+      "category": "实务与工具",
+      "category_slug": "practice",
+      "image_path": "design/assets/illustrations/2026-12-12-practice-global-openai-news-rss-c530ccf189.webp",
+      "imageUrl": "/assets/illustrations/2026-12-12-practice-global-openai-news-rss-c530ccf189.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 113876,
+      "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-artificial-lawyer-dd861a6d14": {
+      "item_id": "global-artificial-lawyer-dd861a6d14",
+      "category": "实务与工具",
+      "category_slug": "practice",
+      "image_path": "design/assets/illustrations/2026-12-12-practice-global-artificial-lawyer-dd861a6d14.webp",
+      "imageUrl": "/assets/illustrations/2026-12-12-practice-global-artificial-lawyer-dd861a6d14.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 118420,
+      "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-global-legora-blog-359af39dad": {
+      "item_id": "global-global-legora-blog-359af39dad",
+      "category": "实务与工具",
+      "category_slug": "practice",
+      "image_path": "design/assets/illustrations/2026-12-12-practice-global-global-legora-blog-359af39dad.webp",
+      "imageUrl": "/assets/illustrations/2026-12-12-practice-global-global-legora-blog-359af39dad.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 113106,
+      "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    }
+  }
+}
