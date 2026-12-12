@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "LexAIDaily",
+    "column": "法律 AI 每日实务雷达",
+    "issue": "Issue-2026-12-12",
+    "date": "2026-12-12",
+    "date_line": "2026-12-12 · 双轨汇流 AI 初稿",
+    "internal": true,
+    "internal_note": "Gate 2 自动汇流初稿，未经人工终审不得对外发布",
+    "digest": "LexAIDaily 2026-12-12 法律 AI 实务雷达：共汇流 4 条一手候选，3 条入深度选题池。（降级提示：异常源=cn-cac-wxzw(error),cn-sspai-home(error),cn-ruanyifeng-blog(error)；LLM降级=4条）",
+    "disclaimer": "本简报摘要与实务评述均为 AI 初稿，仅作法律从业者信息参考，不构成正式法律意见；请以一手原始出处为准。",
+    "generated_at": "2026-12-12T00:00:19.917Z"
+  },
+  "items": [
+    {
+      "id": "global-openai-news-rss-c530ccf189",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "published_at": "2026-12-12",
+      "collected_at": "2026-12-12T00:00:19.917Z",
+      "category": "实务与工具",
+      "title": "Introducing GPT‑6.3 Astra",
+      "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+          "a team has built and tested similar features and following the project’s conventions.",
+          "ncluding a perspective view showing how high the ball cleared the net, and an overhead view showing where it bounced."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "a team has built and tested similar features and following the project’s conventions.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "ncluding a perspective view showing how high the ball cleared the net, and an overhead view showing where it bounced.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-12 披露，聚焦「Introducing GPT‑6.3 Astra」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-artificial-lawyer-dd861a6d14",
+      "region": "global",
+      "source_id": "artificial-lawyer",
+      "source_name": "Artificial Lawyer",
+      "source_domain": "www.artificiallawyer.com",
+      "source_url": "https://www.artificiallawyer.com/2026/12/11/ai-to-cut-associate-hiring-netdocuments-taxonomy-webinar",
+      "published_at": "2026-12-11",
+      "collected_at": "2026-12-12T00:00:19.917Z",
+      "category": "实务与工具",
+      "title": "AI to Cut Associate Hiring, Netdocuments Taxonomy Webinar +",
+      "summary": "We start this week’s Wrap with data from Citi and Hildebrandt that says the majority of large law firm leaders expect to have fewer first and second year associ",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "We start this week’s Wrap with data from Citi and Hildebrandt that says the majority of large law firm leaders expect to have fewer first and second year associates by 2028, and fewer paralegals as we",
+          "have generated time-based profits for the partners before – and that management teams believe by 2028 it will be so great in terms of impact as to change the hiring and staffing shape of large law fir",
+          "y continue to propagate across the world."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "We start this week’s Wrap with data from Citi and Hildebrandt that says the majority of large law firm leaders expect to have fewer first and second y",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "have generated time-based profits for the partners before – and that management teams believe by 2028 it will be so great in terms of impact as to cha",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "y continue to propagate across the world.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Artificial Lawyer 于 2026-12-11 披露，聚焦「AI to Cut Associate Hiring, Netdocuments Taxonomy Webinar +」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-global-legora-blog-359af39dad",
+      "region": "global",
+      "source_id": "global-legora-blog",
+      "source_name": "Legora 官方博客",
+      "source_domain": "legora.com",
+      "source_url": "https://legora.com/blog/when-every-hour-counts-give-law-centers-the-same-tools-as-the-biggest-firms",
+      "published_at": "2026-12-11",
+      "collected_at": "2026-12-12T00:00:19.917Z",
+      "category": "实务与工具",
+      "title": "When every hour counts, give law centers the same tools as the biggest firms | Legora",
+      "summary": "Now a Senior Legal Engineer at Legora in London, he is helping launch Legora for Good, which gives free access to Legora to law centers, legal clinics, and lega",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Now a Senior Legal Engineer at Legora in London, he is helping launch Legora for Good, which gives free access to Legora to law centers, legal clinics, and legal charities, referred and supported by L",
+          "profession,\" he says.",
+          "e have been working on for weeks, Legora can help them do in under an hour,\" he says."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Now a Senior Legal Engineer at Legora in London, he is helping launch Legora for Good, which gives free access to Legora to law centers, legal clinics",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "profession,\" he says.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "e have been working on for weeks, Legora can help them do in under an hour,\" he says.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Legora 官方博客 于 2026-12-11 披露，聚焦「When every hour counts, give law centers the same tools as the biggest firms | Legora」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-e81222d193",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "published_at": "2026-12-11",
+      "collected_at": "2026-12-12T00:00:19.917Z",
+      "category": "实务与工具",
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "summary": "Mozilla used GPT‑6 Cyber to identify new vulnerabilities in Firefox, a browser it had spent decades hardening.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Mozilla used GPT‑6 Cyber to identify new vulnerabilities in Firefox, a browser it had spent decades hardening.",
+          "In about three weeks of testing on current Firefox code, Mozilla reported finding 146 bugs, 17 of which were high-severity.The team built an agentic workflow around GPT‑6 Cyber to inspect Firefox code",
+          "Verified findings move into Mozilla’s engineering review process, where browser engineers assess the evidence, develop the final patches, and have another engineer review them before they are merged i"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Mozilla used GPT‑6 Cyber to identify new vulnerabilities in Firefox, a browser it had spent decades hardening.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "In about three weeks of testing on current Firefox code, Mozilla reported finding 146 bugs, 17 of which were high-severity.The team built an agentic w",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Verified findings move into Mozilla’s engineering review process, where browser engineers assess the evidence, develop the final patches, and have ano",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-11 披露，聚焦「How Mozilla used GPT-6 Cyber to find 146 Firefox bugs」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
