@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-12T00:00:19.917Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261212-c530ccf1",
+      "title": "Introducing GPT‑6.3 Astra",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-c530ccf189"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/introducing-gpt-6-3-astra"
+      ],
+      "angle_brief": "围绕「Introducing GPT‑6.3 Astra」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-12T00:00:19.917Z"
+    },
+    {
+      "topic_id": "topic-20261212-dd861a6d",
+      "title": "AI to Cut Associate Hiring, Netdocuments Taxonomy Webinar +",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-artificial-lawyer-dd861a6d14"
+      ],
+      "primary_source_urls": [
+        "https://www.artificiallawyer.com/2026/12/11/ai-to-cut-associate-hiring-netdocuments-taxonomy-webinar"
+      ],
+      "angle_brief": "围绕「AI to Cut Associate Hiring, Netdocuments Taxonomy Webinar +」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-12T00:00:19.917Z"
+    },
+    {
+      "topic_id": "topic-20261212-359af39d",
+      "title": "When every hour counts, give law centers the same tools as the biggest firms | Legora",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-global-legora-blog-359af39dad"
+      ],
+      "primary_source_urls": [
+        "https://legora.com/blog/when-every-hour-counts-give-law-centers-the-same-tools-as-the-biggest-firms"
+      ],
+      "angle_brief": "围绕「When every hour counts, give law centers the same tools as the biggest firms | Legora」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-12T00:00:19.917Z"
+    }
+  ]
+}
