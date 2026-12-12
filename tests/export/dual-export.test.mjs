@@ -114,7 +114,8 @@ test("2. LD-G2-05: Dual-layer CLI produces deterministic WeChat preview HTML (D-
       assert.equal(/<style[\s>]/i.test(html), false);
       assert.equal(/<script[\s>]/i.test(html), false);
       assert.equal(/\sclass\s*=/i.test(html), false);
-      assert.ok(/background-color:\s*#D5C5AE/i.test(html));
+      assert.ok(/background-color:\s*#FFFFFF/i.test(html));
+      assert.ok(html.includes("条速览"));
       assert.ok(html.includes("阅读原文"));
 
       const webJson = JSON.parse(readFileSync(path.join(tmp1, e1.webJson), "utf8"));

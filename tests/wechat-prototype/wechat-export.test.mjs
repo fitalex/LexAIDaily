@@ -15,20 +15,21 @@ const BUILD_SCRIPT = resolve(REPO_ROOT, 'scripts/wechat-prototype/build.mjs');
 const SAMPLE_JSON_PATH = resolve(REPO_ROOT, 'design/wechat/samples/ld-g1-04-2026-11-24.json');
 const SAMPLE_HTML_PATH = resolve(REPO_ROOT, 'design/wechat/samples/ld-g1-04-2026-11-24.html');
 
-const CATEGORY_META = [
-  { name: '监管与合规', sec: 'SEC. 01', en: 'REGULATION', slug: 'regulation' },
-  { name: '模型与技术', sec: 'SEC. 02', en: 'MODELS & TECH', slug: 'models' },
-  { name: '实务与工具', sec: 'SEC. 03', en: 'PRACTICE & TOOLS', slug: 'practice' },
-  { name: '判例与学术', sec: 'SEC. 04', en: 'CASES & ACADEMIA', slug: 'cases' },
-  { name: '行业与资本', sec: 'SEC. 05', en: 'INDUSTRY & CAPITAL', slug: 'industry' },
-];
-
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function cleanSourceName(name) {
+  const cleaned = String(name || '')
+    .replace(/（[^）]*）/g, '')
+    .replace(/\([^)]*\)/g, '')
+    .replace(/\s*RSS\s*$/i, '')
+    .trim();
+  return cleaned || String(name || '').trim();
 }
 
 function decodeHtmlEntities(str) {
@@ -99,7 +100,7 @@ const [sampleRaw, sampleHtml] = await Promise.all([
 const sample = JSON.parse(sampleRaw);
 const sectionRoots = parseSections(sampleHtml);
 
-test('D01：成品 HTML 零禁用标签/样式，且主区块均保留 #D5C5AE 暖报纸底色', () => {
+test('D01：成品 HTML 零禁用标签/样式、零 <12px 碎字，且主区块均保留纯白底色 #FFFFFF', () => {
   const forbiddenPatterns = [
     ['<style>', /<style[\s>]|<\/style>/i],
     ['class=', /\sclass\s*=/i],
@@ -110,28 +111,39 @@ test('D01：成品 HTML 零禁用标签/样式，且主区块均保留 #D5C5AE �
     ['backdrop-filter', /backdrop-filter/i],
     ['box-shadow', /box-shadow/i],
     ['border-radius', /border-radius/i],
-    ['旧浅纸底色 #EBE2D4', /#EBE2D4/i],
+    ['旧暗棕纸底 #D5C5AE', /#D5C5AE/i],
   ];
 
   for (const [label, pattern] of forbiddenPatterns) {
     assert.equal(pattern.test(sampleHtml), false, `成品 HTML 不应包含禁用内容：${label}`);
   }
 
+  const fontSizes = [...sampleHtml.matchAll(/font-size:\s*([0-9.]+)px/gi)]
+    .map((m) => Number(m[1]))
+    .filter((n) => n > 0);
+  assert.ok(fontSizes.length > 0, '应包含显式字号声明');
+  assert.ok(
+    fontSizes.every((n) => n >= 12),
+    `正文与辅文字号均须 >= 12px，检测到过小字号：${fontSizes.filter((n) => n < 12).join(', ')}`,
+  );
+
   const htmlTagMatch = sampleHtml.match(/<html\b[^>]*\bstyle\s*=\s*"([^"]*)"/i);
   const bodyTagMatch = sampleHtml.match(/<body\b[^>]*\bstyle\s*=\s*"([^"]*)"/i);
-  assert.ok(htmlTagMatch && /background-color:\s*#D5C5AE/i.test(htmlTagMatch[1]), '<html> 须保留 #D5C5AE 底色');
-  assert.ok(bodyTagMatch && /background-color:\s*#D5C5AE/i.test(bodyTagMatch[1]), '<body> 须保留 #D5C5AE 底色');
+  assert.ok(htmlTagMatch && /background-color:\s*#FFFFFF/i.test(htmlTagMatch[1]), '<html> 须保留 #FFFFFF 底色');
+  assert.ok(bodyTagMatch && /background-color:\s*#FFFFFF/i.test(bodyTagMatch[1]), '<body> 须保留 #FFFFFF 底色');
 
   assert.equal(sectionRoots.length, 1, '正文应有且仅有一个根 <section>');
   const rootSection = sectionRoots[0];
-  assert.match(rootSection.style, /background-color:\s*#D5C5AE/i, '根 <section> 须保留 #D5C5AE 底色');
-  assert.equal(rootSection.children.length, 13, '根 <section> 下应有 13 个主区块（报眉/报头/双线/综述/5 章/尾声/底注）');
+  assert.match(rootSection.style, /background-color:\s*#FFFFFF/i, '根 <section> 须保留 #FFFFFF 底色');
+  // 报头(1) + 今日速览(1) + 14 条资讯(14) + 阅读原文尾卡(1) + 统一底注(1) [+ 内部横幅(1)]
+  const expectedBlocks = (sample.meta.internal ? 1 : 0) + 1 + 1 + sample.items.length + 2;
+  assert.equal(rootSection.children.length, expectedBlocks, `根 <section> 下应有 ${expectedBlocks} 个顶层主区块`);
 
   rootSection.children.forEach((block, idx) => {
     assert.match(
       block.style,
-      /background-color:\s*#D5C5AE/i,
-      `第 ${idx + 1} 个主区块 <section> 未保留 #D5C5AE 暖报纸底色`,
+      /background-color:\s*#FFFFFF/i,
+      `第 ${idx + 1} 个主区块 <section> 未保留 #FFFFFF 纯白底色`,
     );
     assert.match(
       block.style,
@@ -139,104 +151,61 @@ test('D01：成品 HTML 零禁用标签/样式，且主区块均保留 #D5C5AE �
       `第 ${idx + 1} 个主区块 <section> 应保持 margin: 0（零间距缝隙）`,
     );
   });
-
-  const chapterSections = rootSection.children.filter((block) => /SEC\.\s*0[1-5]/.test(block.innerHtml));
-  assert.equal(chapterSections.length, 5, '应包含 5 个分类章节主区块');
-  for (const chapter of chapterSections) {
-    assert.ok(chapter.children.length >= 3, '每个章节至少含章节头、插画包装与 1 条资讯');
-    assert.match(chapter.children[0].style, /background-color:\s*#D5C5AE/i, '章节头须保留 #D5C5AE');
-    assert.match(chapter.children[1].style, /background-color:\s*#D5C5AE/i, '章节插画外层包装须保留 #D5C5AE');
-    for (const itemSection of chapter.children.slice(2)) {
-      assert.match(itemSection.style, /background-color:\s*#D5C5AE/i, '每条资讯外层卡片 <section> 须保留 #D5C5AE');
-    }
-  }
 });
 
-test('D02：今日综述内嵌 14 条目录、14 条字段与 AI 初稿/AI 生成插画标识完整', () => {
+test('D02：头条自动置顶、今日速览含全部 14 条标题、头版单主图与合规声明完整', () => {
   assert.equal(sample.items.length, 14, '样本 JSON 应包含 14 条资讯');
 
+  const leadIdx = sample.items.findIndex((it) => Boolean(it.headline));
+  const lead = leadIdx >= 0 ? sample.items[leadIdx] : sample.items[0];
+  const expectedOrder = [lead, ...sample.items.filter((it) => it !== lead)];
+
   const rootSection = sectionRoots[0];
-  const digestWrap = rootSection.children.find((block) => block.innerHtml.includes('今日综述'));
-  assert.ok(digestWrap, '必须存在「今日综述」区块');
-  assert.match(digestWrap.innerHtml, /今日综述<span[^>]*>AI 初稿<\/span>/, '「今日综述」须带「AI 初稿」标识');
-  assert.ok(
-    digestWrap.innerHtml.includes(escapeHtml(sample.meta.digest)),
-    '「今日综述」须包含样本 meta.digest 原文',
-  );
-  assert.ok(digestWrap.innerHtml.includes('本期目录 · CONTENTS'), '「今日综述」内应嵌入「本期目录 · CONTENTS」');
+  const glanceWrap = rootSection.children.find((block) => block.innerHtml.includes(`今日 ${sample.items.length} 条速览`));
+  assert.ok(glanceWrap, '必须存在「今日 N 条速览」板块');
 
-  const tocSection = digestWrap.children[0]?.children[0];
-  assert.ok(tocSection && tocSection.innerHtml.includes('本期目录 · CONTENTS'), '目录须内嵌在今日综述卡片内');
-  const tocPlainText = stripTags(tocSection.innerHtml);
-  let lastTocPos = -1;
-  for (const item of sample.items) {
-    const entry = `${item.num} ${item.title}`;
-    const pos = tocPlainText.indexOf(entry, lastTocPos + 1);
-    assert.ok(pos > lastTocPos, `今日综述目录缺少或乱序条目：${entry}`);
-    lastTocPos = pos;
+  const glancePlain = stripTags(glanceWrap.innerHtml);
+  let lastPos = -1;
+  for (const item of expectedOrder) {
+    const pos = glancePlain.indexOf(item.title, lastPos + 1);
+    assert.ok(pos > lastPos, `「今日速览」缺少或乱序条目：${item.title}`);
+    lastPos = pos;
   }
-
-  const chapterSections = rootSection.children.filter((block) => /SEC\.\s*0[1-5]/.test(block.innerHtml));
-  assert.equal(chapterSections.length, CATEGORY_META.length, '章节数量须等于 5 大官方分类');
 
   const imgTags = [...sampleHtml.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
-  assert.equal(imgTags.length, 5, '成品 HTML 应恰好包含 5 张章节 v3.0 插画 <img>');
+  assert.equal(imgTags.length, 1, '成品 HTML 应仅在头版头条保留 1 张主视觉插画 <img>');
 
-  const observedItems = [];
-  for (let i = 0; i < CATEGORY_META.length; i += 1) {
-    const cat = CATEGORY_META[i];
-    const chapter = chapterSections[i];
-    const expectedCatItems = sample.items.filter((it) => it.category === cat.name);
+  const itemStartOffset = (sample.meta.internal ? 1 : 0) + 2;
+  const itemSections = rootSection.children.slice(itemStartOffset, itemStartOffset + sample.items.length);
+  assert.equal(itemSections.length, 14, '应完整渲染全部 14 条资讯');
 
-    assert.ok(chapter.innerHtml.includes(cat.sec), `第 ${i + 1} 章缺少编号 ${cat.sec}`);
-    assert.ok(chapter.innerHtml.includes(cat.name), `第 ${i + 1} 章缺少分类名称 ${cat.name}`);
-    assert.ok(chapter.innerHtml.includes(escapeHtml(cat.en)), `第 ${i + 1} 章缺少英文分类 ${cat.en}`);
-
-    const expectedImgSrc = `../../assets/illustrations/baseline-${cat.slug}-v3.webp`;
-    const artWrap = chapter.children[1];
-    assert.ok(artWrap.innerHtml.includes(`src="${expectedImgSrc}"`), `章节 ${cat.name} 缺少 v3.0 插画 ${expectedImgSrc}`);
-    assert.ok(artWrap.innerHtml.includes('插画由 AI 生成'), `章节 ${cat.name} 缺少「插画由 AI 生成」图注`);
-
-    const itemSections = chapter.children.slice(2);
-    assert.equal(itemSections.length, expectedCatItems.length, `章节 ${cat.name} 资讯条数不符`);
-
-    for (let j = 0; j < expectedCatItems.length; j += 1) {
-      const item = expectedCatItems[j];
-      const itemSec = itemSections[j];
-      const itemHtml = itemSec.innerHtml;
-
-      assert.ok(
-        itemHtml.includes(`NO.${escapeHtml(item.num)} · ${escapeHtml(item.category)}`),
-        `第 ${item.num} 条缺少编号或分类标签`,
-      );
-      assert.ok(itemHtml.includes(escapeHtml(item.title)), `第 ${item.num} 条缺少标题`);
-      assert.ok(itemHtml.includes(escapeHtml(item.summary)), `第 ${item.num} 条缺少摘要`);
-      assert.ok(itemHtml.includes(escapeHtml(item.sourceName)), `第 ${item.num} 条缺少信源名称`);
-      assert.ok(itemHtml.includes(escapeHtml(item.sourceDate)), `第 ${item.num} 条缺少信源日期`);
-      assert.ok(itemHtml.includes(escapeHtml(item.sourceDomain)), `第 ${item.num} 条缺少来源域名`);
-      if (item.factLevel) {
-        assert.ok(itemHtml.includes(escapeHtml(item.factLevel)), `第 ${item.num} 条缺少事实层级`);
-      }
-
-      assert.equal(itemSec.children.length, 1, `第 ${item.num} 条应含 1 个实务影响内嵌 <section>`);
-      const impactHtml = itemSec.children[0].innerHtml;
-      assert.match(impactHtml, /实务影响<span[^>]*>· AI 初稿<\/span>/, `第 ${item.num} 条缺少「实务影响 · AI 初稿」标识`);
-      assert.ok(impactHtml.includes(escapeHtml(item.impactBrief)), `第 ${item.num} 条缺少 1 句实务影响内容`);
-      assert.equal(
-        item.impactBrief.split(/[。！？]/).filter(Boolean).length,
-        1,
-        `第 ${item.num} 条实务影响应控制在 1 句内`,
-      );
-
-      observedItems.push(item.num);
+  itemSections.forEach((itemSec, idx) => {
+    const item = expectedOrder[idx];
+    const itemHtml = itemSec.innerHtml;
+    if (idx === 0) {
+      assert.ok(itemHtml.includes(`今日头条 · ${escapeHtml(item.category)}`), '首条须置顶为今日头条');
+      assert.ok(itemHtml.includes('<img '), '头版头条须包含 1 张主视觉插画');
+    } else {
+      const seq = String(idx + 1).padStart(2, '0');
+      assert.ok(itemHtml.includes(`${seq}</span> · ${escapeHtml(item.category)}`), `第 ${seq} 条缺少序号或分类`);
     }
-  }
+    assert.ok(itemHtml.includes(escapeHtml(item.title)), `第 ${idx + 1} 条缺少标题`);
+    assert.ok(itemHtml.includes(escapeHtml(item.summary)), `第 ${idx + 1} 条缺少摘要`);
+    assert.ok(itemHtml.includes('实务视角｜</strong>'), `第 ${idx + 1} 条缺少「实务视角｜」`);
+    assert.ok(itemHtml.includes(escapeHtml(item.impactBrief)), `第 ${idx + 1} 条缺少 1 句实务视角内容`);
+    assert.ok(itemHtml.includes(escapeHtml(cleanSourceName(item.sourceName))), `第 ${idx + 1} 条缺少清洗后信源名`);
+    assert.ok(itemHtml.includes(escapeHtml(item.sourceDate)), `第 ${idx + 1} 条缺少信源日期`);
+    assert.equal(
+      item.impactBrief.split(/[。！？]/).filter(Boolean).length,
+      1,
+      `第 ${idx + 1} 条实务影响应控制在 1 句内`,
+    );
+  });
 
-  assert.equal(observedItems.length, 14, '应完整渲染全部 14 条资讯');
-  const aiDraftCount = (sampleHtml.match(/AI 初稿/g) || []).length;
-  assert.ok(aiDraftCount >= 15, `「AI 初稿」标识总数应至少 15 处（1 综述 + 14 条），实际 ${aiDraftCount}`);
-  const aiArtCount = (sampleHtml.match(/插画由 AI 生成/g) || []).length;
-  assert.equal(aiArtCount, 5, `「插画由 AI 生成」图注应为 5 处，实际 ${aiArtCount}`);
+  const expectedDraftCount = sample.items.filter((it) => it.impactIsAiDraft !== false).length;
+  const aiDraftCount = (sampleHtml.match(/实务 AI 初稿<\/span>/g) || []).length;
+  assert.equal(aiDraftCount, expectedDraftCount, `「实务 AI 初稿」标注数应为 ${expectedDraftCount}，实际 ${aiDraftCount}`);
+  assert.ok(sampleHtml.includes('插画由 AI 生成'), '文末须保留「插画由 AI 生成」合规声明');
 });
 
 test('D03：公众号正文不含任何 <a href> 外链，且样本 JSON 14 条 sourceUrl 均为合法 https:// 链接', () => {
@@ -248,7 +217,6 @@ test('D03：公众号正文不含任何 <a href> 外链，且样本 JSON 14 条 
 
   const webUrl = new URL(sample.meta.webDetailUrl);
   assert.equal(webUrl.protocol, 'https:', 'meta.webDetailUrl 须为 https:// 地址');
-  assert.ok(sampleHtml.includes(sample.meta.webDetailUrl), '文末脚注须展示 Web 详情页占位纯文本地址');
 
   assert.equal(sample.items.length, 14, '样本 JSON 须含 14 条资讯');
   for (const item of sample.items) {
@@ -290,8 +258,8 @@ test('D04：同一输入调用 build.mjs 构建两次，输出 sha256 与仓库�
       outB,
     ]);
 
-    assert.match(resA.stdout, /5 个分类章节｜14 条资讯/, '首次构建输出摘要异常');
-    assert.match(resB.stdout, /5 个分类章节｜14 条资讯/, '二次构建输出摘要异常');
+    assert.match(resA.stdout, /14 条资讯/, '首次构建输出摘要异常');
+    assert.match(resB.stdout, /14 条资讯/, '二次构建输出摘要异常');
 
     const [bufA, bufB, bufRepo] = await Promise.all([
       readFile(outA),

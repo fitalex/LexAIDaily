@@ -214,10 +214,10 @@ test("LD-G3-01 (O3 & S3-1): WeChat headline AI-draft badge dynamically follows p
       outDir: tmpDir,
     });
     const html24 = readFileSync(path.join(tmpDir, "wechat/2026-11-24.html"), "utf8");
-    const draftImpactMatches = html24.match(/实务影响<span[^>]*>\s*·?\s*AI 初稿<\/span>/g) || [];
-    const plainImpactMatches = html24.match(/实务影响<\/p>/g) || [];
+    const draftImpactMatches = html24.match(/实务 AI 初稿<\/span>/g) || [];
+    const totalImpactMatches = html24.match(/实务视角｜<\/strong>/g) || [];
     assert.equal(draftImpactMatches.length, 7);
-    assert.equal(plainImpactMatches.length, 1);
+    assert.equal(totalImpactMatches.length, 8);
     assert.equal(/<a\b[^>]*href\s*=/i.test(html24), false);
     assert.equal(/<table[\s>]/i.test(html24), false);
   } finally {
