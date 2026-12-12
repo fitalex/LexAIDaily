@@ -438,6 +438,18 @@ export function runStage1FactExtraction({ candidate, rawText }) {
  * grounded in rawText (or candidate metadata); fabricated outputs are rejected
  * and trigger clean fallback to deterministic `runStage1FactExtraction`.
  */
+function formatLlmExceptionTag(err) {
+  const code = String(err?.code ?? err?.cause?.code ?? "").trim();
+  const msg = String(err?.message ?? err ?? "").toLowerCase();
+  if (msg.includes("abort") || msg.includes("timeout") || code === "ETIMEDOUT") {
+    return "timeout";
+  }
+  if (code && /^[A-Z0-9_]{2,24}$/i.test(code)) {
+    return `net_${code.toLowerCase()}`;
+  }
+  return "network_error";
+}
+
 export async function runStage1WithLlm({
   candidate,
   rawText,
@@ -461,6 +473,7 @@ export async function runStage1WithLlm({
         version: rendered.version,
         mode: "deterministic",
         usedFallback: false,
+        fallbackReason: null,
         rejectedUngrounded: false,
       },
     };
@@ -471,6 +484,7 @@ export async function runStage1WithLlm({
     `${candidate?.source_name ?? ""}\n${candidate?.title ?? ""}\n${rawText ?? ""}`,
   );
   let rejectedUngrounded = false;
+  let fallbackReason = "unknown";
 
   try {
     const reqHeaders = { "Content-Type": "application/json" };
@@ -489,109 +503,127 @@ export async function runStage1WithLlm({
       }),
     });
 
-    if (res.ok) {
+    if (!res.ok) {
+      fallbackReason = `http_${res.status || 0}`;
+    } else {
       const bodyText = new TextDecoder("utf-8").decode(res.buffer);
-      const completion = JSON.parse(bodyText);
+      let completion;
+      try {
+        completion = JSON.parse(bodyText);
+      } catch {
+        fallbackReason = "invalid_api_json";
+      }
       const content = completion?.choices?.[0]?.message?.content;
-      if (typeof content === "string" && content.trim()) {
-        const parsed = JSON.parse(content);
-        const rawQuotes = Array.isArray(parsed?.evidence_quotes) ? parsed.evidence_quotes : [];
-        const validQuotes = rawQuotes
-          .filter((q) => {
-            if (!q || typeof q.text !== "string") return false;
-            const clean = stripHtmlToPlainText(q.text);
-            if (clean.length < 8 || clean.length > 150) return false;
-            const grounded = isGroundedInSource(clean, sourceHaystack);
-            if (!grounded) rejectedUngrounded = true;
-            return grounded;
-          })
-          .slice(0, 3)
-          .map((q) => ({
-            text: stripHtmlToPlainText(q.text),
-            ...(typeof q.locator === "string" && q.locator.trim()
-              ? { locator: stripHtmlToPlainText(q.locator).slice(0, 80) }
-              : {}),
-          }));
+      if (completion && (typeof content !== "string" || !content.trim())) {
+        fallbackReason = "empty_content";
+      } else if (typeof content === "string" && content.trim()) {
+        let parsed = null;
+        try {
+          parsed = JSON.parse(content);
+        } catch {
+          fallbackReason = "json_parse_error";
+        }
+        if (parsed) {
+          const rawQuotes = Array.isArray(parsed?.evidence_quotes) ? parsed.evidence_quotes : [];
+          const validQuotes = rawQuotes
+            .filter((q) => {
+              if (!q || typeof q.text !== "string") return false;
+              const clean = stripHtmlToPlainText(q.text);
+              if (clean.length < 8 || clean.length > 150) return false;
+              const grounded = isGroundedInSource(clean, sourceHaystack);
+              if (!grounded) rejectedUngrounded = true;
+              return grounded;
+            })
+            .slice(0, 3)
+            .map((q) => ({
+              text: stripHtmlToPlainText(q.text),
+              ...(typeof q.locator === "string" && q.locator.trim()
+                ? { locator: stripHtmlToPlainText(q.locator).slice(0, 80) }
+                : {}),
+            }));
 
-        const validLeads = Array.isArray(parsed?.lead_sentences)
-          ? parsed.lead_sentences
-              .filter((s) => {
-                if (typeof s !== "string") return false;
-                const clean = stripHtmlToPlainText(s);
-                if (clean.length < 8) return false;
-                const grounded = isGroundedInSource(clean, sourceHaystack);
-                if (!grounded) rejectedUngrounded = true;
-                return grounded;
-              })
-              .map((s) => stripHtmlToPlainText(s))
-              .slice(0, 5)
-          : [];
+          const validLeads = Array.isArray(parsed?.lead_sentences)
+            ? parsed.lead_sentences
+                .filter((s) => {
+                  if (typeof s !== "string") return false;
+                  const clean = stripHtmlToPlainText(s);
+                  if (clean.length < 8) return false;
+                  const grounded = isGroundedInSource(clean, sourceHaystack);
+                  if (!grounded) rejectedUngrounded = true;
+                  return grounded;
+                })
+                .map((s) => stripHtmlToPlainText(s))
+                .slice(0, 5)
+            : [];
 
-        if (validQuotes.length >= 1) {
-          const effStatus =
-            typeof parsed.effective_status === "string" &&
-            EFFECTIVE_STATUS_ENUM.has(parsed.effective_status)
-              ? parsed.effective_status
-              : deterministic.effective_status;
+          if (validQuotes.length >= 1) {
+            const effStatus =
+              typeof parsed.effective_status === "string" &&
+              EFFECTIVE_STATUS_ENUM.has(parsed.effective_status)
+                ? parsed.effective_status
+                : deterministic.effective_status;
 
-          let resolvedIssuer = deterministic.issuer;
-          if (typeof parsed.issuer === "string" && parsed.issuer.trim()) {
-            const cleanIssuer = stripHtmlToPlainText(parsed.issuer).slice(0, 120);
-            if (isGroundedInSource(cleanIssuer, issuerHaystack)) {
-              resolvedIssuer = cleanIssuer;
-            } else {
-              rejectedUngrounded = true;
+            let resolvedIssuer = deterministic.issuer;
+            if (typeof parsed.issuer === "string" && parsed.issuer.trim()) {
+              const cleanIssuer = stripHtmlToPlainText(parsed.issuer).slice(0, 120);
+              if (isGroundedInSource(cleanIssuer, issuerHaystack)) {
+                resolvedIssuer = cleanIssuer;
+              } else {
+                rejectedUngrounded = true;
+              }
             }
-          }
 
-          let docNum = deterministic.document_number_or_version;
-          if (
-            typeof parsed.document_number_or_version === "string" &&
-            parsed.document_number_or_version.trim()
-          ) {
-            const cleanDoc = stripHtmlToPlainText(parsed.document_number_or_version).slice(0, 120);
-            if (isGroundedInSource(cleanDoc, sourceHaystack)) {
-              docNum = cleanDoc;
-            } else {
-              rejectedUngrounded = true;
+            let docNum = deterministic.document_number_or_version;
+            if (
+              typeof parsed.document_number_or_version === "string" &&
+              parsed.document_number_or_version.trim()
+            ) {
+              const cleanDoc = stripHtmlToPlainText(parsed.document_number_or_version).slice(0, 120);
+              if (isGroundedInSource(cleanDoc, sourceHaystack)) {
+                docNum = cleanDoc;
+              } else {
+                rejectedUngrounded = true;
+              }
             }
+
+            const nums = Array.isArray(parsed.numbers_and_dates)
+              ? parsed.numbers_and_dates
+                  .filter((x) => typeof x === "string" && x.trim())
+                  .map((x) => stripHtmlToPlainText(x))
+                  .slice(0, 12)
+              : deterministic.numbers_and_dates;
+
+            return {
+              stage1: {
+                issuer: resolvedIssuer,
+                published_at: deterministic.published_at,
+                document_number_or_version: docNum,
+                numbers_and_dates: nums.length > 0 ? nums : deterministic.numbers_and_dates,
+                effective_status: effStatus,
+                is_long_regulation:
+                  typeof parsed.is_long_regulation === "boolean"
+                    ? parsed.is_long_regulation || deterministic.is_long_regulation
+                    : deterministic.is_long_regulation,
+                segment_count: deterministic.segment_count,
+                evidence_quotes: validQuotes,
+                lead_sentences: validLeads.length > 0 ? validLeads : deterministic.lead_sentences,
+              },
+              stage1Meta: {
+                promptId: rendered.promptId,
+                version: rendered.version,
+                mode: "llm",
+                usedFallback: false,
+                fallbackReason: null,
+                rejectedUngrounded,
+              },
+            };
           }
-
-          const nums = Array.isArray(parsed.numbers_and_dates)
-            ? parsed.numbers_and_dates
-                .filter((x) => typeof x === "string" && x.trim())
-                .map((x) => stripHtmlToPlainText(x))
-                .slice(0, 12)
-            : deterministic.numbers_and_dates;
-
-          return {
-            stage1: {
-              issuer: resolvedIssuer,
-              published_at: deterministic.published_at,
-              document_number_or_version: docNum,
-              numbers_and_dates: nums.length > 0 ? nums : deterministic.numbers_and_dates,
-              effective_status: effStatus,
-              is_long_regulation:
-                typeof parsed.is_long_regulation === "boolean"
-                  ? parsed.is_long_regulation || deterministic.is_long_regulation
-                  : deterministic.is_long_regulation,
-              segment_count: deterministic.segment_count,
-              evidence_quotes: validQuotes,
-              lead_sentences: validLeads.length > 0 ? validLeads : deterministic.lead_sentences,
-            },
-            stage1Meta: {
-              promptId: rendered.promptId,
-              version: rendered.version,
-              mode: "llm",
-              usedFallback: false,
-              rejectedUngrounded,
-            },
-          };
+          fallbackReason = "no_grounded_quotes";
         }
       }
     }
-  } catch {
-    // Graceful fallback to deterministic Stage 1
+  } catch (err) {
+    fallbackReason = formatLlmExceptionTag(err);
   }
 
   return {
@@ -601,6 +633,7 @@ export async function runStage1WithLlm({
       version: rendered.version,
       mode: "deterministic",
       usedFallback: true,
+      fallbackReason,
       rejectedUngrounded,
     },
   };
@@ -723,6 +756,7 @@ export async function runStage2DualLayer({
   let generated = null;
   let retryCount = 0;
   let usedFallback = false;
+  let fallbackReason = null;
 
   if (!offline && llmCfg.apiKey) {
     const boundedRetries = Math.max(0, Math.min(2, Number(maxValidationRetries) || 0));
@@ -746,12 +780,20 @@ export async function runStage2DualLayer({
           }),
         });
         if (!res.ok) {
+          fallbackReason = `http_${res.status || 0}`;
           break;
         }
         const bodyText = new TextDecoder("utf-8").decode(res.buffer);
-        const completion = JSON.parse(bodyText);
+        let completion;
+        try {
+          completion = JSON.parse(bodyText);
+        } catch {
+          fallbackReason = "invalid_api_json";
+          break;
+        }
         const content = completion?.choices?.[0]?.message?.content;
         if (typeof content !== "string" || !content.trim()) {
+          fallbackReason = "empty_content";
           if (attempt < boundedRetries) {
             retryCount += 1;
             messages.push({
@@ -770,6 +812,7 @@ export async function runStage2DualLayer({
         try {
           parsed = JSON.parse(content);
         } catch (parseErr) {
+          fallbackReason = "json_parse_error";
           if (attempt < boundedRetries) {
             retryCount += 1;
             messages.push({ role: "assistant", content });
@@ -798,9 +841,11 @@ export async function runStage2DualLayer({
             unverified: candidateDraft.unverified,
             detail_analysis: candidateDraft.detail_analysis,
           };
+          fallbackReason = null;
           break;
         }
 
+        fallbackReason = "schema_invalid";
         if (attempt < boundedRetries) {
           retryCount += 1;
           messages.push({ role: "assistant", content });
@@ -813,7 +858,8 @@ export async function runStage2DualLayer({
           });
           continue;
         }
-      } catch {
+      } catch (err) {
+        fallbackReason = formatLlmExceptionTag(err);
         break;
       }
     }
@@ -821,6 +867,11 @@ export async function runStage2DualLayer({
 
   if (!generated) {
     usedFallback = !offline && Boolean(llmCfg.apiKey);
+    if (!usedFallback) {
+      fallbackReason = null;
+    } else if (!fallbackReason) {
+      fallbackReason = "unknown";
+    }
     generated = buildDeterministicStage2({ candidate: cleanCandidate, stage1 });
   }
 
@@ -855,6 +906,7 @@ export async function runStage2DualLayer({
   const finalCheck = validateBySchemaName("candidate-item", enriched);
   if (!finalCheck.valid) {
     usedFallback = true;
+    fallbackReason = fallbackReason || "final_schema_guard";
     const safe = buildDeterministicStage2({ candidate: cleanCandidate, stage1 });
     enriched = {
       ...cleanCandidate,
@@ -879,6 +931,7 @@ export async function runStage2DualLayer({
       provider: llmCfg.provider,
       retryCount,
       usedFallback,
+      fallbackReason,
     },
   };
 }
