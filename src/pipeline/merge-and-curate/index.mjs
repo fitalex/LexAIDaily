@@ -142,11 +142,18 @@ export function selectClustersForCuration(
 export function renderReviewNotesMarkdown({ date, nowIso, curatedClusters, degraded }) {
   const historyFiltered = degraded?.historyDedupedCount ?? 0;
   const staleFiltered = degraded?.staleFilteredCount ?? 0;
+  const reasonEntries = Object.entries(degraded?.llmFallbackReasons || {});
+  const reasonSummary = reasonEntries
+    .map(([reason, count]) => `${reason}×${count}`)
+    .join(", ");
   const lines = [
     `# LexAIDaily 人工审校诊断简报（${date}）`,
     "",
     `- 生成时间：\`${nowIso}\``,
     `- 汇流条目数：${curatedClusters.length}｜跨日去重剔除：${historyFiltered} 条｜超期旧闻剔除：${staleFiltered} 条｜LLM 降级：${degraded.llmFallbackCount} 条｜Schema 校验重试：${degraded.llmRetryCount} 次｜缓存缺失：${degraded.cacheMissingIds.length} 条`,
+    ...(degraded.llmFallbackCount > 0 && reasonSummary
+      ? [`- ⚠️ LLM 降级原因汇总：\`${reasonSummary}\`（请核查 GitHub Actions Secrets 密钥/余额/模型配置）`]
+      : []),
     `- 一键定稿示例：\`npm run daily:approve -- --date ${date} --pick 1,2,3,4,5,6 --headline 1\``,
     "",
     "| # | 条目 ID | 栏目 | 发布日 | 标题 | Stage1 模板/模式 | Stage2 模板/重试/降级 | 数字/日期忠实度 | 需人工复核 |",
@@ -267,6 +274,7 @@ export async function runCuratePipeline({
   const curatedSlots = new Array(selectedClusters.length);
   const cacheMissingIds = [];
   let llmFallbackCount = 0;
+  const llmFallbackReasons = {};
   let llmRetryCount = 0;
   let completedCount = 0;
 
@@ -302,6 +310,8 @@ export async function runCuratePipeline({
 
       if (stage1Meta.usedFallback || promptMeta.usedFallback) {
         llmFallbackCount += 1;
+        const reasonTag = promptMeta.fallbackReason || stage1Meta.fallbackReason || "unknown";
+        llmFallbackReasons[reasonTag] = (llmFallbackReasons[reasonTag] || 0) + 1;
       }
       llmRetryCount += promptMeta.retryCount;
 
@@ -384,6 +394,7 @@ export async function runCuratePipeline({
     failedSources,
     cacheMissingIds,
     llmFallbackCount,
+    llmFallbackReasons,
     llmRetryCount,
     historyDedupedCount,
     staleFilteredCount,
@@ -443,8 +454,11 @@ if (isCli) {
   const offline = process.argv.includes("--offline");
   runCuratePipeline({ ...(date ? { date } : {}), offline })
     .then(({ bundle, topicPool, degraded }) => {
+      const reasons = Object.entries(degraded.llmFallbackReasons || {})
+        .map(([k, v]) => `${k}x${v}`)
+        .join(",") || "none";
       console.log(
-        `[curate] items=${bundle?.items.length ?? 0} topics=${topicPool.topics.length} historySkipped=${degraded.historyDedupedCount} staleSkipped=${degraded.staleFilteredCount} missingTracks=${degraded.missingTracks.join(",") || "none"} cacheMissing=${degraded.cacheMissingIds.length} llmFallback=${degraded.llmFallbackCount} llmRetry=${degraded.llmRetryCount}`,
+        `[curate] items=${bundle?.items.length ?? 0} topics=${topicPool.topics.length} historySkipped=${degraded.historyDedupedCount} staleSkipped=${degraded.staleFilteredCount} missingTracks=${degraded.missingTracks.join(",") || "none"} cacheMissing=${degraded.cacheMissingIds.length} llmFallback=${degraded.llmFallbackCount} llmFallbackReasons=${reasons} llmRetry=${degraded.llmRetryCount}`,
       );
     })
     .catch((err) => {
