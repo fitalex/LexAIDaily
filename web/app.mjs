@@ -62,7 +62,10 @@ let dragStartX = 0;
 let dragStartOffset = 0;
 let totalDragDist = 0;
 let socialToastTimer = null;
+let isRailVisible = true;
+let modalReturnFocus = null;
 const DRIFT_SPEED = 0.42;
+const INTRO_SEEN_KEY = "lexaidaily:intro-seen:v1";
 
 const els = {
   heroViewport: document.getElementById("heroViewport"),
@@ -556,10 +559,16 @@ function openModal(editionKey, itemId, { pushUrl = true } = {}) {
   );
 
   if (els.modalPanel && els.modalBackdrop) {
+    const wasOpen = els.modalBackdrop.classList.contains("open");
+    if (!wasOpen) modalReturnFocus = document.activeElement;
     els.modalPanel.innerHTML = renderModalHtml(item, edition);
+    els.modalPanel.scrollTop = 0;
     els.modalBackdrop.classList.add("open");
     document.body.style.overflow = "hidden";
     syncModalHighlights();
+    els.modalPanel
+      .querySelector("[data-modal-close]")
+      ?.focus({ preventScroll: true });
   }
   if (pushUrl) {
     const href = buildDetailHref(editionKey, itemId);
@@ -576,8 +585,13 @@ function closeModal({ pushUrl = true } = {}) {
   state.activeEdition = null;
   state.activeEditionKey = null;
   state.activeHighlights = [];
+  const wasOpen = els.modalBackdrop?.classList.contains("open");
   els.modalBackdrop?.classList.remove("open");
   document.body.style.overflow = "";
+  if (wasOpen && modalReturnFocus && document.contains(modalReturnFocus)) {
+    modalReturnFocus.focus?.({ preventScroll: true });
+  }
+  modalReturnFocus = null;
   if (pushUrl && state.editionKey) {
     const targetPath = `/d/${encodeURIComponent(state.editionKey)}`;
     if (window.location.pathname !== targetPath || window.location.hash) {
@@ -936,7 +950,7 @@ function tickRail() {
     !document.body.classList.contains("intro-playing")
   ) {
     const half = track.scrollWidth / 2;
-    if (!isHovered && !isDragging) railOffset += DRIFT_SPEED;
+    if (!isHovered && !isDragging && isRailVisible) railOffset += DRIFT_SPEED;
     if (railOffset >= half) railOffset -= half;
     if (railOffset < 0) railOffset += half;
     track.style.transform = `translate3d(${-railOffset}px, 0, 0)`;
@@ -956,6 +970,23 @@ function runSmoothNewspaperIntro(skipForDeepLink) {
   ) {
     cleanup();
     return;
+  }
+
+  // 开屏仪式每个浏览会话仅播放一次，回访/刷新直接进入阅读
+  let storage = null;
+  try {
+    storage = window.sessionStorage;
+  } catch {
+    storage = null;
+  }
+  try {
+    if (storage?.getItem(INTRO_SEEN_KEY) === "1") {
+      cleanup();
+      return;
+    }
+    storage?.setItem(INTRO_SEEN_KEY, "1");
+  } catch {
+    // sessionStorage 不可用（隐私模式/配额）时照常播放
   }
 
   const stage = document.getElementById("stageWrapper");
@@ -1018,6 +1049,12 @@ function runSmoothNewspaperIntro(skipForDeepLink) {
 }
 
 function bindEvents() {
+  if (els.heroViewport && typeof IntersectionObserver === "function") {
+    // 首屏横轨滚出视口后暂停漂移，减少无效合成与耗电
+    new IntersectionObserver((entries) => {
+      for (const entry of entries) isRailVisible = entry.isIntersecting;
+    }).observe(els.heroViewport);
+  }
   if (els.heroViewport) {
     const finishPointer = (e) => {
       if (!isPointerDown) return;

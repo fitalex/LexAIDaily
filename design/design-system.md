@@ -80,3 +80,12 @@ LexAIDaily 面向执业律师、企业法务、合规官、法律研究者与 Le
 
 - **Canvas UI（D-018）**：Gate 1 静态原型严格不引入 WebGL/WebGPU 依赖；Gate 3 如需引入特效，仍须按 D-018 履行许可复核与独立审计。
 - **公众号端（LD-G1-03）**：微信公众号编辑器不支持外部字体与动态脚本，将基于本系统色板（`#C8C0B6` / `#1D1D1B` / `#C03F13`）与系统楷体/黑体回退栈制作纯内联 HTML 模板。
+
+## 七、v3.1 精修增补（2026-12-10，`feat/ui-and-wechat-redesign`）
+
+> 本节覆盖上文 Web 端与代码不一致的旧数值；Web 端令牌唯一来源为 `design/tokens/tokens.json` v3.1（镜像 `web/styles.css :root`）。Web 色板以代码为准：纸底 `#D5C5AE`、弹窗纸面 `#EBE2D4`、墨黑 `#1D1D1B`、朱红 `#C03F13`。微信公众号端排版以 `main` 上已合并的 PR #134（纯白报刊风 + 今日速览，`design/wechat/template.html`）为准。
+
+- **断点**：≥1200px 三栏；768–1199px 两栏；<768px 单栏；≤640px 详情弹窗全屏阅读（适配安全区）。
+- **详情阅读**：报眉 `.modal-folio` 吸顶（分享与 `×` 始终可见）；标题 30/26/23px（900）；导语 18px；正文 17px（≤640px 16px）、行高 1.9；评述前置 36px 短墨线；打开/关闭有 0.22–0.32s 淡入上浮（尊重 `prefers-reduced-motion`）。
+- **可访问性**：全站 `:focus-visible` 2px 墨黑描边；打开弹窗聚焦关闭钮、关闭后焦点回到触发卡片；触屏隐藏“悬停暂停”提示。
+- **性能**：首屏横轨离开视口暂停漂移；开屏动效每会话仅播放一次（`sessionStorage: lexaidaily:intro-seen:v1`）。
