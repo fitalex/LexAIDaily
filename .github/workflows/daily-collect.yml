@@ -40,6 +40,8 @@ jobs:
       WE_MP_RSS_FEEDS_JSON: ${{ secrets.WE_MP_RSS_FEEDS_JSON }}
       MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
       MONID_API_ENDPOINT: ${{ vars.MONID_API_ENDPOINT }}
+      NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
+      NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
