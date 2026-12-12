@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-12T03:44:43.507Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261212-17ef4b17",
+      "title": "第三届网络安全创新论坛开幕_中央网络安全和信息化委员会办公室",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-cac-wxzw-17ef4b1779"
+      ],
+      "primary_source_urls": [
+        "https://www.cac.gov.cn/2026-12/10/c_1798660091608346.htm"
+      ],
+      "angle_brief": "围绕「第三届网络安全创新论坛开幕_中央网络安全和信息化委员会办公室」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-12T03:44:43.507Z"
+    }
+  ]
+}
