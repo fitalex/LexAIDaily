@@ -266,3 +266,23 @@ sources:
     status: active
     verified_at: "2026-11-26"
     verification_note: "R4 实测 HTTP 200 RSS XML（398 条），追踪法律推理、检索增强与幻觉评测前沿论文（对齐 PR #47 夹具）"
+
+  - source_id: notion-grok-radar
+    region: global
+    name: Notion X-Studio.ai（Grok AI 每日雷达）
+    source_type: authoritative_media
+    language: zh
+    jurisdiction: GLOBAL
+    default_categories:
+      - 模型与技术
+      - 实务与工具
+      - 行业与资本
+    fetch_mode: json_api
+    entry_url: https://api.notion.com/v1/databases
+    expected_domain: api.notion.com
+    authority_tier: T3
+    high_risk_default: false
+    discovery_only: false
+    status: active
+    verified_at: "2026-12-12"
+    verification_note: "Human 2026-12-12 书面授权 B 级接入（LD-G4-10）；仅拉取近 7 天 🤖 前缀条目并强制提取 ## 原始出处 外部 https:// 原链，无外链跳过，绝不暴露 Notion 私有链接；未配 NOTION_API_KEY/NOTION_DATABASE_ID 时安全跳过"

@@ -7,3 +7,4 @@ export {
   fetchLayer3ManualAndMonid,
   fetchWeMpRssBridge,
 } from "./adapters-ext.mjs";
+export { fetchNotionGrokSource } from "./adapters-notion.mjs";

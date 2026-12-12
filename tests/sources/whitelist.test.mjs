@@ -22,12 +22,12 @@ const cnRes = loadAndValidateWhitelist(CN_PATH, "cn");
 const globalRes = loadAndValidateWhitelist(GLOBAL_PATH, "global");
 
 describe("LD-G2-02 Dual-Track Whitelist YAML Validation (v1.2 Practical Radar)", () => {
-  it("validates whitelist-cn.yaml (12 sources) and whitelist-global.yaml (14 sources) with zero errors", () => {
+  it("validates whitelist-cn.yaml (12 sources) and whitelist-global.yaml (15 sources) with zero errors", () => {
     assert.equal(cnRes.valid, true, JSON.stringify(cnRes.errors, null, 2));
     assert.equal(cnRes.config.sources.length, 12);
 
     assert.equal(globalRes.valid, true, JSON.stringify(globalRes.errors, null, 2));
-    assert.equal(globalRes.config.sources.length, 14);
+    assert.equal(globalRes.config.sources.length, 15);
   });
 
   it("enforces cross-file unique source_id and covers all 5 categories & 7 source types", () => {

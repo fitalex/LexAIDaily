@@ -12,6 +12,7 @@ import { loadAndValidateWhitelist } from "../../sources/validate-whitelist.mjs";
 import {
   fetchAihotDiscoverySource,
   fetchLayer3ManualAndMonid,
+  fetchNotionGrokSource,
   fetchRssOrAtomSource,
   fetchStaticHtmlSource,
   fetchWeMpRssBridge,
@@ -274,6 +275,7 @@ export async function runRegionalCollector({
     perSourceDelayMs,
     maxItemsPerSource,
     maxAihotTrace,
+    maxAgeDays,
     fetchArticleBodyForFeeds,
     useEnvProxy,
   };
@@ -326,6 +328,8 @@ export async function runRegionalCollector({
           res = await fetchRssOrAtomSource(source, ctx);
         } else if (source.fetch_mode === "discovery_api") {
           res = await fetchAihotDiscoverySource(source, ctx);
+        } else if (source.fetch_mode === "json_api" && source.source_id === "notion-grok-radar") {
+          res = await fetchNotionGrokSource(source, ctx);
         } else {
           res = await fetchStaticHtmlSource(source, ctx);
         }
@@ -417,7 +421,7 @@ export async function runRegionalCollector({
 
     const srcMeta = sourceById.get(raw.source_id);
     const domain = extractDomain(raw.source_url);
-    const category = srcMeta?.default_categories?.[0] || "实务与工具";
+    const category = raw.category_override || srcMeta?.default_categories?.[0] || "实务与工具";
     const resolved = resolveFactTierAndRisk({ srcMeta, raw, domain });
     const eff = resolved.high_risk_legal
       ? inferEffectiveStatus({ srcMeta, title: raw.title, rawText: cleanRawText })
