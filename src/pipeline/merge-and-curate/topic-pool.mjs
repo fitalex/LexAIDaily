@@ -9,6 +9,14 @@ function clamp(str, minLen, maxLen) {
   return out;
 }
 
+export function isInferredPublishDate(item) {
+  return Boolean(
+    item?.published_date_inferred === true ||
+      (typeof item?.unverified_reason === "string" &&
+        item.unverified_reason.includes("未检测到明确发布日期")),
+  );
+}
+
 export function buildWechatTopicPool({
   curatedClusters,
   nowIso = new Date().toISOString(),
@@ -18,6 +26,12 @@ export function buildWechatTopicPool({
   for (const entry of curatedClusters) {
     const { item, cross_source_count, merged_candidate_ids, primary_source_urls, heat_score, is_long_regulation } =
       entry;
+
+    // LD-G4-09 (ADR-0009): Inferred-date static/undated pages are strictly barred from triggering the deep-topic pool
+    if (isInferredPublishDate(item)) {
+      continue;
+    }
+
     const reasons = [];
     if (cross_source_count >= 2) reasons.push("multi_source_cross_report");
     if (item.high_risk_legal) reasons.push("high_risk_legal_tag");

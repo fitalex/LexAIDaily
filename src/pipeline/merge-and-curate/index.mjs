@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getLocalDateString } from "../../collectors/shared/adapters-ext.mjs";
@@ -6,10 +6,15 @@ import {
   getDefaultCacheDir,
   loadRawCacheIndex,
 } from "../../collectors/shared/cache.mjs";
+import { normalizeCandidateUrl } from "../../collectors/shared/url-and-domain.mjs";
 import { validateBySchemaName } from "../../contracts/validate.mjs";
 import { deduplicateCrossTrack } from "./dedup.mjs";
 import { runStage1WithLlm, runStage2DualLayer } from "./fact-anchor.mjs";
-import { buildWechatTopicPool, renderTopicPoolMarkdown } from "./topic-pool.mjs";
+import {
+  buildWechatTopicPool,
+  isInferredPublishDate,
+  renderTopicPoolMarkdown,
+} from "./topic-pool.mjs";
 
 function readJsonSafe(filePath) {
   if (!existsSync(filePath)) return { data: null, corrupted: false };
@@ -28,19 +33,138 @@ function writeFileAtomic(filePath, content) {
   renameSync(tmpPath, filePath);
 }
 
+export function computeCalendarAgeDays(targetDateStr, publishedAtStr) {
+  const targetMs = Date.parse(`${String(targetDateStr ?? "").slice(0, 10)}T00:00:00Z`);
+  const rawPub = String(publishedAtStr ?? "").trim();
+  const normalizedPub = /^\d{4}-\d{2}$/.test(rawPub) ? `${rawPub}-01` : rawPub.slice(0, 10);
+  const pubMs = Date.parse(`${normalizedPub}T00:00:00Z`);
+  if (Number.isNaN(targetMs) || Number.isNaN(pubMs)) return null;
+  return Math.floor((targetMs - pubMs) / 86_400_000);
+}
+
+export function loadHistoricalSeenUrls({
+  bundlesDir,
+  candidatesRootDir,
+  currentDate,
+  lookbackDays = 14,
+} = {}) {
+  const seen = new Set();
+  const addUrl = (u) => {
+    if (typeof u !== "string" || !u.trim()) return;
+    seen.add(u.trim());
+    const norm = normalizeCandidateUrl(u.trim());
+    if (norm) seen.add(norm);
+  };
+
+  if (bundlesDir && existsSync(bundlesDir)) {
+    for (const file of readdirSync(bundlesDir)) {
+      if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(file)) continue;
+      const d = file.slice(0, 10);
+      if (currentDate && d >= currentDate) continue;
+      const parsed = readJsonSafe(path.join(bundlesDir, file)).data;
+      for (const it of Array.isArray(parsed?.items) ? parsed.items : []) {
+        addUrl(it?.source_url);
+      }
+    }
+  }
+
+  if (candidatesRootDir && existsSync(candidatesRootDir)) {
+    for (const entry of readdirSync(candidatesRootDir)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(entry)) continue;
+      if (currentDate && entry >= currentDate) continue;
+      if (currentDate && Number.isFinite(lookbackDays)) {
+        const age = computeCalendarAgeDays(currentDate, entry);
+        if (age !== null && age > lookbackDays) continue;
+      }
+      for (const trackFile of ["cn.json", "global.json"]) {
+        const arr = readJsonSafe(path.join(candidatesRootDir, entry, trackFile)).data;
+        for (const it of Array.isArray(arr) ? arr : []) {
+          addUrl(it?.source_url);
+        }
+      }
+    }
+  }
+
+  return seen;
+}
+
+/**
+ * LD-G4-09 (ADR-0009): Selects balanced CN/Global clusters for LLM Stage 1/2 curation.
+ * Verified-date items always take priority over inferred-date (`unverified_reason` placeholder) items,
+ * and inferred-date backfill is strictly capped at `maxInferredBackfill` (default 4).
+ */
+export function selectClustersForCuration(
+  dedupedClusters,
+  { maxLlmItems = 30, maxInferredBackfill = 4 } = {},
+) {
+  const byDateDesc = (a, b) =>
+    String(b.item.published_at || "").localeCompare(String(a.item.published_at || ""));
+
+  const pickBalanced = (clusters, limit) => {
+    if (!Number.isFinite(limit) || limit <= 0 || clusters.length === 0) return [];
+    if (clusters.length <= limit) {
+      return [...clusters].sort((a, b) => {
+        const diff = byDateDesc(a, b);
+        if (diff !== 0) return diff;
+        return String(a.item.id || "").localeCompare(String(b.item.id || ""));
+      });
+    }
+    const cnList = clusters.filter((c) => c.item.region === "cn").sort(byDateDesc);
+    const glList = clusters.filter((c) => c.item.region !== "cn").sort(byDateDesc);
+    const half = Math.ceil(limit / 2);
+    const takeCn = cnList.slice(0, half);
+    const takeGl = glList.slice(0, limit - takeCn.length);
+    const remaining = limit - takeCn.length - takeGl.length;
+    const backfill =
+      remaining > 0
+        ? [
+            ...cnList.slice(takeCn.length, takeCn.length + remaining),
+            ...glList.slice(takeGl.length, glList.length + remaining),
+          ].slice(0, remaining)
+        : [];
+    return [...takeGl, ...takeCn, ...backfill].slice(0, limit);
+  };
+
+  const cap = Number.isFinite(maxLlmItems) && maxLlmItems > 0 ? maxLlmItems : dedupedClusters.length;
+  const verified = dedupedClusters.filter((c) => !isInferredPublishDate(c.item));
+  const inferred = dedupedClusters.filter((c) => isInferredPublishDate(c.item));
+
+  const pickedVerified = pickBalanced(verified, cap);
+  const remainingSlots = Math.max(0, cap - pickedVerified.length);
+  const inferredLimit = Number.isFinite(maxInferredBackfill)
+    ? Math.min(remainingSlots, Math.max(0, maxInferredBackfill))
+    : remainingSlots;
+  const pickedInferred = pickBalanced(inferred, inferredLimit);
+
+  return [...pickedVerified, ...pickedInferred];
+}
+
 export function renderReviewNotesMarkdown({ date, nowIso, curatedClusters, degraded }) {
+  const historyFiltered = degraded?.historyDedupedCount ?? 0;
+  const staleFiltered = degraded?.staleFilteredCount ?? 0;
+  const reasonEntries = Object.entries(degraded?.llmFallbackReasons || {});
+  const reasonSummary = reasonEntries
+    .map(([reason, count]) => `${reason}×${count}`)
+    .join(", ");
   const lines = [
     `# LexAIDaily 人工审校诊断简报（${date}）`,
     "",
     `- 生成时间：\`${nowIso}\``,
-    `- 汇流条目数：${curatedClusters.length}｜LLM 降级：${degraded.llmFallbackCount} 条｜Schema 校验重试：${degraded.llmRetryCount} 次｜缓存缺失：${degraded.cacheMissingIds.length} 条`,
+    `- 汇流条目数：${curatedClusters.length}｜跨日去重剔除：${historyFiltered} 条｜超期旧闻剔除：${staleFiltered} 条｜LLM 降级：${degraded.llmFallbackCount} 条｜Schema 校验重试：${degraded.llmRetryCount} 次｜缓存缺失：${degraded.cacheMissingIds.length} 条`,
+    ...(degraded.llmFallbackCount > 0 && reasonSummary
+      ? [`- ⚠️ LLM 降级原因汇总：\`${reasonSummary}\`（请核查 GitHub Actions Secrets 密钥/余额/模型配置）`]
+      : []),
+    `- 一键定稿示例：\`npm run daily:approve -- --date ${date} --pick 1,2,3,4,5,6 --headline 1\``,
     "",
-    "| 条目 ID | 标题 | Stage1 模板/模式 | Stage2 模板/重试/降级 | 数字/日期忠实度 | 需人工复核 |",
-    "|---|---|---|---|---|---|",
+    "| # | 条目 ID | 栏目 | 发布日 | 标题 | Stage1 模板/模式 | Stage2 模板/重试/降级 | 数字/日期忠实度 | 需人工复核 |",
+    "|---|---|---|---|---|---|---|---|---|",
   ];
 
-  for (const c of curatedClusters) {
+  curatedClusters.forEach((c, index) => {
     const titleShort = String(c.item.title).replace(/\|/g, "｜").slice(0, 32);
+    const pubLabel = isInferredPublishDate(c.item)
+      ? `${c.item.published_at}(推断)`
+      : c.item.published_at;
     const s1Ver = c.stage1Meta?.version || "1.0.0";
     const s1Mode = `v${s1Ver} / ${c.stage1Meta?.mode || "deterministic"}${c.stage1Meta?.usedFallback ? "(fallback)" : ""}`;
     const s2Info = `v${c.promptMeta?.version || "1.0.0"} / retry=${c.promptMeta?.retryCount ?? 0} / fb=${Boolean(c.promptMeta?.usedFallback)}`;
@@ -48,8 +172,10 @@ export function renderReviewNotesMarkdown({ date, nowIso, curatedClusters, degra
       ? "通过"
       : `告警：未命中 [${(c.faithfulness?.missingTokens ?? []).join(", ")}]`;
     const checkFlag = c.item.needs_human_check ? "**是**" : "否";
-    lines.push(`| \`${c.item.id}\` | ${titleShort} | ${s1Mode} | ${s2Info} | ${faithInfo} | ${checkFlag} |`);
-  }
+    lines.push(
+      `| ${index + 1} | \`${c.item.id}\` | ${c.item.category} | ${pubLabel} | ${titleShort} | ${s1Mode} | ${s2Info} | ${faithInfo} | ${checkFlag} |`,
+    );
+  });
 
   lines.push("");
   return `${lines.join("\n")}\n`;
@@ -69,6 +195,9 @@ export async function runCuratePipeline({
   writeOutput = true,
   llmConcurrency = 5,
   maxLlmItems = 30,
+  maxInferredBackfill = 4,
+  maxAgeDays = null,
+  historyLookbackDays = 14,
   verbose = false,
 } = {}) {
   const cnRead = readJsonSafe(path.join(candidatesDir, "cn.json"));
@@ -100,29 +229,44 @@ export async function runCuratePipeline({
     ...(Array.isArray(cnRead.data) ? cnRead.data : []),
   ];
 
-  const dedupedClusters = deduplicateCrossTrack(combined);
-  let selectedClusters = dedupedClusters;
-  if (Number.isFinite(maxLlmItems) && maxLlmItems > 0 && dedupedClusters.length > maxLlmItems) {
-    const byDateDesc = (a, b) =>
-      String(b.item.published_at || "").localeCompare(String(a.item.published_at || ""));
-    const cnList = dedupedClusters.filter((c) => c.item.region === "cn").sort(byDateDesc);
-    const glList = dedupedClusters.filter((c) => c.item.region !== "cn").sort(byDateDesc);
-    const half = Math.ceil(maxLlmItems / 2);
-    const takeCn = cnList.slice(0, half);
-    const takeGl = glList.slice(0, maxLlmItems - takeCn.length);
-    const remaining = maxLlmItems - takeCn.length - takeGl.length;
-    const backfill =
-      remaining > 0
-        ? [
-            ...cnList.slice(takeCn.length, takeCn.length + remaining),
-            ...glList.slice(takeGl.length, glList.length + remaining),
-          ].slice(0, remaining)
-        : [];
-    selectedClusters = [...takeGl, ...takeCn, ...backfill].slice(0, maxLlmItems);
+  // LD-G4-09 (ADR-0009): Defense-in-depth cross-day Git history dedup + 7-day freshness filter
+  const historicalSeenUrls = loadHistoricalSeenUrls({
+    bundlesDir,
+    candidatesRootDir: path.dirname(candidatesDir),
+    currentDate: date,
+    lookbackDays: historyLookbackDays,
+  });
+
+  let historyDedupedCount = 0;
+  let staleFilteredCount = 0;
+  const freshItems = [];
+  for (const item of combined) {
+    if (!item || typeof item !== "object") continue;
+    const rawUrl = String(item.source_url ?? "").trim();
+    const normUrl = rawUrl ? normalizeCandidateUrl(rawUrl) || rawUrl : "";
+    if ((rawUrl && historicalSeenUrls.has(rawUrl)) || (normUrl && historicalSeenUrls.has(normUrl))) {
+      historyDedupedCount += 1;
+      continue;
+    }
+    if (!isInferredPublishDate(item) && Number.isFinite(maxAgeDays) && maxAgeDays >= 0) {
+      const ageDays = computeCalendarAgeDays(date, item.published_at);
+      if (ageDays !== null && ageDays > maxAgeDays) {
+        staleFilteredCount += 1;
+        continue;
+      }
+    }
+    freshItems.push(item);
   }
+
+  const dedupedClusters = deduplicateCrossTrack(freshItems);
+  const selectedClusters = selectClustersForCuration(dedupedClusters, {
+    maxLlmItems,
+    maxInferredBackfill,
+  });
+
   if (verbose) {
     console.log(
-      `[curate] deduped=${dedupedClusters.length} selected=${selectedClusters.length} llmConcurrency=${llmConcurrency}`,
+      `[curate] deduped=${dedupedClusters.length} selected=${selectedClusters.length} historySkipped=${historyDedupedCount} staleSkipped=${staleFilteredCount} llmConcurrency=${llmConcurrency}`,
     );
   }
 
@@ -130,6 +274,7 @@ export async function runCuratePipeline({
   const curatedSlots = new Array(selectedClusters.length);
   const cacheMissingIds = [];
   let llmFallbackCount = 0;
+  const llmFallbackReasons = {};
   let llmRetryCount = 0;
   let completedCount = 0;
 
@@ -165,6 +310,8 @@ export async function runCuratePipeline({
 
       if (stage1Meta.usedFallback || promptMeta.usedFallback) {
         llmFallbackCount += 1;
+        const reasonTag = promptMeta.fallbackReason || stage1Meta.fallbackReason || "unknown";
+        llmFallbackReasons[reasonTag] = (llmFallbackReasons[reasonTag] || 0) + 1;
       }
       llmRetryCount += promptMeta.retryCount;
 
@@ -247,7 +394,10 @@ export async function runCuratePipeline({
     failedSources,
     cacheMissingIds,
     llmFallbackCount,
+    llmFallbackReasons,
     llmRetryCount,
+    historyDedupedCount,
+    staleFilteredCount,
   };
 
   const reviewNotesMd = renderReviewNotesMarkdown({
@@ -256,6 +406,9 @@ export async function runCuratePipeline({
     curatedClusters,
     degraded,
   });
+
+  const curatedDraftPath = path.join(candidatesDir, "curated-draft.json");
+  const candidateReviewMdPath = path.join(candidatesDir, "review.md");
 
   if (writeOutput) {
     if (bundle) {
@@ -267,7 +420,10 @@ export async function runCuratePipeline({
         path.join(bundlesDir, `${date}-review.md`),
         reviewNotesMd,
       );
+      // LD-G4-09: Persist Stage-2 curated draft directly under data/candidates/YYYY-MM-DD/ so Draft PR retains all 30 detail_analysis entries
+      writeFileAtomic(curatedDraftPath, `${JSON.stringify(bundle, null, 2)}\n`);
     }
+    writeFileAtomic(candidateReviewMdPath, reviewNotesMd);
     writeFileAtomic(
       path.join(topicPoolDir, `${date}.json`),
       `${JSON.stringify(topicPool, null, 2)}\n`,
@@ -280,6 +436,8 @@ export async function runCuratePipeline({
 
   return {
     bundle,
+    curatedDraftPath: bundle ? curatedDraftPath : null,
+    candidateReviewMdPath,
     topicPool,
     curatedClusters,
     reviewNotesMd,
@@ -296,8 +454,11 @@ if (isCli) {
   const offline = process.argv.includes("--offline");
   runCuratePipeline({ ...(date ? { date } : {}), offline })
     .then(({ bundle, topicPool, degraded }) => {
+      const reasons = Object.entries(degraded.llmFallbackReasons || {})
+        .map(([k, v]) => `${k}x${v}`)
+        .join(",") || "none";
       console.log(
-        `[curate] items=${bundle?.items.length ?? 0} topics=${topicPool.topics.length} missingTracks=${degraded.missingTracks.join(",") || "none"} cacheMissing=${degraded.cacheMissingIds.length} llmFallback=${degraded.llmFallbackCount} llmRetry=${degraded.llmRetryCount}`,
+        `[curate] items=${bundle?.items.length ?? 0} topics=${topicPool.topics.length} historySkipped=${degraded.historyDedupedCount} staleSkipped=${degraded.staleFilteredCount} missingTracks=${degraded.missingTracks.join(",") || "none"} cacheMissing=${degraded.cacheMissingIds.length} llmFallback=${degraded.llmFallbackCount} llmFallbackReasons=${reasons} llmRetry=${degraded.llmRetryCount}`,
       );
     })
     .catch((err) => {

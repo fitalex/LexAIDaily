@@ -11,7 +11,11 @@ import {
   stripHtmlToPlainText,
 } from "./extractor.mjs";
 import { fetchWithRetry } from "./http.mjs";
-import { evaluateLegalRelevance } from "./noise-filter.mjs";
+import {
+  evaluateLegalRelevance,
+  LEGAL_DOMAIN_REQUIRING_AI_SOURCE_IDS,
+  shouldFilterGeneralSource,
+} from "./noise-filter.mjs";
 import {
   isDiscoveryOnlyUrl,
   isDomainAllowed,
@@ -88,9 +92,14 @@ export async function fetchRssOrAtomSource(source, ctx) {
   const xml = decodeResponseBuffer(res.buffer, res.contentType);
   const feed = await parseFeedXml(xml, finalFeedUrl);
   const maxItems = ctx.maxItemsPerSource ?? 10;
+  const isFilteredSource =
+    shouldFilterGeneralSource(source.source_id) ||
+    LEGAL_DOMAIN_REQUIRING_AI_SOURCE_IDS.includes(source.source_id);
+  const scanLimit = isFilteredSource ? Math.min(maxItems * 3, 24) : maxItems;
   const items = [];
 
-  for (const entry of feed.items.slice(0, maxItems)) {
+  for (const entry of feed.items.slice(0, scanLimit)) {
+    if (items.length >= maxItems) break;
     const fetchUrl = normalizeCandidateUrl(entry.link, finalFeedUrl, { preserveHttp: true });
     const canonicalUrl = normalizeCandidateUrl(entry.link, finalFeedUrl);
     if (!fetchUrl || !canonicalUrl || isDiscoveryOnlyUrl(fetchUrl)) continue;
@@ -128,6 +137,7 @@ export async function fetchRssOrAtomSource(source, ctx) {
 
     const rel = evaluateLegalRelevance({
       sourceId: source.source_id,
+      sourceType: source.source_type,
       title: entry.title,
       text: rawText,
     });
@@ -181,11 +191,16 @@ export async function fetchStaticHtmlSource(source, ctx) {
 
   const listHtml = decodeResponseBuffer(listRes.buffer, listRes.contentType);
   const maxItems = ctx.maxItemsPerSource ?? 6;
-  const links = extractLinksFromListHtml(listHtml, finalListUrl, source.expected_domain, maxItems);
+  const isFilteredSource =
+    shouldFilterGeneralSource(source.source_id) ||
+    LEGAL_DOMAIN_REQUIRING_AI_SOURCE_IDS.includes(source.source_id);
+  const scanLimit = isFilteredSource ? Math.min(maxItems * 2, 16) : maxItems;
+  const links = extractLinksFromListHtml(listHtml, finalListUrl, source.expected_domain, scanLimit);
   const items = [];
   const rateLimitMs = ctx.perSourceDelayMs ?? 0;
 
   for (const link of links) {
+    if (items.length >= maxItems) break;
     if (rateLimitMs > 0) await sleep(rateLimitMs);
     try {
       const artRes = await fetchWithRetry(link.url, {
@@ -211,6 +226,7 @@ export async function fetchStaticHtmlSource(source, ctx) {
 
       const rel = evaluateLegalRelevance({
         sourceId: source.source_id,
+        sourceType: source.source_type,
         title,
         text: rawText,
       });

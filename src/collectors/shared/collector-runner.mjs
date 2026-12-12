@@ -1,10 +1,18 @@
-import { existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
+import {
+   existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { validateBySchemaName } from "../../contracts/validate.mjs";
 import { loadAndValidateWhitelist } from "../../sources/validate-whitelist.mjs";
 import {
   fetchAihotDiscoverySource,
   fetchLayer3ManualAndMonid,
+  fetchNotionGrokSource,
   fetchRssOrAtomSource,
   fetchStaticHtmlSource,
   fetchWeMpRssBridge,
@@ -13,12 +21,13 @@ import { getLocalDateString } from "./adapters-ext.mjs";
 import {
   CACHE_TTL_DAYS,
   getDefaultCacheDir,
+  loadRawCacheIndex,
   pruneExpiredCache,
   sha256Text,
   writeRawCache,
 } from "./cache.mjs";
 import { stripHtmlToPlainText } from "./extractor.mjs";
-import { extractDomain } from "./url-and-domain.mjs";
+import { extractDomain, normalizeCandidateUrl } from "./url-and-domain.mjs";
 
 const OFFICIAL_HIGH_RISK_DOMAINS = Object.freeze([
   "court.gov.cn",
@@ -138,6 +147,70 @@ function makeCandidateId(region, sourceId, url) {
   return `${region}-${safeSource}-${hash}`;
 }
 
+function calendarAgeDays(targetDateStr, publishedAtStr) {
+  const targetMs = Date.parse(`${String(targetDateStr).slice(0, 10)}T00:00:00Z`);
+  const rawPub = String(publishedAtStr ?? "").trim();
+  const normalizedPub = /^\d{4}-\d{2}$/.test(rawPub) ? `${rawPub}-01` : rawPub.slice(0, 10);
+  const pubMs = Date.parse(`${normalizedPub}T00:00:00Z`);
+  if (Number.isNaN(targetMs) || Number.isNaN(pubMs)) return null;
+  return Math.floor((targetMs - pubMs) / 86_400_000);
+}
+
+function collectHistoricalSeenUrlsForCollector({
+  outputDir,
+  bundlesDir,
+  currentDate,
+  lookbackDays = 14,
+}) {
+  const seen = new Set();
+  const addUrl = (u) => {
+    if (typeof u !== "string" || !u.trim()) return;
+    seen.add(u.trim());
+    const norm = normalizeCandidateUrl(u.trim());
+    if (norm) seen.add(norm);
+  };
+
+  if (bundlesDir && existsSync(bundlesDir)) {
+    for (const file of readdirSync(bundlesDir)) {
+      if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(file)) continue;
+      const d = file.slice(0, 10);
+      if (d >= currentDate) continue;
+      try {
+        const parsed = JSON.parse(readFileSync(path.join(bundlesDir, file), "utf8"));
+        for (const it of Array.isArray(parsed?.items) ? parsed.items : []) {
+          addUrl(it?.source_url);
+        }
+      } catch {
+        // Ignore unreadable historical bundle
+      }
+    }
+  }
+
+  const candidatesRoot = outputDir ? path.dirname(outputDir) : null;
+  if (candidatesRoot && existsSync(candidatesRoot)) {
+    for (const entry of readdirSync(candidatesRoot)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(entry)) continue;
+      if (entry >= currentDate) continue;
+      const age = calendarAgeDays(currentDate, entry);
+      if (age !== null && age > lookbackDays) continue;
+      for (const trackFile of ["cn.json", "global.json"]) {
+        const fp = path.join(candidatesRoot, entry, trackFile);
+        if (!existsSync(fp)) continue;
+        try {
+          const arr = JSON.parse(readFileSync(fp, "utf8"));
+          for (const it of Array.isArray(arr) ? arr : []) {
+            addUrl(it?.source_url);
+          }
+        } catch {
+          // Ignore unreadable historical candidates
+        }
+      }
+    }
+  }
+
+  return seen;
+}
+
 export async function runRegionalCollector({
   region,
   repoRoot = process.cwd(),
@@ -146,6 +219,7 @@ export async function runRegionalCollector({
   date = getLocalDateString(nowIso, env?.TZ || "Asia/Shanghai"),
   cacheDir = getDefaultCacheDir(repoRoot),
   outputDir = path.join(repoRoot, "data", "candidates", date),
+  bundlesDir = null,
   whitelistPath = path.join(repoRoot, "data", "sources", `whitelist-${region}.yaml`),
   manualInboxPath = path.join(repoRoot, ".local", "manual-inbox.yaml"),
   fetchImpl = globalThis.fetch,
@@ -155,6 +229,8 @@ export async function runRegionalCollector({
   perSourceDelayMs = 0,
   maxItemsPerSource = 8,
   maxAihotTrace = 6,
+  maxAgeDays = 7,
+  historyLookbackDays = 14,
   fetchArticleBodyForFeeds = true,
   useEnvProxy = region === "global",
   enableDiscoverySources = false,
@@ -170,6 +246,14 @@ export async function runRegionalCollector({
     cacheDir,
     nowMs: Date.parse(nowIso) || Date.now(),
     ttlDays: CACHE_TTL_DAYS,
+  });
+  const priorCacheIndex = loadRawCacheIndex(cacheDir);
+  const resolvedBundlesDir = bundlesDir || path.resolve(outputDir, "../../bundles");
+  const historicalSeenUrls = collectHistoricalSeenUrlsForCollector({
+    outputDir,
+    bundlesDir: resolvedBundlesDir,
+    currentDate: date,
+    lookbackDays: historyLookbackDays,
   });
 
   const { config, valid, errors } = loadAndValidateWhitelist(whitelistPath, region);
@@ -191,6 +275,7 @@ export async function runRegionalCollector({
     perSourceDelayMs,
     maxItemsPerSource,
     maxAihotTrace,
+    maxAgeDays,
     fetchArticleBodyForFeeds,
     useEnvProxy,
   };
@@ -243,6 +328,8 @@ export async function runRegionalCollector({
           res = await fetchRssOrAtomSource(source, ctx);
         } else if (source.fetch_mode === "discovery_api") {
           res = await fetchAihotDiscoverySource(source, ctx);
+        } else if (source.fetch_mode === "json_api" && source.source_id === "notion-grok-radar") {
+          res = await fetchNotionGrokSource(source, ctx);
         } else {
           res = await fetchStaticHtmlSource(source, ctx);
         }
@@ -291,20 +378,50 @@ export async function runRegionalCollector({
   const candidates = [];
   const rejectedItems = [];
   let dedupedCount = 0;
+  const tz = env?.TZ || "Asia/Shanghai";
 
   for (const raw of rawCollected) {
-    if (seenUrls.has(raw.source_url)) {
+    const normUrl = normalizeCandidateUrl(raw.source_url) || raw.source_url;
+    if (seenUrls.has(raw.source_url) || seenUrls.has(normUrl)) {
       dedupedCount += 1;
       continue;
     }
+
+    const priorCacheRec =
+      priorCacheIndex.byUrl.get(raw.source_url) || priorCacheIndex.byUrl.get(normUrl);
+    const priorTimestamp = priorCacheRec?.cached_at || priorCacheRec?.collected_at;
+    const priorCacheDate = priorTimestamp
+      ? getLocalDateString(priorTimestamp, tz)
+      : null;
+    if (
+      historicalSeenUrls.has(raw.source_url) ||
+      historicalSeenUrls.has(normUrl) ||
+      (priorCacheDate && priorCacheDate < date)
+    ) {
+      seenUrls.add(raw.source_url);
+      seenUrls.add(normUrl);
+      dedupedCount += 1;
+      continue;
+    }
+
+    if (!raw.published_date_inferred && Number.isFinite(maxAgeDays) && maxAgeDays >= 0) {
+      const ageDays = calendarAgeDays(date, raw.published_at);
+      if (ageDays !== null && ageDays > maxAgeDays) {
+        seenUrls.add(raw.source_url);
+        seenUrls.add(normUrl);
+        continue;
+      }
+    }
+
     seenUrls.add(raw.source_url);
+    seenUrls.add(normUrl);
 
     const cleanRawText = stripHtmlToPlainText(raw.raw_text);
     writeRawCache({ cacheDir, item: { ...raw, raw_text: cleanRawText }, nowIso });
 
     const srcMeta = sourceById.get(raw.source_id);
     const domain = extractDomain(raw.source_url);
-    const category = srcMeta?.default_categories?.[0] || "实务与工具";
+    const category = raw.category_override || srcMeta?.default_categories?.[0] || "实务与工具";
     const resolved = resolveFactTierAndRisk({ srcMeta, raw, domain });
     const eff = resolved.high_risk_legal
       ? inferEffectiveStatus({ srcMeta, title: raw.title, rawText: cleanRawText })

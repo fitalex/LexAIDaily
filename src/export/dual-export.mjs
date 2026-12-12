@@ -686,8 +686,8 @@ function assertWechatHtmlCompliance(html) {
       throw new Error(`导出公众号 HTML 违反 Gate 1 规范，包含禁用内容：${label}`);
     }
   }
-  if (!/background-color:\s*#D5C5AE/i.test(html)) {
-    throw new Error("导出公众号 HTML 缺失暖报纸主底色 #D5C5AE");
+  if (!/background-color:\s*#FFFFFF/i.test(html)) {
+    throw new Error("导出公众号 HTML 缺失纯白纸面主底色 #FFFFFF");
   }
 }
 

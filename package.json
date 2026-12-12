@@ -17,6 +17,7 @@
     "collect:global": "node src/collectors/global/index.mjs",
     "curate": "node src/pipeline/merge-and-curate/index.mjs",
     "daily": "node src/pipeline/daily.mjs",
+    "daily:approve": "node scripts/ops/approve-daily.mjs",
     "export:dual": "node src/export/dual-export.mjs",
     "build:web": "node scripts/web/build-web.mjs",
     "visuals:daily": "node scripts/ops/daily-visuals.mjs",

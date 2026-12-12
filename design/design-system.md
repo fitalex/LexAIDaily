@@ -83,10 +83,9 @@ LexAIDaily 面向执业律师、企业法务、合规官、法律研究者与 Le
 
 ## 七、v3.1 精修增补（2026-12-10，`feat/ui-and-wechat-redesign`）
 
-> 本节覆盖上文与代码不一致的旧数值；令牌唯一来源为 `design/tokens/tokens.json` v3.1（镜像 `web/styles.css :root`）。色板以代码为准：纸底 `#D5C5AE`、弹窗纸面 `#EBE2D4`、墨黑 `#1D1D1B`、朱红 `#C03F13`。
+> 本节覆盖上文 Web 端与代码不一致的旧数值；Web 端令牌唯一来源为 `design/tokens/tokens.json` v3.1（镜像 `web/styles.css :root`）。Web 色板以代码为准：纸底 `#D5C5AE`、弹窗纸面 `#EBE2D4`、墨黑 `#1D1D1B`、朱红 `#C03F13`。微信公众号端排版以 `main` 上已合并的 PR #134（纯白报刊风 + 今日速览，`design/wechat/template.html`）为准。
 
 - **断点**：≥1200px 三栏；768–1199px 两栏；<768px 单栏；≤640px 详情弹窗全屏阅读（适配安全区）。
 - **详情阅读**：报眉 `.modal-folio` 吸顶（分享与 `×` 始终可见）；标题 30/26/23px（900）；导语 18px；正文 17px（≤640px 16px）、行高 1.9；评述前置 36px 短墨线；打开/关闭有 0.22–0.32s 淡入上浮（尊重 `prefers-reduced-motion`）。
 - **可访问性**：全站 `:focus-visible` 2px 墨黑描边；打开弹窗聚焦关闭钮、关闭后焦点回到触发卡片；触屏隐藏“悬停暂停”提示。
 - **性能**：首屏横轨离开视口暂停漂移；开屏动效每会话仅播放一次（`sessionStorage: lexaidaily:intro-seen:v1`）。
-- **公众号**：字阶 正文 15px / 实务影响与目录 14px / 标题 18px（头条 19px）/ 章节 20px / 报头 30px / 元信息下限 12px；移除外层 14px 左右内边距，依赖微信正文容器边距；条目间距 22px、章节间距 32px。

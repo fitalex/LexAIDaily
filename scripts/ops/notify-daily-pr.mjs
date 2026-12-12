@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * LD-G4-01: Daily 06:00 CST Draft PR review email alert script.
+ * LD-G4-01: Daily Draft PR review email alert script.
  *
  * Pure Node.js built-ins only (zero external npm dependencies).
  * Supports:
@@ -101,6 +101,35 @@ function readBundleItemsLength(filePath) {
   }
 }
 
+function readReviewDiagnostics(filePath) {
+  if (!existsSync(filePath)) return { llmFallbackCount: 0, llmFallbackSummary: "" };
+  try {
+    const md = readFileSync(filePath, "utf8");
+    const countMatch = md.match(/LLM 降级：(\d+)\s*条/);
+    const reasonMatch = md.match(/LLM 降级原因汇总：`([^`]+)`/);
+    return {
+      llmFallbackCount: countMatch ? Number.parseInt(countMatch[1], 10) : 0,
+      llmFallbackSummary: reasonMatch ? reasonMatch[1].trim() : "",
+    };
+  } catch {
+    return { llmFallbackCount: 0, llmFallbackSummary: "" };
+  }
+}
+
+function readFailedSourceIds(metaPath) {
+  if (!existsSync(metaPath)) return [];
+  try {
+    const parsed = JSON.parse(readFileSync(metaPath, "utf8"));
+    const results = Array.isArray(parsed?.source_results) ? parsed.source_results : [];
+    return results
+      .filter((r) => r && (r.status === "error" || r.status === "degraded"))
+      .map((r) => String(r.source_id || "").trim())
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
 export function collectCandidateStats({
   repoRoot = DEFAULT_REPO_ROOT,
   date,
@@ -126,12 +155,20 @@ export function collectCandidateStats({
     Number.isInteger(curatedCount) && curatedCount >= 0
       ? curatedCount
       : readBundleItemsLength(path.join(repoRoot, "data", "bundles", `${date}.json`));
+  const reviewDiag = readReviewDiagnostics(path.join(candidatesDir, "review.md"));
+  const failedSources = [
+    ...readFailedSourceIds(path.join(candidatesDir, "cn-meta.json")),
+    ...readFailedSourceIds(path.join(candidatesDir, "global-meta.json")),
+  ];
 
   return {
     cnCount: resolvedCn,
     globalCount: resolvedGlobal,
     totalCandidates: resolvedTotal,
     curatedCount: resolvedCurated,
+    llmFallbackCount: reviewDiag.llmFallbackCount,
+    llmFallbackSummary: reviewDiag.llmFallbackSummary,
+    failedSources,
   };
 }
 
@@ -185,19 +222,56 @@ export function renderAlertEmail({ date, prUrl, prNumber = "", stats, nowIso = n
 
   const countdown = computePublishCountdown(date, nowIso);
   const prTag = prNumber ? ` #${prNumber}` : "";
-  const subject = `[LexAIDaily 待审提醒] ${date} 每日候选池 Draft PR${prTag}（共 ${stats.totalCandidates} 条候选）`;
+  const severeAlerts = [];
+  if (stats.cnCount === 0) {
+    severeAlerts.push("国内 CN 轨候选为 0 条，请核查国内信源可用性或手动补充候选");
+  }
+  if (stats.totalCandidates < 6) {
+    severeAlerts.push(`总候选池偏低（仅 ${stats.totalCandidates} 条，低于 6 条警戒线）`);
+  }
+  const llmFallbackCount = Number(stats.llmFallbackCount || 0);
+  if (
+    llmFallbackCount > 0 &&
+    stats.totalCandidates > 0 &&
+    llmFallbackCount >= Math.ceil(stats.totalCandidates / 2)
+  ) {
+    const reasonText = stats.llmFallbackSummary ? `（原因：${stats.llmFallbackSummary}）` : "";
+    severeAlerts.push(
+      `云端 LLM 降级偏高（${llmFallbackCount}/${stats.totalCandidates} 条命中 fallback）${reasonText}`,
+    );
+  }
+  const failedSourcesNote =
+    Array.isArray(stats.failedSources) && stats.failedSources.length > 0
+      ? `异常信源（${stats.failedSources.length} 个）：${stats.failedSources.slice(0, 5).join(", ")}`
+      : "";
+
+  const alertPrefix = severeAlerts.length > 0 ? "[⚠️告警]" : "";
+  const subject = `${alertPrefix}[LexAIDaily 待审提醒] ${date} 每日候选池 Draft PR${prTag}（共 ${stats.totalCandidates} 条候选）`;
 
   const curatedLine =
     stats.curatedCount != null ? `；初筛精选：${stats.curatedCount} 条` : "";
 
+  const alertItems = severeAlerts.length > 0 && failedSourcesNote
+    ? [...severeAlerts, failedSourcesNote]
+    : severeAlerts;
+  const alertSection =
+    alertItems.length > 0
+      ? [
+          ``,
+          `⚠️ 管线健康告警（请优先处理，防止早报断粮或质量退化）：`,
+          ...alertItems.map((item, idx) => `${idx + 1}. ${item}`),
+        ]
+      : [];
+
   const lines = [
-    `LexAIDaily 每日 06:00 自动采集已完成，已为您创建待审 Draft PR：`,
+    `LexAIDaily 每日自动采集已完成，已为您创建待审 Draft PR：`,
     ``,
     `- 期号日期：${date}`,
     `- 候选资讯条数：共 ${stats.totalCandidates} 条（国内 CN：${stats.cnCount} 条，海外 Global：${stats.globalCount} 条${curatedLine}）`,
     `- Draft PR 直达链接：${parsedUrl.toString()}`,
     `- 审校简报构件：daily-review-brief-${date}（可在 GitHub Actions 本次运行页下载）`,
     `- 08:30 发布倒计时：${countdown.label}`,
+    ...alertSection,
     ``,
     `人工审校要点（Human-in-the-Loop，严禁自动合并或自动审批）：`,
     `1. 核验候选条目事实层级（fact_tier）、法规效力状态（effective_status）与 needs_human_check 告警；`,

@@ -80,21 +80,32 @@ function cleanHeadlineSubject(title) {
 }
 
 /**
- * Selects up to `maxItems` items for daily illustration generation.
- * Prefers curated `data/bundles/YYYY-MM-DD.json` when present; otherwise selects
- * a balanced, de-noised top set from `data/candidates/YYYY-MM-DD/{cn,global}.json`.
+ * Selects up to `maxItems` items for daily illustration generation (default Top-10 per ADR-0009).
+ * Priority:
+ *   1. Approved/explicit `data/bundles/YYYY-MM-DD.json` (`meta.internal === false` or explicit `bundlePath`);
+ *   2. Stage-2 `data/candidates/YYYY-MM-DD/curated-draft.json` (preserving rank order #1..#10 and `cand-*` IDs);
+ *   3. Fallback raw `data/candidates/YYYY-MM-DD/{cn,global}.json`.
  */
 export function selectItemsForDailyVisuals({
   repoRoot = DEFAULT_REPO_ROOT,
   date,
   bundlePath = null,
-  maxItems = 8,
+  maxItems = 10,
 } = {}) {
+  const candDir = path.join(repoRoot, "data", "candidates", date);
+  const curatedDraftPath = path.join(candDir, "curated-draft.json");
   const resolvedBundlePath = bundlePath
     ? path.resolve(repoRoot, bundlePath)
     : path.join(repoRoot, "data", "bundles", `${date}.json`);
   const bundle = readJsonIfExists(resolvedBundlePath);
-  if (bundle && Array.isArray(bundle.items) && bundle.items.length > 0) {
+  const hasCuratedDraft = existsSync(curatedDraftPath);
+
+  if (
+    bundle &&
+    Array.isArray(bundle.items) &&
+    bundle.items.length > 0 &&
+    (Boolean(bundlePath) || bundle.meta?.internal === false || !hasCuratedDraft)
+  ) {
     const publishable = bundle.items.filter((it) => it?.review_status !== "rejected");
     return {
       sourceKind: "bundle",
@@ -104,7 +115,16 @@ export function selectItemsForDailyVisuals({
     };
   }
 
-  const candDir = path.join(repoRoot, "data", "candidates", date);
+  const curatedDraft = readJsonIfExists(curatedDraftPath);
+  if (curatedDraft && Array.isArray(curatedDraft.items) && curatedDraft.items.length > 0) {
+    const draftPublishable = curatedDraft.items.filter((it) => it?.review_status !== "rejected");
+    return {
+      sourceKind: "curated-draft",
+      sourcePath: curatedDraftPath,
+      bundle: curatedDraft,
+      items: draftPublishable.slice(0, maxItems > 0 ? maxItems : draftPublishable.length),
+    };
+  }
   const cn = readJsonIfExists(path.join(candDir, "cn.json")) || [];
   const globalItems = readJsonIfExists(path.join(candDir, "global.json")) || [];
   const topicPool = readJsonIfExists(path.join(repoRoot, "data", "topic-pool", `${date}.json`));
@@ -370,7 +390,7 @@ export async function prepareDailyVisualPrompts({
   repoRoot = DEFAULT_REPO_ROOT,
   date,
   bundlePath = null,
-  maxItems = 8,
+  maxItems = 10,
   offline = false,
   env = process.env,
   fetchImpl = globalThis.fetch,
@@ -420,7 +440,7 @@ export async function runDailyVisuals({
   repoRoot = DEFAULT_REPO_ROOT,
   date = getLocalDateString(new Date().toISOString(), "Asia/Shanghai"),
   bundlePath = null,
-  maxItems = 8,
+  maxItems = 10,
   offline = false,
   dryRun = false,
   preGeneratedDir = null,
@@ -815,7 +835,7 @@ export function parseCliArgs(argv) {
   const args = {
     date: null,
     bundle: null,
-    maxItems: 8,
+    maxItems: 10,
     preGeneratedDir: null,
     coverInput: null,
     imageProvider: "auto",
@@ -867,7 +887,7 @@ async function runCli() {
   const args = parseCliArgs(process.argv.slice(2));
   if (args.help) {
     console.log(
-      "用法：node scripts/ops/daily-visuals.mjs [--date YYYY-MM-DD] [--bundle <path>] [--max-items 8] [--pre-generated-dir <dir>] [--cover-input <path>] [--prepare-prompts] [--dry-run] [--offline] [--push] [--comment-pr] [--json]",
+      "用法：node scripts/ops/daily-visuals.mjs [--date YYYY-MM-DD] [--bundle <path>] [--max-items 10] [--pre-generated-dir <dir>] [--cover-input <path>] [--prepare-prompts] [--dry-run] [--offline] [--push] [--comment-pr] [--json]",
     );
     return;
   }

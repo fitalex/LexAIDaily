@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T02:59:50.579Z",
+  "spec_version": "v3.0",
+  "source_kind": "bundle",
+  "cover": {
+    "path": "design/assets/covers/2026-12-11-wechat-cover.jpg",
+    "imageUrl": "/assets/covers/2026-12-11-wechat-cover.jpg",
+    "width": 900,
+    "height": 383,
+    "format": "jpg",
+    "bytes": 91222,
+    "lead_item_id": "global-artificial-lawyer-de51d1596e",
+    "fallback": false
+  },
+  "title_candidates": [
+    {
+      "rank": 1,
+      "recommended": true,
+      "angle": "实务痛点/头条聚焦（推荐首选）",
+      "title": "Proskauer 推出 AI：律所法务必看6条情报"
+    },
+    {
+      "rank": 2,
+      "recommended": false,
+      "angle": "监管合规/风险红线",
+      "title": "12-11法律AI早报｜美国法院评估增设法官需求：多等6则"
+    },
+    {
+      "rank": 3,
+      "recommended": false,
+      "angle": "一线实务/行业风向",
+      "title": "法律AI实务雷达：Proskauer 推出 AI引关注"
+    }
+  ],
+  "selected_title": "Proskauer 推出 AI：律所法务必看6条情报",
+  "items": {
+    "global-artificial-lawyer-de51d1596e": {
+      "item_id": "global-artificial-lawyer-de51d1596e",
+      "category": "实务与工具",
+      "category_slug": "practice",
+      "image_path": "design/assets/illustrations/2026-12-11-practice-global-artificial-lawyer-de51d1596e.webp",
+      "imageUrl": "/assets/illustrations/2026-12-11-practice-global-artificial-lawyer-de51d1596e.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 116344,
+      "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-thomson-reuters-institute-7fb9583b44": {
+      "item_id": "global-thomson-reuters-institute-7fb9583b44",
+      "category": "行业与资本",
+      "category_slug": "industry",
+      "image_path": "design/assets/illustrations/2026-12-11-industry-global-thomson-reuters-institute-7fb9583b44.webp",
+      "imageUrl": "/assets/illustrations/2026-12-11-industry-global-thomson-reuters-institute-7fb9583b44.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 107118,
+      "subject_metaphor": "a sleek financial district skyline silhouette of modern stone and glass architectural towers rising cleanly against stark sunlit broadsheet contrast",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Dramatic panoramic horizontal newspaper clipping band with clean cut edges and open warm #D5C5AE newsprint margins, depicting a sleek financial district skyline silhouette of modern stone and glass architectural towers rising cleanly against stark sunlit broadsheet contrast. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a crisp minimalist vermilion-red #C03F13 geometric concentric ring and thin vertical axis line evoking a precision radar. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-artificial-lawyer-bf40409f61": {
+      "item_id": "global-artificial-lawyer-bf40409f61",
+      "category": "实务与工具",
+      "category_slug": "practice",
+      "image_path": "design/assets/illustrations/2026-12-11-practice-global-artificial-lawyer-bf40409f61.webp",
+      "imageUrl": "/assets/illustrations/2026-12-11-practice-global-artificial-lawyer-bf40409f61.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 100754,
+      "subject_metaphor": "neatly aligned linen docket folders, a solid brass drafting compass, blank cotton rag sheets, and heavy paperweight on oak desk",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting neatly aligned linen docket folders, a solid brass drafting compass, blank cotton rag sheets, and heavy paperweight on oak desk. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-artificial-lawyer-ccf11bb0fe": {
+      "item_id": "global-artificial-lawyer-ccf11bb0fe",
+      "category": "实务与工具",
+      "category_slug": "practice",
+      "image_path": "design/assets/illustrations/2026-12-11-practice-global-artificial-lawyer-ccf11bb0fe.webp",
+      "imageUrl": "/assets/illustrations/2026-12-11-practice-global-artificial-lawyer-ccf11bb0fe.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 104102,
+      "subject_metaphor": "neatly aligned linen docket folders, a solid brass drafting compass, blank cotton rag sheets, and heavy paperweight on oak desk",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting neatly aligned linen docket folders, a solid brass drafting compass, blank cotton rag sheets, and heavy paperweight on oak desk. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-us-courtlistener-409cefcfa6": {
+      "item_id": "global-us-courtlistener-409cefcfa6",
+      "category": "判例与学术",
+      "category_slug": "cases",
+      "image_path": "design/assets/illustrations/2026-12-11-cases-global-us-courtlistener-409cefcfa6.webp",
+      "imageUrl": "/assets/illustrations/2026-12-11-cases-global-us-courtlistener-409cefcfa6.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 107176,
+      "subject_metaphor": "stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Left-weighted diagonal depth-of-field photograph with sharp foreground on the left receding into soft halftone bokeh on the right, depicting stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a subtle vermilion-red #C03F13 stamped double-line rectangular archive tab mark near the lower-right. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-us-courtlistener-395bbe2683": {
+      "item_id": "global-us-courtlistener-395bbe2683",
+      "category": "判例与学术",
+      "category_slug": "cases",
+      "image_path": "design/assets/illustrations/2026-12-11-cases-global-us-courtlistener-395bbe2683.webp",
+      "imageUrl": "/assets/illustrations/2026-12-11-cases-global-us-courtlistener-395bbe2683.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 76026,
+      "subject_metaphor": "stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Left-weighted diagonal depth-of-field photograph with sharp foreground on the left receding into soft halftone bokeh on the right, depicting stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a subtle vermilion-red #C03F13 stamped double-line rectangular archive tab mark near the lower-right. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    }
+  }
+}

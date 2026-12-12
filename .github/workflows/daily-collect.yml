@@ -2,8 +2,8 @@ name: Daily Collect & Review Draft PR
 
 on:
   schedule:
-    # 每日 06:00 Asia/Shanghai (UTC+8) = 22:00 UTC
-    - cron: "0 22 * * *"
+    # 每日 00:17 Asia/Shanghai (UTC+8) = 16:17 UTC（ADR-0009：错峰避开整点队列拥堵，留出 >7h 缓冲衔接 07:30 开机审校）
+    - cron: "17 16 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -40,18 +40,11 @@ jobs:
       WE_MP_RSS_FEEDS_JSON: ${{ secrets.WE_MP_RSS_FEEDS_JSON }}
       MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
       MONID_API_ENDPOINT: ${{ vars.MONID_API_ENDPOINT }}
+      NOTION_API_KEY: ${{ secrets.NOTION_API_KEY }}
+      NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-
-      - name: Install locked dependencies
-        run: npm ci
 
       - name: Resolve and validate target date
         id: resolve_date
@@ -67,16 +60,53 @@ jobs:
           fi
           echo "date=$TARGET_DATE" >> "$GITHUB_OUTPUT"
 
+      - name: Skip delayed schedule if edition is already published on main
+        id: published_guard
+        env:
+          TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          BUNDLE_PATH="data/bundles/${TARGET_DATE}.json"
+          if [ "$EVENT_NAME" = "schedule" ] && [ -f "$BUNDLE_PATH" ]; then
+            echo "::notice::${TARGET_DATE} 期已定稿发布（${BUNDLE_PATH} 已存在于 main），跳过延迟触发的 schedule 采集，不再重复创建 Draft PR 或发送提醒邮件。"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js 22
+        if: steps.published_guard.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install locked dependencies
+        if: steps.published_guard.outputs.skip != 'true'
+        run: npm ci
+
+      - name: Restore rolling 7-day private raw cache (non-tracked per ADR-0002)
+        if: steps.published_guard.outputs.skip != 'true'
+        uses: actions/cache@v4
+        with:
+          path: .cache/raw
+          key: lexai-raw-cache-${{ steps.resolve_date.outputs.date }}-${{ github.run_id }}
+          restore-keys: |
+            lexai-raw-cache-
+
       - name: Run dual-track daily collection & curation
+        if: steps.published_guard.outputs.skip != 'true'
         env:
           TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
         run: |
           TZ=Asia/Shanghai npm run daily -- --date "$TARGET_DATE"
 
       - name: Validate generated public candidate contracts
+        if: steps.published_guard.outputs.skip != 'true'
         run: npm run validate:contracts
 
       - name: Upload daily review brief artifact (non-committed)
+        if: steps.published_guard.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: daily-review-brief-${{ steps.resolve_date.outputs.date }}
@@ -84,7 +114,38 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      - name: Capture candidate & curated counts before PR branch switch
+        if: steps.published_guard.outputs.skip != 'true'
+        id: candidate_stats
+        env:
+          TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const d = process.env.TARGET_DATE;
+            const readArr = (p) => {
+              if (!fs.existsSync(p)) return 0;
+              const v = JSON.parse(fs.readFileSync(p, "utf8"));
+              return Array.isArray(v) ? v.length : 0;
+            };
+            const cn = readArr(path.join("data", "candidates", d, "cn.json"));
+            const gl = readArr(path.join("data", "candidates", d, "global.json"));
+            const draftPath = path.join("data", "candidates", d, "curated-draft.json");
+            const curated = fs.existsSync(draftPath)
+              ? (JSON.parse(fs.readFileSync(draftPath, "utf8")).items || []).length
+              : 0;
+            const lines = [
+              `cn_count=${cn}`,
+              `global_count=${gl}`,
+              `total_count=${cn + gl}`,
+              `curated_count=${curated}`,
+            ];
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `${lines.join("\n")}\n`);
+          '
+
       - name: Open Draft PR for Human review (never auto-merge or auto-approve)
+        if: steps.published_guard.outputs.skip != 'true'
         id: create_pr
         uses: peter-evans/create-pull-request@v7
         with:
@@ -102,17 +163,21 @@ jobs:
             本 Draft PR 由 GitHub Actions `daily-collect.yml` 自动生成，默认关闭 `aihot-news-discovery`（`LEXAI_ENABLE_AIHOT_DISCOVERY=false`），**严禁自动合并或自动标记 `review_status: "approved"`**。
 
             ### 人工审校清单（目标 ≤20 分钟）
-            1. 可从本次 Actions 运行构件 `daily-review-brief-${{ steps.resolve_date.outputs.date }}` 下载审校简报，核验候选条目事实层级（`fact_tier`）、法规效力状态（`effective_status`）与 `needs_human_check` 告警；
-            2. 精选定稿并写入 `data/bundles/${{ steps.resolve_date.outputs.date }}.json`（将发布条目设为 `review_status: "approved"`、`meta.internal: false`）；
+            1. 直接在本 PR 查看 `data/candidates/${{ steps.resolve_date.outputs.date }}/review.md` 与 `curated-draft.json`（无需下载 zip 构件），核验候选条目事实层级（`fact_tier`）、法规效力状态（`effective_status`）与 `needs_human_check` 告警；
+            2. 在本分支一键勾选定稿：`npm run daily:approve -- --date ${{ steps.resolve_date.outputs.date }} --pick 1,2,3,4,5,6 --headline 1`（自动生成 `data/bundles/${{ steps.resolve_date.outputs.date }}.json`，默认保留「AI 初稿」标记；若已逐句审定预览层实务影响可追加 `--confirm-impact`）；
             3. 确认 CI 全绿后转为 Ready for review 并由 Human Maintainer 拍板合并，合并至 `main` 后将自动触发 `deploy-web.yml` 公开构建与部署。
 
       - name: Send Draft PR review email alert (non-blocking)
-        if: steps.create_pr.outputs.pull-request-url != ''
+        if: steps.published_guard.outputs.skip != 'true' && steps.create_pr.outputs.pull-request-url != ''
         continue-on-error: true
         env:
           TARGET_DATE: ${{ steps.resolve_date.outputs.date }}
           PR_URL: ${{ steps.create_pr.outputs.pull-request-url }}
           PR_NUMBER: ${{ steps.create_pr.outputs.pull-request-number }}
+          CN_COUNT: ${{ steps.candidate_stats.outputs.cn_count }}
+          GLOBAL_COUNT: ${{ steps.candidate_stats.outputs.global_count }}
+          CANDIDATE_COUNT: ${{ steps.candidate_stats.outputs.total_count }}
+          CURATED_COUNT: ${{ steps.candidate_stats.outputs.curated_count }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ vars.SMTP_PORT }}
           SMTP_SECURE: ${{ vars.SMTP_SECURE }}
@@ -124,4 +189,8 @@ jobs:
           TZ=Asia/Shanghai node scripts/ops/notify-daily-pr.mjs \
             --date "$TARGET_DATE" \
             --pr-url "$PR_URL" \
-            --pr-number "$PR_NUMBER"
+            --pr-number "$PR_NUMBER" \
+            --cn-count "$CN_COUNT" \
+            --global-count "$GLOBAL_COUNT" \
+            --candidate-count "$CANDIDATE_COUNT" \
+            --curated-count "$CURATED_COUNT"
