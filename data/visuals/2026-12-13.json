@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T01:30:28.471Z",
+  "spec_version": "v3.0",
+  "source_kind": "bundle",
+  "cover": {
+    "path": "design/assets/covers/2026-12-13-wechat-cover.jpg",
+    "imageUrl": "/assets/covers/2026-12-13-wechat-cover.jpg",
+    "width": 900,
+    "height": 383,
+    "format": "jpg",
+    "bytes": 86733,
+    "lead_item_id": "global-thomson-reuters-institute-dffc3d7f00",
+    "fallback": false
+  },
+  "title_candidates": [
+    {
+      "rank": 1,
+      "recommended": true,
+      "angle": "实务痛点/头条聚焦（推荐首选）",
+      "title": "Thomson Reuters：律所法务必看8条情报"
+    },
+    {
+      "rank": 2,
+      "recommended": false,
+      "angle": "监管合规/风险红线",
+      "title": "12-13法律AI早报｜多国边检后台无密码暴露并疑涉等8则"
+    },
+    {
+      "rank": 3,
+      "recommended": false,
+      "angle": "一线实务/行业风向",
+      "title": "法律AI实务雷达：Thomson Reuters引关注"
+    }
+  ],
+  "selected_title": "Thomson Reuters：律所法务必看8条情报",
+  "items": {
+    "global-thomson-reuters-institute-dffc3d7f00": {
+      "item_id": "global-thomson-reuters-institute-dffc3d7f00",
+      "category": "实务与工具",
+      "category_slug": "practice",
+      "image_path": "design/assets/illustrations/2026-12-13-practice-global-thomson-reuters-institute-dffc3d7f00.webp",
+      "imageUrl": "/assets/illustrations/2026-12-13-practice-global-thomson-reuters-institute-dffc3d7f00.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 86516,
+      "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-notion-grok-radar-dad53e2c54": {
+      "item_id": "global-notion-grok-radar-dad53e2c54",
+      "category": "实务与工具",
+      "category_slug": "practice",
+      "image_path": "design/assets/illustrations/2026-12-13-practice-global-notion-grok-radar-dad53e2c54.webp",
+      "imageUrl": "/assets/illustrations/2026-12-13-practice-global-notion-grok-radar-dad53e2c54.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 106376,
+      "subject_metaphor": "neatly aligned linen docket folders, a solid brass drafting compass, blank cotton rag sheets, and heavy paperweight on oak desk",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting neatly aligned linen docket folders, a solid brass drafting compass, blank cotton rag sheets, and heavy paperweight on oak desk. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-thomson-reuters-institute-fe78aed1ae": {
+      "item_id": "global-thomson-reuters-institute-fe78aed1ae",
+      "category": "行业与资本",
+      "category_slug": "industry",
+      "image_path": "design/assets/illustrations/2026-12-13-industry-global-thomson-reuters-institute-fe78aed1ae.webp",
+      "imageUrl": "/assets/illustrations/2026-12-13-industry-global-thomson-reuters-institute-fe78aed1ae.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 96590,
+      "subject_metaphor": "a sleek financial district skyline silhouette of modern stone and glass architectural towers rising cleanly against stark sunlit broadsheet contrast",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Dramatic panoramic horizontal newspaper clipping band with clean cut edges and open warm #D5C5AE newsprint margins, depicting a sleek financial district skyline silhouette of modern stone and glass architectural towers rising cleanly against stark sunlit broadsheet contrast. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a crisp minimalist vermilion-red #C03F13 geometric concentric ring and thin vertical axis line evoking a precision radar. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-notion-grok-radar-21aef3623c": {
+      "item_id": "global-notion-grok-radar-21aef3623c",
+      "category": "行业与资本",
+      "category_slug": "industry",
+      "image_path": "design/assets/illustrations/2026-12-13-industry-global-notion-grok-radar-21aef3623c.webp",
+      "imageUrl": "/assets/illustrations/2026-12-13-industry-global-notion-grok-radar-21aef3623c.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 100284,
+      "subject_metaphor": "a sleek financial district skyline silhouette of modern stone and glass architectural towers rising cleanly against stark sunlit broadsheet contrast",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Dramatic panoramic horizontal newspaper clipping band with clean cut edges and open warm #D5C5AE newsprint margins, depicting a sleek financial district skyline silhouette of modern stone and glass architectural towers rising cleanly against stark sunlit broadsheet contrast. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a crisp minimalist vermilion-red #C03F13 geometric concentric ring and thin vertical axis line evoking a precision radar. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-notion-grok-radar-da2b37815a": {
+      "item_id": "global-notion-grok-radar-da2b37815a",
+      "category": "监管与合规",
+      "category_slug": "regulation",
+      "image_path": "design/assets/illustrations/2026-12-13-regulation-global-notion-grok-radar-da2b37815a.webp",
+      "imageUrl": "/assets/illustrations/2026-12-13-regulation-global-notion-grok-radar-da2b37815a.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 114772,
+      "subject_metaphor": "monumental stone archival gatehouse framing a precision brass plumb bob and graduated steel ruler resting on stacked sealed linen folios",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed symmetrical low-angle architectural shot, depicting monumental stone archival gatehouse framing a precision brass plumb bob and graduated steel ruler resting on stacked sealed linen folios. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single clean vermilion-red #C03F13 solid geometric circle stamp overlapping off-center. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-notion-grok-radar-56e416d8c5": {
+      "item_id": "global-notion-grok-radar-56e416d8c5",
+      "category": "模型与技术",
+      "category_slug": "models",
+      "image_path": "design/assets/illustrations/2026-12-13-models-global-notion-grok-radar-56e416d8c5.webp",
+      "imageUrl": "/assets/illustrations/2026-12-13-models-global-notion-grok-radar-56e416d8c5.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 112354,
+      "subject_metaphor": "wooden library card catalog drawers pulled half open on the left panel beside an antique brass magnifying glass on right",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Asymmetric split-frame diptych photo-collage with two overlapping halftone clippings on #D5C5AE newsprint, depicting wooden library card catalog drawers pulled half open on the left panel beside an antique brass magnifying glass on right. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a delicate vermilion-red #C03F13 thin horizontal registration hairline and tiny graphic dot. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-notion-grok-radar-c5d92b0f7e": {
+      "item_id": "global-notion-grok-radar-c5d92b0f7e",
+      "category": "监管与合规",
+      "category_slug": "regulation",
+      "image_path": "design/assets/illustrations/2026-12-13-regulation-global-notion-grok-radar-c5d92b0f7e.webp",
+      "imageUrl": "/assets/illustrations/2026-12-13-regulation-global-notion-grok-radar-c5d92b0f7e.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 102708,
+      "subject_metaphor": "grand neoclassical courthouse stone colonnade with fluted marble pillars and sharp sunlit geometric shadows converging overhead beneath a carved cornice",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed symmetrical low-angle architectural shot, depicting grand neoclassical courthouse stone colonnade with fluted marble pillars and sharp sunlit geometric shadows converging overhead beneath a carved cornice. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single clean vermilion-red #C03F13 solid geometric circle stamp overlapping off-center. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "cn-cn-cac-wxzw-17ef4b1779": {
+      "item_id": "cn-cn-cac-wxzw-17ef4b1779",
+      "category": "监管与合规",
+      "category_slug": "regulation",
+      "image_path": "design/assets/illustrations/2026-12-13-regulation-cn-cn-cac-wxzw-17ef4b1779.webp",
+      "imageUrl": "/assets/illustrations/2026-12-13-regulation-cn-cn-cac-wxzw-17ef4b1779.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 94348,
+      "subject_metaphor": "grand neoclassical courthouse stone colonnade with fluted marble pillars and sharp sunlit geometric shadows converging overhead beneath a carved cornice",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed symmetrical low-angle architectural shot, depicting grand neoclassical courthouse stone colonnade with fluted marble pillars and sharp sunlit geometric shadows converging overhead beneath a carved cornice. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single clean vermilion-red #C03F13 solid geometric circle stamp overlapping off-center. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    }
+  }
+}

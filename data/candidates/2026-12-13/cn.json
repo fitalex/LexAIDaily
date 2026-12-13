@@ -1,0 +1,24 @@
+[
+  {
+    "id": "cn-cn-cac-wxzw-17ef4b1779",
+    "region": "cn",
+    "source_id": "cn-cac-wxzw",
+    "source_name": "中央网信办网信政务（合规哨兵）",
+    "source_domain": "www.cac.gov.cn",
+    "source_url": "https://www.cac.gov.cn/2026-12/10/c_1798660091608346.htm",
+    "published_at": "2026-12-10",
+    "collected_at": "2026-12-12T03:44:43.507Z",
+    "category": "监管与合规",
+    "title": "第三届网络安全创新论坛开幕_中央网络安全和信息化委员会办公室",
+    "summary": "第三届网络安全创新论坛开幕 2026年12月10日 10:40 来源： 中国网信网 12月9日，以“筑基·智治·发展——人工智能时代的网络安全创新与发展”为主题的第三届网络安全创新论坛在湖北省武汉市开幕。中央网信办副主任、国家网信办副主任王京涛，武汉市委副书记、市人民政府市长熊征宇出席会议并致辞。王京涛在致辞中",
+    "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+    "practice_impact_is_ai_draft": true,
+    "fact_tier": "confirmed_fact",
+    "unverified": false,
+    "needs_human_check": true,
+    "high_risk_legal": true,
+    "effective_status": "not_applicable",
+    "headline": false,
+    "review_status": "pending_review"
+  }
+]
