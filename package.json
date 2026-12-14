@@ -21,6 +21,7 @@
     "export:dual": "node src/export/dual-export.mjs",
     "build:web": "node scripts/web/build-web.mjs",
     "visuals:daily": "node scripts/ops/daily-visuals.mjs",
+    "cover:generate": "node scripts/ops/wechat-cover.mjs",
     "wechat:draft": "node scripts/ops/wechat-draft.mjs",
     "visuals:prune": "node scripts/ops/prune-visuals.mjs",
     "automations:install": "node scripts/ops/automations.mjs",

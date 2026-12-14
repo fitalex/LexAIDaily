@@ -44,6 +44,11 @@ import {
   processArticleIllustration,
   processWechatCover,
 } from "./image-processor.mjs";
+import {
+  COVER_STYLE_VERSION,
+  planCoverCreative,
+  renderWechatCoverComposite,
+} from "./wechat-cover.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 export const MAX_WECHAT_TITLE_CHARS = 60;
@@ -675,12 +680,41 @@ export async function prepareDailyVisualPrompts({
     });
   }
 
+  const leadRaw = selected.items.find((it) => it?.headline) || selected.items[0];
+  const titleCandidates = await generateViralTitles({
+    date,
+    items: selected.items,
+    leadItem: leadRaw,
+    offline,
+    env,
+    fetchImpl,
+  });
+  const recommendedTitle = titleCandidates[0]?.title || leadRaw?.title || "";
+  const coverPlan = await planCoverCreative({
+    title: recommendedTitle,
+    category: leadRaw?.category || "",
+    summary: leadRaw?.summary || "",
+    offline,
+    env,
+    fetchImpl,
+  });
+
   return {
     date,
     sourceKind: selected.sourceKind,
     specVersion: spec.version,
+    issue: selected.bundle?.meta?.issue || "",
     items: planned,
     selectedItems: selected.items,
+    titleCandidates,
+    cover: {
+      style_version: COVER_STYLE_VERSION,
+      title: recommendedTitle,
+      hook_lines: coverPlan.hookLines,
+      visual_metaphor: coverPlan.visualMetaphor,
+      prompt: coverPlan.prompt,
+      output_filename: "cover.png",
+    },
   };
 }
 
@@ -861,14 +895,53 @@ export async function runDailyVisuals({
       }
     }
 
-    // Lead item & 900x383 WeChat Cover
+    // Generate 3 viral titles first so the WeChat cover (cover-v1) binds to candidate #1
     const leadRaw = plan.selectedItems.find((it) => it?.headline) || plan.selectedItems[0];
     const leadEntry = itemsManifest[leadRaw.id];
+    const titleCandidates = titleGenerator
+      ? await generateViralTitles({
+          date,
+          items: plan.selectedItems,
+          leadItem: leadRaw,
+          offline,
+          env,
+          fetchImpl,
+          titleGenerator,
+        })
+      : plan.titleCandidates ||
+        (await generateViralTitles({
+          date,
+          items: plan.selectedItems,
+          leadItem: leadRaw,
+          offline,
+          env,
+          fetchImpl,
+        }));
+    const selectedTitle = titleCandidates[0]?.title || leadRaw?.title || "";
+    const coverCreative =
+      plan.cover && plan.cover.title === selectedTitle
+        ? {
+            hookLines: plan.cover.hook_lines,
+            visualMetaphor: plan.cover.visual_metaphor,
+            prompt: plan.cover.prompt,
+          }
+        : await planCoverCreative({
+            title: selectedTitle,
+            category: leadRaw?.category || "",
+            summary: leadRaw?.summary || "",
+            offline,
+            env,
+            fetchImpl,
+          });
+
+    // 900x383 WeChat Cover (cover-v1: Economist-style visual metaphor + left-text/right-visual overlay)
     const coverRelPath = dailyCoverRelativePath(date);
     const absCoverPath = path.join(repoRoot, coverRelPath);
     let coverFallback = false;
     let coverBytes = 0;
     let coverNote = null;
+    let coverComposited = false;
+    let coverRenderer = null;
 
     if (!dryRun) {
       const preCover =
@@ -877,14 +950,18 @@ export async function runDailyVisuals({
         findPreGeneratedFile(preGeneratedDir, "wechat-cover");
       const leadSource = preCover || path.join(repoRoot, leadEntry.image_path);
       try {
-        const processedCover = processCoverFn({
-          inputPath: leadSource,
+        const renderedCover = renderWechatCoverComposite({
+          bgPath: leadSource,
           outputPath: absCoverPath,
-          width: 900,
-          height: 383,
+          date,
+          issue: plan.issue || "",
+          hookLines: coverCreative.hookLines,
+          imageProcessor: imageProcessor ? { processWechatCover: processCoverFn } : null,
         });
-        const verified = inspectJpegFn(processedCover.outputPath || absCoverPath);
+        const verified = inspectJpegFn(renderedCover.outputPath || absCoverPath);
         coverBytes = verified.bytes;
+        coverComposited = Boolean(renderedCover.composited);
+        coverRenderer = renderedCover.renderer || null;
         coverFallback = Boolean(!preCover && leadEntry.fallback);
         assetRecordsToRegister.push({
           path: coverRelPath,
@@ -894,9 +971,11 @@ export async function runDailyVisuals({
           height: 383,
           aspect: "2.35:1 公众号封面",
           bytes: coverBytes,
-          tool: preCover ? "Antigravity Nano Banana / 900×383 Cover" : `Derived from ${path.basename(leadSource)} (900×383 JPEG)`,
+          tool: preCover
+            ? "Antigravity Nano Banana / 900×383 cover-v1"
+            : `cover-v1 Overlay on ${path.basename(leadSource)} (900×383 JPEG)`,
           date,
-          prompt: leadEntry.prompt,
+          prompt: coverCreative.prompt,
           kind: "cover",
         });
       } catch (err) {
@@ -904,16 +983,6 @@ export async function runDailyVisuals({
         coverNote = String(err?.message || err);
       }
     }
-
-    const titleCandidates = await generateViralTitles({
-      date,
-      items: plan.selectedItems,
-      leadItem: leadRaw,
-      offline,
-      env,
-      fetchImpl,
-      titleGenerator,
-    });
 
     const manifest = {
       schema_version: "1.0",
@@ -930,10 +999,17 @@ export async function runDailyVisuals({
         bytes: coverBytes,
         lead_item_id: leadRaw.id,
         fallback: coverFallback,
+        style_version: COVER_STYLE_VERSION,
+        title_used: selectedTitle,
+        hook_lines: coverCreative.hookLines,
+        visual_metaphor: coverCreative.visualMetaphor,
+        prompt: coverCreative.prompt,
+        composited: coverComposited,
+        ...(coverRenderer ? { renderer: coverRenderer } : {}),
         ...(coverNote ? { note: coverNote } : {}),
       },
       title_candidates: titleCandidates,
-      selected_title: titleCandidates[0]?.title || "",
+      selected_title: selectedTitle,
       items: itemsManifest,
     };
 
@@ -988,10 +1064,14 @@ export function formatDraftPrPreviewComment(result, { repoSlug = "fitalex/LexAID
 
   lines.push(
     "",
-    "### 2. 公众号封面图（`900×383` / 2.35:1）",
+    "### 2. 公众号封面图（`900×383` / 2.35:1 · `cover-v1` 左文右图报刊版）",
     "",
     `- 路径：\`${manifest.cover.path}\`（主推头条：\`${manifest.cover.lead_item_id}\`${manifest.cover.fallback ? " · 基于基准图衍生" : ""}）`,
+    ...(Array.isArray(manifest.cover.hook_lines) && manifest.cover.hook_lines.length > 0
+      ? [`- 封面钩子大字：\`${manifest.cover.hook_lines.join(" / ")}\``]
+      : []),
     `- 预览链接：[查看封面图](${rawBase}/${manifest.cover.path})`,
+    `- 改标题后单独重生成封面：\`npm run cover:generate -- --date ${date} --title "<你的选定标题>"\``,
     "",
     "### 3. 单条资讯 v3.0 配图明细（21:9 WebP ≤ 120 KB）",
     "",
@@ -1149,7 +1229,19 @@ async function runCli() {
       maxItems: args.maxItems,
       offline: args.offline,
     });
-    console.log(JSON.stringify({ date: plan.date, sourceKind: plan.sourceKind, items: plan.items }, null, 2));
+    console.log(
+      JSON.stringify(
+        {
+          date: plan.date,
+          sourceKind: plan.sourceKind,
+          items: plan.items,
+          titleCandidates: plan.titleCandidates,
+          cover: plan.cover,
+        },
+        null,
+        2,
+      ),
+    );
     return;
   }
 
