@@ -46,7 +46,9 @@ import {
 } from "./image-processor.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
-const MAX_WECHAT_TITLE_CHARS = 32;
+export const MAX_WECHAT_TITLE_CHARS = 60;
+const IDEAL_WECHAT_TITLE_MIN_CHARS = 24;
+const IDEAL_WECHAT_TITLE_MAX_CHARS = 54;
 
 function defaultExec(cmd, args, opts = {}) {
   return execFileSync(cmd, args, {
@@ -74,8 +76,12 @@ function truncateWechatTitle(rawTitle, maxChars = MAX_WECHAT_TITLE_CHARS) {
 function cleanHeadlineSubject(title) {
   return String(title || "")
     .replace(/\s*[-–—|｜]\s*中华人民共和国最高人民法院.*$/g, "")
-    .replace(/\s*[-–—|｜].*$/g, "")
-    .replace(/[《》「」【】“”"']/g, "")
+    // Only strip trailing media/source suffixes separated by spaces or pipe, preserving in-word hyphens like "GPT-6.3"
+    .replace(/\s+[-–—]\s+[^-–—]{2,24}$/g, "")
+    .replace(/\s*[|｜]\s*[^|｜]{2,20}$/g, "")
+    .replace(/[\r\n\t]+/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/[。；，、,;:：]+$/g, "")
     .trim();
 }
 
@@ -196,54 +202,278 @@ export function selectItemsForDailyVisuals({
   };
 }
 
-function sliceCleanSubject(text, maxChars) {
-  const chars = [...String(text || "")];
-  if (chars.length <= maxChars) return chars.join("").trim();
-  const sliced = chars.slice(0, maxChars).join("");
-  // Avoid cutting an English/ASCII identifier mid-word when followed by ASCII letters/digits
-  if (/[A-Za-z0-9]$/.test(sliced) && /^[A-Za-z0-9]/.test(chars[maxChars] || "")) {
-    const trimmed = sliced.replace(/[A-Za-z0-9_-]+$/, "").trim();
-    if ([...trimmed].length >= 4) return trimmed;
+function stripUnbalancedBrackets(text) {
+  let out = String(text || "").trim();
+  const pairs = [
+    ["「", "」"],
+    ["『", "』"],
+    ["《", "》"],
+    ["“", "”"],
+    ["（", "）"],
+    ["(", ")"],
+  ];
+  for (const [open, close] of pairs) {
+    const lastOpen = out.lastIndexOf(open);
+    const lastClose = out.lastIndexOf(close);
+    if (lastOpen !== -1 && lastOpen > lastClose) {
+      out = out.slice(0, lastOpen).trim();
+    }
   }
-  return sliced.trim();
+  return out.replace(/[，,、；;：:\s]+$/g, "").trim();
+}
+
+const TRAILING_DANGLING_CHARS = /[的的地得与和及在向将被把从对为以并或而且仍已正要将：:，,、；;\s]+$/g;
+
+function stripDanglingTail(text) {
+  return stripUnbalancedBrackets(String(text || "").trim())
+    .replace(TRAILING_DANGLING_CHARS, "")
+    .trim();
+}
+
+function sliceCleanSubject(text, maxChars) {
+  const chars = [...String(text || "").trim()];
+  if (chars.length <= maxChars) return stripUnbalancedBrackets(chars.join("").trim());
+  const sliced = chars.slice(0, maxChars).join("");
+  // Avoid cutting an English/ASCII identifier or number/unit mid-token
+  if (/[A-Za-z0-9.%$]$/.test(sliced) && /^[A-Za-z0-9.%％]/.test(chars[maxChars] || "")) {
+    const trimmed = sliced.replace(/[A-Za-z0-9._$%-]+$/, "").trim();
+    if ([...trimmed].length >= 4) return stripDanglingTail(trimmed);
+  }
+  return stripDanglingTail(sliced);
+}
+
+/**
+ * Extract a complete, self-contained clause within `maxChars` without chopping mid-phrase.
+ * Prefers full title -> complete comma/semicolon clauses -> body after colon (dropping verbose
+ * publisher/report prefixes when space is tight) -> clean fallback slice.
+ */
+function extractHookClause(rawTitle, maxChars) {
+  const clean = cleanHeadlineSubject(rawTitle);
+  if (!clean) return "";
+  if ([...clean].length <= maxChars) return clean;
+
+  // 1. Try accumulating complete clauses from the full title (split on comma / semicolon)
+  const fullClauses = clean
+    .split(/(?<=[，,；;])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (fullClauses.length >= 2) {
+    let acc = "";
+    for (const part of fullClauses) {
+      const next = `${acc}${part}`;
+      if ([...next].length <= maxChars) {
+        acc = next;
+      } else {
+        break;
+      }
+    }
+    const candidate = stripUnbalancedBrackets(acc);
+    if ([...candidate].length >= Math.min(14, Math.floor(maxChars * 0.55)) && !/[：:]$/.test(candidate)) {
+      return candidate;
+    }
+  }
+
+  // 2. If there is a "Speaker/Report/CaseName：Core Claim" structure, try keeping "prefix：first body clause"
+  //    or dropping a verbose prefix so the core claim itself stays 100% intact.
+  const colonIdx = clean.search(/[：:]/);
+  if (colonIdx > 0 && colonIdx <= 48) {
+    const prefix = clean.slice(0, colonIdx).trim();
+    const body = clean.slice(colonIdx + 1).trim();
+    if (body) {
+      const bodyClauses = body
+        .split(/(?<=[，,；;])/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const firstBody = stripUnbalancedBrackets(bodyClauses[0] || body);
+
+      // Try prefix + firstBody when both fit completely
+      const withPrefix = `${prefix}：${firstBody}`;
+      if ([...withPrefix].length <= maxChars) {
+        return withPrefix;
+      }
+
+      // If prefix is verbose (e.g. "Citi 与 Hildebrandt 报告" / "Thomson Reuters 研究院"),
+      // returning the complete core claim from `body` is far punchier than a chopped sentence.
+      if ([...body].length <= maxChars) return body;
+      if ([...firstBody].length <= maxChars && [...firstBody].length >= 10) {
+        return firstBody;
+      }
+      return sliceCleanSubject(body, maxChars);
+    }
+  }
+
+  return sliceCleanSubject(clean, maxChars);
+}
+
+function extractEntitySignature(title) {
+  const clean = cleanHeadlineSubject(title);
+  const latinTokens = (clean.match(/[A-Za-z][A-Za-z0-9.-]{2,}/g) || []).map((t) =>
+    t.toLowerCase(),
+  );
+  return new Set(latinTokens);
+}
+
+function sharesMajorEntity(a, b) {
+  const sigA = extractEntitySignature(a?.title || "");
+  const sigB = extractEntitySignature(b?.title || "");
+  if (sigA.size === 0 || sigB.size === 0) return false;
+  for (const tok of sigA) {
+    if (sigB.has(tok) && !["ai", "llm", "agent", "agents", "ceo", "llp"].includes(tok)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+const HOOK_STRONG_PATTERN =
+  /(删库|撒谎|失控|越权|失效|缩减|裁员|消失|罚款|处罚|禁令|败诉|判赔|侵权|泄密|冻结|翻车|违约)/;
+const HOOK_RISK_PATTERN =
+  /(删库|撒谎|失控|越权|失效|罚款|处罚|禁令|诉讼|侵权|违约|风险|红线|警觉|警示|冻结|安全沙盒|泄漏|合规审查|反垄断|监管|立法|判决|新规)/;
+const HOOK_NUMBER_PATTERN = /(\d+(?:\.\d+)?\s*(?:小时|天|年|%|％|美元|万|亿|家|条|倍|KB|KiB|GB)|20\d{2})/;
+
+function scoreHookCandidate(item, lead) {
+  if (!item || item === lead || (lead?.id && item.id && item.id === lead.id)) return -999;
+  const text = `${item.title || ""} ${item.summary || ""}`;
+  let score = 0;
+  if (HOOK_RISK_PATTERN.test(item.title || "") && HOOK_STRONG_PATTERN.test(item.title || "")) {
+    score += 54;
+  } else if (HOOK_STRONG_PATTERN.test(item.title || "")) {
+    score += 44;
+  } else if (HOOK_RISK_PATTERN.test(item.title || "")) {
+    score += 24;
+  } else if (HOOK_RISK_PATTERN.test(text)) {
+    score += 12;
+  }
+  if (HOOK_NUMBER_PATTERN.test(item.title || "")) score += 18;
+  if (item.high_risk_legal) score += 20;
+  if (item.category === "监管与合规") score += 10;
+  if (item.category === "实务与工具") score += 10;
+  if (item.category === "行业与律所" || item.category === "商业与律所") score += 10;
+  // Prefer pairing the lead with a distinct topic/entity for higher curiosity & breadth
+  if (sharesMajorEntity(item, lead)) score -= 24;
+  return score;
+}
+
+function buildRiskPainTitle(item, fallbackLead) {
+  const target = item || fallbackLead || {};
+  const clean = cleanHeadlineSubject(target.title || "法律AI实务合规动态");
+  const isRisky = HOOK_RISK_PATTERN.test(clean) || Boolean(target.high_risk_legal);
+  const alreadyQuestion = /[？?]$/.test(clean);
+  if (alreadyQuestion) {
+    return extractHookClause(clean, MAX_WECHAT_TITLE_CHARS);
+  }
+  const hookSuffix = isRisky
+    ? "，律所与法务如何避坑？"
+    : "，法律团队该如何应对？";
+
+  if ([...clean].length + [...hookSuffix].length <= MAX_WECHAT_TITLE_CHARS) {
+    return `${clean}${hookSuffix}`;
+  }
+  const core = extractHookClause(clean, MAX_WECHAT_TITLE_CHARS - [...hookSuffix].length);
+  if ([...core].length >= 16) {
+    return `${core}${hookSuffix}`;
+  }
+  return extractHookClause(clean, MAX_WECHAT_TITLE_CHARS);
+}
+
+function combineTwoHighlights(leadClean, secondTitle, sep = "｜") {
+  const secondClean = cleanHeadlineSubject(secondTitle || "");
+  if (!secondClean) return extractHookClause(leadClean, MAX_WECHAT_TITLE_CHARS);
+  if ([...leadClean].length + [...secondClean].length + 1 <= MAX_WECHAT_TITLE_CHARS) {
+    return `${leadClean}${sep}${secondClean}`;
+  }
+  // Give the lead enough room for its first complete clause (up to 33 chars), then fit second cleanly
+  const leadPart = extractHookClause(leadClean, 33);
+  const remainBudget = Math.max(18, MAX_WECHAT_TITLE_CHARS - [...leadPart].length - 1);
+  const secPart = extractHookClause(secondClean, remainBudget);
+  if (secPart && [...leadPart].length + [...secPart].length + 1 <= MAX_WECHAT_TITLE_CHARS) {
+    return `${leadPart}${sep}${secPart}`;
+  }
+  return extractHookClause(leadClean, MAX_WECHAT_TITLE_CHARS);
 }
 
 export function buildDeterministicViralTitles({ date, items = [], leadItem = null } = {}) {
   const lead = leadItem || items.find((i) => i?.headline) || items[0] || {};
-  const leadSubject = cleanHeadlineSubject(lead.title || "法律AI早报");
-  const shortLead = sliceCleanSubject(leadSubject, 16);
+  const leadClean = cleanHeadlineSubject(lead.title || "法律AI实务早报");
   const mmdd = String(date || "").slice(5);
-  const count = items.length || 1;
-  const regItem = items.find((i) => i?.category === "监管与合规" || i?.high_risk_legal) || lead;
-  const regShort = sliceCleanSubject(cleanHeadlineSubject(regItem.title || "AI合规新规"), 14);
+
+  const others = items.filter((it) => it && it !== lead && (!lead?.id || it.id !== lead.id));
+  const rankedSecondary = [...others].sort(
+    (a, b) => scoreHookCandidate(b, lead) - scoreHookCandidate(a, lead),
+  );
+  const secondary = rankedSecondary[0] || null;
+  const tertiary =
+    rankedSecondary.find((it) => it !== secondary && !sharesMajorEntity(it, secondary)) ||
+    rankedSecondary[1] ||
+    null;
+
+  // 1. 推荐首选：围绕 1-2 则最具张力的重点信息做双焦点组合（头条 + 最强钩子次重点）
+  let title1;
+  if (secondary) {
+    title1 = truncateWechatTitle(
+      combineTwoHighlights(leadClean, secondary.title || "", "；"),
+      MAX_WECHAT_TITLE_CHARS,
+    );
+  } else {
+    title1 = truncateWechatTitle(
+      [...leadClean].length <= 42 && mmdd ? `${leadClean}｜${mmdd}法律AI早报` : leadClean,
+      MAX_WECHAT_TITLE_CHARS,
+    );
+  }
+
+  // 2. 风险警示 / 痛点冲击：聚焦最具合规/翻车/治理警示价值的单则重点
+  const riskTarget =
+    rankedSecondary.find(
+      (it) => HOOK_RISK_PATTERN.test(it.title || "") || it.high_risk_legal || it.category === "监管与合规",
+    ) ||
+    secondary ||
+    lead;
+  const title2 = truncateWechatTitle(buildRiskPainTitle(riskTarget, lead), MAX_WECHAT_TITLE_CHARS);
+
+  // 3. 头条深挖 / 行业风向：保留头条完整核心，或与第 3 则实务/架构重点形成对照
+  let title3;
+  if (tertiary) {
+    title3 = truncateWechatTitle(
+      combineTwoHighlights(leadClean, tertiary.title || "", "｜"),
+      MAX_WECHAT_TITLE_CHARS,
+    );
+  } else {
+    const prefix = mmdd ? `${mmdd}法律AI早报｜` : "法律AI早报｜";
+    const body = extractHookClause(leadClean, MAX_WECHAT_TITLE_CHARS - [...prefix].length);
+    title3 = truncateWechatTitle(`${prefix}${body}`, MAX_WECHAT_TITLE_CHARS);
+  }
 
   const candidates = [
     {
       rank: 1,
       recommended: true,
-      angle: "实务痛点/头条聚焦（推荐首选）",
-      title: truncateWechatTitle(`${shortLead}：律所法务必看${count}条情报`),
+      angle: "双重点钩子/头条＋高热警示（推荐首选）",
+      title: title1,
     },
     {
       rank: 2,
       recommended: false,
-      angle: "监管合规/风险红线",
-      title: truncateWechatTitle(`${mmdd}法律AI早报｜${regShort}等${count}则`),
+      angle: "风险警示/实务痛点切入",
+      title: title2,
     },
     {
       rank: 3,
       recommended: false,
-      angle: "一线实务/行业风向",
-      title: truncateWechatTitle(`法律AI实务雷达：${shortLead}引关注`),
+      angle: "头条深挖/行业实务对照",
+      title: title3,
     },
   ];
 
-  // Ensure all 3 titles are unique and <= 32 chars
+  // Ensure all 3 titles are unique and <= MAX_WECHAT_TITLE_CHARS
   const seen = new Set();
   return candidates.map((c, idx) => {
     let t = truncateWechatTitle(c.title, MAX_WECHAT_TITLE_CHARS);
     if (seen.has(t)) {
-      t = truncateWechatTitle(`${t.slice(0, 26)}（${idx + 1}）`, MAX_WECHAT_TITLE_CHARS);
+      const prefix = mmdd ? `${mmdd}早报｜` : "";
+      const alt = prefix && !t.startsWith(prefix)
+        ? `${prefix}${t}`
+        : `${sliceCleanSubject(t, MAX_WECHAT_TITLE_CHARS - 4)}（${idx + 1}）`;
+      t = truncateWechatTitle(alt, MAX_WECHAT_TITLE_CHARS);
     }
     seen.add(t);
     return { ...c, title: t };
@@ -277,38 +507,56 @@ export async function generateViralTitles({
     try {
       const lead = leadItem || items.find((i) => i?.headline) || items[0];
       const briefList = items
-        .slice(0, 5)
-        .map((it, idx) => `${idx + 1}. [${it.category}] ${it.title}`)
+        .slice(0, 6)
+        .map((it, idx) => {
+          const sum = it.summary ? `｜摘要：${sliceCleanSubject(it.summary, 110)}` : "";
+          const impact = it.practice_impact_brief
+            ? `｜实务影响：${sliceCleanSubject(it.practice_impact_brief, 70)}`
+            : "";
+          return `${idx + 1}. [${it.category}] ${it.title}${sum}${impact}`;
+        })
         .join("\n");
-      const res = await fetchWithRetry(
-        `${llm.apiBase}/chat/completions`,
-        {
-          method: "POST",
-          headers: {
-            "content-type": "application/json",
-            authorization: `Bearer ${llm.apiKey}`,
-          },
-          body: JSON.stringify({
-            model: llm.model,
-            temperature: 0.5,
-            response_format: { type: "json_object" },
-            messages: [
-              {
-                role: "system",
-                content:
-                  "你是法律AI媒体主编。基于给定当日新闻生成3个公众号爆款标题备选，严禁编造事实、严禁夸张造谣，每条严格不超过32个汉字/字符。输出JSON：{\"titles\":[{\"angle\":\"...\",\"title\":\"...\"}]}，第1条为推荐首选。",
-              },
-              {
-                role: "user",
-                content: `日期：${date}\n头条：${lead?.title || ""}\n重点条目：\n${briefList}`,
-              },
-            ],
-          }),
+      const res = await fetchWithRetry(`${llm.apiBase}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${llm.apiKey}`,
         },
-        { fetchImpl, timeoutMs, retries: 1 },
-      );
+        body: JSON.stringify({
+          model: llm.model,
+          temperature: 0.6,
+          response_format: { type: "json_object" },
+          messages: [
+            {
+              role: "system",
+              content: [
+                "你是头部法律AI自媒体主编，擅长为律所合伙人、律师与企业法务撰写高打开率的微信公众号标题。",
+                "请基于当日日报内容生成 3 个差异化的公众号标题备选，严格遵守以下规则：",
+                `1. 聚焦 1-2 则最具冲击力或实务价值的重点信息展开，绝不强行概括全部条目；严禁使用“律所法务必看X条情报”“XX等X则”“XX引关注”等空洞八股套话。`,
+                `2. 字数控制在 ${IDEAL_WECHAT_TITLE_MIN_CHARS}-${IDEAL_WECHAT_TITLE_MAX_CHARS} 个字符（硬上限 ${MAX_WECHAT_TITLE_CHARS} 字符），表达完整通顺，绝不半截截断型号、人名或动词。`,
+                "3. 善用自媒体标题钩子：具体数字/结果反差、痛点与翻车警示、双重点张力组合、反常识观点或实务追问，让法律从业者一眼看到切身利害。",
+                "4. 3 条备选须覆盖 3 种不同角度：第1条（推荐首选）用“双重点组合/头条＋高热反差”；第2条用“风险警示/痛点冲击”；第3条用“一线实务洞察/行业趋势”。",
+                "5. 事实红线：所有产品型号、数字、主体与事件必须严格来自给定条目，严禁编造事实、严禁UC震惊体或夸大造谣。",
+                '输出严格JSON：{"titles":[{"angle":"...","title":"..."}]}，第1条为推荐首选。',
+              ].join("\n"),
+            },
+            {
+              role: "user",
+              content: `日期：${date}\n主推头条：${lead?.title || ""}\n当日重点条目（共 ${items.length} 条，以下列出前 ${Math.min(items.length, 6)} 条）：\n${briefList}`,
+            },
+          ],
+        }),
+        fetchImpl,
+        timeoutMs,
+        retries: 1,
+        useEnvProxy: true,
+        env,
+      });
       if (res.ok) {
-        const data = await res.json();
+        const data =
+          typeof res.json === "function"
+            ? await res.json()
+            : JSON.parse(Buffer.from(res.buffer || []).toString("utf8"));
         const raw = data?.choices?.[0]?.message?.content || "";
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed?.titles) && parsed.titles.length >= 3) {
@@ -729,7 +977,7 @@ export function formatDraftPrPreviewComment(result, { repoSlug = "fitalex/LexAID
     "",
     `> 由 Antigravity \`07:35 CST\` 自动图文流水线生成（严格遵守 \`design/illustration-spec.md\` v3.0 与 D-014 溯源登记）。`,
     "",
-    "### 1. 公众号爆款标题备选（≤ 32 字）",
+    `### 1. 公众号爆款标题备选（≤ ${MAX_WECHAT_TITLE_CHARS} 字）`,
     "",
   ];
 

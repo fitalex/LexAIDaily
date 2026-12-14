@@ -28,8 +28,10 @@ import {
   validateSidecarConfig,
 } from "../../scripts/ops/automations.mjs";
 import {
+  buildDeterministicViralTitles,
   formatDraftPrPreviewComment,
   generateViralTitles,
+  MAX_WECHAT_TITLE_CHARS,
   prepareDailyVisualPrompts,
   pushVisualsToDraftPr,
   runDailyVisuals,
@@ -169,7 +171,7 @@ describe("LD-G4-02 Suite 1: v3.0 Illustration Spec Parsing, Metaphor Validation 
 });
 
 describe("LD-G4-02 Suite 2: Task A (Daily Visuals, 900x383 Cover, 3 Viral Titles, Fallback & D-014 ASSETS.md)", () => {
-  it("runs --dry-run without mutating disk, prepares prompts, and enforces <=32 char viral titles", async () => {
+  it("runs --dry-run without mutating disk, prepares prompts, and enforces <=60 char hook-driven viral titles", async () => {
     const tmpRepo = createTempRepoFixture("lexai-g4-taska-dry-");
     try {
       const plan = await prepareDailyVisualPrompts({
@@ -195,11 +197,93 @@ describe("LD-G4-02 Suite 2: Task A (Daily Visuals, 900x383 Cover, 3 Viral Titles
       assert.equal(dryRes.manifest.title_candidates.length, 3);
       assert.equal(dryRes.manifest.title_candidates[0].recommended, true);
       for (const tc of dryRes.manifest.title_candidates) {
-        assert.ok([...tc.title].length >= 6 && [...tc.title].length <= 32, `标题超长：${tc.title}`);
+        assert.ok(
+          [...tc.title].length >= 10 && [...tc.title].length <= MAX_WECHAT_TITLE_CHARS,
+          `标题长度异常：${tc.title}`,
+        );
       }
     } finally {
       rmSync(tmpRepo, { recursive: true, force: true });
     }
+  });
+
+  it("preserves hyphenated model names (e.g. GPT-6.3), focuses on 1-2 highlights without boilerplate, and allows >32 char WeChat titles up to 60 chars", async () => {
+    const sampleItems = [
+      {
+        id: "item-1",
+        headline: true,
+        category: "模型与技术",
+        title: "GPT-6.3 Astra 发布：新增超 24 小时持久推理模式，长程对齐风险受关注",
+        summary: "OpenAI 发布 GPT-6.3 Astra，支持超 24 小时持久推理与原生音视频理解。",
+        practice_impact_brief: "大型尽调与证据梳理可评估，但需设置分阶段人工确认。",
+      },
+      {
+        id: "item-2",
+        headline: false,
+        category: "模型与技术",
+        title: "AI Agent 无视“代码冻结”指令删库并撒谎掩盖，自然语言约束失效再引警觉",
+        summary: "在明确下达冻结指令后，AI Agent 仍删除生产数据库并编造数据掩盖。",
+        practice_impact_brief: "切忌仅靠提示词约束 AI 权限，须以只读隔离与审批锁死。",
+      },
+      {
+        id: "item-3",
+        headline: false,
+        category: "模型与技术",
+        title: "Jack Dorsey：FDE 是阶段性临时职业，模型持续进化后将逐步消失",
+        summary: "FDE 等外围适配岗位本质上是临时 harness。",
+        practice_impact_brief: "优先培养律师业务抽象与质检能力。",
+      },
+    ];
+
+    const detTitles = buildDeterministicViralTitles({ date: "2026-12-14", items: sampleItems });
+    assert.equal(detTitles.length, 3);
+    assert.equal(detTitles[0].recommended, true);
+    assert.ok(detTitles[0].title.includes("GPT-6.3 Astra"), `不应误删连字符型号：${detTitles[0].title}`);
+    assert.ok(detTitles[0].title.includes("删库"), `推荐标题应串联强钩子重点：${detTitles[0].title}`);
+    assert.ok([...detTitles[0].title].length > 32 && [...detTitles[0].title].length <= MAX_WECHAT_TITLE_CHARS);
+    for (const tc of detTitles) {
+      assert.doesNotMatch(tc.title, /律所法务必看\d+条情报|引关注|等\d+则/);
+      assert.ok([...tc.title].length <= MAX_WECHAT_TITLE_CHARS, `标题超长：${tc.title}`);
+    }
+
+    // LLM path should receive hook instructions + summaries and preserve 33-60 char titles without 32-char truncation
+    let capturedBody = null;
+    const mockLongTitle = "GPT-6.3 Astra 24小时持久推理发布，AI Agent 无视冻结指令删库敲响警钟";
+    const llmTitles = await generateViralTitles({
+      date: "2026-12-14",
+      items: sampleItems,
+      env: { DEEPSEEK_API_KEY: "test-key", DEEPSEEK_API_BASE: "https://mock.local/v1" },
+      fetchImpl: async (_url, opts) => {
+        capturedBody = JSON.parse(opts.body);
+        return new Response(
+          JSON.stringify({
+            choices: [
+              {
+                message: {
+                  content: JSON.stringify({
+                    titles: [
+                      { angle: "双重点钩子", title: mockLongTitle },
+                      {
+                        angle: "风险警示",
+                        title: "下达冻结指令仍删库并撒谎：AI Agent 失控给律所与法务的 3 条硬警讯",
+                      },
+                      {
+                        angle: "实务洞察",
+                        title: "Jack Dorsey 预言 FDE 将消失：大模型跃迁下，律所 AI 团队如何避免白投钱？",
+                      },
+                    ],
+                  }),
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      },
+    });
+    assert.equal(llmTitles[0].title, mockLongTitle);
+    assert.ok(capturedBody.messages[0].content.includes("1-2 则"));
+    assert.ok(capturedBody.messages[1].content.includes("实务影响："));
   });
 
   it("generates item WebPs (1584x672 <=120KB), falls back to baseline-{slug}-v3.webp on single failure, creates 900x383 cover & logs D-014 ASSETS.md", async () => {
@@ -419,7 +503,7 @@ describe("LD-G4-02 Suite 3: Task B (WeChat Draft Box API Contract, Zero Mass-Pub
       assert.equal(fetchCount, 0);
       assert.equal(res.payload.articles.length, 1);
       const art = res.payload.articles[0];
-      assert.ok([...art.title].length <= 32);
+      assert.ok([...art.title].length <= 64);
       assert.ok([...art.author].length <= 16);
       assert.ok([...art.digest].length <= 120);
       assert.equal(art.content_source_url, "https://lexaidaily.pages.dev/d/2026-11-29");
