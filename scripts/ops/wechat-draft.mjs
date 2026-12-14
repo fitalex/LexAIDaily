@@ -576,7 +576,7 @@ export async function runWechatDraftSync({
         visuals?.title_candidates?.find((c) => c.recommended)?.title ||
         visuals?.title_candidates?.[0]?.title ||
         `${date.slice(5)} 法律AI早报｜${leadItem.title}`,
-      32,
+      64,
     );
     const resolvedAuthor = truncateChars(author || DEFAULT_AUTHOR, 16, { ellipsis: "" });
     const resolvedDigest = truncateChars(bundle.meta.digest, 120);
