@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T00:18:08.112Z",
+  "spec_version": "v3.0",
+  "source_kind": "bundle",
+  "cover": {
+    "path": "design/assets/covers/2026-12-14-wechat-cover.jpg",
+    "imageUrl": "/assets/covers/2026-12-14-wechat-cover.jpg",
+    "width": 900,
+    "height": 383,
+    "format": "jpg",
+    "bytes": 74263,
+    "lead_item_id": "global-notion-grok-radar-d24ca3ac97",
+    "fallback": true
+  },
+  "title_candidates": [
+    {
+      "rank": 1,
+      "recommended": true,
+      "angle": "实务痛点/头条聚焦（推荐首选）",
+      "title": "GPT：律所法务必看8条情报"
+    },
+    {
+      "rank": 2,
+      "recommended": false,
+      "angle": "监管合规/风险红线",
+      "title": "12-14法律AI早报｜Aaron Levie：模型等8则"
+    },
+    {
+      "rank": 3,
+      "recommended": false,
+      "angle": "一线实务/行业风向",
+      "title": "法律AI实务雷达：GPT引关注"
+    }
+  ],
+  "selected_title": "GPT：律所法务必看8条情报",
+  "items": {
+    "global-notion-grok-radar-d24ca3ac97": {
+      "item_id": "global-notion-grok-radar-d24ca3ac97",
+      "category": "模型与技术",
+      "category_slug": "models",
+      "image_path": "design/assets/illustrations/baseline-models-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-models-v3.webp",
+      "fallback": true,
+      "fallback_reason": "image_generator_unavailable_or_failed",
+      "width": 1584,
+      "height": 672,
+      "bytes": 112062,
+      "subject_metaphor": "a faceted crystal optical glass prism refracting crisp light beams on the left panel paired with a vintage brass lens",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Asymmetric split-frame diptych photo-collage with two overlapping halftone clippings on #D5C5AE newsprint, depicting a faceted crystal optical glass prism refracting crisp light beams on the left panel paired with a vintage brass lens. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a delicate vermilion-red #C03F13 thin horizontal registration hairline and tiny graphic dot. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "baseline-v3-fallback"
+    },
+    "global-notion-grok-radar-e5f82ebeba": {
+      "item_id": "global-notion-grok-radar-e5f82ebeba",
+      "category": "监管与合规",
+      "category_slug": "regulation",
+      "image_path": "design/assets/illustrations/2026-12-14-regulation-global-notion-grok-radar-e5f82ebeba.webp",
+      "imageUrl": "/assets/illustrations/2026-12-14-regulation-global-notion-grok-radar-e5f82ebeba.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 100600,
+      "subject_metaphor": "grand neoclassical courthouse stone colonnade with fluted marble pillars and sharp sunlit geometric shadows converging overhead beneath a carved cornice",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed symmetrical low-angle architectural shot, depicting grand neoclassical courthouse stone colonnade with fluted marble pillars and sharp sunlit geometric shadows converging overhead beneath a carved cornice. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single clean vermilion-red #C03F13 solid geometric circle stamp overlapping off-center. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-notion-grok-radar-fa95c20401": {
+      "item_id": "global-notion-grok-radar-fa95c20401",
+      "category": "模型与技术",
+      "category_slug": "models",
+      "image_path": "design/assets/illustrations/2026-12-14-models-global-notion-grok-radar-fa95c20401.webp",
+      "imageUrl": "/assets/illustrations/2026-12-14-models-global-notion-grok-radar-fa95c20401.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 100862,
+      "subject_metaphor": "a faceted crystal optical glass prism refracting crisp light beams on the left panel paired with a vintage brass lens",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Asymmetric split-frame diptych photo-collage with two overlapping halftone clippings on #D5C5AE newsprint, depicting a faceted crystal optical glass prism refracting crisp light beams on the left panel paired with a vintage brass lens. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a delicate vermilion-red #C03F13 thin horizontal registration hairline and tiny graphic dot. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-notion-grok-radar-9f6a75c8a3": {
+      "item_id": "global-notion-grok-radar-9f6a75c8a3",
+      "category": "模型与技术",
+      "category_slug": "models",
+      "image_path": "design/assets/illustrations/2026-12-14-models-global-notion-grok-radar-9f6a75c8a3.webp",
+      "imageUrl": "/assets/illustrations/2026-12-14-models-global-notion-grok-radar-9f6a75c8a3.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 106120,
+      "subject_metaphor": "wooden library card catalog drawers pulled half open on the left panel beside an antique brass magnifying glass on right",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Asymmetric split-frame diptych photo-collage with two overlapping halftone clippings on #D5C5AE newsprint, depicting wooden library card catalog drawers pulled half open on the left panel beside an antique brass magnifying glass on right. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a delicate vermilion-red #C03F13 thin horizontal registration hairline and tiny graphic dot. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-notion-grok-radar-62f64de6bb": {
+      "item_id": "global-notion-grok-radar-62f64de6bb",
+      "category": "模型与技术",
+      "category_slug": "models",
+      "image_path": "design/assets/illustrations/2026-12-14-models-global-notion-grok-radar-62f64de6bb.webp",
+      "imageUrl": "/assets/illustrations/2026-12-14-models-global-notion-grok-radar-62f64de6bb.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 19162,
+      "subject_metaphor": "a faceted crystal optical glass prism refracting crisp light beams on the left panel paired with a vintage brass lens",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Asymmetric split-frame diptych photo-collage with two overlapping halftone clippings on #D5C5AE newsprint, depicting a faceted crystal optical glass prism refracting crisp light beams on the left panel paired with a vintage brass lens. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a delicate vermilion-red #C03F13 thin horizontal registration hairline and tiny graphic dot. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-notion-grok-radar-4da46ab20a": {
+      "item_id": "global-notion-grok-radar-4da46ab20a",
+      "category": "模型与技术",
+      "category_slug": "models",
+      "image_path": "design/assets/illustrations/2026-12-14-models-global-notion-grok-radar-4da46ab20a.webp",
+      "imageUrl": "/assets/illustrations/2026-12-14-models-global-notion-grok-radar-4da46ab20a.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 101076,
+      "subject_metaphor": "a faceted crystal optical glass prism refracting crisp light beams on the left panel paired with a vintage brass lens",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Asymmetric split-frame diptych photo-collage with two overlapping halftone clippings on #D5C5AE newsprint, depicting a faceted crystal optical glass prism refracting crisp light beams on the left panel paired with a vintage brass lens. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a delicate vermilion-red #C03F13 thin horizontal registration hairline and tiny graphic dot. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-global-legora-blog-473ab4d841": {
+      "item_id": "global-global-legora-blog-473ab4d841",
+      "category": "实务与工具",
+      "category_slug": "practice",
+      "image_path": "design/assets/illustrations/baseline-practice-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-practice-v3.webp",
+      "fallback": true,
+      "fallback_reason": "image_generator_unavailable_or_failed",
+      "width": 1584,
+      "height": 672,
+      "bytes": 108480,
+      "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "baseline-v3-fallback"
+    },
+    "global-notion-grok-radar-13cce3bc1d": {
+      "item_id": "global-notion-grok-radar-13cce3bc1d",
+      "category": "模型与技术",
+      "category_slug": "models",
+      "image_path": "design/assets/illustrations/2026-12-14-models-global-notion-grok-radar-13cce3bc1d.webp",
+      "imageUrl": "/assets/illustrations/2026-12-14-models-global-notion-grok-radar-13cce3bc1d.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 113920,
+      "subject_metaphor": "a faceted crystal optical glass prism refracting crisp light beams on the left panel paired with a vintage brass lens",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Asymmetric split-frame diptych photo-collage with two overlapping halftone clippings on #D5C5AE newsprint, depicting a faceted crystal optical glass prism refracting crisp light beams on the left panel paired with a vintage brass lens. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a delicate vermilion-red #C03F13 thin horizontal registration hairline and tiny graphic dot. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    }
+  }
+}
