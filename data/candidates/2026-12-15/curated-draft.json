@@ -1,0 +1,808 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "LexAIDaily",
+    "column": "法律 AI 每日实务雷达",
+    "issue": "Issue-2026-12-15",
+    "date": "2026-12-15",
+    "date_line": "2026-12-15 · 双轨汇流 AI 初稿",
+    "internal": true,
+    "internal_note": "Gate 2 自动汇流初稿，未经人工终审不得对外发布",
+    "digest": "LexAIDaily 2026-12-15 法律 AI 实务雷达：共汇流 18 条一手候选，7 条入深度选题池。（降级提示：异常源=cn-ruanyifeng-blog(error)；LLM降级=18条）",
+    "disclaimer": "本简报摘要与实务评述均为 AI 初稿，仅作法律从业者信息参考，不构成正式法律意见；请以一手原始出处为准。",
+    "generated_at": "2026-12-15T00:31:16.310Z"
+  },
+  "items": [
+    {
+      "id": "global-openai-news-rss-07658956d3",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/index/is-insurance-the-answer",
+      "published_at": "2026-12-15",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "实务与工具",
+      "title": "Is insurance the answer?",
+      "summary": "Author’s note: This post reflects the author’s own views, and not necessarily the views of OpenAI or any of its other employees.Over the past year, as the stake",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Author’s note: This post reflects the author’s own views, and not necessarily the views of OpenAI or any of its other employees.Over the past year, as the stakes of frontier AI development have risen,",
+          "heir job is to price that risk, rather than simply write about it, or develop wholly subjective opinions about it.",
+          "or insurance in particular."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Author’s note: This post reflects the author’s own views, and not necessarily the views of OpenAI or any of its other employees.Over the past year, as",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "heir job is to price that risk, rather than simply write about it, or develop wholly subjective opinions about it.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "or insurance in particular.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-15 披露，聚焦「Is insurance the answer?」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-sspai-home-ad561d490c",
+      "region": "cn",
+      "source_id": "cn-sspai-home",
+      "source_name": "少数派（效率工具与 AI 工作流实战）",
+      "source_domain": "sspai.com",
+      "source_url": "https://sspai.com/post/120722",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "实务与工具",
+      "title": "派早报：vivo 发布 vivo S70 系列新机等 - 少数派",
+      "summary": "12 月 14 日，vivo 发布 vivo S70 系列新机，包括 vivo S70 与 vivo S70 旗舰版。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "12 月 14 日，vivo 发布 vivo S70 系列新机，包括 vivo S70 与 vivo S70 旗舰版。",
+          "S70 系列主打人像与 Live 拍摄，推出前后置 4K 闪光 Live、闪光定格 Live、3D 空间 Live 等功能，并推出专业人像闪光套装与氙气闪柔小方灯等配件。",
+          "vivo S70 采用天玑 8450 满血版处理器。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "12 月 14 日，vivo 发布 vivo S70 系列新机，包括 vivo S70 与 vivo S70 旗舰版。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "S70 系列主打人像与 Live 拍摄，推出前后置 4K 闪光 Live、闪光定格 Live、3D 空间 Live 等功能，并推出专业人像闪光套装与氙气闪柔小方灯等配件。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "vivo S70 采用天玑 8450 满血版处理器。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 少数派（效率工具与 AI 工作流实战） 于 2026-12-14 披露，聚焦「派早报：vivo 发布 vivo S70 系列新机等 - 少数派」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-artificial-lawyer-21be4d9d22",
+      "region": "global",
+      "source_id": "artificial-lawyer",
+      "source_name": "Artificial Lawyer",
+      "source_domain": "www.artificiallawyer.com",
+      "source_url": "https://www.artificiallawyer.com/2026/12/14/ai-wont-transform-legal-services-unless-clients-take-the-lead",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "实务与工具",
+      "title": "AI Won’t Transform Legal Services Unless Clients Take the Lead",
+      "summary": "By Simon Black.，详见一手原始信源披露内容。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "By Simon Black.",
+          "emand for legal services and therefore pricing and profitability.",
+          "ients can combine internal resources, technology and external providers in ways that were previously uneconomic or impractical."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "By Simon Black.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "emand for legal services and therefore pricing and profitability.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "ients can combine internal resources, technology and external providers in ways that were previously uneconomic or impractical.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Artificial Lawyer 于 2026-12-14 披露，聚焦「AI Won’t Transform Legal Services Unless Clients Take the Lead」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-artificial-lawyer-460845d840",
+      "region": "global",
+      "source_id": "artificial-lawyer",
+      "source_name": "Artificial Lawyer",
+      "source_domain": "www.artificiallawyer.com",
+      "source_url": "https://www.artificiallawyer.com/2026/12/14/absorb-the-knowledge-the-borg-understand-legal-ai",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "实务与工具",
+      "title": "Absorb the Knowledge! – The Borg Understand Legal AI",
+      "summary": "When I joined the world of strategy consulting in 2008, the primary merger goal of law firms was to boost their geographical footprint.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "When I joined the world of strategy consulting in 2008, the primary merger goal of law firms was to boost their geographical footprint.",
+          "Today, there is an excellent AI-based reason for legal sector M&A, and partner hires: absorbing knowledge, and that’s something the Borg would understand.",
+          "The Borg, a group of cyborgs from Star Trek who travel the galaxy absorbing civilisations in order to add their targets’ knowledge to their collective, have a lot in common with law firm mergers, espe"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "When I joined the world of strategy consulting in 2008, the primary merger goal of law firms was to boost their geographical footprint.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Today, there is an excellent AI-based reason for legal sector M&A, and partner hires: absorbing knowledge, and that’s something the Borg would underst",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "The Borg, a group of cyborgs from Star Trek who travel the galaxy absorbing civilisations in order to add their targets’ knowledge to their collective",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Artificial Lawyer 于 2026-12-14 披露，聚焦「Absorb the Knowledge! – The Borg Understand Legal AI」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-global-legora-blog-5016425769",
+      "region": "global",
+      "source_id": "global-legora-blog",
+      "source_name": "Legora 官方博客",
+      "source_domain": "legora.com",
+      "source_url": "https://legora.com/blog/atlas-and-the-rise-of-living-legal-intelligence",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "实务与工具",
+      "title": "Atlas and the rise of living legal intelligence | Legora",
+      "summary": "Every legal team I talk to has more documents than anyone could ever read, and somewhere in them are the facts that can move a business or matter forward.Legal",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Every legal team I talk to has more documents than anyone could ever read, and somewhere in them are the facts that can move a business or matter forward.Legal work depends on an evolving body of fact",
+          "Those facts can be scattered across millions of documents, in different systems, formats, and even languages.",
+          "Finding them and understanding how they connect is one of the biggest challenges I hear from our customers.New evidence, amended agreements, and changes in the law can alter the direction of a case or"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Every legal team I talk to has more documents than anyone could ever read, and somewhere in them are the facts that can move a business or matter forw",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Those facts can be scattered across millions of documents, in different systems, formats, and even languages.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Finding them and understanding how they connect is one of the biggest challenges I hear from our customers.New evidence, amended agreements, and chang",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Legora 官方博客 于 2026-12-14 披露，聚焦「Atlas and the rise of living legal intelligence | Legora」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-116357e6fa",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@ericweinstein (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/ericweinstein/status/2132371776017486072",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "监管与合规",
+      "title": "Anthropic 禁用某类数学：加密安全与 AI 能力的边界之争",
+      "summary": "Anthropic 开始禁止某些数学用法，原因是与加密安全有关。",
+      "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Anthropic 开始禁止某些数学用法，原因是与加密安全有关。",
+          "Eric Weinstein 直接炸了。",
+          "Eric Weinstein 指出 Anthropic 正在禁止某些数学用法，疑似与椭圆曲线等加密相关工作有关，并对 Grok 提问。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Anthropic 开始禁止某些数学用法，原因是与加密安全有关。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Eric Weinstein 直接炸了。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Eric Weinstein 指出 Anthropic 正在禁止某些数学用法，疑似与椭圆曲线等加密相关工作有关，并对 Grok 提问。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@ericweinstein (Notion Grok 雷达) 于 2026-12-14 披露，聚焦「Anthropic 禁用某类数学：加密安全与 AI 能力的边界之争」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-44e223b32d",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@SavannahFeder (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/SavannahFeder/status/2132331189365268659",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "模型与技术",
+      "title": "Agent 多人协作新范式：从 Slack 聊天切到排序决策收件箱",
+      "summary": "你还在用 Slack 管 AI Agent？",
+      "practice_impact_brief": "法务与律所可评估该底座在长文档审阅与检索中的实务提效价值。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "你还在用 Slack 管 AI Agent？",
+          "这个产品把聊天干掉了，改成排序决策收件箱，书签 800 暴击。",
+          "Savannah Feder 发布产品，声称解决了 Agent 多人协作问题。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "你还在用 Slack 管 AI Agent？",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "这个产品把聊天干掉了，改成排序决策收件箱，书签 800 暴击。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Savannah Feder 发布产品，声称解决了 Agent 多人协作问题。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@SavannahFeder (Notion Grok 雷达) 于 2026-12-14 披露，聚焦「Agent 多人协作新范式：从 Slack 聊天切到排序决策收件箱」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-da3fa6c17b",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@thsottiaux (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/thsottiaux/status/2132375249044042232",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "监管与合规",
+      "title": "OpenAI：GPT-6.3 Astra 让人们更多做科学与动画，而不只是聊天",
+      "summary": "OpenAI 官方人员说：用了 GPT-6.3 Astra 的人，科学和做游戏动画的比例明显上升。",
+      "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "OpenAI 官方人员说：用了 GPT-6.3 Astra 的人，科学和做游戏动画的比例明显上升。",
+          "OpenAI 员工 Tibo 发文：人们用 GPT-6.3 Astra 做更多科学与数学，以及动画和视频游戏创作，远超之前模型。",
+          "互动数据（@thsottiaux，2026-12-14）：点赞 5876，书签 229，转发 166，回复 1408。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "OpenAI 官方人员说：用了 GPT-6.3 Astra 的人，科学和做游戏动画的比例明显上升。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "OpenAI 员工 Tibo 发文：人们用 GPT-6.3 Astra 做更多科学与数学，以及动画和视频游戏创作，远超之前模型。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "互动数据（@thsottiaux，2026-12-14）：点赞 5876，书签 229，转发 166，回复 1408。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@thsottiaux (Notion Grok 雷达) 于 2026-12-14 披露，聚焦「OpenAI：GPT-6.3 Astra 让人们更多做科学与动画，而不只是聊天」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-eb4d31a1fa",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@bidyut_io (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/bidyut_io/status/2132026483283562921",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "监管与合规",
+      "title": "GPT-6.3 Astra 幻觉率 64%：这个基准为什么被点燃",
+      "summary": "谁说 Astra 6.3 无敌？，详见一手原始信源披露内容。",
+      "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "谁说 Astra 6.3 无敌？",
+          "这个基准显示幻觉率 64%，远高于 Gemini 和 Claude。",
+          "博主 @bidyut_io 发出 Astra 6.3 在某基准上幻觉率达 64%，对比 Gemini 4 Neon 14%、Claude Opus 5.5 50%、Claude Fable 5.2 59%。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "谁说 Astra 6.3 无敌？",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "这个基准显示幻觉率 64%，远高于 Gemini 和 Claude。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "博主 @bidyut_io 发出 Astra 6.3 在某基准上幻觉率达 64%，对比 Gemini 4 Neon 14%、Claude Opus 5.5 50%、Claude Fable 5.2 59%。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@bidyut_io (Notion Grok 雷达) 于 2026-12-14 披露，聚焦「GPT-6.3 Astra 幻觉率 64%：这个基准为什么被点燃」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-062ab09e01",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/index/preserving-human-understanding",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "实务与工具",
+      "title": "Preserving human understanding in the age of superintelligence",
+      "summary": "Much has been said about AI ushering in an era of scientific discovery and widespread material prosperity.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Much has been said about AI ushering in an era of scientific discovery and widespread material prosperity.",
+          "lutions work.AI research, in particular, demands a higher standard of understanding to preserve meaningful human oversight.",
+          "le to humans by default."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Much has been said about AI ushering in an era of scientific discovery and widespread material prosperity.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "lutions work.AI research, in particular, demands a higher standard of understanding to preserve meaningful human oversight.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "le to humans by default.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-14 披露，聚焦「Preserving human understanding in the age of superintelligence」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-5410625b4f",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "实务与工具",
+      "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+      "summary": "CodeRabbit⁠(opens in a new window) helps developers review code, understand changes, and identify flaws and security issues, including in AI-generated code.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "CodeRabbit⁠(opens in a new window) helps developers review code, understand changes, and identify flaws and security issues, including in AI-generated code.",
+          "Product designer Isabella Wang shapes the app and the review comments that developers interact with.Before Isabella joined CodeRabbit, her design process started with creating designs in Figma or Phot",
+          "Even a small change after launch meant another handoff.At CodeRabbit, Isabella takes her designs all the way to customers with Codex⁠."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "CodeRabbit⁠(opens in a new window) helps developers review code, understand changes, and identify flaws and security issues, including in AI-generated",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Product designer Isabella Wang shapes the app and the review comments that developers interact with.Before Isabella joined CodeRabbit, her design proc",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Even a small change after launch meant another handoff.At CodeRabbit, Isabella takes her designs all the way to customers with Codex⁠.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-14 披露，聚焦「At CodeRabbit, a designer turns ideas into software with Codex」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-be7dd943d5",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/business/customer-stories/mixi-codex",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "实务与工具",
+      "title": "How teams across MIXI build software with Codex",
+      "summary": "MIXI is a leading Japanese technology company that brings people together through entertainment and communication.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "MIXI is a leading Japanese technology company that brings people together through entertainment and communication.",
+          "work quickly.Every new feature in long-running games like Monster Strike and Kotodaman adds to the list of things MIXI’s quality assurance (QA) team needs to test.",
+          "ner is in use.With guidance from Codex, the employee designed the system, wrote the software, bought parts in Tokyo’s Akihabara district, and assembled an infrared receiver."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "MIXI is a leading Japanese technology company that brings people together through entertainment and communication.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "work quickly.Every new feature in long-running games like Monster Strike and Kotodaman adds to the list of things MIXI’s quality assurance (QA) team n",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "ner is in use.With guidance from Codex, the employee designed the system, wrote the software, bought parts in Tokyo’s Akihabara district, and assemble",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-14 披露，聚焦「How teams across MIXI build software with Codex」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-us-courtlistener-8d41dc7c30",
+      "region": "global",
+      "source_id": "us-courtlistener",
+      "source_name": "CourtListener AI 判例订阅源（合规哨兵）",
+      "source_domain": "www.courtlistener.com",
+      "source_url": "https://www.courtlistener.com/opinion/11435053/dejesse-v-mrv-marketing-llc",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "判例与学术",
+      "title": "DeJesse v. MRV Marketing, LLC",
+      "summary": "of the use of generative artificial intelligence (AI), along with prior instances of the same conduct",
+      "practice_impact_brief": "诉讼与合规律师应关注裁判尺度及实证结论对办案策略的提示。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "of the use of generative artificial intelligence (AI), along with prior instances of the same conduct",
+          "Original document"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "of the use of generative artificial intelligence (AI), along with prior instances of the same conduct",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Original document",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 CourtListener AI 判例订阅源（合规哨兵） 于 2026-12-14 披露，聚焦「DeJesse v. MRV Marketing, LLC」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-sspai-home-0b5483f273",
+      "region": "cn",
+      "source_id": "cn-sspai-home",
+      "source_name": "少数派（效率工具与 AI 工作流实战）",
+      "source_domain": "sspai.com",
+      "source_url": "https://sspai.com/post/120297",
+      "published_at": "2026-12-11",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "实务与工具",
+      "title": "每月花几千块订阅全球 12 家 AI：2026 大模型年终实测盘点，附避坑攻略 - 少数派",
+      "summary": "Matrix 首页推荐Matrix 是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Matrix 首页推荐Matrix 是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。",
+          "M4 成了最香的模型。",
+          "频微调一下，生成出来的音色跟我本人几乎一模一样；视频：开源过 Wan，最近也有新动作，虽然视频这块离字节还有差距，但整体布局非常扎实。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Matrix 首页推荐Matrix 是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "M4 成了最香的模型。",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "频微调一下，生成出来的音色跟我本人几乎一模一样；视频：开源过 Wan，最近也有新动作，虽然视频这块离字节还有差距，但整体布局非常扎实。",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 少数派（效率工具与 AI 工作流实战） 于 2026-12-11 披露，聚焦「每月花几千块订阅全球 12 家 AI：2026 大模型年终实测盘点，附避坑攻略 - 少数派」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-us-courtlistener-17c32eeefd",
+      "region": "global",
+      "source_id": "us-courtlistener",
+      "source_name": "CourtListener AI 判例订阅源（合规哨兵）",
+      "source_domain": "www.courtlistener.com",
+      "source_url": "https://www.courtlistener.com/opinion/11434844/fray-v-united-states",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "判例与学术",
+      "title": "Fray v. United States",
+      "summary": "his doctoral dissertation on “Information Security, AI, and [Legacy Information Systems]” by pub- lishing",
+      "practice_impact_brief": "诉讼与合规律师应关注裁判尺度及实证结论对办案策略的提示。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "his doctoral dissertation on “Information Security, AI, and [Legacy Information Systems]” by pub- lishing",
+          "Original document"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "his doctoral dissertation on “Information Security, AI, and [Legacy Information Systems]” by pub- lishing",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Original document",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 CourtListener AI 判例订阅源（合规哨兵） 于 2026-12-10 披露，聚焦「Fray v. United States」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-deepseek-updates-58fdda970c",
+      "region": "cn",
+      "source_id": "cn-deepseek-updates",
+      "source_name": "DeepSeek 官方更新日志（长文档与 Agent 底座）",
+      "source_domain": "api-docs.deepseek.com",
+      "source_url": "https://api-docs.deepseek.com/guides/computer_use",
+      "published_at": "2026-12-15",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "模型与技术",
+      "title": "Computer Use | DeepSeek API Docs",
+      "summary": "Computer Use lets the model follow your instructions to complete tasks in desktop apps.",
+      "practice_impact_brief": "法务与律所可评估该底座在长文档审阅与检索中的实务提效价值。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Computer Use lets the model follow your instructions to complete tasks in desktop apps.",
+          "Based on what’s visible in the app window, the model decides where to click, what to type, or when to scroll.",
+          "The client carries out these actions on your computer and returns the results so the model can determine the next step."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Computer Use lets the model follow your instructions to complete tasks in desktop apps.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Based on what’s visible in the app window, the model decides where to click, what to type, or when to scroll.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "The client carries out these actions on your computer and returns the results so the model can determine the next step.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 DeepSeek 官方更新日志（长文档与 Agent 底座） 于 2026-12-15 披露，聚焦「Computer Use | DeepSeek API Docs」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-hankun-insights-aff922443c",
+      "region": "cn",
+      "source_id": "cn-hankun-insights",
+      "source_name": "汉坤律师事务所·汉坤观点",
+      "source_domain": "www.hankunlaw.com",
+      "source_url": "https://www.hankunlaw.com/portal/article/index/cid/8/id/17487.html",
+      "published_at": "2026-12-15",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "实务与工具",
+      "title": "金融AI合规观察（一）：投研AI的合规边界",
+      "summary": "作者：李珣丨权威丨洪松丨李路路，详见一手原始信源披露内容。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "作者：李珣丨权威丨洪松丨李路路",
+          "近年来，以大语言模型（LLM）为代表的生成式人工智能技术正在深度渗透金融投研领域。",
+          "从公告解析、研报摘要到行业分析、投资建议生成，投研AI的应用场景已从边缘辅助工具演进为部分机构投研流程的核心环节。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "作者：李珣丨权威丨洪松丨李路路",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "近年来，以大语言模型（LLM）为代表的生成式人工智能技术正在深度渗透金融投研领域。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "从公告解析、研报摘要到行业分析、投资建议生成，投研AI的应用场景已从边缘辅助工具演进为部分机构投研流程的核心环节。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 汉坤律师事务所·汉坤观点 于 2026-12-15 披露，聚焦「金融AI合规观察（一）：投研AI的合规边界」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-global-harvey-blog-1865e4fd10",
+      "region": "global",
+      "source_id": "global-harvey-blog",
+      "source_name": "Harvey AI 官方博客",
+      "source_domain": "www.harvey.ai",
+      "source_url": "https://www.harvey.ai/blog/how-harvey-uses-harvey-2026",
+      "published_at": "2026-12-15",
+      "collected_at": "2026-12-15T00:31:16.310Z",
+      "category": "实务与工具",
+      "title": "How Harvey Uses Harvey: 2026 Edition",
+      "summary": "Welcome to the third annual edition of How Harvey Uses Harvey.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Welcome to the third annual edition of How Harvey Uses Harvey.",
+          "now that we have agentic AI at our disposal?",
+          "At this point, it is ready to be assigned to someone on our legal team."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Welcome to the third annual edition of How Harvey Uses Harvey.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "now that we have agentic AI at our disposal?",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "At this point, it is ready to be assigned to someone on our legal team.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Harvey AI 官方博客 于 2026-12-15 披露，聚焦「How Harvey Uses Harvey: 2026 Edition」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}

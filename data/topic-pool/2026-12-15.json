@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-15T00:31:16.310Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261215-07658956",
+      "title": "Is insurance the answer?",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-07658956d3"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/is-insurance-the-answer"
+      ],
+      "angle_brief": "围绕「Is insurance the answer?」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-15T00:31:16.310Z"
+    },
+    {
+      "topic_id": "topic-20261215-21be4d9d",
+      "title": "AI Won’t Transform Legal Services Unless Clients Take the Lead",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-artificial-lawyer-21be4d9d22"
+      ],
+      "primary_source_urls": [
+        "https://www.artificiallawyer.com/2026/12/14/ai-wont-transform-legal-services-unless-clients-take-the-lead"
+      ],
+      "angle_brief": "围绕「AI Won’t Transform Legal Services Unless Clients Take the Lead」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-15T00:31:16.310Z"
+    },
+    {
+      "topic_id": "topic-20261215-062ab09e",
+      "title": "Preserving human understanding in the age of superintelligence",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-062ab09e01"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/preserving-human-understanding"
+      ],
+      "angle_brief": "围绕「Preserving human understanding in the age of superintelligence」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-15T00:31:16.310Z"
+    },
+    {
+      "topic_id": "topic-20261215-be7dd943",
+      "title": "How teams across MIXI build software with Codex",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-be7dd943d5"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/business/customer-stories/mixi-codex"
+      ],
+      "angle_brief": "围绕「How teams across MIXI build software with Codex」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-15T00:31:16.310Z"
+    },
+    {
+      "topic_id": "topic-20261215-8d41dc7c",
+      "title": "DeJesse v. MRV Marketing, LLC",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-8d41dc7c30"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11435053/dejesse-v-mrv-marketing-llc"
+      ],
+      "angle_brief": "围绕「DeJesse v. MRV Marketing, LLC」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-15T00:31:16.310Z"
+    },
+    {
+      "topic_id": "topic-20261215-0b5483f2",
+      "title": "每月花几千块订阅全球 12 家 AI：2026 大模型年终实测盘点，附避坑攻略 - 少数派",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-sspai-home-0b5483f273"
+      ],
+      "primary_source_urls": [
+        "https://sspai.com/post/120297"
+      ],
+      "angle_brief": "围绕「每月花几千块订阅全球 12 家 AI：2026 大模型年终实测盘点，附避坑攻略 - 少数派」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-15T00:31:16.310Z"
+    },
+    {
+      "topic_id": "topic-20261215-17c32eee",
+      "title": "Fray v. United States",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-17c32eeefd"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11434844/fray-v-united-states"
+      ],
+      "angle_brief": "围绕「Fray v. United States」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-15T00:31:16.310Z"
+    }
+  ]
+}
