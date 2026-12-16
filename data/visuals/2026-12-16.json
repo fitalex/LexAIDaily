@@ -10,9 +10,9 @@
     "width": 900,
     "height": 383,
     "format": "jpg",
-    "bytes": 70697,
+    "bytes": 55855,
     "lead_item_id": "global-notion-grok-radar-0f3fa53b00",
-    "fallback": true,
+    "fallback": false,
     "style_version": "cover-v1",
     "title_used": "刚发 30 分钟就被自己反向工程开源？法律科技“套壳产品”2027 淘汰倒计时",
     "hook_lines": [
@@ -22,8 +22,7 @@
     "visual_metaphor": "an intricate monumental brass-and-ivory astrolabe clockwork core splitting a sharp vermilion-red laser-like ribbon of light through dark monolithic stone blocks on the right side, bold editorial chiaroscuro",
     "prompt": "Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: an intricate monumental brass-and-ivory astrolabe clockwork core splitting a sharp vermilion-red laser-like ribbon of light through dark monolithic stone blocks on the right side, bold editorial chiaroscuro. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.",
     "composited": true,
-    "renderer": "chrome-headless-2x+jpeg",
-    "note": "reuse_bg_cache_miss_fallback"
+    "renderer": "chrome-headless-2x+jpeg"
   },
   "title_candidates": [
     {
