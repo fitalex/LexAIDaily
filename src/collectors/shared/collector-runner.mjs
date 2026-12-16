@@ -11,6 +11,7 @@ import { validateBySchemaName } from "../../contracts/validate.mjs";
 import { loadAndValidateWhitelist } from "../../sources/validate-whitelist.mjs";
 import {
   fetchAihotDiscoverySource,
+  fetchFeishuDoubaoSource,
   fetchLayer3ManualAndMonid,
   fetchNotionGrokSource,
   fetchRssOrAtomSource,
@@ -330,6 +331,8 @@ export async function runRegionalCollector({
           res = await fetchAihotDiscoverySource(source, ctx);
         } else if (source.fetch_mode === "json_api" && source.source_id === "notion-grok-radar") {
           res = await fetchNotionGrokSource(source, ctx);
+        } else if (source.fetch_mode === "json_api" && source.source_id === "feishu-doubao-radar") {
+          res = await fetchFeishuDoubaoSource(source, ctx);
         } else {
           res = await fetchStaticHtmlSource(source, ctx);
         }

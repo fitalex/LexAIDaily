@@ -8,3 +8,4 @@ export {
   fetchWeMpRssBridge,
 } from "./adapters-ext.mjs";
 export { fetchNotionGrokSource } from "./adapters-notion.mjs";
+export { fetchFeishuDoubaoSource } from "./adapters-feishu.mjs";

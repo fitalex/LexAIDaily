@@ -229,3 +229,23 @@ sources:
     status: active
     verified_at: "2026-11-26"
     verification_note: "R4 实测 HTTP 200 JSON（50 条含 links.original）；已纳入 Gate 3/4 书面许可前置门禁"
+
+  - source_id: feishu-doubao-radar
+    region: cn
+    name: 飞书多维表格（豆包小豆每日雷达）
+    source_type: authoritative_media
+    language: zh
+    jurisdiction: CN
+    default_categories:
+      - 实务与工具
+      - 模型与技术
+      - 行业与资本
+    fetch_mode: json_api
+    entry_url: https://open.feishu.cn/open-apis/bitable/v1/apps
+    expected_domain: open.feishu.cn
+    authority_tier: T3
+    high_risk_default: false
+    discovery_only: false
+    status: active
+    verified_at: "2026-12-16"
+    verification_note: "Human 2026-12-16 书面授权 B 级接入（LD-G4-11）；经飞书 Bitable Open API 拉取近 7 天豆包小豆收集条目并强制提取外部 https:// 一手原链，无外链跳过，绝不暴露 feishu.cn/doubao.com 私有链接；未配 FEISHU_* 环境变量时安全跳过"
