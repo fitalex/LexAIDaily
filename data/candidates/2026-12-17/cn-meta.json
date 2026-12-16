@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "collect-cn-20261217-de96af",
+  "region": "cn",
+  "started_at": "2026-12-16T23:06:12.809Z",
+  "finished_at": "2026-12-16T23:06:39.306Z",
+  "status": "partial",
+  "sources_attempted": 11,
+  "sources_succeeded": 10,
+  "sources_failed": 1,
+  "items_fetched": 34,
+  "items_deduped": 24,
+  "cache_ttl_days": 7,
+  "cache_pruned_count": 0,
+  "source_results": [
+    {
+      "source_id": "cn-spc-fabu",
+      "status": "ok",
+      "items_count": 1,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-cac-wxzw",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-kwm-cli",
+      "status": "ok",
+      "items_count": 0,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-junhe-reviews",
+      "status": "ok",
+      "items_count": 1,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-hankun-insights",
+      "status": "ok",
+      "items_count": 2,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-pkulaw-mcp",
+      "status": "ok",
+      "items_count": 2,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-tongyi-farui",
+      "status": "ok",
+      "items_count": 0,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-zhipu-releases",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-sspai-home",
+      "status": "ok",
+      "items_count": 4,
+      "http_status": 200
+    },
+    {
+      "source_id": "cn-ruanyifeng-blog",
+      "status": "error",
+      "items_count": 0,
+      "http_status": 403,
+      "error_message": "HTTP 403 fetching list https://www.ruanyifeng.com/blog/"
+    },
+    {
+      "source_id": "cn-deepseek-updates",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "aihot-news-discovery",
+      "status": "skipped",
+      "items_count": 0,
+      "error_message": "Skipped by default in public production pipeline until written permission is confirmed (enableDiscoverySources=false)."
+    },
+    {
+      "source_id": "feishu-doubao-radar",
+      "status": "skipped",
+      "items_count": 0,
+      "error_message": "No Feishu Automation intake items and FEISHU_APP_ID / FEISHU_APP_SECRET / FEISHU_BITABLE_APP_TOKEN / FEISHU_BITABLE_TABLE_ID not configured"
+    }
+  ]
+}
