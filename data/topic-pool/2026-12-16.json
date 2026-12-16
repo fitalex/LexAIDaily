@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-16T00:00:28.884Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261216-4e15380e",
+      "title": "The judgement bubble",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-4e15380ee7"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/the-judgement-bubble"
+      ],
+      "angle_brief": "围绕「The judgement bubble」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-16T00:00:28.884Z"
+    },
+    {
+      "topic_id": "topic-20261216-18c4d44b",
+      "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-anthropic-news-18c4d44b74"
+      ],
+      "primary_source_urls": [
+        "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+      ],
+      "angle_brief": "围绕「Policy principles for embedding independent evaluators in frontier AI companies」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-16T00:00:28.884Z"
+    },
+    {
+      "topic_id": "topic-20261216-8613b98d",
+      "title": "Disrupting a deceptive recruitment operation",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-anthropic-news-8613b98d30"
+      ],
+      "primary_source_urls": [
+        "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+      ],
+      "angle_brief": "围绕「Disrupting a deceptive recruitment operation」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-16T00:00:28.884Z"
+    },
+    {
+      "topic_id": "topic-20261216-2824b253",
+      "title": "Artificial Lawyer Predictions 2027 – Part One",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-artificial-lawyer-2824b2536e"
+      ],
+      "primary_source_urls": [
+        "https://www.artificiallawyer.com/2026/12/15/artificial-lawyer-predictions-2027-part-one"
+      ],
+      "angle_brief": "围绕「Artificial Lawyer Predictions 2027 – Part One」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-16T00:00:28.884Z"
+    },
+    {
+      "topic_id": "topic-20261216-297804c9",
+      "title": "AI use is accelerating. So is the gap between companies.",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-297804c941"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/enterprise-ai-in-2027"
+      ],
+      "angle_brief": "围绕「AI use is accelerating. So is the gap between companies.」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-16T00:00:28.884Z"
+    }
+  ]
+}
