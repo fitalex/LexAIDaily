@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 
 import {
   extractFeishuRecordFields,
@@ -7,6 +10,7 @@ import {
   mapFeishuCategory,
   selectFeishuExternalOriginUrl,
 } from "../../src/collectors/shared/adapters-feishu.mjs";
+import { ingestFeishuWebhookPayload } from "../../scripts/ops/feishu-intake.mjs";
 import { validateBySchemaName } from "../../src/contracts/validate.mjs";
 
 const FEISHU_SOURCE = {
@@ -298,4 +302,79 @@ test("LD-G4-11 (5): 飞书认证失败或接口异常时降级为 degraded 且�
   assert.equal(res.status, "degraded");
   assert.equal(res.items.length, 0);
   assert.ok(res.error_message?.includes("10003"));
+});
+
+test("LD-G4-11 (6): Automation Webhook 落盘校验、去重、拦截飞书私链，并支持无 Open API 凭据直读", async () => {
+  const tmpDir = mkdtempSync(path.join(os.tmpdir(), "lexai-feishu-intake-"));
+  const intakePath = path.join(tmpDir, "feishu-doubao-intake.json");
+
+  try {
+    // 1. Valid record using real user Bitable column names
+    const r1 = ingestFeishuWebhookPayload(
+      {
+        案例名称: "北京互联网法院 AI 短剧换脸撞脸纠纷案",
+        争议要点: "未经授权使用他人肖像特征训练并生成 AI 短剧画面构成肖像权侵权。",
+        普法提醒: "商业化 AI 视频生成平台应落实肖像权授权核验机制。",
+        来源备注: "北京互联网法院官方澎湃号",
+        原始来源链接: "https://www.thepaper.cn/newsDetail_forward_29000001",
+      },
+      { intakePath, nowIso: "2026-12-16T09:00:00.000Z" },
+    );
+    assert.equal(r1.accepted, 1);
+    assert.equal(r1.total_stored, 1);
+
+    // 2. Private Feishu URL is rejected
+    const r2 = ingestFeishuWebhookPayload(
+      {
+        案例名称: "无外链草稿",
+        原始来源链接: "https://my.feishu.cn/base/private",
+      },
+      { intakePath, nowIso: "2026-12-16T09:05:00.000Z" },
+    );
+    assert.equal(r2.accepted, 0);
+    assert.equal(r2.skipped.length, 1);
+    assert.equal(r2.total_stored, 1);
+
+    // 3. Duplicate URL overwrites idempotently without growing total count
+    const r3 = ingestFeishuWebhookPayload(
+      {
+        案例名称: "北京互联网法院 AI 短剧换脸撞脸纠纷案（更新）",
+        争议要点: "补充一审判决要点。",
+        原始来源链接: "https://www.thepaper.cn/newsDetail_forward_29000001",
+      },
+      { intakePath, nowIso: "2026-12-16T09:10:00.000Z" },
+    );
+    assert.equal(r3.accepted, 1);
+    assert.equal(r3.total_stored, 1);
+
+    // 4. Collector reads intake file cleanly even with zero Open API credentials
+    const noCredsRes = await fetchFeishuDoubaoSource(FEISHU_SOURCE, {
+      env: {},
+      feishuIntakePath: intakePath,
+      nowIso: "2026-12-16T10:00:00.000Z",
+    });
+    assert.equal(noCredsRes.status, "ok");
+    assert.equal(noCredsRes.items.length, 1);
+    assert.equal(
+      noCredsRes.items[0].source_url,
+      "https://www.thepaper.cn/newsDetail_forward_29000001",
+    );
+    assert.equal(noCredsRes.items[0].category_override, "判例与学术");
+
+    // 5. Even when Open API returns 21001, Automation intake items still succeed with status=ok
+    const policyBlockedRes = await fetchFeishuDoubaoSource(FEISHU_SOURCE, {
+      env: VALID_ENV,
+      feishuIntakePath: intakePath,
+      nowIso: "2026-12-16T10:00:00.000Z",
+      fetchImpl: async () =>
+        makeJsonResponse({
+          code: 21001,
+          msg: "Access denied due to platform policy.",
+        }),
+    });
+    assert.equal(policyBlockedRes.status, "ok");
+    assert.equal(policyBlockedRes.items.length, 1);
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

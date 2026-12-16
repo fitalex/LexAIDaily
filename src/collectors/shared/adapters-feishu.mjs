@@ -1,8 +1,17 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { normalizePublishedAt } from "./adapters-l1.mjs";
 import { stripHtmlToPlainText } from "./extractor.mjs";
 import { fetchWithRetry } from "./http.mjs";
 import { isDiscoveryOnlyUrl, normalizeCandidateUrl } from "./url-and-domain.mjs";
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const DEFAULT_INTAKE_PATH = path.resolve(
+  __dirname,
+  "../../../data/sources/feishu-doubao-intake.json",
+);
 const FEISHU_API_BASE = "https://open.feishu.cn/open-apis";
 
 const FORBIDDEN_ORIGIN_DOMAINS = Object.freeze([
@@ -391,6 +400,69 @@ export async function fetchFeishuTenantAccessToken(appId, appSecret, ctx = {}) {
   };
 }
 
+export function loadFeishuIntakeItems(source, ctx = {}) {
+  const intakePath =
+    ctx.feishuIntakePath !== undefined ? ctx.feishuIntakePath : DEFAULT_INTAKE_PATH;
+  if (!intakePath || !existsSync(intakePath)) {
+    return [];
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(readFileSync(intakePath, "utf8"));
+  } catch {
+    return [];
+  }
+
+  const stored = Array.isArray(parsed?.items) ? parsed.items : [];
+  const nowIso = ctx.nowIso || new Date().toISOString();
+  const maxAgeDays = ctx.maxAgeDays ?? 7;
+  const maxItems = ctx.maxItemsPerSource ?? 15;
+  const items = [];
+
+  for (const entry of stored) {
+    if (items.length >= maxItems) break;
+    if (!entry || typeof entry !== "object") continue;
+    const originUrl = selectFeishuExternalOriginUrl([entry.source_url]);
+    if (!originUrl) continue;
+    const title = stripHtmlToPlainText(String(entry.title ?? "")).replace(/\s+/g, " ").trim();
+    if (!title) continue;
+    const tsRef = entry.published_at || entry.received_at || null;
+    if (!isWithinMaxAge(tsRef, nowIso, maxAgeDays)) continue;
+
+    const rawTextParts = [entry.summary, entry.impact]
+      .map((s) => stripHtmlToPlainText(String(s ?? "")))
+      .filter(Boolean);
+    const rawText = rawTextParts.join("\n").slice(0, 1800) || title;
+    const pub = normalizePublishedAt(tsRef, nowIso);
+    const category = mapFeishuCategory({
+      title,
+      categories: entry.category ? [String(entry.category)] : [],
+      rawText,
+    });
+
+    items.push({
+      guid: String(entry.id || `feishu-auto:${originUrl}`),
+      source_id: source.source_id,
+      discovered_via: source.source_id,
+      origin_source_name: resolveOriginSourceName(String(entry.origin_name ?? ""), originUrl),
+      region: source.region || "cn",
+      layer: "L1_PUBLIC",
+      source_url: originUrl,
+      title,
+      published_at: pub.value,
+      published_date_inferred:
+        typeof entry.published_date_inferred === "boolean"
+          ? entry.published_date_inferred
+          : pub.inferred,
+      category_override: category,
+      raw_text: rawText,
+    });
+  }
+
+  return items;
+}
+
 export async function fetchFeishuDoubaoSource(source, ctx = {}) {
   const env = ctx.env || process.env;
   const appId = String(env?.FEISHU_APP_ID ?? "").trim();
@@ -399,16 +471,31 @@ export async function fetchFeishuDoubaoSource(source, ctx = {}) {
   const tableId = String(env?.FEISHU_BITABLE_TABLE_ID ?? "").trim();
   const viewId = String(env?.FEISHU_BITABLE_VIEW_ID ?? "").trim();
 
-  if (!appId || !appSecret || !appToken || !tableId) {
+  const intakeItems = loadFeishuIntakeItems(source, ctx);
+  const hasOpenApiCreds = Boolean(appId && appSecret && appToken && tableId);
+
+  if (!hasOpenApiCreds) {
+    if (intakeItems.length > 0) {
+      return {
+        items: intakeItems,
+        status: "ok",
+      };
+    }
     return {
       items: [],
       status: "skipped",
       error_message:
-        "FEISHU_APP_ID / FEISHU_APP_SECRET / FEISHU_BITABLE_APP_TOKEN / FEISHU_BITABLE_TABLE_ID not configured",
+        "No Feishu Automation intake items and FEISHU_APP_ID / FEISHU_APP_SECRET / FEISHU_BITABLE_APP_TOKEN / FEISHU_BITABLE_TABLE_ID not configured",
     };
   }
 
   if (ctx.offline) {
+    if (intakeItems.length > 0) {
+      return {
+        items: intakeItems,
+        status: "ok",
+      };
+    }
     return {
       items: [],
       status: "skipped",
@@ -420,6 +507,13 @@ export async function fetchFeishuDoubaoSource(source, ctx = {}) {
   try {
     auth = await fetchFeishuTenantAccessToken(appId, appSecret, ctx);
   } catch (err) {
+    if (intakeItems.length > 0) {
+      return {
+        items: intakeItems,
+        status: "ok",
+        error_message: `Using ${intakeItems.length} Automation intake item(s); Feishu Open API unreachable`,
+      };
+    }
     return {
       items: [],
       status: "degraded",
@@ -428,6 +522,14 @@ export async function fetchFeishuDoubaoSource(source, ctx = {}) {
   }
 
   if (!auth.ok) {
+    if (intakeItems.length > 0) {
+      return {
+        items: intakeItems,
+        status: "ok",
+        http_status: auth.httpStatus,
+        error_message: `Using ${intakeItems.length} Automation intake item(s); ${auth.error}`,
+      };
+    }
     return {
       items: [],
       status: "degraded",
@@ -574,8 +676,16 @@ export async function fetchFeishuDoubaoSource(source, ctx = {}) {
     });
   }
 
+  const mergedByUrl = new Map();
+  for (const item of [...intakeItems, ...items]) {
+    if (!mergedByUrl.has(item.source_url)) {
+      mergedByUrl.set(item.source_url, item);
+    }
+  }
+  const mergedItems = Array.from(mergedByUrl.values()).slice(0, maxItems);
+
   return {
-    items,
+    items: mergedItems,
     status: "ok",
     http_status: lastHttpStatus,
     ...(skippedNoOriginUrl > 0
