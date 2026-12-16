@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "cn-cn-sspai-home-26987ba2f7",
+    "region": "cn",
+    "source_id": "cn-sspai-home",
+    "source_name": "少数派（效率工具与 AI 工作流实战）",
+    "source_domain": "sspai.com",
+    "source_url": "https://sspai.com/post/120587",
+    "published_at": "2026-12-15",
+    "collected_at": "2026-12-16T08:54:45.098Z",
+    "category": "实务与工具",
+    "title": "具透 | 国行 Apple 智能、iPhone Duo 面部解锁…… iOS 27.3 值得关注的新特性 - 少数派",
+    "summary": "如果你一直在等国行 Apple 智能上线，那么今天凌晨推送的 iOS 27.3，可能是今年下半年最值得你关注的一次系统更新。除了国行 Apple 智能终于落地，在 iOS 27.2 测试期间短暂露面又被撤回的新版健康 App 也回来了。与此同时，海外版 Siri AI 一边学会了在更多 App 之间帮我们干活，",
+    "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+    "practice_impact_is_ai_draft": true,
+    "fact_tier": "market_opinion",
+    "unverified": true,
+    "needs_human_check": false,
+    "high_risk_legal": false,
+    "headline": false,
+    "review_status": "pending_review"
+  }
+]

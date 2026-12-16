@@ -1,7 +1,28 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-16T00:00:28.884Z",
+  "updated_at": "2026-12-16T08:54:45.098Z",
   "topics": [
+    {
+      "topic_id": "topic-20261216-025b7580",
+      "title": "Artificial Lawyer Predictions 2027 – Part Two",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-artificial-lawyer-025b7580d9",
+        "global-artificial-lawyer-2824b2536e"
+      ],
+      "primary_source_urls": [
+        "https://www.artificiallawyer.com/2026/12/16/artificial-lawyer-predictions-2027-part-two",
+        "https://www.artificiallawyer.com/2026/12/15/artificial-lawyer-predictions-2027-part-one"
+      ],
+      "angle_brief": "围绕「Artificial Lawyer Predictions 2027 – Part Two」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-16T08:54:45.098Z"
+    },
     {
       "topic_id": "topic-20261216-4e15380e",
       "title": "The judgement bubble",
@@ -19,7 +40,7 @@
       "angle_brief": "围绕「The judgement bubble」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
       "high_risk_legal": false,
       "status": "queued",
-      "created_at": "2026-12-16T00:00:28.884Z"
+      "created_at": "2026-12-16T08:54:45.098Z"
     },
     {
       "topic_id": "topic-20261216-18c4d44b",
@@ -38,7 +59,7 @@
       "angle_brief": "围绕「Policy principles for embedding independent evaluators in frontier AI companies」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
       "high_risk_legal": false,
       "status": "queued",
-      "created_at": "2026-12-16T00:00:28.884Z"
+      "created_at": "2026-12-16T08:54:45.098Z"
     },
     {
       "topic_id": "topic-20261216-8613b98d",
@@ -57,26 +78,7 @@
       "angle_brief": "围绕「Disrupting a deceptive recruitment operation」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
       "high_risk_legal": false,
       "status": "queued",
-      "created_at": "2026-12-16T00:00:28.884Z"
-    },
-    {
-      "topic_id": "topic-20261216-2824b253",
-      "title": "Artificial Lawyer Predictions 2027 – Part One",
-      "category": "实务与工具",
-      "trigger_reasons": [
-        "long_regulation_split"
-      ],
-      "cross_source_count": 1,
-      "candidate_ids": [
-        "global-artificial-lawyer-2824b2536e"
-      ],
-      "primary_source_urls": [
-        "https://www.artificiallawyer.com/2026/12/15/artificial-lawyer-predictions-2027-part-one"
-      ],
-      "angle_brief": "围绕「Artificial Lawyer Predictions 2027 – Part One」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
-      "high_risk_legal": false,
-      "status": "queued",
-      "created_at": "2026-12-16T00:00:28.884Z"
+      "created_at": "2026-12-16T08:54:45.098Z"
     },
     {
       "topic_id": "topic-20261216-297804c9",
@@ -95,7 +97,7 @@
       "angle_brief": "围绕「AI use is accelerating. So is the gap between companies.」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
       "high_risk_legal": false,
       "status": "queued",
-      "created_at": "2026-12-16T00:00:28.884Z"
+      "created_at": "2026-12-16T08:54:45.098Z"
     }
   ]
 }

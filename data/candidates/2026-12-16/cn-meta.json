@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
-  "run_id": "collect-cn-20261216-02305f",
+  "run_id": "collect-cn-20261216-c09aed",
   "region": "cn",
-  "started_at": "2026-12-16T00:00:28.884Z",
-  "finished_at": "2026-12-16T00:01:02.524Z",
+  "started_at": "2026-12-16T08:54:45.098Z",
+  "finished_at": "2026-12-16T08:55:16.114Z",
   "status": "partial",
-  "sources_attempted": 11,
-  "sources_succeeded": 9,
+  "sources_attempted": 12,
+  "sources_succeeded": 10,
   "sources_failed": 2,
-  "items_fetched": 30,
-  "items_deduped": 23,
+  "items_fetched": 34,
+  "items_deduped": 24,
   "cache_ttl_days": 7,
   "cache_pruned_count": 0,
   "source_results": [
@@ -63,9 +63,9 @@
     },
     {
       "source_id": "cn-sspai-home",
-      "status": "error",
-      "items_count": 0,
-      "error_message": "This operation was aborted"
+      "status": "ok",
+      "items_count": 4,
+      "http_status": 200
     },
     {
       "source_id": "cn-ruanyifeng-blog",
@@ -85,6 +85,13 @@
       "status": "skipped",
       "items_count": 0,
       "error_message": "Skipped by default in public production pipeline until written permission is confirmed (enableDiscoverySources=false)."
+    },
+    {
+      "source_id": "feishu-doubao-radar",
+      "status": "degraded",
+      "items_count": 0,
+      "http_status": 200,
+      "error_message": "Feishu auth API error (code=21001: Access denied due to platform policy. If you have questions, contact customer support for help.)"
     }
   ]
 }
