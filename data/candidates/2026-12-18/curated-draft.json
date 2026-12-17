@@ -1,0 +1,612 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "LexAIDaily",
+    "column": "法律 AI 每日实务雷达",
+    "issue": "Issue-2026-12-18",
+    "date": "2026-12-18",
+    "date_line": "2026-12-18 · 双轨汇流 AI 初稿",
+    "internal": true,
+    "internal_note": "Gate 2 自动汇流初稿，未经人工终审不得对外发布",
+    "digest": "LexAIDaily 2026-12-18 法律 AI 实务雷达：共汇流 14 条一手候选，3 条入深度选题池。（降级提示：异常源=cn-cac-wxzw(error),cn-ruanyifeng-blog(error),us-courtlistener(error)；LLM降级=14条）",
+    "disclaimer": "本简报摘要与实务评述均为 AI 初稿，仅作法律从业者信息参考，不构成正式法律意见；请以一手原始出处为准。",
+    "generated_at": "2026-12-17T20:37:11.482Z"
+  },
+  "items": [
+    {
+      "id": "global-lawsites-blog-448b63e179",
+      "region": "global",
+      "source_id": "lawsites-blog",
+      "source_name": "LawSites (Bob Ambrogi)",
+      "source_domain": "www.lawnext.com",
+      "source_url": "https://www.lawnext.com/2026/12/law-firm-presidio-legal-launches-ai-assisted-venture-financing-portal-built-with-tech-from-august.html",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "Law Firm Presidio Legal Launches AI-Assisted Venture Financing Portal Built with Tech from August",
+      "summary": "Presidio Legal, a San Francisco-based law firm that represents venture-backed startups, today launched an AI-assisted portal that lets founders submit the detai",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Presidio Legal, a San Francisco-based law firm that represents venture-backed startups, today launched an AI-assisted portal that lets founders submit the details of a financing round and get draft do",
+          "The firm built the portal with August, a legal AI company that helps law firms codify their expertise, which served as its design and […]"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Presidio Legal, a San Francisco-based law firm that represents venture-backed startups, today launched an AI-assisted portal that lets founders submit",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "The firm built the portal with August, a legal AI company that helps law firms codify their expertise, which served as its design and […]",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 LawSites (Bob Ambrogi) 于 2026-12-18 披露，聚焦「Law Firm Presidio Legal Launches AI-Assisted Venture Financing Portal Built with Tech from August」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-87588e29dd",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/index/global-post-election-report",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "Global post-election report",
+      "summary": "ChatGPT added roughly a billion weekly active users since voters went to the polls two years ago.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "ChatGPT added roughly a billion weekly active users since voters went to the polls two years ago.",
+          "eping ChatGPT objective by default, with the user in control, including when users engage in political conversations.",
+          "alse images."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "ChatGPT added roughly a billion weekly active users since voters went to the polls two years ago.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "eping ChatGPT objective by default, with the user in control, including when users engage in political conversations.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "alse images.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-18 披露，聚焦「Global post-election report」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-artificial-lawyer-7b07928153",
+      "region": "global",
+      "source_id": "artificial-lawyer",
+      "source_name": "Artificial Lawyer",
+      "source_domain": "www.artificiallawyer.com",
+      "source_url": "https://www.artificiallawyer.com/2026/12/17/al-interview-robert-mahari-head-of-claude-for-legal",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "AL Interview: Robert Mahari, Head of Claude for Legal",
+      "summary": "Anthropic made a major splash when it launched into the legal vertical.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Anthropic made a major splash when it launched into the legal vertical.",
+          "In this AL Interview, Robert Mahari, Head of Claude for Legal, and who joined this August, responds to some key questions about what is being developed and where things are heading now in terms of ove",
+          "First, congrats on artifacts (launched in October)."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Anthropic made a major splash when it launched into the legal vertical.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "In this AL Interview, Robert Mahari, Head of Claude for Legal, and who joined this August, responds to some key questions about what is being develope",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "First, congrats on artifacts (launched in October).",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Artificial Lawyer 于 2026-12-17 披露，聚焦「AL Interview: Robert Mahari, Head of Claude for Legal」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-artificial-lawyer-b29ee8ea4b",
+      "region": "global",
+      "source_id": "artificial-lawyer",
+      "source_name": "Artificial Lawyer",
+      "source_domain": "www.artificiallawyer.com",
+      "source_url": "https://www.artificiallawyer.com/2026/12/17/the-artificial-lawyer-christmas-message",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "The Artificial Lawyer Christmas Message",
+      "summary": "Artificial Lawyer is about to go on editorial holiday until January 6th, but before then here are some thoughts on what were the most important stories of the y",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Artificial Lawyer is about to go on editorial holiday until January 6th, but before then here are some thoughts on what were the most important stories of the year.",
+          "k that completely, just as a senior lawyer would with a junior lawyer.",
+          "waiting for permission."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Artificial Lawyer is about to go on editorial holiday until January 6th, but before then here are some thoughts on what were the most important storie",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "k that completely, just as a senior lawyer would with a junior lawyer.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "waiting for permission.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Artificial Lawyer 于 2026-12-17 披露，聚焦「The Artificial Lawyer Christmas Message」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-lawsites-blog-b55e2461ad",
+      "region": "global",
+      "source_id": "lawsites-blog",
+      "source_name": "LawSites (Bob Ambrogi)",
+      "source_domain": "www.lawnext.com",
+      "source_url": "https://www.lawnext.com/2026/12/ken-crutchfield-microsoft-doesnt-need-to-go-all-in-on-legal-to-win.html",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "Ken Crutchfield: Microsoft Doesn’t Need to Go All-In on Legal to Win",
+      "summary": "Attorneys live and breathe within Microsoft products like Word, SharePoint, Outlook, and increasingly Copilot.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Attorneys live and breathe within Microsoft products like Word, SharePoint, Outlook, and increasingly Copilot.",
+          "For many, a Microsoft product is the first thing they look at in the morning and the last thing they use before logging off for the night.",
+          "Few may remember that redlining documents used to be the domain of legal tech […]"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Attorneys live and breathe within Microsoft products like Word, SharePoint, Outlook, and increasingly Copilot.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "For many, a Microsoft product is the first thing they look at in the morning and the last thing they use before logging off for the night.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Few may remember that redlining documents used to be the domain of legal tech […]",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 LawSites (Bob Ambrogi) 于 2026-12-17 披露，聚焦「Ken Crutchfield: Microsoft Doesn’t Need to Go All-In on Legal to Win」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-0ead14b24e",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "x.com (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/GrassFedBitcoin/status/2133406122308780076",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "模型与技术",
+      "title": "自托管 DeepSeek + OpenCode 工作流：取消 OpenAI 订阅后的真实实践",
+      "summary": "取消 OpenAI 订阅两周，改用自托管 DeepSeek + OpenCode harness，值不值？",
+      "practice_impact_brief": "法务与律所可评估该底座在长文档审阅与检索中的实务提效价值。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "取消 OpenAI 订阅两周，改用自托管 DeepSeek + OpenCode harness，值不值？"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "取消 OpenAI 订阅两周，改用自托管 DeepSeek + OpenCode harness，值不值？",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 x.com (Notion Grok 雷达) 于 2026-12-17 披露，聚焦「自托管 DeepSeek + OpenCode 工作流：取消 OpenAI 订阅后的真实实践」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-6969b18c8b",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "x.com (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/FreebuffHQ/status/2133388596367491463",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "模型与技术",
+      "title": "Freebuff 提供 100% 免费无限量 DeepSeek V4.1 Flash 1214 编码 Agent",
+      "summary": "想免费无限量试 DeepSeek 最新 Flash 编码能力？",
+      "practice_impact_brief": "法务与律所可评估该底座在长文档审阅与检索中的实务提效价值。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "unverified_reason": "数字/日期未在原文命中: 100%, 100, 4.1, 1214",
+      "detail_analysis": {
+        "key_points": [
+          "想免费无限量试 DeepSeek 最新 Flash 编码能力？",
+          "Freebuff 已上线，广告支撑。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "想免费无限量试 DeepSeek 最新 Flash 编码能力？",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Freebuff 已上线，广告支撑。",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 x.com (Notion Grok 雷达) 于 2026-12-17 披露，聚焦「Freebuff 提供 100% 免费无限量 DeepSeek V4.1 Flash 1214 编码 Agent」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-922521d5fa",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "x.com (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/NullNekoAI/status/2133419678102094258",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "模型与技术",
+      "title": "OpenAI 把 Codex 额度和生图合并，付费用户翻车：产品经理回复被回吗下架",
+      "summary": "OpenAI 刚用 GPT-6.3 Astra 拿回好感，转头就把你的 Codex 编程额度和生图合并了。",
+      "practice_impact_brief": "法务与律所可评估该底座在长文档审阅与检索中的实务提效价值。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "OpenAI 刚用 GPT-6.3 Astra 拿回好感，转头就把你的 Codex 编程额度和生图合并了。",
+          "产品经理还说你想怎么反应随便。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "OpenAI 刚用 GPT-6.3 Astra 拿回好感，转头就把你的 Codex 编程额度和生图合并了。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "产品经理还说你想怎么反应随便。",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 x.com (Notion Grok 雷达) 于 2026-12-17 披露，聚焦「OpenAI 把 Codex 额度和生图合并，付费用户翻车：产品经理回复被回吗下架」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-c6f8a62eb1",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "x.com (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/vasuman/status/2133418077236941043",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "为什么 AI 这么强还需要那么多 FDE？因入式工程师的真实价值",
+      "summary": "AI 能写代码，为什么公司还是大量招 FDE？",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "AI 能写代码，为什么公司还是大量招 FDE？",
+          "因入客户才能搞定业务真相。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "AI 能写代码，为什么公司还是大量招 FDE？",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "因入客户才能搞定业务真相。",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 x.com (Notion Grok 雷达) 于 2026-12-17 披露，聚焦「为什么 AI 这么强还需要那么多 FDE？因入式工程师的真实价值」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-global-legora-blog-12e6fcc280",
+      "region": "global",
+      "source_id": "global-legora-blog",
+      "source_name": "Legora 官方博客",
+      "source_domain": "legora.com",
+      "source_url": "https://legora.com/blog/six-lessons-legal-ai-pilot-salesforce",
+      "published_at": "2026-12-16",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "Six lessons from a legal AI pilot at Salesforce | Legora",
+      "summary": "Salesforce’s Legal & Corporate Affairs (LCA) team runs most of its work on Salesforce’s own products and Slack, and already had several AI tools in place.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Salesforce’s Legal & Corporate Affairs (LCA) team runs most of its work on Salesforce’s own products and Slack, and already had several AI tools in place.",
+          "cate and access the platformStorage: reviewing data storage options, including encryption and key managementClassification: aligning your data classification standards with the data going into the pla",
+          "ow in Slack to rapidly respond to questions and support needs from the user base, automatically alerting relevant people from Salesforce or Legora based on the request type.The team could raise questi"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Salesforce’s Legal & Corporate Affairs (LCA) team runs most of its work on Salesforce’s own products and Slack, and already had several AI tools in pl",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "cate and access the platformStorage: reviewing data storage options, including encryption and key managementClassification: aligning your data classif",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "ow in Slack to rapidly respond to questions and support needs from the user base, automatically alerting relevant people from Salesforce or Legora bas",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Legora 官方博客 于 2026-12-16 披露，聚焦「Six lessons from a legal AI pilot at Salesforce | Legora」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-anthropic-news-699859a80f",
+      "region": "global",
+      "source_id": "anthropic-news",
+      "source_name": "Anthropic Newsroom（含 Claude for Legal）",
+      "source_domain": "www.anthropic.com",
+      "source_url": "https://www.anthropic.com/conjectures",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "Introducing Claude Conjectures",
+      "summary": "Over the past two months, our molecular biology team has worked with teams of Claude agents to make tens of thousands of candidate discoveries.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Over the past two months, our molecular biology team has worked with teams of Claude agents to make tens of thousands of candidate discoveries.",
+          "re plentiful.",
+          "shark’s nose."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Over the past two months, our molecular biology team has worked with teams of Claude agents to make tens of thousands of candidate discoveries.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "re plentiful.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "shark’s nose.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Anthropic Newsroom（含 Claude for Legal） 于 2026-12-18 披露，聚焦「Introducing Claude Conjectures」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-hankun-insights-8c79ea85b3",
+      "region": "cn",
+      "source_id": "cn-hankun-insights",
+      "source_name": "汉坤律师事务所·汉坤观点",
+      "source_domain": "www.hankunlaw.com",
+      "source_url": "https://www.hankunlaw.com/portal/article/index/cid/8/id/17528.html",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "金融AI合规观察（三）：智能体支付的市场实践与合规要点",
+      "summary": "作者：权威丨李珣丨洪松丨郑博，详见一手原始信源披露内容。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "作者：权威丨李珣丨洪松丨郑博",
+          "统的“快捷支付”、“免密支付”等接近无感的支付方式通常建立在商户关系、服务内容、交易周期或扣款规则较为确定的基础上，而智能体场景中，具体商品、商户、价格、数量及替代方案往往需要在任务执行过程中进一步形成，因此通常需要在已有支付方案的基础上进一步完善授权及交易控制安排。",
+          "otocol，以下简称“ACP”）[1]，为理解这一变化提供了较为完整的样本。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "作者：权威丨李珣丨洪松丨郑博",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "统的“快捷支付”、“免密支付”等接近无感的支付方式通常建立在商户关系、服务内容、交易周期或扣款规则较为确定的基础上，而智能体场景中，具体商品、商户、价格、数量及替代方案往往需要在任务执行过程中进一步形成，因此通常需要在已有支付方案的基础上进一步完善授权及交易控制安排。",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "otocol，以下简称“ACP”）[1]，为理解这一变化提供了较为完整的样本。",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 汉坤律师事务所·汉坤观点 于 2026-12-18 披露，聚焦「金融AI合规观察（三）：智能体支付的市场实践与合规要点」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-hankun-insights-8e70dfacab",
+      "region": "cn",
+      "source_id": "cn-hankun-insights",
+      "source_name": "汉坤律师事务所·汉坤观点",
+      "source_domain": "www.hankunlaw.com",
+      "source_url": "https://www.hankunlaw.com/portal/article/index/cid/8/id/17527.html",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "腿式机器人出口管制新规解读：机器人产业链企业需要关注的合规问题",
+      "summary": "作者：蒋睿馨丨熊祎丨时悦，详见一手原始信源披露内容。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "作者：蒋睿馨丨熊祎丨时悦",
+          "第十二条及《两用物项出口管制条例》 第二条、 第十四条，通过电子邮件、网络下载、远程访问等方式向境外转移或向外国组织、个人提供受控软件或技术，也可能触发出口许可要求。",
+          "第二十四条等规定，建议企业在接受订单前核查进口商、实际最终用户及最终用途，关注管控名单、关注名单及相关交易风险，并在申请许可时提交最终用户出具的最终用户和最终用途证明文件。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "作者：蒋睿馨丨熊祎丨时悦",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "第十二条及《两用物项出口管制条例》 第二条、 第十四条，通过电子邮件、网络下载、远程访问等方式向境外转移或向外国组织、个人提供受控软件或技术，也可能触发出口许可要求。",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "第二十四条等规定，建议企业在接受订单前核查进口商、实际最终用户及最终用途，关注管控名单、关注名单及相关交易风险，并在申请许可时提交最终用户出具的最终用户和最终用途证明文件。",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 汉坤律师事务所·汉坤观点 于 2026-12-18 披露，聚焦「腿式机器人出口管制新规解读：机器人产业链企业需要关注的合规问题」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-hankun-insights-0977f7952d",
+      "region": "cn",
+      "source_id": "cn-hankun-insights",
+      "source_name": "汉坤律师事务所·汉坤观点",
+      "source_domain": "www.hankunlaw.com",
+      "source_url": "https://www.hankunlaw.com/portal/article/index/cid/8/id/17525.html",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "金融AI合规观察（二）：智能投顾的过去与未来",
+      "summary": "作者：李珣丨权威丨洪松丨李路路，详见一手原始信源披露内容。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "作者：李珣丨权威丨洪松丨李路路",
+          "第二条规定，证券投资顾问业务是证券投资咨询业务的一种基本形式，指证券公司、证券投资咨询机构接受客户委托，按照约定，向客户提供涉及证券及证券相关产品的投资建议服务，辅助客户作出投资决策，并直接或者间接获取经济利益的经营活动。",
+          "第二十六条还特别规定，以软件工具、终端设备等为载体，向客户提供投资建议或者类似功能服务的，应当执行该规定，并客观说明工具功能、固有缺陷、数据来源，以及选择证券投资品种或提示买卖时机功能的方法和局限。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "作者：李珣丨权威丨洪松丨李路路",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "第二条规定，证券投资顾问业务是证券投资咨询业务的一种基本形式，指证券公司、证券投资咨询机构接受客户委托，按照约定，向客户提供涉及证券及证券相关产品的投资建议服务，辅助客户作出投资决策，并直接或者间接获取经济利益的经营活动。",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "第二十六条还特别规定，以软件工具、终端设备等为载体，向客户提供投资建议或者类似功能服务的，应当执行该规定，并客观说明工具功能、固有缺陷、数据来源，以及选择证券投资品种或提示买卖时机功能的方法和局限。",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 汉坤律师事务所·汉坤观点 于 2026-12-18 披露，聚焦「金融AI合规观察（二）：智能投顾的过去与未来」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
