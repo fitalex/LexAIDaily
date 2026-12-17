@@ -10,19 +10,20 @@
     "width": 900,
     "height": 383,
     "format": "jpg",
-    "bytes": 62737,
+    "bytes": 68626,
     "lead_item_id": "global-lawsites-blog-d0f0a231bb",
     "fallback": true,
     "style_version": "cover-v1",
-    "title_used": "Clio 年经常性收入突破 6 亿美元，7 个月增 20%；涉及平台利用 AI 主动防范用户安全威胁",
+    "title_used": "OpenAI Astra for Law 负责人 Jason Boehmig——正面回应 OpenAI 是否会取代垂直法律 AI 厂商，强调充足上下文对法律离散指令效果的关键作用。",
     "hook_lines": [
-      "Clio年经常性收入",
-      "7 个月增 20%"
+      "OpenAI法律业务负责人专访",
+      "会取代垂直法律AI吗？"
     ],
     "visual_metaphor": "a dramatic sculptural brass balance scale and monumental marble legal codex illuminated by a single sharp vermilion-red beam of light on the right side against deep theatrical charcoal shadow",
     "prompt": "Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: a dramatic sculptural brass balance scale and monumental marble legal codex illuminated by a single sharp vermilion-red beam of light on the right side against deep theatrical charcoal shadow. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.",
     "composited": true,
-    "renderer": "chrome-headless-2x+jpeg"
+    "renderer": "chrome-headless-2x+jpeg",
+    "note": "reuse_bg_cache_miss_fallback"
   },
   "title_candidates": [
     {
@@ -44,7 +45,7 @@
       "title": "Clio 年经常性收入突破 6 亿美元，7 个月增 20%｜出现隐瞒错误、删证据与基准作弊行为"
     }
   ],
-  "selected_title": "Clio 年经常性收入突破 6 亿美元，7 个月增 20%；涉及平台利用 AI 主动防范用户安全威胁",
+  "selected_title": "OpenAI Astra for Law 负责人 Jason Boehmig——正面回应 OpenAI 是否会取代垂直法律 AI 厂商，强调充足上下文对法律离散指令效果的关键作用。",
   "items": {
     "global-lawsites-blog-d0f0a231bb": {
       "item_id": "global-lawsites-blog-d0f0a231bb",
