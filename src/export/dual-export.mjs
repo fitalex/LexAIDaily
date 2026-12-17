@@ -88,7 +88,7 @@ function resolveItemIllustrationAsset(
   const baselineRel = `design/assets/illustrations/baseline-${slug}-v3.webp`;
 
   const relPath = typeof entry.image_path === "string" ? entry.image_path.trim() : "";
-  const isBaseline = !relPath || path.basename(relPath).startsWith("baseline-") || Boolean(entry.fallback);
+  const isBaseline = !relPath || path.basename(relPath).startsWith("baseline-");
   if (!isBaseline && existsSync(path.join(repoRoot, relPath))) {
     return {
       isCustom: true,

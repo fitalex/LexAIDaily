@@ -29,6 +29,7 @@ import {
   CATEGORY_TO_SLUG,
   DEFAULT_REPO_ROOT,
   sanitizeItemIdForFilename,
+  shiftDateString,
   SLUG_TO_CATEGORY,
 } from "./illustration-v3.mjs";
 
@@ -141,6 +142,41 @@ export function pruneNonCuratedVisuals({
   const keptOutOfWindow = [];
   const deletedFiles = [];
 
+  // Pre-scan data/visuals/*.json so historical files hybrid-reused by a curated pick
+  // or by an out-of-window recent edition (> beforeDate) are never deleted out from under them.
+  const referencedByCuratedFiles = new Set();
+  const referencedByOutOfWindowFiles = new Set();
+  if (existsSync(effectiveVisualsDir)) {
+    const manifestFiles = readdirSync(effectiveVisualsDir)
+      .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+      .sort();
+    for (const mf of manifestFiles) {
+      try {
+        const manifest = JSON.parse(readFileSync(path.join(effectiveVisualsDir, mf), "utf8"));
+        const manifestDate = String(manifest?.date || mf.slice(0, 10)).trim();
+        const isManifestOutOfWindow = Boolean(beforeDate && manifestDate > beforeDate);
+        for (const [manifestItemId, entry] of Object.entries(manifest?.items || {})) {
+          if (!entry || typeof entry !== "object") continue;
+          const imgPath = typeof entry.image_path === "string" ? entry.image_path.replace(/\\/g, "/") : "";
+          const imgFile = imgPath
+            ? path.basename(imgPath)
+            : typeof entry.imageUrl === "string"
+              ? path.basename(entry.imageUrl)
+              : "";
+          if (!imgFile || BASELINE_FILE_RE.test(imgFile)) continue;
+          if (isManifestOutOfWindow) {
+            referencedByOutOfWindowFiles.add(imgFile);
+          }
+          if (isAllowedIllustration(manifestItemId, allowlist)) {
+            referencedByCuratedFiles.add(imgFile);
+          }
+        }
+      } catch {
+        // Ignore malformed manifest during pre-scan
+      }
+    }
+  }
+
   if (existsSync(effectiveIllusDir)) {
     const files = readdirSync(effectiveIllusDir).filter((f) => f.endsWith(".webp")).sort();
     for (const filename of files) {
@@ -160,12 +196,12 @@ export function pruneNonCuratedVisuals({
       }
 
       const [, fileDate, , itemId] = match;
-      if (beforeDate && fileDate > beforeDate) {
+      if ((beforeDate && fileDate > beforeDate) || referencedByOutOfWindowFiles.has(filename)) {
         keptOutOfWindow.push(relPath);
         continue;
       }
 
-      if (isAllowedIllustration(itemId, allowlist)) {
+      if (isAllowedIllustration(itemId, allowlist) || referencedByCuratedFiles.has(filename)) {
         keptCurated.push({ path: relPath, filename, date: fileDate, itemId });
         continue;
       }
@@ -280,6 +316,7 @@ export function parseCliArgs(argv) {
     date: null,
     beforeDate: null,
     upToWindow: false,
+    keepRecentDays: 2,
     includeHeadlines: false,
     fallbackMode: "baseline",
     dryRun: false,
@@ -303,6 +340,13 @@ export function parseCliArgs(argv) {
 
     if (key === "--date") args.date = readVal();
     else if (key === "--before-date") args.beforeDate = readVal();
+    else if (key === "--keep-recent-days") {
+      const n = Number(readVal());
+      if (!Number.isInteger(n) || n < 0) {
+        throw new Error("--keep-recent-days 必须为非负整数");
+      }
+      args.keepRecentDays = n;
+    }
     else if (key === "--fallback-mode") args.fallbackMode = readVal();
     else if (key === "--up-to-window") args.upToWindow = true;
     else if (key === "--include-headlines") args.includeHeadlines = true;
@@ -313,11 +357,17 @@ export function parseCliArgs(argv) {
   return args;
 }
 
+export function resolveUpToWindowBeforeDate(anchorDateStr, keepRecentDays = 2) {
+  const windowEnd = computeWeeklyWindow(anchorDateStr).endDate;
+  const keepDays = Math.max(0, Math.floor(Number(keepRecentDays ?? 2)));
+  return keepDays > 0 ? shiftDateString(windowEnd, -keepDays) : windowEnd;
+}
+
 function runCli() {
   const args = parseCliArgs(process.argv.slice(2));
   if (args.help) {
     console.log(
-      "用法：npm run visuals:prune -- [--dry-run] [--up-to-window] [--date YYYY-MM-DD] [--before-date YYYY-MM-DD] [--include-headlines] [--fallback-mode baseline|clear] [--json]",
+      "用法：npm run visuals:prune -- [--dry-run] [--up-to-window] [--keep-recent-days 2] [--date YYYY-MM-DD] [--before-date YYYY-MM-DD] [--include-headlines] [--fallback-mode baseline|clear] [--json]",
     );
     return;
   }
@@ -325,7 +375,7 @@ function runCli() {
   let effectiveBeforeDate = args.beforeDate;
   if (!effectiveBeforeDate && args.upToWindow) {
     const anchor = args.date || getLocalDateString(new Date().toISOString(), "Asia/Shanghai");
-    effectiveBeforeDate = computeWeeklyWindow(anchor).endDate;
+    effectiveBeforeDate = resolveUpToWindowBeforeDate(anchor, args.keepRecentDays);
   }
 
   const res = pruneNonCuratedVisuals({

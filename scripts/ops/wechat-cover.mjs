@@ -8,6 +8,7 @@
  *   npm run cover:generate -- --date 2026-12-14 --title "你的选定标题" --raw-bg /tmp/bg.png
  *   npm run cover:generate -- --date 2026-12-14 --title "你的选定标题" --prepare-prompt
  */
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import {
   copyFileSync,
@@ -27,11 +28,15 @@ import { fetchWithRetry } from "../../src/collectors/shared/http.mjs";
 import { resolveLlmConfig } from "../../src/pipeline/merge-and-curate/fact-anchor.mjs";
 import { upsertDailyAssetRecords } from "./assets-ledger.mjs";
 import {
+  BASELINE_ILLUSTRATION_FILENAME_RE,
   baselineRelativePath,
   categoryToSlug,
+  createHybridIllustrationFallbackPicker,
+  DATED_ILLUSTRATION_FILENAME_RE,
   dailyCoverRelativePath,
   dailyCoverWebUrl,
   DEFAULT_REPO_ROOT,
+  shiftDateString,
 } from "./illustration-v3.mjs";
 import { inspectJpeg, processWechatCover } from "./image-processor.mjs";
 import { loadLocalEnv } from "./wechat-draft.mjs";
@@ -321,38 +326,39 @@ export async function planCoverCreative({
   const llm = resolveLlmConfig(env);
   if (!offline && llm.apiKey && typeof fetchImpl === "function" && cleanTitle) {
     try {
-      const res = await fetchWithRetry(
-        `${llm.apiBase}/chat/completions`,
-        {
-          method: "POST",
-          headers: {
-            "content-type": "application/json",
-            authorization: `Bearer ${llm.apiKey}`,
-          },
-          body: JSON.stringify({
-            model: llm.model,
-            temperature: 0.5,
-            response_format: { type: "json_object" },
-            messages: [
-              {
-                role: "system",
-                content: [
-                  "你是《经济学人》风格的头部法律科技媒体视觉总监，负责把微信公众号选定标题转化为高点击率的封面创意方案。",
-                  "请输出严格 JSON：{\"hook_lines\":[\"行1\",\"行2\"],\"visual_metaphor\":\"...\"}。",
-                  "规则：",
-                  "1. hook_lines：恰好 2 行中文短钩子，每行 4-7 个汉字宽度（可含紧凑型号/数字如 GPT-6.3、24小时），总长度短促有力、制造冲突或点出核心利益，严禁空泛套话、严禁截断词语。",
-                  "2. visual_metaphor：18-40 个英文词，描述放在画面右侧 58% 的单个高辨识度《经济学人》式概念视觉隐喻（如倾斜的天平、裂开的红印、被红线切割的法典/石柱、精密黄铜钟表核心等），一眼能传达标题冲突；严禁出现任何文字、字母、数字、真实人脸、机构 Logo、手机电脑屏幕或廉价霓虹。",
-                ].join("\n"),
-              },
-              {
-                role: "user",
-                content: `选定公众号标题：${cleanTitle}\n栏目分类：${category || "法律AI实务"}\n补充摘要：${String(summary || "").slice(0, 180)}`,
-              },
-            ],
-          }),
+      const res = await fetchWithRetry(`${llm.apiBase}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${llm.apiKey}`,
         },
-        { fetchImpl, timeoutMs, retries: 1, useEnvProxy: true, env },
-      );
+        body: JSON.stringify({
+          model: llm.model,
+          temperature: 0.5,
+          response_format: { type: "json_object" },
+          messages: [
+            {
+              role: "system",
+              content: [
+                "你是《经济学人》风格的头部法律科技媒体视觉总监，负责把微信公众号选定标题转化为高点击率的封面创意方案。",
+                "请输出严格 JSON：{\"hook_lines\":[\"行1\",\"行2\"],\"visual_metaphor\":\"...\"}。",
+                "规则：",
+                "1. hook_lines：恰好 2 行中文短钩子，每行 4-7 个汉字宽度（可含紧凑型号/数字如 GPT-6.3、24小时），总长度短促有力、制造冲突或点出核心利益，严禁空泛套话、严禁截断词语。",
+                "2. visual_metaphor：18-40 个英文词，描述放在画面右侧 58% 的单个高辨识度《经济学人》式概念视觉隐喻（如倾斜的天平、裂开的红印、被红线切割的法典/石柱、精密黄铜钟表核心等），一眼能传达标题冲突；严禁出现任何文字、字母、数字、真实人脸、机构 Logo、手机电脑屏幕或廉价霓虹。",
+              ].join("\n"),
+            },
+            {
+              role: "user",
+              content: `选定公众号标题：${cleanTitle}\n栏目分类：${category || "法律AI实务"}\n补充摘要：${String(summary || "").slice(0, 180)}`,
+            },
+          ],
+        }),
+        fetchImpl,
+        timeoutMs,
+        retries: 1,
+        useEnvProxy: true,
+        env,
+      });
       if (res.ok) {
         const data =
           typeof res.json === "function"
@@ -404,28 +410,32 @@ async function defaultGeminiCoverImageGenerator({
   }
   const model = env?.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-  const res = await fetchWithRetry(
-    url,
-    {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseModalities: ["IMAGE"],
-          imageConfig: { aspectRatio: "21:9" },
-        },
-      }),
+  const res = await fetchWithRetry(url, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "x-goog-api-key": apiKey,
     },
-    { fetchImpl, timeoutMs, retries: 1 },
-  );
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseModalities: ["IMAGE"],
+        imageConfig: { aspectRatio: "21:9" },
+      },
+    }),
+    fetchImpl,
+    timeoutMs,
+    retries: 1,
+    useEnvProxy: true,
+    env,
+  });
   if (!res.ok) {
     throw new Error(`Gemini cover image API HTTP ${res.status}`);
   }
-  const json = await res.json();
+  const json =
+    typeof res.json === "function"
+      ? await res.json()
+      : JSON.parse(Buffer.from(res.buffer || []).toString("utf8"));
   const parts = json?.candidates?.[0]?.content?.parts || [];
   const inline = parts.find((p) => p?.inlineData?.data);
   if (!inline) {
@@ -744,7 +754,23 @@ export function resolveCachedCoverBgPath(repoRoot, date) {
   return null;
 }
 
-function cacheCoverBg(repoRoot, date, srcPath) {
+export function resolveRecentCachedCoverBg(repoRoot, date, { lookbackDays = 2 } = {}) {
+  const days = Math.max(0, Math.floor(Number(lookbackDays ?? 2)));
+  const candidates = [];
+  for (let offset = 1; offset <= days; offset += 1) {
+    const d = shiftDateString(date, -offset);
+    const p = resolveCachedCoverBgPath(repoRoot, d);
+    if (p) {
+      const sortKey = createHash("sha256").update(`${date}:cover-bg:${d}`, "utf8").digest("hex");
+      candidates.push({ date: d, bgPath: p, sortKey });
+    }
+  }
+  if (candidates.length === 0) return null;
+  candidates.sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+  return { date: candidates[0].date, bgPath: candidates[0].bgPath };
+}
+
+export function cacheCoverBg(repoRoot, date, srcPath) {
   if (!srcPath || !existsSync(srcPath)) return null;
   const dir = path.join(repoRoot, ".local", "cover-bg");
   mkdirSync(dir, { recursive: true });
@@ -898,16 +924,50 @@ export async function generateWechatCoverForTitle({
       }
     }
 
+    let reusedFromDate = null;
     if (!bgPath) {
-      // Fallback: still composite Economist typography over dark gradient + category baseline or pure dark theater backdrop
+      // Hybrid fallback when quota is insufficient:
+      //   1. Non-baseline illustration already bound to today's lead item;
+      //   2. Recent 2-day raw cover-v1 background cached in .local/cover-bg/{D-1,D-2}-bg.*;
+      //   3. Recent 2-day v3.0 illustration from design/assets/illustrations/;
+      //   4. Built-in baseline-{category_slug}-v3.webp.
       const leadCat = ctx.leadItem?.category || "模型与技术";
-      const baseAbs = path.join(repoRoot, baselineRelativePath(leadCat));
-      bgPath = existsSync(baseAbs) ? baseAbs : null;
-      fallback = true;
-      bgSource = bgPath
-        ? `cover-v1 Overlay on ${path.basename(bgPath)} (fallback)`
-        : "cover-v1 Dark Editorial Typography Card";
-      if (!note) note = "no_raw_bg_fallback";
+      const leadId = ctx.leadItem?.id || ctx.visuals?.cover?.lead_item_id || null;
+      const leadManifestEntry = leadId ? ctx.visuals?.items?.[leadId] : null;
+      const leadRel = typeof leadManifestEntry?.image_path === "string" ? leadManifestEntry.image_path.trim() : "";
+      const leadBase = leadRel ? path.basename(leadRel) : "";
+      const leadAbs = leadRel ? path.join(repoRoot, leadRel) : null;
+
+      if (leadAbs && existsSync(leadAbs) && !BASELINE_ILLUSTRATION_FILENAME_RE.test(leadBase)) {
+        bgPath = leadAbs;
+        fallback = Boolean(leadManifestEntry?.fallback);
+        const m = DATED_ILLUSTRATION_FILENAME_RE.exec(leadBase);
+        reusedFromDate = leadManifestEntry?.reused_from_date || (m && m[1] !== date ? m[1] : null);
+        bgSource = `cover-v1 Overlay on ${leadBase}${reusedFromDate ? ` (reused ${reusedFromDate})` : ""}`;
+        if (!note && fallback) note = reusedFromDate ? `hybrid_reuse_${reusedFromDate}` : "lead_item_bg";
+      } else {
+        const recentCachedBg = resolveRecentCachedCoverBg(repoRoot, date, { lookbackDays: 2 });
+        if (recentCachedBg) {
+          bgPath = recentCachedBg.bgPath;
+          fallback = true;
+          reusedFromDate = recentCachedBg.date;
+          bgSource = `cover-v1 Overlay on cached ${path.basename(bgPath)} (reused ${reusedFromDate})`;
+          note = note ? `${note};hybrid_reuse_cover_bg_${reusedFromDate}` : `hybrid_reuse_cover_bg_${reusedFromDate}`;
+        } else {
+          const picker = createHybridIllustrationFallbackPicker({ repoRoot, date, lookbackDays: 2 });
+          const picked = picker.pickAnyCategoryFallback(leadCat);
+          const pickedAbs = path.join(repoRoot, picked.image_path);
+          bgPath = existsSync(pickedAbs) ? pickedAbs : null;
+          fallback = true;
+          reusedFromDate = picked.reused_from_date || null;
+          bgSource = bgPath
+            ? `cover-v1 Overlay on ${path.basename(bgPath)}${reusedFromDate ? ` (reused ${reusedFromDate})` : " (fallback)"}`
+            : "cover-v1 Dark Editorial Typography Card";
+          if (!note) {
+            note = reusedFromDate ? `hybrid_reuse_${reusedFromDate}` : "no_raw_bg_fallback";
+          }
+        }
+      }
     }
 
     const renderFn = compositeRenderer || renderWechatCoverComposite;
@@ -938,6 +998,7 @@ export async function generateWechatCoverForTitle({
       prompt: plan.prompt,
       composited: Boolean(rendered.composited),
       renderer: rendered.renderer || "unknown",
+      ...(reusedFromDate ? { reused_from_date: reusedFromDate } : {}),
       ...(note ? { note } : {}),
     };
 
@@ -999,6 +1060,7 @@ export async function generateWechatCoverForTitle({
       height: verified.height,
       bytes: verified.bytes,
       fallback,
+      ...(reusedFromDate ? { reusedFromDate } : {}),
       composited: Boolean(rendered.composited),
       renderer: rendered.renderer,
       visualsPath: ctx.visualsPath,

@@ -72,8 +72,8 @@
 
 - **前置输入**：`06:00 CST` `daily-collect.yml` 自动创建的 `daily/candidates-YYYY-MM-DD` Draft PR。
 - **输出产物**：
-  - 单条配图：`design/assets/illustrations/YYYY-MM-DD-{category_slug}-{item_id}.webp`（`1584×672`，`21:9`，WebP `≤ 120 KB`；失败自动回退 `baseline-{category_slug}-v3.webp`）；
-  - 公众号封面：`design/assets/covers/YYYY-MM-DD-wechat-cover.jpg`（`900×383`，2.35:1）；
+  - 单条配图：`design/assets/illustrations/YYYY-MM-DD-{category_slug}-{item_id}.webp`（`1584×672`，`21:9`，WebP `≤ 120 KB`；内置配图额度不足或失败时，优先同分类混合复用前两天 `D-1`、`D-2` 已入库配图，仍不足时再回退仓库内置 `baseline-{category_slug}-v3.webp`）；
+  - 公众号封面：`design/assets/covers/YYYY-MM-DD-wechat-cover.jpg`（`900×383`，2.35:1；无新封面底图时同样优先复用近两日无字底图/配图，再回退 `baseline-{category_slug}-v3.webp`）；
   - 每日图文清单与 3 个爆款标题（`≤ 32` 字，标明首选）：`data/visuals/YYYY-MM-DD.json`；
   - D-014 溯源台账：`design/ASSETS.md`；
   - 自动 commit & push 回同一 Draft PR 并在 PR 评论区贴出预览（不触碰 `main`）。
@@ -98,7 +98,7 @@
 
 ### 3. 周度非精选配图清理（每周五 `22:30 CST`，衔接 `22:00` Notebook 同步）
 
-- **保留白名单**：`data/notebook-picks.json` 中登记的每周精选 `item_ids` 对应配图，以及 5 张 `design/assets/illustrations/baseline-{category_slug}-v3.webp` 基准图。
+- **保留白名单**：`data/notebook-picks.json` 中登记的每周精选 `item_ids` 对应配图（含其复用的历史配图）、`--up-to-window` 默认保留的近两天（`--keep-recent-days 2`）滚动复用缓冲池，以及 5 张 `design/assets/illustrations/baseline-{category_slug}-v3.webp` 基准图。
 - **清理动作**：删除其余非精选历史单条配图 `.webp`，将 `data/visuals/*.json` 中对应条目的 `imageUrl` 回退指向 `baseline-{category_slug}-v3.webp`（零 404 裂图），并同步清理 `design/ASSETS.md` 中已删除条目的台账记录。
 - **手动演练与执行**：
   ```bash

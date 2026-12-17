@@ -151,6 +151,39 @@ describe("Standalone WeChat Cover Generator (cover-v1)", () => {
       // D-014 ASSETS.md should have cover record
       const assetsMd = readFileSync(path.join(tmpRepo, "design", "ASSETS.md"), "utf8");
       assert.ok(assetsMd.includes(`design/assets/covers/${date}-wechat-cover.jpg`));
+
+      // Next day (2026-12-15) with no rawBg and offline/no quota should hybrid-reuse 2026-12-14's cached cover bg before built-in baseline
+      let seenBgUrl = "";
+      const res3 = await generateWechatCoverForTitle({
+        repoRoot: tmpRepo,
+        date: "2026-12-15",
+        title: "无生图额度场景下复用近两日无字底图测试",
+        reuseBg: true,
+        offline: true,
+        compositeRenderer: ({ bgPath, outputPath, hookLines }) => {
+          seenBgUrl = String(bgPath || "");
+          return mockCompositeRenderer({ outputPath, hookLines });
+        },
+      });
+      assert.equal(res3.fallback, true);
+      assert.equal(res3.reusedFromDate, "2026-12-14");
+      assert.match(seenBgUrl, /2026-12-14-bg\.png$/);
+
+      // 3 days later (2026-12-17, outside 2-day window from 2026-12-14) falls back to built-in baseline-models-v3.webp
+      let seenBaselineBg = "";
+      const res4 = await generateWechatCoverForTitle({
+        repoRoot: tmpRepo,
+        date: "2026-12-17",
+        title: "超出近两日窗口后回退仓库内置基准图测试",
+        offline: true,
+        compositeRenderer: ({ bgPath, outputPath, hookLines }) => {
+          seenBaselineBg = String(bgPath || "");
+          return mockCompositeRenderer({ outputPath, hookLines });
+        },
+      });
+      assert.equal(res4.fallback, true);
+      assert.equal(res4.reusedFromDate, undefined);
+      assert.match(seenBaselineBg, /baseline-models-v3\.webp$/);
     } finally {
       rmSync(tmpRepo, { recursive: true, force: true });
     }

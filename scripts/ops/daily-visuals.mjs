@@ -27,8 +27,9 @@ import { upsertDailyAssetRecords } from "./assets-ledger.mjs";
 import {
   assembleV3Prompt,
   baselineRelativePath,
-  baselineWebUrl,
   categoryToSlug,
+  collectRecentReusableIllustrations,
+  createHybridIllustrationFallbackPicker,
   dailyCoverRelativePath,
   dailyCoverWebUrl,
   dailyIllustrationRelativePath,
@@ -45,9 +46,11 @@ import {
   processWechatCover,
 } from "./image-processor.mjs";
 import {
+  cacheCoverBg,
   COVER_STYLE_VERSION,
   planCoverCreative,
   renderWechatCoverComposite,
+  resolveRecentCachedCoverBg,
 } from "./wechat-cover.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -180,11 +183,12 @@ export function selectItemsForDailyVisuals({
     return String(b.published_at || "").localeCompare(String(a.published_at || ""));
   });
 
-  // Ensure category & track diversity up to maxItems
+  // Ensure category & track diversity up to maxItems (0 or negative selects all ranked candidates)
+  const effectiveMax = maxItems > 0 ? maxItems : ranked.length;
   const picked = [];
   const pickedIds = new Set();
   for (const cat of OFFICIAL_CATEGORIES) {
-    if (picked.length >= maxItems) break;
+    if (picked.length >= effectiveMax) break;
     const match = ranked.find((it) => it.category === cat && !pickedIds.has(it.id));
     if (match) {
       picked.push(match);
@@ -192,7 +196,7 @@ export function selectItemsForDailyVisuals({
     }
   }
   for (const it of ranked) {
-    if (picked.length >= maxItems) break;
+    if (picked.length >= effectiveMax) break;
     if (!pickedIds.has(it.id)) {
       picked.push(it);
       pickedIds.add(it.id);
@@ -590,6 +594,13 @@ function findPreGeneratedFile(dir, key) {
   return null;
 }
 
+function isQuotaExhaustedError(err) {
+  const msg = String(err?.message || err || "");
+  return /\bHTTP\s*(?:429|402)\b|resource_exhausted|quota|rate[\s_-]*limit|insufficient[\s_-]*(?:quota|credits|balance)/i.test(
+    msg,
+  );
+}
+
 async function defaultGeminiImageGenerator({
   prompt,
   item,
@@ -604,28 +615,32 @@ async function defaultGeminiImageGenerator({
   }
   const model = env?.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-  const res = await fetchWithRetry(
-    url,
-    {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseModalities: ["IMAGE"],
-          imageConfig: { aspectRatio: "21:9" },
-        },
-      }),
+  const res = await fetchWithRetry(url, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "x-goog-api-key": apiKey,
     },
-    { fetchImpl, timeoutMs, retries: 1 },
-  );
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseModalities: ["IMAGE"],
+        imageConfig: { aspectRatio: "21:9" },
+      },
+    }),
+    fetchImpl,
+    timeoutMs,
+    retries: 1,
+    useEnvProxy: true,
+    env,
+  });
   if (!res.ok) {
     throw new Error(`Gemini image API HTTP ${res.status}`);
   }
-  const json = await res.json();
+  const json =
+    typeof res.json === "function"
+      ? await res.json()
+      : JSON.parse(Buffer.from(res.buffer || []).toString("utf8"));
   const parts = json?.candidates?.[0]?.content?.parts || [];
   const inline = parts.find((p) => p?.inlineData?.data);
   if (!inline) {
@@ -699,6 +714,12 @@ export async function prepareDailyVisualPrompts({
     fetchImpl,
   });
 
+  const reusablePool = collectRecentReusableIllustrations({
+    repoRoot,
+    date,
+    lookbackDays: 2,
+  });
+
   return {
     date,
     sourceKind: selected.sourceKind,
@@ -707,6 +728,11 @@ export async function prepareDailyVisualPrompts({
     items: planned,
     selectedItems: selected.items,
     titleCandidates,
+    reusablePool: {
+      recent_dates: reusablePool.recentDates,
+      total_count: reusablePool.totalCount,
+      counts_by_slug: reusablePool.countsBySlug,
+    },
     cover: {
       style_version: COVER_STYLE_VERSION,
       title: recommendedTitle,
@@ -755,6 +781,12 @@ export async function runDailyVisuals({
   const tmpRawDir = mkdtempSync(path.join(os.tmpdir(), "lexai-visuals-raw-"));
   const itemsManifest = {};
   const assetRecordsToRegister = [];
+  const fallbackPicker = createHybridIllustrationFallbackPicker({
+    repoRoot,
+    date,
+    lookbackDays: 2,
+  });
+  let geminiQuotaCircuitOpen = false;
 
   try {
     for (let idx = 0; idx < plan.items.length; idx += 1) {
@@ -762,8 +794,6 @@ export async function runDailyVisuals({
       const rawItem = plan.selectedItems[idx];
       const relPath = plannedItem.output_path;
       const absOutPath = path.join(repoRoot, relPath);
-      const baseRel = baselineRelativePath(plannedItem.category);
-      const baseWeb = baselineWebUrl(plannedItem.category);
 
       let fallback = false;
       let fallbackReason = null;
@@ -808,17 +838,27 @@ export async function runDailyVisuals({
               toolLabel = gen.tool || "Injected ImageGenerator";
               rawInputPath = null; // Already finalized
             }
+          } else if (geminiQuotaCircuitOpen) {
+            fallback = true;
+            fallbackReason = "gemini_quota_exhausted";
           } else if (!offline && imageProvider !== "none" && env?.GEMINI_API_KEY) {
-            const gen = await defaultGeminiImageGenerator({
-              prompt: plannedItem.prompt,
-              item: rawItem,
-              rawOutPath: path.join(tmpRawDir, plannedItem.item_id),
-              env,
-              fetchImpl,
-            });
-            if (gen?.rawPath) {
-              rawInputPath = gen.rawPath;
-              toolLabel = gen.tool;
+            try {
+              const gen = await defaultGeminiImageGenerator({
+                prompt: plannedItem.prompt,
+                item: rawItem,
+                rawOutPath: path.join(tmpRawDir, plannedItem.item_id),
+                env,
+                fetchImpl,
+              });
+              if (gen?.rawPath) {
+                rawInputPath = gen.rawPath;
+                toolLabel = gen.tool;
+              }
+            } catch (genErr) {
+              if (isQuotaExhaustedError(genErr)) {
+                geminiQuotaCircuitOpen = true;
+              }
+              throw genErr;
             }
           }
 
@@ -833,10 +873,17 @@ export async function runDailyVisuals({
             width = processed.width;
             height = processed.height;
             bytes = processed.bytes;
+          } else if (!bytes && !fallback && existsSync(absOutPath)) {
+            // Idempotently preserve an already-generated WebP for this exact (date, item_id)
+            const existingMeta = inspectWebpFn(absOutPath);
+            width = existingMeta.width;
+            height = existingMeta.height;
+            bytes = existingMeta.bytes;
+            toolLabel = "Antigravity Nano Banana / Pre-generated + WebP 21:9";
           } else if (!bytes) {
-            // No image generated -> fallback to category baseline
+            // Quota insufficient or no generator -> hybrid 2-day reuse first, then built-in baseline
             fallback = true;
-            fallbackReason = "image_generator_unavailable_or_failed";
+            fallbackReason = fallbackReason || "image_generator_unavailable_or_failed";
           }
         } catch (err) {
           fallback = true;
@@ -845,22 +892,23 @@ export async function runDailyVisuals({
       }
 
       if (fallback) {
-        const absBaseline = path.join(repoRoot, baseRel);
-        const baselineBytes = existsSync(absBaseline) ? statSync(absBaseline).size : 0;
+        const picked = fallbackPicker.pickFallback(plannedItem.category);
         itemsManifest[plannedItem.item_id] = {
           item_id: plannedItem.item_id,
           category: plannedItem.category,
           category_slug: plannedItem.category_slug,
-          image_path: baseRel,
-          imageUrl: baseWeb,
+          image_path: picked.image_path,
+          imageUrl: picked.imageUrl,
           fallback: true,
+          fallback_tier: picked.fallback_tier,
+          ...(picked.reused_from_date ? { reused_from_date: picked.reused_from_date } : {}),
           ...(fallbackReason ? { fallback_reason: fallbackReason } : {}),
-          width: 1584,
-          height: 672,
-          bytes: baselineBytes,
+          width: picked.width,
+          height: picked.height,
+          bytes: picked.bytes,
           subject_metaphor: plannedItem.subject_metaphor,
           prompt: plannedItem.prompt,
-          tool: "baseline-v3-fallback",
+          tool: picked.tool,
         };
       } else {
         const finalWebUrl = dailyIllustrationWebUrl(date, plannedItem.category, plannedItem.item_id);
@@ -938,6 +986,7 @@ export async function runDailyVisuals({
     const coverRelPath = dailyCoverRelativePath(date);
     const absCoverPath = path.join(repoRoot, coverRelPath);
     let coverFallback = false;
+    let coverReusedFromDate = null;
     let coverBytes = 0;
     let coverNote = null;
     let coverComposited = false;
@@ -948,7 +997,26 @@ export async function runDailyVisuals({
         (coverInput && existsSync(coverInput) ? path.resolve(coverInput) : null) ||
         findPreGeneratedFile(preGeneratedDir, "cover") ||
         findPreGeneratedFile(preGeneratedDir, "wechat-cover");
-      const leadSource = preCover || path.join(repoRoot, leadEntry.image_path);
+      let leadSource = null;
+      if (preCover) {
+        cacheCoverBg(repoRoot, date, preCover);
+        leadSource = preCover;
+      } else if (!leadEntry.fallback) {
+        leadSource = path.join(repoRoot, leadEntry.image_path);
+      } else {
+        const recentCachedCover = resolveRecentCachedCoverBg(repoRoot, date, { lookbackDays: 2 });
+        if (recentCachedCover) {
+          leadSource = recentCachedCover.bgPath;
+          coverReusedFromDate = recentCachedCover.date;
+        } else if (leadEntry.reused_from_date) {
+          leadSource = path.join(repoRoot, leadEntry.image_path);
+          coverReusedFromDate = leadEntry.reused_from_date;
+        } else {
+          const coverPicked = fallbackPicker.pickAnyCategoryFallback(leadRaw.category);
+          leadSource = path.join(repoRoot, coverPicked.image_path);
+          coverReusedFromDate = coverPicked.reused_from_date || null;
+        }
+      }
       try {
         const renderedCover = renderWechatCoverComposite({
           bgPath: leadSource,
@@ -962,7 +1030,7 @@ export async function runDailyVisuals({
         coverBytes = verified.bytes;
         coverComposited = Boolean(renderedCover.composited);
         coverRenderer = renderedCover.renderer || null;
-        coverFallback = Boolean(!preCover && leadEntry.fallback);
+        coverFallback = Boolean(!preCover && (leadEntry.fallback || coverReusedFromDate));
         assetRecordsToRegister.push({
           path: coverRelPath,
           category: leadRaw.category,
@@ -973,7 +1041,7 @@ export async function runDailyVisuals({
           bytes: coverBytes,
           tool: preCover
             ? "Antigravity Nano Banana / 900×383 cover-v1"
-            : `cover-v1 Overlay on ${path.basename(leadSource)} (900×383 JPEG)`,
+            : `cover-v1 Overlay on ${path.basename(leadSource)}${coverReusedFromDate ? ` (reused ${coverReusedFromDate})` : ""} (900×383 JPEG)`,
           date,
           prompt: coverCreative.prompt,
           kind: "cover",
@@ -1005,6 +1073,7 @@ export async function runDailyVisuals({
         visual_metaphor: coverCreative.visualMetaphor,
         prompt: coverCreative.prompt,
         composited: coverComposited,
+        ...(coverReusedFromDate ? { reused_from_date: coverReusedFromDate } : {}),
         ...(coverRenderer ? { renderer: coverRenderer } : {}),
         ...(coverNote ? { note: coverNote } : {}),
       },
@@ -1066,7 +1135,13 @@ export function formatDraftPrPreviewComment(result, { repoSlug = "fitalex/LexAID
     "",
     "### 2. 公众号封面图（`900×383` / 2.35:1 · `cover-v1` 左文右图报刊版）",
     "",
-    `- 路径：\`${manifest.cover.path}\`（主推头条：\`${manifest.cover.lead_item_id}\`${manifest.cover.fallback ? " · 基于基准图衍生" : ""}）`,
+    `- 路径：\`${manifest.cover.path}\`（主推头条：\`${manifest.cover.lead_item_id}\`${
+      manifest.cover.reused_from_date
+        ? ` · 复用 ${manifest.cover.reused_from_date} 底图衍生`
+        : manifest.cover.fallback
+          ? " · 基于基准图衍生"
+          : ""
+    }）`,
     ...(Array.isArray(manifest.cover.hook_lines) && manifest.cover.hook_lines.length > 0
       ? [`- 封面钩子大字：\`${manifest.cover.hook_lines.join(" / ")}\``]
       : []),
@@ -1080,7 +1155,11 @@ export function formatDraftPrPreviewComment(result, { repoSlug = "fitalex/LexAID
   );
 
   for (const entry of Object.values(manifest.items || {})) {
-    const status = entry.fallback ? "回退基准图" : "✅ 已生成";
+    const status = !entry.fallback
+      ? "✅ 已生成"
+      : entry.reused_from_date
+        ? `♻️ 复用 ${entry.reused_from_date}`
+        : "回退基准图";
     const kb = entry.bytes ? `${(entry.bytes / 1024).toFixed(1)} KB` : "-";
     lines.push(
       `| \`${entry.item_id}\` | ${entry.category} | ${status} | \`${entry.image_path}\` | ${kb} | ${entry.subject_metaphor} |`,
@@ -1234,6 +1313,7 @@ async function runCli() {
         {
           date: plan.date,
           sourceKind: plan.sourceKind,
+          reusablePool: plan.reusablePool,
           items: plan.items,
           titleCandidates: plan.titleCandidates,
           cover: plan.cover,
@@ -1275,10 +1355,12 @@ async function runCli() {
   if (args.json) {
     console.log(JSON.stringify({ ...res, git: gitRes }, null, 2));
   } else {
-    const itemCount = Object.keys(res.manifest.items).length;
-    const fallbackCount = Object.values(res.manifest.items).filter((i) => i.fallback).length;
+    const itemEntries = Object.values(res.manifest.items);
+    const itemCount = itemEntries.length;
+    const reusedCount = itemEntries.filter((i) => i.fallback && i.reused_from_date).length;
+    const fallbackCount = itemEntries.filter((i) => i.fallback).length;
     console.log(
-      `[visuals:daily] date=${date} dryRun=${res.dryRun} items=${itemCount} fallback=${fallbackCount} selectedTitle="${res.manifest.selected_title}"`,
+      `[visuals:daily] date=${date} dryRun=${res.dryRun} items=${itemCount} reused=${reusedCount} fallback=${fallbackCount} selectedTitle="${res.manifest.selected_title}"`,
     );
   }
 }

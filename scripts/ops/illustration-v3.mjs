@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchWithRetry } from "../../src/collectors/shared/http.mjs";
@@ -170,6 +171,285 @@ export function dailyCoverRelativePath(date) {
 
 export function dailyCoverWebUrl(date) {
   return `/assets/covers/${dailyCoverFilename(date)}`;
+}
+
+export const DATED_ILLUSTRATION_FILENAME_RE =
+  /^(\d{4}-\d{2}-\d{2})-(regulation|models|practice|cases|industry)-(.+)\.webp$/;
+export const BASELINE_ILLUSTRATION_FILENAME_RE =
+  /^baseline-(regulation|models|practice|cases|industry)-v3\.webp$/;
+
+export function shiftDateString(dateStr, deltaDays) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
+  if (!m) {
+    throw new Error(`非法日期格式（需 YYYY-MM-DD）：${dateStr}`);
+  }
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (
+    dt.getUTCFullYear() !== y ||
+    dt.getUTCMonth() !== mo - 1 ||
+    dt.getUTCDate() !== d
+  ) {
+    throw new Error(`非法日历日期：${dateStr}`);
+  }
+  const shifted = new Date(dt.getTime() + Number(deltaDays || 0) * 86_400_000);
+  const sy = shifted.getUTCFullYear();
+  const sm = String(shifted.getUTCMonth() + 1).padStart(2, "0");
+  const sd = String(shifted.getUTCDate()).padStart(2, "0");
+  return `${sy}-${sm}-${sd}`;
+}
+
+function seededDigestHex(seed) {
+  return createHash("sha256").update(String(seed), "utf8").digest("hex");
+}
+
+function normalizeIllustrationRef(p) {
+  const clean = String(p || "").replace(/\\/g, "/").trim();
+  if (!clean) return "";
+  return path.posix.basename(clean);
+}
+
+/**
+ * Scans `design/assets/illustrations/` for non-baseline v3.0 illustrations from the
+ * previous `lookbackDays` calendar days (default: `[D-1, D-2]`), deterministically
+ * shuffled per `(targetDate, category_slug, fileDate)`.
+ */
+export function collectRecentReusableIllustrations({
+  repoRoot = DEFAULT_REPO_ROOT,
+  date,
+  lookbackDays = 2,
+  excludePaths = [],
+} = {}) {
+  const days = Math.max(0, Math.floor(Number(lookbackDays ?? 2)));
+  const recentDates = [];
+  for (let offset = 1; offset <= days; offset += 1) {
+    recentDates.push(shiftDateString(date, -offset));
+  }
+  const recentDateSet = new Set(recentDates);
+  const excludedFilenames = new Set(
+    [...excludePaths].map(normalizeIllustrationRef).filter(Boolean),
+  );
+
+  const bySlugAndDate = {};
+  for (const slug of Object.values(CATEGORY_TO_SLUG)) {
+    bySlugAndDate[slug] = new Map(recentDates.map((d) => [d, []]));
+  }
+
+  const illusDir = path.join(repoRoot, "design", "assets", "illustrations");
+  if (!existsSync(illusDir) || recentDates.length === 0) {
+    return { recentDates, bySlugAndDate, totalCount: 0, countsBySlug: {} };
+  }
+
+  // Optional dimension lookup from data/visuals/<d>.json when present
+  const manifestByDate = new Map();
+  for (const d of recentDates) {
+    const mfPath = path.join(repoRoot, "data", "visuals", `${d}.json`);
+    if (!existsSync(mfPath)) continue;
+    try {
+      const parsed = JSON.parse(readFileSync(mfPath, "utf8"));
+      const byFile = new Map();
+      for (const entry of Object.values(parsed?.items || {})) {
+        if (!entry || typeof entry !== "object") continue;
+        const fname = normalizeIllustrationRef(entry.image_path || entry.imageUrl);
+        if (fname) byFile.set(fname, entry);
+      }
+      manifestByDate.set(d, byFile);
+    } catch {
+      // Ignore unreadable historical manifest
+    }
+  }
+
+  let totalCount = 0;
+  const files = readdirSync(illusDir)
+    .filter((f) => f.endsWith(".webp") && !BASELINE_ILLUSTRATION_FILENAME_RE.test(f))
+    .sort();
+
+  for (const filename of files) {
+    if (excludedFilenames.has(filename)) continue;
+    const match = DATED_ILLUSTRATION_FILENAME_RE.exec(filename);
+    if (!match) continue;
+    const [, fileDate, slug, sourceItemSlug] = match;
+    if (!recentDateSet.has(fileDate)) continue;
+
+    const absPath = path.join(illusDir, filename);
+    let st;
+    try {
+      st = statSync(absPath);
+    } catch {
+      continue;
+    }
+    if (!st.isFile() || st.size <= 0) continue;
+
+    const metaEntry = manifestByDate.get(fileDate)?.get(filename) || null;
+    const relPath = `design/assets/illustrations/${filename}`;
+    const webUrl = `/assets/illustrations/${filename}`;
+    bySlugAndDate[slug].get(fileDate).push({
+      filename,
+      date: fileDate,
+      category: SLUG_TO_CATEGORY[slug],
+      category_slug: slug,
+      source_item_slug: sourceItemSlug,
+      image_path: relPath,
+      imageUrl: webUrl,
+      width: Number(metaEntry?.width) || 1584,
+      height: Number(metaEntry?.height) || 672,
+      bytes: st.size,
+      sortKey: seededDigestHex(`${date}:${slug}:${fileDate}:${filename}`),
+    });
+    totalCount += 1;
+  }
+
+  const countsBySlug = {};
+  for (const [slug, dateMap] of Object.entries(bySlugAndDate)) {
+    let slugTotal = 0;
+    for (const [d, list] of dateMap.entries()) {
+      list.sort((a, b) => a.sortKey.localeCompare(b.sortKey) || a.filename.localeCompare(b.filename));
+      slugTotal += list.length;
+    }
+    countsBySlug[slug] = slugTotal;
+  }
+
+  return {
+    recentDates,
+    bySlugAndDate,
+    totalCount,
+    countsBySlug,
+  };
+}
+
+/**
+ * Stateful hybrid fallback picker for a given edition `date`:
+ *   1. Reuses illustrations mixed across the previous 2 calendar days (`D-1`, `D-2`) matching
+ *      the item's category, balancing picks across both days and never duplicating within the edition;
+ *   2. Falls back to the built-in `baseline-{category_slug}-v3.webp` once the 2-day pool for
+ *      that category is exhausted.
+ */
+export function createHybridIllustrationFallbackPicker({
+  repoRoot = DEFAULT_REPO_ROOT,
+  date,
+  lookbackDays = 2,
+  initiallyUsedPaths = [],
+} = {}) {
+  const usedFilenames = new Set(
+    [...initiallyUsedPaths].map(normalizeIllustrationRef).filter(Boolean),
+  );
+  const pool = collectRecentReusableIllustrations({
+    repoRoot,
+    date,
+    lookbackDays,
+    excludePaths: usedFilenames,
+  });
+  const usedCountByDate = new Map(pool.recentDates.map((d) => [d, 0]));
+  let pickSeq = 0;
+
+  function markUsed(pathOrUrl) {
+    const fname = normalizeIllustrationRef(pathOrUrl);
+    if (fname && !BASELINE_ILLUSTRATION_FILENAME_RE.test(fname)) {
+      usedFilenames.add(fname);
+    }
+  }
+
+  function pickFromSlug(slug, tieSeedSuffix = "") {
+    const dateMap = pool.bySlugAndDate[slug];
+    if (!dateMap) return null;
+
+    const availableDays = [];
+    for (const [d, list] of dateMap.entries()) {
+      const nextUnused = list.find((cand) => !usedFilenames.has(cand.filename));
+      if (nextUnused) {
+        availableDays.push({
+          date: d,
+          usedCount: usedCountByDate.get(d) || 0,
+          tieKey: seededDigestHex(`${date}:${slug}:${pickSeq}:${tieSeedSuffix}:${d}`),
+          candidate: nextUnused,
+        });
+      }
+    }
+    if (availableDays.length === 0) return null;
+
+    // Balance selections across D-1 and D-2 so consecutive items genuinely mix both days
+    availableDays.sort(
+      (a, b) => a.usedCount - b.usedCount || a.tieKey.localeCompare(b.tieKey),
+    );
+    const chosen = availableDays[0].candidate;
+    pickSeq += 1;
+    usedFilenames.add(chosen.filename);
+    usedCountByDate.set(chosen.date, (usedCountByDate.get(chosen.date) || 0) + 1);
+    return {
+      mode: "reused-recent",
+      image_path: chosen.image_path,
+      imageUrl: chosen.imageUrl,
+      reused_from_date: chosen.date,
+      width: chosen.width,
+      height: chosen.height,
+      bytes: chosen.bytes,
+      fallback: true,
+      fallback_tier: "recent-2d-reuse",
+      tool: `hybrid-reuse (${chosen.date})`,
+    };
+  }
+
+  function buildBaselineResult(categoryOrSlug) {
+    const slug = SLUG_TO_CATEGORY[categoryOrSlug]
+      ? categoryOrSlug
+      : categoryToSlug(categoryOrSlug);
+    const categoryName = SLUG_TO_CATEGORY[slug];
+    const baseRel = baselineRelativePath(categoryName);
+    const baseWeb = baselineWebUrl(categoryName);
+    const absBaseline = path.join(repoRoot, baseRel);
+    const baselineBytes = existsSync(absBaseline) ? statSync(absBaseline).size : 0;
+    return {
+      mode: "baseline",
+      image_path: baseRel,
+      imageUrl: baseWeb,
+      reused_from_date: null,
+      width: 1584,
+      height: 672,
+      bytes: baselineBytes,
+      fallback: true,
+      fallback_tier: "baseline",
+      tool: "baseline-v3-fallback",
+    };
+  }
+
+  function pickFallback(categoryOrSlug) {
+    const slug = SLUG_TO_CATEGORY[categoryOrSlug]
+      ? categoryOrSlug
+      : categoryToSlug(categoryOrSlug);
+    return pickFromSlug(slug) || buildBaselineResult(slug);
+  }
+
+  function pickAnyCategoryFallback(preferredCategoryOrSlug) {
+    const preferredSlug = SLUG_TO_CATEGORY[preferredCategoryOrSlug]
+      ? preferredCategoryOrSlug
+      : categoryToSlug(preferredCategoryOrSlug);
+    const direct = pickFromSlug(preferredSlug, "cover-pref");
+    if (direct) return direct;
+
+    const otherSlugs = Object.values(CATEGORY_TO_SLUG)
+      .filter((s) => s !== preferredSlug)
+      .sort((a, b) =>
+        seededDigestHex(`${date}:cover-any:${a}`).localeCompare(
+          seededDigestHex(`${date}:cover-any:${b}`),
+        ),
+      );
+    for (const s of otherSlugs) {
+      const alt = pickFromSlug(s, "cover-alt");
+      if (alt) return alt;
+    }
+    return buildBaselineResult(preferredSlug);
+  }
+
+  return {
+    recentDates: pool.recentDates,
+    countsBySlug: pool.countsBySlug,
+    totalReusableCount: pool.totalCount,
+    markUsed,
+    pickFallback,
+    pickAnyCategoryFallback,
+  };
 }
 
 function extractBacktickedEnglish(cell) {
@@ -374,28 +654,32 @@ export async function generateSubjectMetaphor(
         "- Strictly NO screens, laptops, phones, robots, glowing circuits, neon, sci-fi, human faces, logos, text, letters, numbers, or watermarks.",
       ].join("\n");
       const userPrompt = `Category: ${item?.category || ""}\nTitle: ${item?.title || ""}\nSummary: ${item?.summary || ""}`;
-      const res = await fetchWithRetry(
-        `${llm.apiBase}/chat/completions`,
-        {
-          method: "POST",
-          headers: {
-            "content-type": "application/json",
-            authorization: `Bearer ${llm.apiKey}`,
-          },
-          body: JSON.stringify({
-            model: llm.model,
-            temperature: 0.4,
-            max_tokens: 90,
-            messages: [
-              { role: "system", content: systemPrompt },
-              { role: "user", content: userPrompt },
-            ],
-          }),
+      const res = await fetchWithRetry(`${llm.apiBase}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${llm.apiKey}`,
         },
-        { fetchImpl, timeoutMs, retries: 1 },
-      );
+        body: JSON.stringify({
+          model: llm.model,
+          temperature: 0.4,
+          max_tokens: 90,
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userPrompt },
+          ],
+        }),
+        fetchImpl,
+        timeoutMs,
+        retries: 1,
+        useEnvProxy: true,
+        env,
+      });
       if (res.ok) {
-        const data = await res.json();
+        const data =
+          typeof res.json === "function"
+            ? await res.json()
+            : JSON.parse(Buffer.from(res.buffer || []).toString("utf8"));
         const candidate = String(data?.choices?.[0]?.message?.content || "")
           .replace(/^["'`]+|["'`]+$/g, "")
           .replace(/\.$/, "")
