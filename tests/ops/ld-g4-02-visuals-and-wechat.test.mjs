@@ -41,6 +41,7 @@ import {
   baselineRelativePath,
   baselineWebUrl,
   categoryToSlug,
+  createHybridIllustrationFallbackPicker,
   dailyIllustrationFilename,
   generateSubjectMetaphor,
   loadIllustrationSpecV3,
@@ -54,7 +55,11 @@ import {
   processArticleIllustration,
   processWechatCover,
 } from "../../scripts/ops/image-processor.mjs";
-import { pruneNonCuratedVisuals } from "../../scripts/ops/prune-visuals.mjs";
+import { approveDailyEdition } from "../../scripts/ops/approve-daily.mjs";
+import {
+  pruneNonCuratedVisuals,
+  resolveUpToWindowBeforeDate,
+} from "../../scripts/ops/prune-visuals.mjs";
 import {
   assertAllowedWechatEndpoint,
   checkBranchMergeStatus,
@@ -998,6 +1003,308 @@ describe("LD-G4-02 Suite 5: Antigravity Sidecar Schedules, Frozen Baselines & Ze
         encoding: "utf8",
       });
       assert.equal(p.status, 0, `${script} --help 应退出码 0`);
+    }
+  });
+});
+
+describe("Hybrid 2-Day Illustration Reuse & Built-In Baseline Fallback", () => {
+  it("mixes D-1 and D-2 same-category illustrations without duplicates, ignores D-3+, circuit-breaks on HTTP 429 quota exhaustion, and falls back to built-in baselines when exhausted", async () => {
+    const tmpRepo = createTempRepoFixture("lexai-hybrid-fallback-");
+    try {
+      const illusDir = path.join(tmpRepo, "design", "assets", "illustrations");
+      const basePractice = path.join(illusDir, "baseline-practice-v3.webp");
+      const baseCases = path.join(illusDir, "baseline-cases-v3.webp");
+
+      // Seed D-1 (2026-12-16) and D-2 (2026-12-15) illustrations, plus an older D-3 (2026-12-14) file that MUST NOT be reused on 2026-12-17
+      const d1Practice = "2026-12-16-practice-d1-a.webp";
+      const d2Practice = "2026-12-15-practice-d2-b.webp";
+      const d3PracticeOld = "2026-12-14-practice-d3-too-old.webp";
+      const d2Cases = "2026-12-15-cases-d2-c.webp";
+      cpSync(basePractice, path.join(illusDir, d1Practice));
+      cpSync(basePractice, path.join(illusDir, d2Practice));
+      cpSync(basePractice, path.join(illusDir, d3PracticeOld));
+      cpSync(baseCases, path.join(illusDir, d2Cases));
+
+      // Verify direct picker mixes D-1 and D-2, excludes D-3, and falls back to baseline on 3rd practice item
+      const picker = createHybridIllustrationFallbackPicker({
+        repoRoot: tmpRepo,
+        date: "2026-12-17",
+        lookbackDays: 2,
+      });
+      const p1 = picker.pickFallback("实务与工具");
+      const p2 = picker.pickFallback("实务与工具");
+      const p3 = picker.pickFallback("实务与工具");
+      assert.equal(p1.fallback_tier, "recent-2d-reuse");
+      assert.equal(p2.fallback_tier, "recent-2d-reuse");
+      assert.notEqual(p1.image_path, p2.image_path, "同一期内复用配图严禁重复");
+      assert.deepEqual(
+        new Set([p1.reused_from_date, p2.reused_from_date]),
+        new Set(["2026-12-16", "2026-12-15"]),
+        "应混合复用前两天 D-1 与 D-2 的配图",
+      );
+      assert.equal(p3.fallback_tier, "baseline", "前两天同分类不够时应回退仓库内置 baseline");
+      assert.equal(p3.image_path, "design/assets/illustrations/baseline-practice-v3.webp");
+
+      // Build a 2026-12-17 public bundle with 4 practice items + 2 cases items
+      const baseBundle = JSON.parse(
+        readFileSync(path.join(tmpRepo, "data", "bundles", "2026-11-29.json"), "utf8"),
+      );
+      const templateItem = baseBundle.items[0];
+      const makeItem = (idx, category, headline = false) => ({
+        ...structuredClone(templateItem),
+        id: `cand-20261217-0${idx}`,
+        category,
+        headline,
+        review_status: "approved",
+        published_at: "2026-12-17",
+        source_domain: "www.artificial-lawyer.com",
+        source_url: `https://www.artificial-lawyer.com/2026/12/17/story-${idx}/`,
+        title: `2026-12-17 法律 AI 实务测试条目 #${idx}`,
+      });
+      const bundle1217 = {
+        ...baseBundle,
+        meta: {
+          ...baseBundle.meta,
+          date: "2026-12-17",
+          issue: "第 009 期",
+          date_line: "2026-12-17 · 星期四 · 第 009 期",
+          internal: false,
+          web_detail_url: "https://lexaidaily.pages.dev/d/2026-12-17",
+        },
+        items: [
+          makeItem(1, "实务与工具", true), // Will succeed before quota runs out
+          makeItem(2, "实务与工具"),       // Hits HTTP 429 -> opens circuit -> reuses D-1/D-2
+          makeItem(3, "实务与工具"),       // Circuit open (no extra API call!) -> reuses remaining D-1/D-2
+          makeItem(4, "实务与工具"),       // 2-day practice pool exhausted -> baseline-practice-v3.webp
+          makeItem(5, "判例与学术"),       // Reuses d2Cases
+          makeItem(6, "判例与学术"),       // 2-day cases pool exhausted -> baseline-cases-v3.webp
+        ],
+      };
+      const bundle1217Path = path.join(tmpRepo, "data", "bundles", "2026-12-17.json");
+      writeFileSync(bundle1217Path, `${JSON.stringify(bundle1217, null, 2)}\n`, "utf8");
+
+      const fakeJpegHeader = Buffer.from([
+        0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01,
+        0x00, 0x01, 0x00, 0x00, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x01, 0x7f, 0x03, 0x84, 0x03, 0x01, 0x22,
+        0x00, 0x02, 0x11, 0x01, 0x03, 0x11, 0x01, 0xff, 0xd9,
+      ]);
+      const imageProcessor = {
+        processArticleIllustration({ outputPath }) {
+          mkdirSync(path.dirname(outputPath), { recursive: true });
+          cpSync(basePractice, outputPath);
+          return { outputPath, ...inspectWebp(outputPath) };
+        },
+        processWechatCover({ outputPath }) {
+          mkdirSync(path.dirname(outputPath), { recursive: true });
+          writeFileSync(outputPath, fakeJpegHeader);
+          return { outputPath, ...inspectJpeg(outputPath) };
+        },
+        inspectWebp,
+        inspectJpeg,
+      };
+
+      // Simulate Gemini Image API succeeding on item #1, then returning HTTP 429 quota exhausted on item #2
+      let geminiImageApiCalls = 0;
+      const sampleBase64 = readFileSync(basePractice).toString("base64");
+      const mockFetch = async (url) => {
+        if (String(url).includes("generativelanguage.googleapis.com")) {
+          geminiImageApiCalls += 1;
+          if (geminiImageApiCalls === 1) {
+            return new Response(
+              JSON.stringify({
+                candidates: [
+                  {
+                    content: {
+                      parts: [{ inlineData: { mimeType: "image/webp", data: sampleBase64 } }],
+                    },
+                  },
+                ],
+              }),
+              { status: 200, headers: { "content-type": "application/json" } },
+            );
+          }
+          return new Response(JSON.stringify({ error: { status: "RESOURCE_EXHAUSTED" } }), {
+            status: 429,
+            headers: { "content-type": "application/json" },
+          });
+        }
+        return new Response("{}", { status: 500 });
+      };
+
+      const visualsRes = await runDailyVisuals({
+        repoRoot: tmpRepo,
+        date: "2026-12-17",
+        maxItems: 10,
+        offline: false,
+        env: { GEMINI_API_KEY: "mock-gemini-key" },
+        fetchImpl: mockFetch,
+        imageProcessor,
+      });
+
+      // Item #1 succeeded (1 call), Item #2 hit 429 (up to 2 calls with retry=1), Items #3..#6 short-circuited with 0 extra Gemini calls
+      assert.ok(geminiImageApiCalls >= 2 && geminiImageApiCalls <= 3, `429 熔断后不应继续请求剩余条目（实际 ${geminiImageApiCalls} 次）`);
+
+      const items = visualsRes.manifest.items;
+      assert.equal(items["cand-20261217-01"].fallback, false);
+      assert.match(items["cand-20261217-01"].image_path, /2026-12-17-practice-cand-20261217-01\.webp$/);
+
+      assert.equal(items["cand-20261217-02"].fallback, true);
+      assert.equal(items["cand-20261217-02"].fallback_tier, "recent-2d-reuse");
+      assert.equal(items["cand-20261217-03"].fallback, true);
+      assert.equal(items["cand-20261217-03"].fallback_tier, "recent-2d-reuse");
+      assert.deepEqual(
+        new Set([items["cand-20261217-02"].imageUrl, items["cand-20261217-03"].imageUrl]),
+        new Set([`/assets/illustrations/${d1Practice}`, `/assets/illustrations/${d2Practice}`]),
+      );
+
+      // Item #4: D-1 + D-2 practice pool exhausted, D-3 ignored -> built-in baseline
+      assert.equal(items["cand-20261217-04"].fallback_tier, "baseline");
+      assert.equal(items["cand-20261217-04"].imageUrl, "/assets/illustrations/baseline-practice-v3.webp");
+
+      // Item #5 reuses d2Cases; Item #6 falls back to baseline-cases-v3.webp
+      assert.equal(items["cand-20261217-05"].fallback_tier, "recent-2d-reuse");
+      assert.equal(items["cand-20261217-05"].imageUrl, `/assets/illustrations/${d2Cases}`);
+      assert.equal(items["cand-20261217-06"].fallback_tier, "baseline");
+      assert.equal(items["cand-20261217-06"].imageUrl, "/assets/illustrations/baseline-cases-v3.webp");
+
+      // Preview comment distinguishes newly generated, reused D-1/D-2, and baseline fallback
+      const previewMd = formatDraftPrPreviewComment(visualsRes);
+      assert.match(previewMd, /✅ 已生成/);
+      assert.match(previewMd, /♻️ 复用 2026-12-16/);
+      assert.match(previewMd, /♻️ 复用 2026-12-15/);
+      assert.match(previewMd, /回退基准图/);
+
+      // End-to-end buildWebSite MUST export the hybrid-reused D-1/D-2 URLs (not overwrite with baseline) and pass zero-404 check
+      const distOut = path.join(tmpRepo, "dist-hybrid");
+      const built = buildWebSite({
+        inDir: path.join(tmpRepo, "data", "bundles"),
+        outDir: distOut,
+        approvedOnly: true,
+        isPublic: true,
+        webBaseUrl: "https://lexaidaily.pages.dev",
+        repoRoot: tmpRepo,
+      });
+      const webEd = JSON.parse(readFileSync(path.join(built.outDir, "data", "2026-12-17.json"), "utf8"));
+      const byId = Object.fromEntries(webEd.items.map((it) => [it.id, it.imageUrl]));
+      assert.equal(byId["cand-20261217-02"], items["cand-20261217-02"].imageUrl);
+      assert.equal(byId["cand-20261217-03"], items["cand-20261217-03"].imageUrl);
+      assert.equal(byId["cand-20261217-04"], "/assets/illustrations/baseline-practice-v3.webp");
+      assert.equal(byId["cand-20261217-05"], `/assets/illustrations/${d2Cases}`);
+      assert.equal(byId["cand-20261217-06"], "/assets/illustrations/baseline-cases-v3.webp");
+      for (const it of webEd.items) {
+        assert.equal(
+          existsSync(path.join(built.outDir, it.imageUrl.replace(/^\/+/, ""))),
+          true,
+          `dist 缺少配图文件：${it.imageUrl}`,
+        );
+      }
+
+      // Weekly pruning guard: --up-to-window keeps 2-day rolling buffer, and protects historical files reused by curated picks
+      assert.equal(resolveUpToWindowBeforeDate("2026-12-18", 2), "2026-12-16");
+      writeFileSync(
+        path.join(tmpRepo, "data", "notebook-picks.json"),
+        JSON.stringify(
+          {
+            schema_version: "1.0",
+            weeks: { "2026-W51": { item_ids: ["cand-20261217-05"], extra_urls: [] } },
+          },
+          null,
+          2,
+        ),
+      );
+      const pruneRes = pruneNonCuratedVisuals({
+        repoRoot: tmpRepo,
+        beforeDate: "2026-12-16",
+        dryRun: false,
+      });
+      // d2Cases (2026-12-15) is <= 2026-12-16, BUT referenced by curated pick cand-20261217-05 AND out-of-window 2026-12-17 manifest -> MUST be preserved!
+      assert.equal(existsSync(path.join(illusDir, d2Cases)), true);
+      assert.equal(existsSync(path.join(illusDir, d1Practice)), true);
+      assert.equal(existsSync(path.join(illusDir, d2Practice)), true);
+      // Unreferenced D-3 file (2026-12-14) IS pruned cleanly
+      assert.equal(
+        pruneRes.deletedFiles.some((f) => f.filename === d3PracticeOld),
+        true,
+      );
+    } finally {
+      rmSync(tmpRepo, { recursive: true, force: true });
+    }
+  });
+
+  it("approveDailyEdition backfills items outside Top-10 using unused D-1/D-2 illustrations before built-in baselines", () => {
+    const tmpRepo = createTempRepoFixture("lexai-approve-hybrid-");
+    try {
+      const illusDir = path.join(tmpRepo, "design", "assets", "illustrations");
+      const basePractice = path.join(illusDir, "baseline-practice-v3.webp");
+      const d1Used = "2026-12-16-practice-already-used.webp";
+      const d2Free = "2026-12-15-practice-still-free.webp";
+      cpSync(basePractice, path.join(illusDir, d1Used));
+      cpSync(basePractice, path.join(illusDir, d2Free));
+
+      const baseBundle = JSON.parse(
+        readFileSync(path.join(tmpRepo, "data", "bundles", "2026-11-29.json"), "utf8"),
+      );
+      const tpl = baseBundle.items[0];
+      const draftItems = [1, 2, 3].map((n) => ({
+        ...structuredClone(tpl),
+        id: `cand-1217-p${n}`,
+        category: "实务与工具",
+        headline: n === 1,
+        review_status: "pending_review",
+        published_at: "2026-12-17",
+        source_url: `https://www.artificial-lawyer.com/2026/12/17/p-${n}/`,
+      }));
+      const candDir = path.join(tmpRepo, "data", "candidates", "2026-12-17");
+      mkdirSync(candDir, { recursive: true });
+      writeFileSync(
+        path.join(candDir, "curated-draft.json"),
+        JSON.stringify({ ...baseBundle, items: draftItems }, null, 2),
+      );
+      mkdirSync(path.join(tmpRepo, "data", "visuals"), { recursive: true });
+      writeFileSync(
+        path.join(tmpRepo, "data", "visuals", "2026-12-17.json"),
+        JSON.stringify(
+          {
+            schema_version: "1.0",
+            date: "2026-12-17",
+            items: {
+              "cand-1217-p1": {
+                item_id: "cand-1217-p1",
+                category: "实务与工具",
+                category_slug: "practice",
+                fallback: true,
+                fallback_tier: "recent-2d-reuse",
+                reused_from_date: "2026-12-16",
+                image_path: `design/assets/illustrations/${d1Used}`,
+                imageUrl: `/assets/illustrations/${d1Used}`,
+              },
+            },
+          },
+          null,
+          2,
+        ),
+      );
+
+      approveDailyEdition({
+        repoRoot: tmpRepo,
+        date: "2026-12-17",
+        pick: "1,2,3",
+        headline: "1",
+      });
+
+      const updated = JSON.parse(
+        readFileSync(path.join(tmpRepo, "data", "visuals", "2026-12-17.json"), "utf8"),
+      );
+      // p1 already used d1Used -> p2 takes remaining d2Free -> p3 falls back to baseline-practice-v3.webp
+      assert.equal(updated.items["cand-1217-p2"].imageUrl, `/assets/illustrations/${d2Free}`);
+      assert.equal(updated.items["cand-1217-p2"].reused_from_date, "2026-12-15");
+      assert.equal(
+        updated.items["cand-1217-p3"].imageUrl,
+        "/assets/illustrations/baseline-practice-v3.webp",
+      );
+      assert.equal(updated.items["cand-1217-p3"].fallback_tier, "baseline");
+    } finally {
+      rmSync(tmpRepo, { recursive: true, force: true });
     }
   });
 });

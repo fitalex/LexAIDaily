@@ -23,9 +23,8 @@ import {
   validateSourceIdAgainstWhitelist,
 } from "../../src/contracts/validate.mjs";
 import {
-  baselineRelativePath,
-  baselineWebUrl,
   categoryToSlug,
+  createHybridIllustrationFallbackPicker,
   DEFAULT_REPO_ROOT,
 } from "./illustration-v3.mjs";
 
@@ -273,7 +272,7 @@ export function approveDailyEdition({
     }
   }
 
-  // Wave 2 A1: Seamlessly backfill category baseline v3.0 WebPs in data/visuals/YYYY-MM-DD.json for items outside Top-10
+  // Wave 2 A1 + Hybrid 2-Day Fallback: Backfill items outside Top-10 using unused D-1/D-2 same-category WebPs first, then baseline-{slug}-v3.webp
   const resolvedVisualsDir = visualsDir
     ? path.resolve(repoRoot, visualsDir)
     : path.join(repoRoot, "data", "visuals");
@@ -283,18 +282,36 @@ export function approveDailyEdition({
   if (existsSync(visualsManifestPath)) {
     const visualsManifest = JSON.parse(readFileSync(visualsManifestPath, "utf8"));
     visualsManifest.items = visualsManifest.items || {};
+    const existingUsedPaths = Object.values(visualsManifest.items)
+      .map((entry) => entry?.image_path || entry?.imageUrl || "")
+      .filter(Boolean);
+    const fallbackPicker = createHybridIllustrationFallbackPicker({
+      repoRoot,
+      date,
+      lookbackDays: 2,
+      initiallyUsedPaths: existingUsedPaths,
+    });
     for (const item of approvedItems) {
       if (!visualsManifest.items[item.id]) {
         baselineBackfilledIds.push(item.id);
+        const picked = fallbackPicker.pickFallback(item.category);
         visualsManifest.items[item.id] = {
           item_id: item.id,
           title: item.title,
           category: item.category,
           category_slug: categoryToSlug(item.category),
           fallback: true,
-          fallback_reason: "Picked outside 07:35 Top-10 pre-generation; bound to v3.0 category baseline",
-          image_path: baselineRelativePath(item.category),
-          imageUrl: baselineWebUrl(item.category),
+          fallback_tier: picked.fallback_tier,
+          ...(picked.reused_from_date ? { reused_from_date: picked.reused_from_date } : {}),
+          fallback_reason: picked.reused_from_date
+            ? `Picked outside 07:35 Top-10 pre-generation; hybrid-reused from ${picked.reused_from_date}`
+            : "Picked outside 07:35 Top-10 pre-generation; bound to v3.0 category baseline",
+          image_path: picked.image_path,
+          imageUrl: picked.imageUrl,
+          width: picked.width,
+          height: picked.height,
+          bytes: picked.bytes,
+          tool: picked.tool,
         };
       }
     }
