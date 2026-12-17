@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-16T23:06:12.809Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261216-025b7580",
+      "title": "Artificial Lawyer Predictions 2027 – Part Two",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-artificial-lawyer-025b7580d9"
+      ],
+      "primary_source_urls": [
+        "https://www.artificiallawyer.com/2026/12/16/artificial-lawyer-predictions-2027-part-two"
+      ],
+      "angle_brief": "围绕「Artificial Lawyer Predictions 2027 – Part Two」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-16T23:06:12.809Z"
+    },
+    {
+      "topic_id": "topic-20261216-ca4117c6",
+      "title": "AL Interview: Jason Boehmig – OpenAI + Astra for Law",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-artificial-lawyer-ca4117c6cc"
+      ],
+      "primary_source_urls": [
+        "https://www.artificiallawyer.com/2026/12/16/al-interview-jason-boehmig-openai-astra-for-law"
+      ],
+      "angle_brief": "围绕「AL Interview: Jason Boehmig – OpenAI + Astra for Law」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-16T23:06:12.809Z"
+    },
+    {
+      "topic_id": "topic-20261216-1045cca5",
+      "title": "Singh v. Singh",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-1045cca5b6"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11437878/singh-v-singh"
+      ],
+      "angle_brief": "围绕「Singh v. Singh」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-16T23:06:12.809Z"
+    },
+    {
+      "topic_id": "topic-20261216-8de74a9a",
+      "title": "In re Roblox Corporation Derivative Litigation",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-8de74a9aea"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11437809/in-re-roblox-corporation-derivative-litigation"
+      ],
+      "angle_brief": "围绕「In re Roblox Corporation Derivative Litigation」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-16T23:06:12.809Z"
+    },
+    {
+      "topic_id": "topic-20261216-e6b01843",
+      "title": "Halna du Fretay v. Finley",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-e6b01843c7"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11436254/halna-du-fretay-v-finley"
+      ],
+      "angle_brief": "围绕「Halna du Fretay v. Finley」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-16T23:06:12.809Z"
+    }
+  ]
+}
