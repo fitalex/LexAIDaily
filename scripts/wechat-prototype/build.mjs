@@ -2,8 +2,8 @@
 /**
  * LexAIDaily 微信公众号排版构建脚本（V2 · 纯白报刊风 + 今日速览）
  *
- * 作用：读取 design/wechat/template.html 与一份样本 JSON，自动将头条（headline）置顶为 01，
- * 渲染顶部「今日 N 条速览」、头版头条主视觉插画与清爽纯白报刊排版，用 juice（MIT，固定版本）
+ * 作用：读取 design/wechat/template.html 与一份样本 JSON，严格按输入条目顺序从 01 起连续编号，
+ * 渲染顶部「今日 N 条速览」、首条主视觉插画与清爽纯白报刊排版，用 juice（MIT，固定版本）
  * 将模板 CSS 内联到每个标签的 style 属性，生成可直推公众号草稿箱或粘贴的成品 HTML。
  *
  * 用法：
@@ -146,11 +146,8 @@ function validateSample(data, sourcePath) {
   return data;
 }
 
-function orderItemsWithHeadlineFirst(items) {
-  const leadIdx = items.findIndex((it) => Boolean(it.headline));
-  const lead = leadIdx >= 0 ? items[leadIdx] : items[0];
-  const rest = items.filter((it) => it !== lead);
-  return [lead, ...rest].map((it, idx) => ({
+function numberItemsInSelectedOrder(items) {
+  return items.map((it, idx) => ({
     ...it,
     displayNum: String(idx + 1).padStart(2, '0'),
   }));
@@ -178,7 +175,7 @@ function renderItem(item, itemTemplate, { isLead, isLast, normalizedImageBase })
   else if (isLast) wrapClass = 'wx-item-last';
 
   const kickerHtml = isLead
-    ? `今日头条 · ${escapeHtml(item.category)}`
+    ? `<span class="wx-kicker-num">${escapeHtml(item.displayNum)}</span> · 今日头条 · ${escapeHtml(item.category)}`
     : `<span class="wx-kicker-num">${escapeHtml(item.displayNum)}</span> · ${escapeHtml(item.category)}`;
 
   // Keep article clean & crisp: render 1 single hero illustration on the Front-Page Lead Story
@@ -229,7 +226,7 @@ function renderDocument(template, sample, imageBase) {
   const itemTemplate = template.slice(iStart + ITEM_START.length, iEnd).trim();
   const normalizedImageBase = imageBase.replace(/\/+$/, '');
 
-  const orderedItems = orderItemsWithHeadlineFirst(sample.items);
+  const orderedItems = numberItemsInSelectedOrder(sample.items);
   const renderedItems = orderedItems
     .map((item, idx) =>
       renderItem(item, itemTemplate, {
