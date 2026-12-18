@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -153,12 +153,10 @@ test('D01：成品 HTML 零禁用标签/样式、零 <12px 碎字，且主区块
   });
 });
 
-test('D02：头条自动置顶、今日速览含全部 14 条标题、头版单主图与合规声明完整', () => {
+test('D02：按输入顺序从 01 连续编号、今日速览含全部 14 条标题、首条主图与合规声明完整', () => {
   assert.equal(sample.items.length, 14, '样本 JSON 应包含 14 条资讯');
 
-  const leadIdx = sample.items.findIndex((it) => Boolean(it.headline));
-  const lead = leadIdx >= 0 ? sample.items[leadIdx] : sample.items[0];
-  const expectedOrder = [lead, ...sample.items.filter((it) => it !== lead)];
+  const expectedOrder = sample.items;
 
   const rootSection = sectionRoots[0];
   const glanceWrap = rootSection.children.find((block) => block.innerHtml.includes(`今日 ${sample.items.length} 条速览`));
@@ -182,11 +180,14 @@ test('D02：头条自动置顶、今日速览含全部 14 条标题、头版单�
   itemSections.forEach((itemSec, idx) => {
     const item = expectedOrder[idx];
     const itemHtml = itemSec.innerHtml;
+    const seq = String(idx + 1).padStart(2, '0');
     if (idx === 0) {
-      assert.ok(itemHtml.includes(`今日头条 · ${escapeHtml(item.category)}`), '首条须置顶为今日头条');
+      assert.ok(
+        itemHtml.includes(`${seq}</span> · 今日头条 · ${escapeHtml(item.category)}`),
+        '首条须保留 01 序号并标注今日头条',
+      );
       assert.ok(itemHtml.includes('<img '), '头版头条须包含 1 张主视觉插画');
     } else {
-      const seq = String(idx + 1).padStart(2, '0');
       assert.ok(itemHtml.includes(`${seq}</span> · ${escapeHtml(item.category)}`), `第 ${seq} 条缺少序号或分类`);
     }
     assert.ok(itemHtml.includes(escapeHtml(item.title)), `第 ${idx + 1} 条缺少标题`);
@@ -273,6 +274,62 @@ test('D04：同一输入调用 build.mjs 构建两次，输出 sha256 与仓库�
 
     assert.equal(hashA, hashB, `两次构建 sha256 不一致：${hashA} vs ${hashB}`);
     assert.equal(hashA, hashRepo, `构建结果与仓库样稿 sha256 不一致：${hashA} vs ${hashRepo}`);
+  } finally {
+    await rm(workDir, { recursive: true, force: true });
+  }
+});
+
+test('D05：非首条标注 headline 且原始 num 跳号时，仍严格保持勾选顺序并从 01 连续重排', async () => {
+  const workDir = await mkdtemp(join(tmpdir(), 'lexai-wechat-order-'));
+  const inPath = join(workDir, 'picked.json');
+  const outPath = join(workDir, 'picked.html');
+
+  const pickedSample = {
+    meta: sample.meta,
+    items: [
+      { ...sample.items[2], num: '03', headline: false },
+      { ...sample.items[6], num: '07', headline: true },
+      { ...sample.items[11], num: '12', headline: false },
+    ],
+  };
+
+  try {
+    await writeFile(inPath, JSON.stringify(pickedSample, null, 2), 'utf8');
+    await execFileAsync(process.execPath, [BUILD_SCRIPT, '--in', inPath, '--out', outPath]);
+    const html = await readFile(outPath, 'utf8');
+    const roots = parseSections(html);
+    const rootSection = roots[0];
+
+    const glanceWrap = rootSection.children.find((b) => b.innerHtml.includes('今日 3 条速览'));
+    assert.ok(glanceWrap, '必须存在「今日 3 条速览」板块');
+    const glancePlain = stripTags(glanceWrap.innerHtml);
+    let lastPos = -1;
+    for (const item of pickedSample.items) {
+      const pos = glancePlain.indexOf(item.title, lastPos + 1);
+      assert.ok(pos > lastPos, `「今日速览」未按勾选顺序排列：${item.title}`);
+      lastPos = pos;
+    }
+
+    const itemStartOffset = (pickedSample.meta.internal ? 1 : 0) + 2;
+    const itemSections = rootSection.children.slice(itemStartOffset, itemStartOffset + 3);
+    assert.equal(itemSections.length, 3);
+
+    itemSections.forEach((sec, idx) => {
+      const expectedSeq = String(idx + 1).padStart(2, '0');
+      const expectedItem = pickedSample.items[idx];
+      if (idx === 0) {
+        assert.ok(
+          sec.innerHtml.includes(`${expectedSeq}</span> · 今日头条 · ${escapeHtml(expectedItem.category)}`),
+          '第 1 条应为 01 · 今日头条，不被后续 headline 条目顶替',
+        );
+      } else {
+        assert.ok(
+          sec.innerHtml.includes(`${expectedSeq}</span> · ${escapeHtml(expectedItem.category)}`),
+          `第 ${idx + 1} 条应连续编号为 ${expectedSeq}`,
+        );
+      }
+      assert.ok(sec.innerHtml.includes(escapeHtml(expectedItem.title)), `第 ${idx + 1} 条标题顺序错误`);
+    });
   } finally {
     await rm(workDir, { recursive: true, force: true });
   }
