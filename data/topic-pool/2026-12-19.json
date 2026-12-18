@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-18T20:34:52.724Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261218-59a3bc99",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-59a3bc9939"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/introducing-gpt-live-1-2"
+      ],
+      "angle_brief": "围绕「Introducing GPT-Live-1.2 with full-duplex video」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-18T20:34:52.724Z"
+    },
+    {
+      "topic_id": "topic-20261218-88f5bfc0",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-88f5bfc0a8"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/human-oversight-of-ai-research"
+      ],
+      "angle_brief": "围绕「Staying in the loop: Measuring human oversight of agent-mediated AI research」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-18T20:34:52.724Z"
+    },
+    {
+      "topic_id": "topic-20261218-cbee5ea1",
+      "title": "Investview, Inc. v. UIU Holdings LLC",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-cbee5ea1d0"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11451221/investview-inc-v-uiu-holdings-llc"
+      ],
+      "angle_brief": "围绕「Investview, Inc. v. UIU Holdings LLC」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-18T20:34:52.724Z"
+    },
+    {
+      "topic_id": "topic-20261218-03583229",
+      "title": "Kove Io, Inc. v. Amazon Web Services, Inc.",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-035832294d"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11448530/kove-io-inc-v-amazon-web-services-inc"
+      ],
+      "angle_brief": "围绕「Kove Io, Inc. v. Amazon Web Services, Inc.」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-18T20:34:52.724Z"
+    }
+  ]
+}
