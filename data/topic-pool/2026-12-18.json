@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-17T20:37:11.482Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261217-87588e29",
+      "title": "Global post-election report",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-87588e29dd"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/global-post-election-report"
+      ],
+      "angle_brief": "围绕「Global post-election report」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-17T20:37:11.482Z"
+    },
+    {
+      "topic_id": "topic-20261217-b29ee8ea",
+      "title": "The Artificial Lawyer Christmas Message",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-artificial-lawyer-b29ee8ea4b"
+      ],
+      "primary_source_urls": [
+        "https://www.artificiallawyer.com/2026/12/17/the-artificial-lawyer-christmas-message"
+      ],
+      "angle_brief": "围绕「The Artificial Lawyer Christmas Message」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-17T20:37:11.482Z"
+    },
+    {
+      "topic_id": "topic-20261217-12e6fcc2",
+      "title": "Six lessons from a legal AI pilot at Salesforce | Legora",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-global-legora-blog-12e6fcc280"
+      ],
+      "primary_source_urls": [
+        "https://legora.com/blog/six-lessons-legal-ai-pilot-salesforce"
+      ],
+      "angle_brief": "围绕「Six lessons from a legal AI pilot at Salesforce | Legora」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-17T20:37:11.482Z"
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "The Legal AI Daily",
+    "column": "每日固定栏目",
+    "issue": "第 010 期",
+    "date": "2026-12-18",
+    "date_line": "2026-12-18 · 星期五 · 第 010 期",
+    "internal": false,
+    "digest": "本期头条聚焦旧金山律所 Presidio Legal 携手 August 推出 AI 辅助风险融资门户、Legora 复盘 Salesforce 法务部 AI 试点六大经验、Anthropic 发布 Claude Conjectures 多智能体探索，同步收录微软办公生态法律优势、汉坤智能体支付合规观察、前线部署工程师（FDE）落地价值等 9 条法律 AI 实务动态。",
+    "disclaimer": "本刊为 LexAIDaily 每日法律 AI 实务雷达正式公开版。标有「AI 初稿」之实务影响与深度评述仅供法律从业者初步研判，不构成正式法律意见；法规效力与日期请以一手原始出处为准。",
+    "web_detail_url": "https://lexaidaily.pages.dev/d/2026-12-18",
+    "generated_at": "2026-12-18T02:27:16.721Z"
+  },
+  "items": [
+    {
+      "id": "global-lawsites-blog-448b63e179",
+      "region": "global",
+      "source_id": "lawsites-blog",
+      "source_name": "LawSites (Bob Ambrogi)",
+      "source_domain": "www.lawnext.com",
+      "source_url": "https://www.lawnext.com/2026/12/law-firm-presidio-legal-launches-ai-assisted-venture-financing-portal-built-with-tech-from-august.html",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "旧金山律所 Presidio Legal 携手 August 推出 AI 辅助风险融资门户",
+      "summary": "服务风投支持初创企业的旧金山律所 Presidio Legal 推出 AI 辅助门户，创业者提交融资轮次细节即可生成交易文件初稿；该门户由帮助律所将专业知识代码化的法律 AI 公司 August 联合构建。",
+      "practice_impact_brief": "精品交易律所可借鉴“客户自助填报+律所知识代码化+AI 生成初稿”模式，将高频标准化融资文件产品化。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "服务风投支持初创企业的旧金山律所 Presidio Legal 正式上线 AI 辅助风险融资门户，创业者提交融资轮次细节即可获得交易文件初稿。",
+          "该门户由 Presidio Legal 与法律 AI 公司 August 共同打造，后者专注于帮助律所将内部专业经验代码化并转化为可复用工作流。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Presidio Legal, a San Francisco-based law firm that represents venture-backed startups, today launched an AI-assisted portal that lets founders submit",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "The firm built the portal with August, a legal AI company that helps law firms codify their expertise, which served as its design and […]",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Presidio Legal 与 August 合作推出 AI 辅助风险融资门户，展示了律所从“内部试用 AI 工具”走向“对外交付 AI 驱动法律产品”的落地路径。对于投融资、股权架构等条款结构相对标准化的非诉业务，律所将资深合伙人的起草经验与模板规则沉淀为代码化工作流，并开放给客户前端自助输入交易要素，能够显著压缩初稿准备周期并提升客户粘性。实务落地中，律所仍需明确门户产出仅为“文件初稿”而非最终法律意见，建立律师人工复核、利益冲突检索及客户数据隔离机制，防范未经审核的条款直接进入签署流程。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-global-legora-blog-12e6fcc280",
+      "region": "global",
+      "source_id": "global-legora-blog",
+      "source_name": "Legora 官方博客",
+      "source_domain": "legora.com",
+      "source_url": "https://legora.com/blog/six-lessons-legal-ai-pilot-salesforce",
+      "published_at": "2026-12-16",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "Legora 复盘 Salesforce 法务部法律 AI 试点：数据治理与 Slack 协同六大经验",
+      "summary": "Legora 总结 Salesforce 法务与公司事务部（LCA）在已有多款 AI 工具背景下开展法律 AI 试点的实践，重点涉及平台存储加密、密钥管理、数据分级对齐及基于 Slack 的快速响应支持流。",
+      "practice_impact_brief": "大型企业法务部推进 AI 试点时，应前置数据分级与密钥管理审查，并将支持入口嵌入现有 IM 协同工具。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Salesforce 法务与公司事务部（LCA）日常高度依托自有产品与 Slack 运作，且在试点前已部署多款 AI 工具。",
+          "试点重点核查平台数据存储方案（含加密与密钥管理），并将企业既有数据分级标准与进入平台的数据严格对齐。",
+          "团队在 Slack 内搭建快速响应工作流，按请求类型自动通知 Salesforce 或 Legora 相关人员，及时解决一线用户问题。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Salesforce’s Legal & Corporate Affairs (LCA) team runs most of its work on Salesforce’s own products and Slack, and already had several AI tools in pl",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "cate and access the platformStorage: reviewing data storage options, including encryption and key managementClassification: aligning your data classif",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "ow in Slack to rapidly respond to questions and support needs from the user base, automatically alerting relevant people from Salesforce or Legora bas",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Legora 披露的 Salesforce 法务与公司事务部（LCA）试点复盘，为大型企业法务与规模律所采购法律 AI 提供了极具实操价值的治理模板。即便组织内部已拥有多款通用 AI 工具，法律场景的真正落地仍取决于两项底座工作：一是安全合规前置，即在试点期就完成数据存储加密、密钥归属与企业数据分级标准的逐项对齐，划清哪些敏感合同或争议材料可入库；二是运营摩擦最小化，将问题反馈与技术支持直接嵌入 Slack 等日常沟通工具，按问题类型自动分派给内部运维或供应商团队，避免法务人员因上手受阻而弃用。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-lawsites-blog-b55e2461ad",
+      "region": "global",
+      "source_id": "lawsites-blog",
+      "source_name": "LawSites (Bob Ambrogi)",
+      "source_domain": "www.lawnext.com",
+      "source_url": "https://www.lawnext.com/2026/12/ken-crutchfield-microsoft-doesnt-need-to-go-all-in-on-legal-to-win.html",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "Ken Crutchfield：微软无需全力押注法律垂直赛道也能胜出",
+      "summary": "文章指出律师日常深度依赖 Word、SharePoint、Outlook 及日益普及的 Copilot，许多律师从早到晚都在微软生态中工作，正如同当年文档修订（Redlining）从独立法律科技工具被原生办公软件吸收。",
+      "practice_impact_brief": "律所采购 AI 前宜先盘点 Microsoft 365/Copilot 原生能力，避免与独立工具重复付费。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "律师日常执业高度依托 Word、SharePoint、Outlook 与日益普及的 Copilot，微软产品往往是律师每天最早打开、最晚关闭的工具。",
+          "文章回顾文档修订（Redlining）曾是垂直法律科技的专属领地，以此说明通用办公生态对法律高频场景的天然吞噬力。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Attorneys live and breathe within Microsoft products like Word, SharePoint, Outlook, and increasingly Copilot.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "For many, a Microsoft product is the first thing they look at in the morning and the last thing they use before logging off for the night.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Few may remember that redlining documents used to be the domain of legal tech […]",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Ken Crutchfield 的观察点出了当前法律科技选型的核心分水岭：独立垂直工具的“单点功能优势”正在与微软原生办公生态的“零切换成本优势”正面碰撞。由于律师的合同起草、邮件往来与文档协作几乎全天候停留在 Word、Outlook 与 SharePoint 中，Copilot 只要做到“足够好用”，就能自然承接大量基础总结、起草与修订需求，正如当年 Word 内置修订功能逐步替代独立比对软件。对律所管理者而言，更务实的策略是区分“通用办公提效”与“深度专业壁垒”：前者优先复用已有办公套件能力，后者再针对权威法规库、复杂交易尽调或专属知识库采购垂直法律 AI。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-hankun-insights-8c79ea85b3",
+      "region": "cn",
+      "source_id": "cn-hankun-insights",
+      "source_name": "汉坤律师事务所·汉坤观点",
+      "source_domain": "www.hankunlaw.com",
+      "source_url": "https://www.hankunlaw.com/portal/article/index/cid/8/id/17528.html",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "汉坤观点｜金融 AI 合规观察（三）：智能体支付的市场实践与合规要点",
+      "summary": "汉坤律师团队分析智能体支付（Agentic Payment）的演进，指出与传统快捷支付、免密支付不同，智能体场景下商品、商户、价格与数量在执行中动态生成，需以 ACP 等协议为样本完善授权与交易控制安排。",
+      "practice_impact_brief": "涉及 AI Agent 自动下单与支付的金融科技及电商法务，须重构用户授权边界、限额风控与异常交易追责条款。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "传统“快捷支付”“免密支付”建立在商户关系、服务内容、交易周期或扣款规则相对确定的前提之上。",
+          "在 AI 智能体支付场景中，具体商品、商户、价格、数量及替代方案往往在任务执行过程中动态形成，现有授权机制面临适配挑战。",
+          "文章结合 ACP 等协议样本，探讨如何在既有支付方案基础上进一步完善用户授权边界与交易控制安排。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "作者：权威丨李珣丨洪松丨郑博",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "统的“快捷支付”、“免密支付”等接近无感的支付方式通常建立在商户关系、服务内容、交易周期或扣款规则较为确定的基础上，而智能体场景中，具体商品、商户、价格、数量及替代方案往往需要在任务执行过程中进一步形成，因此通常需要在已有支付方案的基础上进一步完善授权及交易控制安排。",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "otocol，以下简称“ACP”）[1]，为理解这一变化提供了较为完整的样本。",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】汉坤律师团队的《金融 AI 合规观察（三）》切中了 AI Agent 商业化闭环中最敏感的支付合规痛点。传统免密或快捷支付之所以可控，是因为扣款对象、金额或周期在用户事前授权时已基本锁定；而在智能体自主比价、选品并完成下单的链路中，交易要素在执行期才动态确定，极易引发越权消费、误判扣款与责任划分争议。金融科技与平台法务在评审智能体支付产品时，应重点核查分级授权（如单笔/日累计限额、白名单商户、高额二次确认）、交易日志留痕以及平台、支付机构与模型提供方之间的过错分担机制。注：原文页面发布日期未自动检出，实务引用请先核对原页时间。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-c6f8a62eb1",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "x.com (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/vasuman/status/2133418077236941043",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "为什么 AI 这么强还需要大量前线部署工程师（FDE）？深入客户现场的真实价值",
+      "summary": "社区热议：即便 AI 编程能力已经很强，企业为何仍在大量招聘前线部署工程师（Forward Deployed Engineer, FDE）？核心在于唯有深入客户一线，才能理清真实业务流与组织落地真相。",
+      "practice_impact_brief": "律所与法务采购 AI 时，除评估模型能力外，更应考察供应商的驻场实施与业务流定制交付能力。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "即便 AI 已具备极强的代码生成能力，头部 AI 与企业服务公司仍在持续扩招前线部署工程师（FDE）。",
+          "核心原因在于复杂企业场景的瓶颈往往不在写代码，而在深入客户现场搞清楚真实业务流程、隐性规则与数据现状。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "AI 能写代码，为什么公司还是大量招 FDE？",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "因入客户才能搞定业务真相。",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】关于前线部署工程师（FDE）价值的讨论，同样高度契合法律 AI 在律所与企业法务部的落地现实。许多法律 AI 项目在演示阶段效果惊艳，但真正进入办案团队后却难以推开，症结往往不是底层模型不够聪明，而是律所内部的案件流转、文档命名、审批节点与合伙人偏好高度非标。只交付一个“标准化通用账号”很难跨过最后一公里。对正在推进 AI 转型的律所而言，无论是要求供应商配备懂法律流程的实施顾问，还是在内部培养“法律科技运营（Legal Ops）+ 业务骨干”的复合角色，把真实业务流拆解清楚，往往比盲目追逐最新模型更决定成败。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-87588e29dd",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/index/global-post-election-report",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "OpenAI 发布全球大选后报告：ChatGPT 两年新增约 10 亿周活，强调政治对话默认客观",
+      "summary": "OpenAI 发布全球大选后报告，披露自两年前选民投票以来 ChatGPT 新增约 10 亿周活跃用户，并阐述其默认保持政治对话客观、交由用户控制以及防范虚假图像等平台治理原则。",
+      "practice_impact_brief": "关注生成式 AI 内容治理、深度伪造防范及平台中立性合规的律师，可将其作为大模型治理实践参考样本。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "OpenAI 披露自两年前全球大选周期以来，ChatGPT 新增了约 10 亿周活跃用户。",
+          "报告重点说明了平台在政治类对话中默认保持客观中立、由用户掌握控制权，以及防范虚假图像传播的治理策略。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "ChatGPT added roughly a billion weekly active users since voters went to the polls two years ago.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "eping ChatGPT objective by default, with the user in control, including when users engage in political conversations.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "alse images.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】OpenAI 发布的全球大选后报告呈现了两项值得合规与公关法务关注的信号：一是超大规模消费级 AI 的普及速度已进入十亿级周活增量区间，其内容输出对公共议题与舆情的影响力持续放大；二是头部模型厂商正通过“默认客观中立+用户可控+虚假图像防控”来应对各国对选举干预与合成内容的监管审查。对从事 AI 合规、内容安全或跨境平台治理的律师而言，此类官方透明度报告既是观察主流模型安全护栏设计的一手窗口，也提示企业在使用生成式 AI 进行外部传播与舆情分析时，须建立虚假图像识别与内容核验机制。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-anthropic-news-699859a80f",
+      "region": "global",
+      "source_id": "anthropic-news",
+      "source_name": "Anthropic Newsroom（含 Claude for Legal）",
+      "source_domain": "www.anthropic.com",
+      "source_url": "https://www.anthropic.com/conjectures",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "实务与工具",
+      "title": "Anthropic 推出 Claude Conjectures：多智能体团队助力科研产出数万项候选发现",
+      "summary": "Anthropic 发布 Claude Conjectures，披露过去两个月其分子生物学团队与多组 Claude 智能体协作，产出了数万项候选发现，展示多智能体并行探索与假设生成能力。",
+      "practice_impact_brief": "多智能体批量生成与筛选候选假设的范式，对医药/生命科学专利检索、FTO 分析及大规模证据线索排查具启发意义。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Anthropic 正式推出 Claude Conjectures 项目，展示多智能体（Teams of Claude agents）协同探索能力。",
+          "过去两个月内，Anthropic 分子生物学团队借助多组 Claude 智能体协作，产出了数万项候选科研发现。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Over the past two months, our molecular biology team has worked with teams of Claude agents to make tens of thousands of candidate discoveries.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "re plentiful.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "shark’s nose.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】虽然 Claude Conjectures 的直接落地场景是分子生物学研究，但其“人类专家 + 多智能体团队并行提出数万项候选假设”的范式，对知识产权与争议解决实务具有前沿启发。在医药与生命科学领域，AI 批量生成的候选发现将直接触及发明人资格认定、创造性审查、现有技术边界以及研发数据权属等核心专利法议题；同时，这种多 Agent 并行探索架构也预示了未来法律尽调与电子取证的演进方向——由多组智能体并行扫描海量卷宗提出风险假设，再由律师聚焦高置信度线索进行复核。注：原文页面发布日期未自动检出，引用时请先核对原页时间。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-0ead14b24e",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "x.com (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/GrassFedBitcoin/status/2133406122308780076",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "模型与技术",
+      "title": "自托管 DeepSeek + OpenCode 工作流：取消 OpenAI 订阅两周后的真实实践",
+      "summary": "开发者分享取消 OpenAI 订阅两周后，改用自托管 DeepSeek 搭配 OpenCode harness 工作流的实际替代体验与性价比评估。",
+      "practice_impact_brief": "对数据不出境与私有化部署有硬性要求的律所和法务技术团队，可参考开源模型自托管+轻量编排工具的替代路径。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "社区开发者实测取消 OpenAI 商业订阅两周，全面切换至自托管 DeepSeek 模型与 OpenCode harness 编排工作流，并复盘该替代方案的实用价值。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "取消 OpenAI 订阅两周，改用自托管 DeepSeek + OpenCode harness，值不值？",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】开发者用自托管 DeepSeek 配合 OpenCode 替代商业闭源订阅的实战反馈，折射出“开源大模型 + 轻量化 Agent 编排层”正在具备日常生产力替代能力。对于中国律所、国企法务及强监管行业法务团队而言，数据保密与跨境传输限制往往是采用海外闭源 SaaS 的最大障碍；自托管开源模型方案能够将客户敏感合同与案卷留在本地或私有云环境中，同时降低长期按席位付费的成本。不过，律所若尝试类似路线，仍需充分评估算力运维成本、开源许可证合规边界及内部权限审计机制，避免陷入“省了订阅费却增加隐性运维风险”的误区。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-922521d5fa",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "x.com (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/NullNekoAI/status/2133419678102094258",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-17T20:37:11.482Z",
+      "category": "模型与技术",
+      "title": "OpenAI 合并 Codex 编程额度与生图额度引发付费用户不满",
+      "summary": "社区反馈 OpenAI 刚凭借 GPT-6.3 Astra 赢得好评，随即把 Codex 编程额度与生图额度合并计算，引发付费用户强烈反弹，相关产品经理的强硬回应亦招致争议。",
+      "practice_impact_brief": "企业与律所签署 AI SaaS 采购合同时，应警惕供应商单方调整额度口径或捆绑计费，争取锁定 SLA 与用量条款。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "社区用户反馈 OpenAI 在推出 GPT-6.3 Astra 后，将付费用户的 Codex 编程额度与图像生成额度合并计算。",
+          "该调整引发付费用户不满，且相关产品经理称“想怎么反应随便”的回应进一步激化了社区争议。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "OpenAI 刚用 GPT-6.3 Astra 拿回好感，转头就把你的 Codex 编程额度和生图合并了。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "产品经理还说你想怎么反应随便。",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】OpenAI 合并 Codex 编程额度与生图额度引发付费用户反弹，从企业法务与 IT 采购视角看，这是一次典型的 SaaS 供应商单方变更服务条款与计费口径的风险提示。在面向个人或小团队的标准订阅协议中，模型厂商通常保留随时调整配额、限流规则与功能捆绑方式的权利，一旦业务流程深度绑定单一供应商，计费规则变动会直接冲击团队预算与交付稳定性。建议律所及企业法务在签署企业级 AI 采购合同时，明确约定核心功能额度独立核算、重大计费变更的提前通知义务及无责解约权，并在架构上保留多模型切换能力以降低锁定风险。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
