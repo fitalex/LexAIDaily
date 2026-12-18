@@ -10,17 +10,17 @@
     "width": 900,
     "height": 383,
     "format": "jpg",
-    "bytes": 65715,
+    "bytes": 66113,
     "lead_item_id": "global-lawsites-blog-448b63e179",
     "fallback": false,
     "style_version": "cover-v1",
-    "title_used": "旧金山律所 Presidio Legal 携手 August 推出；ChatGPT 两年新增约 10 亿周活",
+    "title_used": "Legora 复盘法务AI试点：数据治理与 Slack 协同六大经验",
     "hook_lines": [
-      "旧金山律所Presid",
-      "ChatGPT两年新增"
+      "Legora复盘法务AI",
+      "数据治理与Slack协同"
     ],
-    "visual_metaphor": "an intricate monumental brass-and-ivory astrolabe clockwork core splitting a sharp vermilion-red laser-like ribbon of light through dark monolithic stone blocks on the right side, bold editorial chiaroscuro",
-    "prompt": "Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: an intricate monumental brass-and-ivory astrolabe clockwork core splitting a sharp vermilion-red laser-like ribbon of light through dark monolithic stone blocks on the right side, bold editorial chiaroscuro. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.",
+    "visual_metaphor": "a monumental sculpted marble courthouse pillar encircled by a razor-sharp glowing vermilion-red geometric containment ring and brass caliper on the right side, dramatic chiaroscuro rim lighting",
+    "prompt": "Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: a monumental sculpted marble courthouse pillar encircled by a razor-sharp glowing vermilion-red geometric containment ring and brass caliper on the right side, dramatic chiaroscuro rim lighting. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.",
     "composited": true,
     "renderer": "chrome-headless-2x+jpeg"
   },
@@ -44,7 +44,7 @@
       "title": "旧金山律所 Presidio Legal 携手 August 推出｜微软无需全力押注法律垂直赛道也能胜出"
     }
   ],
-  "selected_title": "旧金山律所 Presidio Legal 携手 August 推出；ChatGPT 两年新增约 10 亿周活",
+  "selected_title": "Legora 复盘法务AI试点：数据治理与 Slack 协同六大经验",
   "items": {
     "global-lawsites-blog-448b63e179": {
       "item_id": "global-lawsites-blog-448b63e179",
