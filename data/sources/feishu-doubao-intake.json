@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-18T03:56:01.343Z",
+  "items": [
+    {
+      "id": "feishu-auto:https://www.lawyersweekly.com.au/sme-law/45751-are-ai-native-law-firms-taking-over",
+      "title": "这是测试标题",
+      "source_url": "https://www.lawyersweekly.com.au/sme-law/45751-are-ai-native-law-firms-taking-over",
+      "summary": "",
+      "impact": "",
+      "origin_name": "lawyersweekly.com.au",
+      "category": "实务与工具",
+      "published_at": "2026-12-18",
+      "published_date_inferred": true,
+      "received_at": "2026-12-18T03:56:01.343Z"
+    }
+  ]
+}
