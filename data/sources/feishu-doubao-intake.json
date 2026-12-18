@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-18T06:55:44.159Z",
+  "updated_at": "2026-12-18T23:33:08.462Z",
   "items": [
+    {
+      "id": "feishu-auto:https://news.ifeng.com/c/8yu3aWtlg83",
+      "title": "郑州中原区法院 AI 换脸小程序肖像权案：博主视频被用作付费换脸模板，判赔3500元",
+      "source_url": "https://news.ifeng.com/c/8yu3aWtlg83",
+      "summary": "",
+      "impact": "",
+      "origin_name": "news.ifeng.com",
+      "category": "判例与学术",
+      "published_at": "2026-12-19",
+      "published_date_inferred": true,
+      "received_at": "2026-12-18T23:33:08.462Z"
+    },
     {
       "id": "feishu-auto:https://m.gmw.cn/2026-12/17/content_1304596122.htm",
       "title": "张家界 AI 伪造玻璃桥坍塌视频造谣案（马某某获刑8个月）",
