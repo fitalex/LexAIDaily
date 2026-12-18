@@ -282,8 +282,8 @@
 - **文件路径**：`design/assets/covers/2026-12-18-wechat-cover.jpg`
 - **所属分类**：实务与工具（`practice`）
 - **分辨率与比例**：900 × 383（2.35:1 公众号封面）
-- **文件大小**：64.56 KiB (66,113 bytes)
-- **生成与后处理工具**：Cached cover-v1 BG + Re-rendered Overlay
+- **文件大小**：51.83 KiB (53,079 bytes)
+- **生成与后处理工具**：Antigravity Nano Banana / Pre-generated + cover-v1 Overlay
 - **生成日期**：2026-12-18
 - **授权状态**：AI 生成原创（根据 D-014 授权，标注「AI 生成」）
 - **完整英文 Prompt**：
