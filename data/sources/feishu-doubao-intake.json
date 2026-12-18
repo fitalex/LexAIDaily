@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-18T23:33:08.462Z",
+  "updated_at": "2026-12-18T23:33:29.069Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.isc.org.cn/article/31457124546113536.html",
+      "title": "中国互联网协会发布《法律从业人员人工智能使用与培训规范》T/ISC 0189—2026",
+      "source_url": "https://www.isc.org.cn/article/31457124546113536.html",
+      "summary": "",
+      "impact": "",
+      "origin_name": "isc.org.cn",
+      "category": "实务与工具",
+      "published_at": "2026-12-19",
+      "published_date_inferred": true,
+      "received_at": "2026-12-18T23:33:29.069Z"
+    },
     {
       "id": "feishu-auto:https://news.ifeng.com/c/8yu3aWtlg83",
       "title": "郑州中原区法院 AI 换脸小程序肖像权案：博主视频被用作付费换脸模板，判赔3500元",
