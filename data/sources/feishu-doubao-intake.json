@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-18T23:33:29.069Z",
+  "updated_at": "2026-12-19T23:31:22.605Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.prnewswire.com/news-releases/clarra-launches-askclarra-a-fast-secure-and-token-efficient-legal-ai-assistant-302964837.html",
+      "title": "Clarra 推出内置诉讼案件管理平台的法律 AI 助手 AskClarra",
+      "source_url": "https://www.prnewswire.com/news-releases/clarra-launches-askclarra-a-fast-secure-and-token-efficient-legal-ai-assistant-302964837.html",
+      "summary": "",
+      "impact": "",
+      "origin_name": "prnewswire.com",
+      "category": "判例与学术",
+      "published_at": "2026-12-20",
+      "published_date_inferred": true,
+      "received_at": "2026-12-19T23:31:22.605Z"
+    },
     {
       "id": "feishu-auto:https://www.isc.org.cn/article/31457124546113536.html",
       "title": "中国互联网协会发布《法律从业人员人工智能使用与培训规范》T/ISC 0189—2026",
