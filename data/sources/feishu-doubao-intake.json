@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-19T23:31:22.605Z",
+  "updated_at": "2026-12-19T23:31:38.648Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.sidley.com/en/newslanding/newpressreleases/2026/12/sidley-launches-sidley-subscribe-a-proprietary-ai-enabled-platform",
+      "title": "Sidley 推出私募基金认购与管理 AI 平台 Sidley Subscribe",
+      "source_url": "https://www.sidley.com/en/newslanding/newpressreleases/2026/12/sidley-launches-sidley-subscribe-a-proprietary-ai-enabled-platform",
+      "summary": "",
+      "impact": "",
+      "origin_name": "sidley.com",
+      "category": "实务与工具",
+      "published_at": "2026-12-20",
+      "published_date_inferred": true,
+      "received_at": "2026-12-19T23:31:38.648Z"
+    },
     {
       "id": "feishu-auto:https://www.prnewswire.com/news-releases/clarra-launches-askclarra-a-fast-secure-and-token-efficient-legal-ai-assistant-302964837.html",
       "title": "Clarra 推出内置诉讼案件管理平台的法律 AI 助手 AskClarra",
