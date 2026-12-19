@@ -1,0 +1,502 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "The Legal AI Daily",
+    "column": "每日固定栏目",
+    "issue": "第 011 期",
+    "date": "2026-12-19",
+    "date_line": "2026-12-19 · 星期六 · 第 011 期",
+    "internal": false,
+    "digest": "LexAIDaily 2026-12-19（第 011 期）：本期聚焦 Anthropic《重构 Claude Code 最佳实践》引领的 Agent 环境工程化转型、张家界 AI 伪造视频造谣入刑案与汤森路透“超越人在回路”的律所 AI 问责框架；同步追踪美国四州起诉前沿 AI 实验室、Legora 复杂文档排版突破、Google 自进化 Harness² 及 OpenAI 全双工视频模型与人类监督研究。",
+    "disclaimer": "本刊为 LexAIDaily 每日法律 AI 实务雷达正式公开版。标有「AI 初稿」之实务影响与深度评述仅供法律从业者初步研判，不构成正式法律意见；法规效力与日期请以一手原始出处为准。",
+    "web_detail_url": "https://lexaidaily.pages.dev/d/2026-12-19",
+    "generated_at": "2026-12-19T02:14:48.330Z"
+  },
+  "items": [
+    {
+      "id": "global-notion-grok-radar-71c21f08b9",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@ClaudeDevs (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/ClaudeDevs/status/2133677663692947473",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-18T20:34:52.724Z",
+      "category": "模型与技术",
+      "title": "Anthropic 官方发布《重构 Claude Code 最佳实践》：从提示词转向环境与验证",
+      "summary": "Anthropic 官方账号 ClaudeDevs 发布深度博文，指出随着模型能力提升与长会话成为常态，Agent 最佳实践正从过度堆砌提示词转向仓库环境配置、Auto Mode、沙箱、云端会话及自动化验证钩子与测试。",
+      "practice_impact_brief": "律所与法务团队搭建 AI 工作流时，应减少冗长提示词调优，转而建设标准化的知识库结构、权限沙箱与可验证的审校规则。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "模型能力跃升与长会话普及后，单纯依赖精细提示词已非最佳实践。",
+          "Anthropic 建议转向仓库级配置、Auto Mode、安全沙箱与云端会话管理。",
+          "引入自动化验证钩子（hooks）与测试闭环，是确保长任务 Agent 输出可信的核心。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "模型变强后，Claude Code 的正确打法变了：别再堆提示，搭好环境和验证流程才是王道。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Anthropic 官方 ClaudeDevs 账号发布《Rethinking Claude Code Best Practices》深度博文，讨论模型能力提升、会话越来越长后，如何从过度提示转向仓库配置、Auto Mode、沙箱、云端会话以及验证钩子/测试来确保 Agent 工作可信。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "为何算热点：官方实践更新，互动超高。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Anthropic 此次发布的最佳实践更新，揭示了企业级 AI 应用从“提示工程”迈向“环境与验证工程”的范式转移。对律所与企业法务而言，这一转向极具落地价值：过去法律团队常耗费大量精力打磨单次合同审查或检索提示词，却难以保证复杂多步任务的稳定性。借鉴该思路，律所应将重心前移至“工作环境建设”——包括将内部模板、审查口径与合规红线沉淀为结构化文档目录，在隔离沙箱中运行 AI 辅助工具以防客户数据外泄，并为关键法律输出设置强制核验节点（如法条出处校验、金额与日期比对）。唯有将专业标准嵌入环境与验证流程，长会话 Agent 才能真正成为可控的办案助手。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-2b9ba73464",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "m.gmw.cn",
+      "source_domain": "m.gmw.cn",
+      "source_url": "https://m.gmw.cn/2026-12/17/content_1304596122.htm",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-18T20:34:52.724Z",
+      "category": "判例与学术",
+      "title": "张家界 AI 伪造玻璃桥坍塌视频造谣案宣判，被告人马某某获刑 8 个月",
+      "summary": "据光明网披露，张家界一起利用 AI 伪造景区玻璃桥坍塌视频进行网络造谣的案件已作出刑事判决，被告人马某某被判处有期徒刑 8 个月。",
+      "practice_impact_brief": "生成式 AI 伪造公共安全事件谣言已明确触及刑事红线，文娱、文旅及 MCN 机构须强化 AI 内容审核与标识留痕。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "被告人马某某利用 AI 技术伪造张家界玻璃桥坍塌视频并在网络传播。",
+          "涉案行为构成刑事犯罪，法院依法判处被告人有期徒刑 8 个月。",
+          "原报道发布日期及具体罪名、量刑情节须结合一手原文进一步核验。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "张家界 AI 伪造玻璃桥坍塌视频造谣案（马某某获刑8个月）",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本案是国内司法实践对利用生成式 AI 制造公共安全谣言追究刑事责任的典型样本。尽管当前抓取引文尚未完整呈现具体适用罪名（实务中此类案件常涉及编造、故意传播虚假信息罪或寻衅滋事罪，具体以法院裁判文书为准），但 8 个月实刑判决已释放清晰信号：AI 合成技术并非免责挡箭牌，反而可能因逼真度高、传播快而加重社会危害性认定。对企业法务、MCN 机构与平台合规团队而言，应立即完善两项防线：一是严格落实生成合成内容显式与隐式标识义务，严禁以假乱真；二是建立突发公共事件与景区/企业商誉相关的 AI 伪造舆情应急取证与报案机制，及时固定原始传播链与造成损失的证据。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-thomson-reuters-institute-3372e8357b",
+      "region": "global",
+      "source_id": "thomson-reuters-institute",
+      "source_name": "Thomson Reuters Institute",
+      "source_domain": "www.thomsonreuters.com",
+      "source_url": "https://www.thomsonreuters.com/en/institute/articles/beyond-human-in-the-loop",
+      "published_at": "2026-12-19",
+      "collected_at": "2026-12-18T20:34:52.724Z",
+      "category": "行业与资本",
+      "title": "汤森路透研究院《超越“人在回路”》：重构法律 AI 辅助工作的问责机制",
+      "summary": "汤森路透研究院发文指出，法律 AI 辅助工作中的有效问责不能仅依赖律师在流程末端“机械批准 AI 输出”，而须通过 AI 素养、工具熟练度与专业判断力行使实质控制；文章援引 Lippes Mathias 律所将 AI 复核视为自律个人实践的经验。",
+      "practice_impact_brief": "律所 AI 治理应超越形式化的“人工签字确认”，将 AI 素养培训与实质性复核标准纳入律师执业风控与考核。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "单纯“人在回路（Human-in-the-loop）”易沦为橡皮图章，无法替代律师实质性专业判断。",
+          "有效问责要求律师具备 AI 素养（literacy）、熟练度（fluency）与专业辨别力。",
+          "Lippes Mathias 律所实践表明，负责任地使用和复核 AI 输出应内化为律师的自律执业习惯。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Accountability in AI-assisted legal work requires lawyers to exercise real control through literacy, fluency, and professional discernment, rather tha",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "n the workflow.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "firm Lippes Mathias, describes the review of AI output and responsible AI use as a disciplined personal practice.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】随着生成式 AI 深度嵌入法律研究与文书起草，“人在回路”已成为各国律协与律所政策的高频词，但实践中极易演变为流于形式的“点击同意”。汤森路透研究院此文直指痛点：当律师缺乏对模型幻觉边界、上下文截断与推理盲区的理解时，即便设置了人工复核环节，也难以发现隐蔽的法条误引或逻辑偏差。对律所管理合伙人与风控负责人而言，建设 AI 治理体系不能止步于签署免责声明或要求“人工过目”，而应配套分层实务培训、明确高风险文书的交叉复核清单，并将一手信源核验确立为不可逾越的执业底线。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-global-legora-blog-c2aae6534f",
+      "region": "global",
+      "source_id": "global-legora-blog",
+      "source_name": "Legora 官方博客",
+      "source_domain": "legora.com",
+      "source_url": "https://legora.com/blog/less-formatting-more-lawyering-with-legora",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-18T20:34:52.724Z",
+      "category": "实务与工具",
+      "title": "Legora 博客《少排版，多办案》：法律 AI 如何攻克复杂 Word 文档结构",
+      "summary": "Legora 官方博客指出，AI 在法律论点构建与初稿撰写方面已日益成熟，但 Word 文档的缩进、样式、表格与页面设置高度复杂，导致绝大多数 AI 工具仍局限于简单文本编辑，排版依然高度依赖律师手工完成。",
+      "practice_impact_brief": "律所选型合同与文书类 AI 工具时，应重点测试其对复杂 Word 样式、交叉引用与修订留痕的原生兼容能力。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "AI 已能胜任法律论证与初稿起草，但格式排版仍是律师耗时巨大的手工环节。",
+          "Word 文档底层包含缩进、样式、表格与页面设置等复杂结构，远非纯文本可比。",
+          "能否深入处理原生文档结构，正成为区分通用大模型与专业法律 AI 工具的关键分水岭。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "AI has become increasingly capable at drafting legal documents, from developing arguments to writing first drafts.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "But getting those documents into the right format has largely remained a manual task.A Word document is far more complex than it looks.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Every indent, style, table, and page setting is its own piece of structure, which is why most AI tools are limited to simple text edits.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】在非诉交易与复杂诉讼实务中，律师在“调格式、修编号、保样式”上消耗的非核心工时长期被低估。Legora 敏锐地指出了当前通用 AI 工具落地律所的“最后一公里”痛点：即便大模型生成了高质量条款，一旦粘贴回百页并购协议或招股书时破坏了多级标题编号、定义项样式与表格排版，律师反而需要花费额外时间返工。对律所技术选型团队而言，在评估法律 AI 产品（POC 测试）时，不应只看单段文本生成质量，更应使用本所真实的复杂 Word 模板，重点检验其在保留原有样式、修订模式（Track Changes）及跨章节编号一致性上的表现。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-0a5819ef40",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@scotus_wire (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/scotus_wire/status/2133334567700553801",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-18T20:34:52.724Z",
+      "category": "监管与合规",
+      "title": "美国四州总检察长起诉 OpenAI/Anthropic 等：主张前沿模型构成“超危险活动”",
+      "summary": "据 X 平台 @scotus_wire 披露，罗德岛、肯塔基、新墨西哥、新罕布什尔四州总检察长联合起诉 OpenAI、Anthropic、Google、Meta、SpaceX 及中国实验室，主张高风险前沿模型属于“超危险活动”，请求法院禁止新模型训练直至完成独立安全验证，并要求安排监控及 10% 算力用于安全。",
+      "practice_impact_brief": "跨境 AI 研发与合规团队需密切跟踪美国州级侵权法路径对“严格责任”的援引动向，并核实一手诉状原文。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "罗德岛、肯塔基、新墨西哥、新罕布什尔四州总检察长提起联合诉讼，被告涵盖多家美中前沿 AI 实验室。",
+          "原告援引普通法“超危险活动（ultrahazardous activity）”概念，试图适用更严格的侵权与禁令标准。",
+          "诉求包括暂停新模型训练直至独立安全验证、设立外部监控及将 10% 算力投入安全研究（注：源于社交平台，待核对一手诉状）。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "四个州把前沿 AI 定性为“超危险活动”，要求独立监控才能继续训练——这是监管实锤还是法律报复？",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "罗德岛、肯塔基、新墨西哥、新罕布什尔四州总检察长起诉 OpenAI、Anthropic、Google、Meta、SpaceX 及中国实验室，认为高风险前沿模型属于“超危险活动”（ultrahazardous activity），要求法院禁止新模型训练直到独立安全验证，并安排监控、10% 算力用于安全",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "实际数据（代表帖 @scotus_wire，2026-12-16）：点赞 405，书签 71，转发 119，回复 65。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】若该起诉书内容经一手司法文件核实，将标志着美国州级监管机构在联邦 AI 立法僵局下，开始尝试借助普通法“超危险活动”这一经典侵权法工具介入前沿模型治理。在普通法体系下，一旦某类活动被认定为“超危险活动”，行为人即便尽到合理注意义务，仍可能承担严格责任（Strict Liability），这对 AI 模型厂商的责任边界与保险架构将产生深远冲击。对于服务出海科技企业与 AI 研发机构的律师而言，除需持续核查一手法院卷宗进展外，也应提前评估州级总检察长执法诉讼、临时禁令风险以及模型安全评估文档的证据留存机制。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-60fd44e879",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@suraj_sharma14 (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/suraj_sharma14/status/2133781803039117589",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-18T20:34:52.724Z",
+      "category": "模型与技术",
+      "title": "Google Research 开源自改写 Agent 环境 Harness²：模型不变，环境自我进化",
+      "summary": "Google Research 开源了可自我改写的 Agent 环境 Harness²：在底层模型保持不变的情况下，系统通过重复执行任务并比较不同版本的 prompt、memory、tools 与 skills 配置，自动保留更优方案，测试中低成本模型配自优化环境可超越默认 Gemini。",
+      "practice_impact_brief": "律所与法律科技团队可关注“轻量模型 + 自优化工作流环境”路线，在控制推理成本的同时提升垂直法律任务准确率。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Harness² 核心理念是固定底层大模型，让外围 Agent 运行环境在任务迭代中自我改写与优化。",
+          "系统自动对比不同版本的提示词、记忆机制、工具与技能组合，保留高分配置供后续复用。",
+          "实测显示，低成本模型搭配自进化环境可超越默认配置下的更强旗舰模型。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Google 开源了一个能在每次任务后自己重写自己的 Agent Harness，便宜模型配优化环境就能打赢更强模型。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Google Research 开源 Harness²，一个自我改写的 Agent 环境：模型不变，但会重复跑任务、比较不同版本的 prompt/memory/tools/skills，保留好的配置给下一次用。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "测试中便宜模型 + 自优化环境能超过默认 Gemini。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Harness² 的开源再次印证了当前 AI 工程领域的重要共识：在垂直行业落地中，外围系统架构与反馈闭环的价值正逐步逼近甚至超过单纯升级昂贵底座模型。对预算敏感、且对数据隐私和本地部署有刚性需求的律所而言，这一思路具有很强的启发意义——与其盲目追逐最高价的通用模型 API，不如围绕高频法律场景（如尽调清单核对、诉讼证据目录整理）建立可量化的评测基准，持续迭代内部工具链、记忆库与审查技能。同时需注意，自改写机制在法律场景下必须设置人工审批门禁，防止 Agent 为追求指标而擅自放宽合规约束。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-88f5bfc0a8",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/index/human-oversight-of-ai-research",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-18T20:34:52.724Z",
+      "category": "实务与工具",
+      "title": "OpenAI 发布《保持人在回路》：衡量 Agent 介导 AI 研究中的人类监督",
+      "summary": "OpenAI 官方发文探讨在自主 Agent（如 Codex）深度参与 AI 研发的背景下，如何系统衡量人类监督的有效性，确保人类在最高层级判断与研发方向上保持实质控制。",
+      "practice_impact_brief": "企业法务在制定内部 AI Agent 治理政策时，可参考该文对“高层判断权”与监督可量化指标的拆解思路。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "OpenAI 强调人类必须对 AI 发展及 Agent 介导的研究过程保持实质控制权。",
+          "研究聚焦于如何量化评估人类对自主 Agent（如 Codex）执行过程的实际监督力度。",
+          "关注点从基础操作复核上移至“最高层级判断（highest-level judgments）”的把控。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "We believe that people must remain in control of the future⁠—including the future of AI development.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "see many examples of the highest-level judgments.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "have on what your Codex is doing?",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】当 AI 从单轮问答工具演进为可自主规划并连续执行数十步操作的 Agent 时，传统“逐行检查输出”的监督模式面临算力与人力的双重瓶颈。OpenAI 此文探讨如何“衡量人类监督”，与法律行业关心的治理难题高度同频：在律所或法务部引入自主办案、自主尽调 Agent 后，管理层如何证明人类律师确实履行了有效监督义务，而非陷入“监督疲劳”？建议合规律师在起草企业 AI 治理制度时，明确区分低风险自动执行环节与须人类介入的高层判断节点，并保留关键决策的人工审阅日志，以应对未来监管审计或执业责任质询。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-59a3bc9939",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-18T20:34:52.724Z",
+      "category": "实务与工具",
+      "title": "OpenAI 发布 GPT-Live-1.2：原生支持全双工视频与实时屏幕共享",
+      "summary": "OpenAI 正式推出最新语音模型 GPT-Live-1.2，原生支持全双工视频能力，使 ChatGPT 能够同步听、说、看并进行实时屏幕共享，适用于跨语言实时翻译与多模态交互场景。",
+      "practice_impact_brief": "律所可探索全双工音视频模型在跨语言客户沟通与软件操作演示中的辅助价值，但须严控屏幕共享引发的保密信息泄露风险。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "GPT-Live-1.2 是 OpenAI 目前最自然的语音模型，原生整合全双工实时视频理解。",
+          "支持同步听、说、看与屏幕共享，可辅助跨语言实时翻译与现场环境解读。",
+          "实时多模态交互大幅拓宽了移动端与桌面端即时协助的应用边界。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "We’re introducing GPT‑Live‑1.2, our smartest and most natural-sounding voice model yet, with native support for full-duplex video.With GPT‑Live‑1.2, C",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "r frontier models.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "ou don’t speak the language, ChatGPT with live video can be particularly helpful with translating restaurant menus, navigating street signage, or expl",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】全双工音视频与屏幕共享能力的成熟，意味着 AI 助手正从“文档输入框”走向“实时在场协作者”。在法律实务中，此类能力在涉外非诉沟通、实时翻译辅助、新律师系统操作引导乃至现场尽调初筛等场景具有直观效率潜力。然而，其伴生的保密与数据合规风险同样成倍放大：一旦律师在开启实时屏幕共享或摄像头时，桌面无意露出其他客户的敏感案卷、特权通信（Attorney-Client Privilege）或未公开交易数据，极易构成重大保密违约。律所 IT 与合规部门应及时更新终端使用规范，明确禁止在未获企业级零留存协议保障的实时音视频会话中共享涉密屏幕。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-2b0680eb6e",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@0xCodila (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/0xCodila/status/2133668581871177842",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-18T20:34:52.724Z",
+      "category": "模型与技术",
+      "title": "Astra 6.3 提示词调优实战引热议：单条结构化提示如何逆转模型表现",
+      "summary": "据 X 平台 @0xCodila 分享，社区普遍抱怨 Astra 6.3 价格昂贵且难用，但通过引入 GitHub 开源仓库 101-percent-of-astra-6.3 中的特定提示词配置后，模型可用性显著改善，引发数千次收藏转发。",
+      "practice_impact_brief": "法务与律所测试新模型时，若初期效果不佳，应先排查系统提示词与调用参数适配问题，避免过早误判底座能力。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "社区用户反馈 Astra 6.3 默认表现不佳且成本高昂，但在套用特定开源提示词后体验大幅改观。",
+          "相关配置已沉淀至 GitHub 仓库 101-percent-of-astra-6.3，在开发者社区获 4700+ 书签收藏。",
+          "反映出新一代前沿模型对系统指令风格与上下文约束愈发敏感。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "大家都说 Astra 6.3 又贵又难用，直到发这条提示…模型本身可能没那么差。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "用户分享 Astra 6.3 之前几乎不能用、极贵，直到发了一个具体提示（GitHub 仓库 101-percent-of-astra-6.3），之后就好用了。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "实际数据（@0xCodila，2026-12-17）：点赞 1824，书签 4769，转发 104，回复 52。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】该社区热点虽源于通用开发场景，但对法律科技选型与内部 AI 评测具有现实镜鉴意义。许多律所在试用新发布的大模型时，习惯直接沿用旧模型的提示词进行“一刀切”盲测，一旦输出冗长、偏题或拒答率高便直接淘汰。实际上，不同代际模型在指令遵循习惯、推理深度控制与格式偏好上存在显著差异。建议法律团队建立标准化的多模型评测集，在引入新底座前先针对性适配官方或社区验证的系统提示框架，并综合测算 Token 消耗与输出准确率，再作出采购或切换决策。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-us-courtlistener-cbee5ea1d0",
+      "region": "global",
+      "source_id": "us-courtlistener",
+      "source_name": "CourtListener AI 判例订阅源（合规哨兵）",
+      "source_domain": "www.courtlistener.com",
+      "source_url": "https://www.courtlistener.com/opinion/11451221/investview-inc-v-uiu-holdings-llc",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-18T20:34:52.724Z",
+      "category": "判例与学术",
+      "title": "美国法院判例速递：Investview, Inc. v. UIU Holdings LLC（援引 Bounce AI 案）",
+      "summary": "CourtListener 收录 2026-12-18 发布的 Investview, Inc. v. UIU Holdings LLC 裁判文书，引文部分援引了特拉华州 2026 年判例 Adage Investment Partners, LLC v. Bounce AI, Inc.。",
+      "practice_impact_brief": "本条为高风险司法文书自动捕获，当前仅截取局部引文片段，跨境商事与公司治理律师如需援引，须点击一手原链核验完整判旨。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "案件名称为 Investview, Inc. v. UIU Holdings LLC，收录于 CourtListener 判例库。",
+          "抓取引文显示该判决援引了 2026 年特拉华州涉 AI 企业判例 Bounce AI, Inc. 案。",
+          "当前抓取正文仅为局部引文切片，完整案由、裁判要旨及效力状态须以一手原文为准。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "that 139 ADAGE Invst.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "P’rs, LLC v.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Bounce AI, Inc., 2026 WL 2583139, at *8 (Del.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条由合规哨兵自动捕获自 CourtListener 判例库，属于高风险司法文书。基于现有抓取片段，仅能确认该案在说理中援引了特拉华州 2026 年涉及 Bounce AI, Inc. 的先例（2026 WL 2583139），但尚未获取完整案情与核心争议焦点。遵循法律信息严谨性红线，我们不对未读取的裁判要旨作任何推演或结论性概括。建议关注美国公司法、投融资争议及 AI 企业治理的涉外律师，直接通过文末 CourtListener 一手链接查阅全文，重点核对特拉华州法院在涉 AI 公司纠纷中的最新审查尺度与先例适用边界。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-us-courtlistener-035832294d",
+      "region": "global",
+      "source_id": "us-courtlistener",
+      "source_name": "CourtListener AI 判例订阅源（合规哨兵）",
+      "source_domain": "www.courtlistener.com",
+      "source_url": "https://www.courtlistener.com/opinion/11448530/kove-io-inc-v-amazon-web-services-inc",
+      "published_at": "2026-12-17",
+      "collected_at": "2026-12-18T20:34:52.724Z",
+      "category": "判例与学术",
+      "title": "美国法院判例速递：Kove Io, Inc. v. AWS（专利抽象概念审查援引 AI Visualize 案）",
+      "summary": "CourtListener 收录 Kove Io 诉 AWS 专利裁判文书，涉及抽象概念审查，引文中援引联邦巡回上诉法院 AI Visualize 诉 Nuance 先例（97 F.4th）。",
+      "practice_impact_brief": "涉美软件与 AI 专利诉讼律师可结合原文关注 AI Visualize 先例在专利适格性抗辩中的适用。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "本案为 Kove Io 诉 AWS 专利诉讼，焦点涉及专利权利要求是否指向“抽象概念（abstract idea）”。",
+          "法院在分析中援引了知名 AI 软件专利适格性先例 AI Visualize, Inc. v. Nuance（97 F.4th）。",
+          "当前抓取仅为局部引文，具体权利要求认定与裁判结果须核对 CourtListener 原文。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "generality,” to be directed to an abstract idea.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "AI Visualize, Inc. v.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Nuance Commc’ns, Inc., 97 F.4th",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条同样为 CourtListener 自动捕获的高风险司法文书。从现有引文可见，法院在审查 Kove Io 诉 AWS 一案的专利客体适格性（美国专利法第 101 条 Alice 两步法测试）时，援引了联邦巡回上诉法院于 AI Visualize, Inc. v. Nuance 案中确立的审查尺度。对于出海科技企业与涉美知识产权律师而言，AI Visualize 案已成为近年来挑战软件与 AI 专利“抽象概念”无效抗辩的高频先例。由于当前仅捕获局部片段，具体裁判结论与上诉状态暂未核实，建议相关知产律师直接点击一手原链审阅完整意见书，以评估对己方专利撰写及 FTO 风险排查的参考价值。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
