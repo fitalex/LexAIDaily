@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-19T23:31:38.648Z",
+  "updated_at": "2026-12-20T03:37:30.441Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.chinacourt.cn/article/detail/2026/12/id/9602054.shtml",
+      "title": "江苏高邮法院：AI变声冒充外孙骗老人5万元，组织者获刑3年",
+      "source_url": "https://www.chinacourt.cn/article/detail/2026/12/id/9602054.shtml",
+      "summary": "",
+      "impact": "",
+      "origin_name": "chinacourt.cn",
+      "category": "判例与学术",
+      "published_at": "2026-12-20",
+      "published_date_inferred": true,
+      "received_at": "2026-12-20T03:37:30.441Z"
+    },
     {
       "id": "feishu-auto:https://www.sidley.com/en/newslanding/newpressreleases/2026/12/sidley-launches-sidley-subscribe-a-proprietary-ai-enabled-platform",
       "title": "Sidley 推出私募基金认购与管理 AI 平台 Sidley Subscribe",
