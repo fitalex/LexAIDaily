@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T23:35:37.048Z",
+  "updated_at": "2026-12-20T23:35:54.942Z",
   "items": [
+    {
+      "id": "feishu-auto:https://eur-lex.europa.eu/legal-content/EN/TXT?uri=CELEX%3A62025TJ0015",
+      "title": "欧盟普通法院撤销欧委会审查英伟达收购 Run:ai 的移送决定（T-15/25）",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT?uri=CELEX%3A62025TJ0015",
+      "summary": "",
+      "impact": "",
+      "origin_name": "eur-lex.europa.eu",
+      "category": "判例与学术",
+      "published_at": "2026-12-21",
+      "published_date_inferred": true,
+      "received_at": "2026-12-20T23:35:54.942Z"
+    },
     {
       "id": "feishu-auto:https://www.pacermonitor.com/public/case/68515997/MUSIC_SALES_CORPORATION,_dba_WISE_MUSIC_et_al_v_Anthropic_PBC",
       "title": "Wise Music 等出版商同日起诉 Anthropic：歌词训练侵权索赔最高约4.146亿美元",
