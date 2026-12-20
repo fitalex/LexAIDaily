@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T13:38:38.957Z",
+  "updated_at": "2026-12-20T23:35:37.048Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.pacermonitor.com/public/case/68515997/MUSIC_SALES_CORPORATION,_dba_WISE_MUSIC_et_al_v_Anthropic_PBC",
+      "title": "Wise Music 等出版商同日起诉 Anthropic：歌词训练侵权索赔最高约4.146亿美元",
+      "source_url": "https://www.pacermonitor.com/public/case/68515997/MUSIC_SALES_CORPORATION,_dba_WISE_MUSIC_et_al_v_Anthropic_PBC",
+      "summary": "",
+      "impact": "",
+      "origin_name": "pacermonitor.com",
+      "category": "监管与合规",
+      "published_at": "2026-12-21",
+      "published_date_inferred": true,
+      "received_at": "2026-12-20T23:35:37.048Z"
+    },
     {
       "id": "feishu-auto:https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026255.html?nn=373478",
       "title": "德国联邦最高法院将 LAION 训练数据集版权案提交欧盟法院（Kneschke v. LAION, I ZR 281/25）",
