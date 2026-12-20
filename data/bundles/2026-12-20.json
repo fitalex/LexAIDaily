@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "The Legal AI Daily",
+    "column": "每日固定栏目",
+    "issue": "第 012 期",
+    "date": "2026-12-20",
+    "date_line": "2026-12-20 · 星期日 · 第 012 期",
+    "internal": false,
+    "digest": "LexAIDaily 2026-12-20（第 012 期）：本期双头条聚焦郑州中原区法院 AI 换脸小程序肖像权案判赔 3500 元与小型财富管理机构 ChatGPT/Codex 实战工作流；同步收录中国互联网协会法律从业者 AI 规范、Box CEO 谈 FDE 人才、Claude Code Verify Skill、Anthropic AI 研究安全限令及 INTELLECT-4 开源 RLM 模型。",
+    "disclaimer": "本刊为 LexAIDaily 每日法律 AI 实务雷达正式公开版。标有「AI 初稿」之实务影响与深度评述仅供法律从业者初步研判，不构成正式法律意见；法规效力与日期请以一手原始出处为准。",
+    "web_detail_url": "https://lexaidaily.pages.dev/d/2026-12-20",
+    "generated_at": "2026-12-20T00:38:10.621Z"
+  },
+  "items": [
+    {
+      "id": "cn-feishu-doubao-radar-f6cb936194",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "isc.org.cn",
+      "source_domain": "www.isc.org.cn",
+      "source_url": "https://www.isc.org.cn/article/31457124546113536.html",
+      "published_at": "2026-12-19",
+      "collected_at": "2026-12-19T19:52:27.660Z",
+      "category": "实务与工具",
+      "title": "中国互联网协会发布《法律从业人员人工智能使用与培训规范》T/ISC 0189—2026",
+      "summary": "中国互联网协会正式发布团体标准《法律从业人员人工智能使用与培训规范》（标准号 T/ISC 0189—2026），为法律从业人员使用 AI 工具与开展内部培训提供行业规范参考。",
+      "practice_impact_brief": "律所与企业法务可对标该团体标准，建立内部 AI 使用红线、合规审查流程与分级培训体系。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "中国互联网协会发布《法律从业人员人工智能使用与培训规范》，标准编号为 T/ISC 0189—2026。",
+          "该规范属于行业团体标准，直接面向法律从业人员的 AI 使用行为与能力培训场景。",
+          "一手页面未检测到明确发布日期，实务引用前需核对原页发布与实施时间。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "中国互联网协会发布《法律从业人员人工智能使用与培训规范》T/ISC 0189—2026",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】《法律从业人员人工智能使用与培训规范》（T/ISC 0189—2026）的发布，标志着国内法律行业在 AI 治理上正从原则性倡议走向可落地的团体标准建设。对于律所合伙人、风控团队及企业法务部而言，尽管团体标准不具备强制性法规效力，但在客户招投标、合规审计及执业风险防控中往往成为事实上的行业基准。建议团队获取标准全文后，重点对照排查三类事项：一是客户敏感数据与保密信息输入外部 AI 工具的脱敏边界；二是 AI 生成法律文书与检索结论的人工复核责任归属；三是不同资历律师的 AI 工具分级培训与考核机制。引用前请核实原文发布及生效日期。本评述为 AI 初稿，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-aa899e6966",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@levie (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/levie/status/2134193749857042681",
+      "published_at": "2026-12-19",
+      "collected_at": "2026-12-19T19:52:27.660Z",
+      "category": "实务与工具",
+      "title": "Box CEO：企业落地 Agent 的瓶颈不在模型，而是前线部署人才（FDE）",
+      "summary": "Box CEO Aaron Levie 指出，市场严重低估了企业将 Agent 接入真实工作流所需的前线部署工程师（FDE）人才，组织变革能力而非模型本身已成为核心瓶颈。",
+      "practice_impact_brief": "律所推进 AI 落地应避免盲目采购更多模型，转而培养懂法律业务又懂 AI 工作流改造的复合型推动者。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Box CEO Aaron Levie 指出，市场严重低估了企业落地 Agent 所需的 FDE（前线部署工程师）人才。",
+          "企业将 Agent 引入真实工作流的核心瓶颈不是模型能力不足，而是缺乏深度 AI 原生、能推动组织变革的技术人才。",
+          "该趋势也为具备领域知识、善于拆解业务流程的非纯工科背景从业者带来转型契机。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Aaron Levie：市场严重低估了企业落地 Agent 所需的 FDE 人才。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "文科生转型的真机会。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Box CEO Aaron Levie 指出：企业采用 Agent 到真实工作流的瓶颈不是模型，而是缺乏深度 AI 原生、能推动组织变革的技术人才（FDE）。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Aaron Levie 的判断精准命中了当前律所与企业法务部推进 AI 化的痛点：市面上并不缺强模型，缺的是能把模型嵌入真实办案流程并撬动组织习惯的“前线部署者（FDE）”。许多律所采购了多个 AI 工具却使用率低迷，根源在于没有专人把非标的尽调、合同审阅和案件检索拆解为可执行的 Agent 工作流。对法律团队而言，当务之急是在内部识别或设立类似“法律运营（Legal Ops）+ AI 工作流架构师”的角色，由熟悉业务痛点的中青年律师牵头，围绕高频场景做小步快跑的流程重构与验收，而非等待外部厂商提供开箱即用的万能方案。本评述为 AI 初稿，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-5bd559d362",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-19T19:52:27.660Z",
+      "category": "实务与工具",
+      "title": "小型专业服务机构实战：用 ChatGPT 自定义 Skills 与 Codex 驱动客户服务工作流",
+      "summary": "OpenAI 发布客户案例，介绍一家小型财富管理机构（面向同时聘有会计师、律师与投资顾问的客户）如何组合使用 ChatGPT 自定义 Skills 与 Codex，自动化筹备访谈并实时识别客户响应缺口。",
+      "practice_impact_brief": "精品律所与专业咨询团队可借鉴该“自定义 Skill + 轻量化编码工具”模式，低成本固化客户访谈与响应 SOP。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "案例聚焦一家小型财富管理机构，其服务对象往往同时聘有会计师、律师和投资顾问，但仍缺乏一体化的规划协调。",
+          "团队成员在 ChatGPT 中构建了一套自定义 Skills，用于每次访谈前的筹备：只需输入访谈对象、受众和核心要点即可生成准备材料。",
+          "工作流还能在缺乏备用联系人响应等异常节点及时发出提醒，帮助小团队以低人力成本维持高响应度。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "A person may have an accountant, an attorney, and an investment adviser but still lack a financial plan.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "He built a set of skills in ChatGPT to help him prepare for each interview.Ryan starts by telling ChatGPT who he’s interviewing, who the video is for,",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "fice response with no backup contact and let Ryan know right away.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】这则来自 OpenAI 的真实客户案例，对中小型精品律所具有极高的参考价值。财富管理与高端私人客户法律服务高度相似：客户往往同时对接律师、会计师与投顾，信息割裂且高度依赖合伙人个人经验。案例中，小团队并未投入重金自研系统，而是通过 ChatGPT 自定义 Skills 固化“访谈筹备”模板，再结合 Codex 等轻量自动化能力监控响应盲区。律所完全可以将这套思路平移至案件初谈（Intake）、尽调访谈提纲生成、客户邮件超时预警等高频环节——先用自然语言沉淀合伙人的最佳实践为可复用 Skill，再逐步接入轻量自动化脚本，即可在控制合规与 IT 成本的前提下显著提升人均产能。本评述为 AI 初稿，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-9df3abfdd6",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@addyosmani (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/addyosmani/status/2134195032739754184",
+      "published_at": "2026-12-19",
+      "collected_at": "2026-12-19T19:52:27.660Z",
+      "category": "实务与工具",
+      "title": "Claude Code 实战工作流：用 E2E 测试 + Verify Skill 实现提交前自动验证",
+      "summary": "Anthropic Claude Code 团队成员 Addy Osmani 分享工作流实践：将端到端用户旅程封装进 verify skill，结合 `/run`、`/verify` 等命令，让 Agent 在提交前自行点击测试并完成验证。",
+      "practice_impact_brief": "法律科技团队与自建 AI 工具的律所可借鉴“Verify Skill”机制，在交付前强制执行自动化核验。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Addy Osmani 指出，使用 Claude Code 不应止步于生成代码，更应让其自动模拟点击并测试完整用户旅程。",
+          "核心做法是将端到端（E2E）用户旅程封装进专门的 verify skill，使 Agent 在代码提交前自动触发验证。",
+          "实践涉及 `/run`、`/verify` 等命令编排，将质量门禁前移到 Agent 执行闭环内部。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "别只用 Claude Code 写代码，学会让它自己点击测试用户旅程，提交前自动验证。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Addy Osmani（Anthropic Claude Code 团队）分享：用 Claude Code 跑 E2E 测试，把用户旅程放进 verify skill，让 Agent 在提交前自动验证。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "涉及 /run、/verify 等命令和 skill 实践。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Addy Osmani 提出的“E2E 测试 + Verify Skill”范式，虽然源自软件工程，但对法律 AI 工作流设计同样具有方法论意义。当前律师使用 AI 起草合同或检索判例时，最大痛点在于“生成快、核验累”。如果把法条核对、金额交叉比对、主体名称一致性检查等验收步骤封装为独立的“Verify Skill”，要求 Agent 在输出终稿前必须先跑完自检清单并回传核验记录，就能大幅降低幻觉漏网概率。对于正在内部搭建法律 Agent 或合规自动化脚本的团队，建议优先将“生成”与“验证”拆分为两个独立 Skill，以可复现的验证门禁保障交付底线。本评述为 AI 初稿，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-19a2d7a1f8",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "news.ifeng.com",
+      "source_domain": "news.ifeng.com",
+      "source_url": "https://news.ifeng.com/c/8yu3aWtlg83",
+      "published_at": "2026-12-19",
+      "collected_at": "2026-12-19T19:52:27.660Z",
+      "category": "判例与学术",
+      "title": "郑州中原区法院 AI 换脸小程序肖像权案：博主视频被用作付费换脸模板，判赔 3500 元",
+      "summary": "郑州中原区法院审结一起 AI 换脸小程序侵害肖像权纠纷案：运营方未经授权将博主视频制作成付费换脸模板，法院判决赔偿 3500 元。",
+      "practice_impact_brief": "诉讼与内容合规律师需关注 AI 换脸模板商业化应用的侵权认定与小额判赔尺度，强化素材授权审查。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "审理法院为郑州市中原区人民法院，案由涉及 AI 换脸小程序侵害肖像权。",
+          "侵权形态为运营方未经许可将博主视频用作付费 AI 换脸模板。",
+          "判决结果为判赔 3500 元；一手报道页面未检测到明确发布日期，引用前需核对原页及裁判文书。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "郑州中原区法院 AI 换脸小程序肖像权案：博主视频被用作付费换脸模板，判赔3500元",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本案再次印证了司法实践对“AI 换脸模板商业化”的明确侵权认定。即便换脸技术替换了原视频中的人脸特征，只要运营方未经许可截取、使用原博主的视频画面作为付费换脸模板，仍可能因保留可识别的人物形象、肢体与场景关联，或直接利用他人肖像进行商业引流而构成肖像权侵权。从判赔金额看，单案 3500 元延续了基层法院在网络肖像权纠纷中相对审慎的酌定尺度。对服务文娱、MCN 及 AI 应用开发商的律师而言，建议从两方面提示风险：一是应用侧上线换脸模板前必须建立完整的肖像权与著作权双重授权链条；二是维权侧在取证时应同步固定小程序收费页面、模板使用量及会员充值路径，为争取更高判赔提供证据支撑。本评述为 AI 初稿，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-anthropic-news-d6aa18c5f0",
+      "region": "global",
+      "source_id": "anthropic-news",
+      "source_name": "Anthropic Newsroom（含 Claude for Legal）",
+      "source_domain": "www.anthropic.com",
+      "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-19T19:52:27.660Z",
+      "category": "监管与合规",
+      "title": "Anthropic 官方宣布扩大 Claude 用于 AI 研究的安全防护措施",
+      "summary": "Anthropic 联合创始人兼负责任扩展官（RSO）Sam McCandlish 发布官方公告，宣布扩大对 Claude 用于前沿 AI 研究的安全防护，以应对算力与模型能力加速扩展带来的控制风险。",
+      "practice_impact_brief": "企业与科研客户采购前沿模型 API 时，需核查厂商最新可接受使用政策（AUP）及模型级技术限制条款。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "公告由 Anthropic 联合创始人兼负责任扩展官 Sam McCandlish 署名发布。",
+          "Anthropic 正式扩大对使用 Claude 开展 AI 研究的安全防护范围。",
+          "官方指出，提升 AI 模型能力的关键路径之一是投入更多算力，防范能力失控风险成为升级防护的动因。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "By Sam McCandlish, Co-Founder and Responsible Scaling Officer OverviewWe’re expanding safeguards on the use of Claude for AI research.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "to boost an AI model’s capabilities is to give it more computing power.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "o contain.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Anthropic 主动收紧 Claude 在 AI 研究场景下的使用防护，折射出前沿模型厂商正通过“产品内生限制 + 可接受使用政策（AUP）”双轨强化自我监管。对企业法务与科技合规律师而言，此类政策变更直接影响技术采购合同中的服务可用性与违约边界：若客户或研发部门依赖外部大模型辅助算法研发、数据管道优化或模型评测，厂商单方面升级安全护栏可能导致既有工作流被拦截或触发账号风控。建议在企业级 AI 采购协议审查中，重点关注厂商单方变更安全策略的通知义务、合理过渡期以及因政策收紧导致业务中断的解约与退款安排。本评述为 AI 初稿，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-9d6c79b7e6",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@Sam_McCandlish (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/Sam_McCandlish/status/2134118897267728668",
+      "published_at": "2026-12-19",
+      "collected_at": "2026-12-19T19:52:27.660Z",
+      "category": "监管与合规",
+      "title": "Anthropic 细化限令：下代 Opus 起阻止用 Claude 做 LLM 预训练研究",
+      "summary": "Anthropic 负责任扩展官 Sam McCandlish 在 X 平台进一步披露：从下一个 Opus 模型起，将阻止使用 Claude 开展涵盖数据、分词器、架构、优化器与规模的 LLM 预训练研究，并延迟自身预训练运行。",
+      "practice_impact_brief": "反垄断与 AI 治理律师可关注头部厂商“自我限权”在安全合规与竞争壁垒之间的争议边界。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "从下一个 Opus 模型开始，Anthropic 将阻止用户使用 Claude 进行 LLM 预训练相关研究，覆盖数据、tokenizer、架构、优化器及规模等环节。",
+          "Anthropic 同时宣布延迟自身的预训练运行，以示安全克制。",
+          "此举旨在防止模型协助发现算力倍增器（compute multipliers），避免前沿能力过快扩散，同时也引发“安全保护还是监管捕获”的行业讨论。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Anthropic 官方宣布从下个 Opus 开始，Claude 不再帮助任何 LLM 预训练研究。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Anthropic Responsible Scaling Officer Sam McCandlish 宣布扩大 Claude 安全保护：从下一个 Opus 模型开始，阻止用 Claude 进行 LLM 预训练相关研究（数据、tokenizer、架构、优化器、规模等），并延迟自身预训练运行。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "目的是防止模型帮助发现 compute multipliers，避免能力过快扩散。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】相较于官方公告的宏观表述，Sam McCandlish 在 X 平台的补充明确了受限范围——涵盖数据、分词器、架构、优化器与规模等 LLM 预训练全链路，且将于下代 Opus 落地。从法律与监管视角看，这一动作具有双重信号：一方面，前沿实验室正以“防止算力倍增器扩散”为由，将安全治理从输出内容审核前移至上游研发能力封锁；另一方面，业界关于“安全保护还是变相提高竞争门槛（监管捕获）”的质疑，也可能成为未来欧美反垄断与 AI 政策听证会的焦点议题。建议关注 AI 行业合规与竞争法的律师持续追踪主流厂商的负责任扩展政策（RSP）演进及其对下游模型研发企业的实际影响。本评述为 AI 初稿，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-2a239af83b",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@PrimeIntellect (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/PrimeIntellect/status/2134141352564969675",
+      "published_at": "2026-12-19",
+      "collected_at": "2026-12-19T19:52:27.660Z",
+      "category": "实务与工具",
+      "title": "INTELLECT-4 发布：基于 DeepSeek V4 Flash 的 MIT 开源 RLM Agent 模型",
+      "summary": "Prime Intellect 发布原生递归语言模型（RLM）INTELLECT-4，基于 DeepSeek V4 Flash 基座经自建强化学习与 Harness 训练，284B 总参 / 13B 激活，采用 MIT 协议开源，主打长程编码与多 Agent 协作。",
+      "practice_impact_brief": "对数据主权与私有化部署有高要求的律所及法务团队，可关注 MIT 开源长程 Agent 模型在本地化工作流中的替代潜力。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Prime Intellect 发布 INTELLECT-4，原生训练为递归语言模型（RLM），基于 DeepSeek V4 Flash 基座。",
+          "模型通过自建强化学习（RL）与 Harness 训练，参数规模为 284B 总参 / 13B 激活，采用 MIT 协议开源。",
+          "主打长程编码与多 Agent 协作，在多项 agentic 基准测试中超越原基座。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Prime Intellect 发布 INTELLECT-4：从 DeepSeek V4 Flash 基座起跳的开源递归语言模型，专注长程 Agent 编码。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Prime Intellect 发布 INTELLECT-4，原生训练为 RLM（递归语言模型），基于 DeepSeek V4 Flash base，通过自建 RL 与 harness 训练，284B total / 13B active，MIT 开源。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "强于长程编码与多 Agent 协作，在多个 agentic benchmark 上超越原基座。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】INTELLECT-4 的发布为关注数据保密与私有化部署的法律机构提供了新的技术观察样本。一方面，该模型采用高度宽松的 MIT 开源协议，且激活参数仅 13B，在推理成本与商用合规门槛上对企业内网部署较为友好；另一方面，其主打的“长程执行 + 多 Agent 协作”能力，正契合法律尽调、大批量合同比对与跨文档证据链梳理等耗时任务。法律科技团队在评估开源模型商用时，仍需核验上游基座模型（DeepSeek V4 Flash）的原始许可条款与衍生模型 MIT 协议之间的兼容性，并结合内部敏感数据分级要求完成安全评测后再投入生产。本评述为 AI 初稿，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
