@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T03:37:51.235Z",
+  "updated_at": "2026-12-20T10:35:59.987Z",
   "items": [
+    {
+      "id": "feishu-auto:https://m.thepaper.cn/newsDetail_forward_34739793",
+      "title": "扬州江都：AI制作虚拟“高富帅”男友网恋诈骗，女子获刑1年缓刑1年6个月",
+      "source_url": "https://m.thepaper.cn/newsDetail_forward_34739793",
+      "summary": "",
+      "impact": "",
+      "origin_name": "m.thepaper.cn",
+      "category": "实务与工具",
+      "published_at": "2026-12-20",
+      "published_date_inferred": true,
+      "received_at": "2026-12-20T10:35:59.987Z"
+    },
     {
       "id": "feishu-auto:https://www.chinacourt.cn/article/detail/2026/12/id/9593596.shtml",
       "title": "西藏日喀则中院：代理人提交AI编造案例被当庭训诫",
