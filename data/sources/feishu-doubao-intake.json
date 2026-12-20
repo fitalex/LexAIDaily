@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T03:37:30.441Z",
+  "updated_at": "2026-12-20T03:37:51.235Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.chinacourt.cn/article/detail/2026/12/id/9593596.shtml",
+      "title": "西藏日喀则中院：代理人提交AI编造案例被当庭训诫",
+      "source_url": "https://www.chinacourt.cn/article/detail/2026/12/id/9593596.shtml",
+      "summary": "",
+      "impact": "",
+      "origin_name": "chinacourt.cn",
+      "category": "实务与工具",
+      "published_at": "2026-12-20",
+      "published_date_inferred": true,
+      "received_at": "2026-12-20T03:37:51.235Z"
+    },
     {
       "id": "feishu-auto:https://www.chinacourt.cn/article/detail/2026/12/id/9602054.shtml",
       "title": "江苏高邮法院：AI变声冒充外孙骗老人5万元，组织者获刑3年",
