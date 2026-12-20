@@ -10,14 +10,14 @@
     "width": 900,
     "height": 383,
     "format": "jpg",
-    "bytes": 67224,
+    "bytes": 66260,
     "lead_item_id": "global-openai-news-rss-5bd559d362",
     "fallback": false,
     "style_version": "cover-v1",
-    "title_used": "用 ChatGPT 自定义 Skills 与 Codex 驱动客户；博主视频被用作付费换脸模板，判赔 3500 元",
+    "title_used": "小团队如何用 ChatGPT Skills 与 Codex 跑通客户服务工作流？",
     "hook_lines": [
-      "用ChatGPT自定义S",
-      "判赔 3500 元"
+      "小团队 AI 实战",
+      "Skills 驱动工作流"
     ],
     "visual_metaphor": "an intricate monumental brass-and-ivory astrolabe clockwork core splitting a sharp vermilion-red laser-like ribbon of light through dark monolithic stone blocks on the right side, bold editorial chiaroscuro",
     "prompt": "Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: an intricate monumental brass-and-ivory astrolabe clockwork core splitting a sharp vermilion-red laser-like ribbon of light through dark monolithic stone blocks on the right side, bold editorial chiaroscuro. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.",
@@ -44,7 +44,7 @@
       "title": "用 ChatGPT 自定义 Skills 与 Codex 驱动客户｜中国互联网协会发布"
     }
   ],
-  "selected_title": "用 ChatGPT 自定义 Skills 与 Codex 驱动客户；博主视频被用作付费换脸模板，判赔 3500 元",
+  "selected_title": "小团队如何用 ChatGPT Skills 与 Codex 跑通客户服务工作流？",
   "items": {
     "cn-feishu-doubao-radar-f6cb936194": {
       "item_id": "cn-feishu-doubao-radar-f6cb936194",
