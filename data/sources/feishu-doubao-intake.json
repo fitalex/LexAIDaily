@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T10:35:59.987Z",
+  "updated_at": "2026-12-20T13:38:38.957Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026255.html?nn=373478",
+      "title": "德国联邦最高法院将 LAION 训练数据集版权案提交欧盟法院（Kneschke v. LAION, I ZR 281/25）",
+      "source_url": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026255.html?nn=373478",
+      "summary": "",
+      "impact": "",
+      "origin_name": "bundesgerichtshof.de",
+      "category": "监管与合规",
+      "published_at": "2026-12-20",
+      "published_date_inferred": true,
+      "received_at": "2026-12-20T13:38:38.957Z"
+    },
     {
       "id": "feishu-auto:https://m.thepaper.cn/newsDetail_forward_34739793",
       "title": "扬州江都：AI制作虚拟“高富帅”男友网恋诈骗，女子获刑1年缓刑1年6个月",
