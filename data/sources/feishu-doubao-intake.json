@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-21T23:32:13.322Z",
+  "updated_at": "2026-12-21T23:32:30.316Z",
   "items": [
+    {
+      "id": "feishu-auto:https://leb.business/en/article/lebanese-startup-asklex-adds-contract-review-built-by-lawyers",
+      "title": "黎巴嫩法律科技初创 askLex 上线付费版AI合同审查与起草功能",
+      "source_url": "https://leb.business/en/article/lebanese-startup-asklex-adds-contract-review-built-by-lawyers",
+      "summary": "",
+      "impact": "",
+      "origin_name": "leb.business",
+      "category": "实务与工具",
+      "published_at": "2026-12-22",
+      "published_date_inferred": true,
+      "received_at": "2026-12-21T23:32:30.316Z"
+    },
     {
       "id": "feishu-auto:https://legalai-review.com/news/lexlegis_unveils_mira_voice_on_request",
       "title": "LexLegis.ai 推出语音法律检索界面 MIRA Voice，对话中实时调取来源",
