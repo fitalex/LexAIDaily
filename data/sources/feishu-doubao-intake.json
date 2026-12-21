@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-20T23:35:54.942Z",
+  "updated_at": "2026-12-21T23:32:13.322Z",
   "items": [
+    {
+      "id": "feishu-auto:https://legalai-review.com/news/lexlegis_unveils_mira_voice_on_request",
+      "title": "LexLegis.ai 推出语音法律检索界面 MIRA Voice，对话中实时调取来源",
+      "source_url": "https://legalai-review.com/news/lexlegis_unveils_mira_voice_on_request",
+      "summary": "",
+      "impact": "",
+      "origin_name": "legalai-review.com",
+      "category": "实务与工具",
+      "published_at": "2026-12-22",
+      "published_date_inferred": true,
+      "received_at": "2026-12-21T23:32:13.322Z"
+    },
     {
       "id": "feishu-auto:https://eur-lex.europa.eu/legal-content/EN/TXT?uri=CELEX%3A62025TJ0015",
       "title": "欧盟普通法院撤销欧委会审查英伟达收购 Run:ai 的移送决定（T-15/25）",
