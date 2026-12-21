@@ -9,12 +9,17 @@ import {
   buildCoverCompositeHtml,
   buildDeterministicCoverMetaphor,
   buildDeterministicHookLines,
+  COVER_HOOK_HARD_MAX_UNITS,
   COVER_STYLE_VERSION,
   generateWechatCoverForTitle,
+  measureDisplayUnits,
   parseCliArgs,
   parseHookOverride,
+  planCoverCreative,
   resolveCachedCoverBgPath,
   sanitizeCoverMetaphor,
+  validateHookLine,
+  validateHookLines,
 } from "../../scripts/ops/wechat-cover.mjs";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
@@ -187,6 +192,145 @@ describe("Standalone WeChat Cover Generator (cover-v1)", () => {
     } finally {
       rmSync(tmpRepo, { recursive: true, force: true });
     }
+  });
+
+  it("enforces display-unit limits and rejects truncated/dangling cover hook lines", () => {
+    // Rejects over-wide line (> 8.5 CJK units)
+    const tooWide = validateHookLine("OpenAI法律业务负责人专访", {
+      sourceTitle: "OpenAI Astra for Law 负责人专访",
+    });
+    assert.equal(tooWide.valid, false);
+    assert.ok(tooWide.reasons.some((r) => r.startsWith("too_wide")));
+
+    // Rejects chopped multi-word product name ("Claude" cut from "Claude Code")
+    const choppedProd = validateHookLine("发布重构Claude", {
+      sourceTitle: "Anthropic 官方发布《重构 Claude Code 最佳实践》",
+    });
+    assert.equal(choppedProd.valid, false);
+    assert.ok(choppedProd.reasons.some((r) => r.startsWith("chopped_product_name")));
+
+    // Rejects chopped ASCII token & dangling function/verb endings
+    assert.equal(
+      validateHookLine("小团队用ChatG", { sourceTitle: "小团队如何用 ChatGPT Skills 跑通工作流" }).valid,
+      false,
+    );
+    assert.equal(validateHookLine("提交AI编造案例被").valid, false);
+    assert.equal(validateHookLine("旧金山律所携手推出").valid, false);
+    assert.equal(validateHookLine("法律AI最新动态…").valid, false);
+
+    // Accepts complete, punchy hooks within display-unit budget
+    assert.equal(
+      validateHookLines(["重构Claude Code", "官方最佳实践拆解"], {
+        sourceTitle: "Anthropic 官方发布《重构 Claude Code 最佳实践》",
+      }).valid,
+      true,
+    );
+
+    // Single-line override splits at atomic token boundary without chopping English words
+    const splitOverride = parseHookOverride("小团队如何用ChatGPT跑通客服工作流");
+    assert.equal(splitOverride.length, 2);
+    assert.ok(
+      splitOverride.some((line) => line.includes("ChatGPT")),
+      `不应把 ChatGPT 拆断：${JSON.stringify(splitOverride)}`,
+    );
+  });
+
+  it("synthesizes non-truncated 2-line hooks for real daily titles within 8.5 display units", () => {
+    const realTitles = [
+      "GPT-6.3 Astra 发布：新增超 24 小时持久推理模式，长程对齐风险受关注",
+      "法律团队如何内部落地 Agentic AI 工作流；保险机制能否为前沿 AI 风险定价与兜底？",
+      "刚发 30 分钟就被自己反向工程开源？法律科技“套壳产品”2027 淘汰倒计时",
+      "OpenAI Astra for Law 负责人 Jason Boehmig——正面回应 OpenAI 是否会取代垂直法律 AI 厂商，强调充足上下文对法律离散指令效果的关键作用。",
+      "Legora 复盘法务AI试点：数据治理与 Slack 协同六大经验",
+      "Anthropic 官方发布《重构 Claude Code 最佳实践》",
+      "小团队如何用 ChatGPT Skills 与 Codex 跑通客户服务工作流？",
+      "AI原生团队代理工作流领先20倍｜提交AI编造案例被当庭训诫",
+      "AI 原生团队与传统企业的代理工作流差距已扩大至 10–20 倍；Anthropic 被指游说前沿模型（含开源）监管",
+      "Clio 年经常性收入突破 6 亿美元，7 个月增 20%；涉及平台利用 AI 主动防范用户安全威胁",
+    ];
+
+    for (const title of realTitles) {
+      const lines = buildDeterministicHookLines(title);
+      const check = validateHookLines(lines, { sourceTitle: title });
+      assert.equal(
+        check.valid,
+        true,
+        `标题「${title}」生成的封面钩子未通过校验：${JSON.stringify(lines)} (${check.reasons.join(", ")})`,
+      );
+      for (const line of lines) {
+        assert.ok(
+          measureDisplayUnits(line) <= COVER_HOOK_HARD_MAX_UNITS,
+          `单行超宽：${line} (${measureDisplayUnits(line)})`,
+        );
+      }
+    }
+  });
+
+  it("retries LLM once when returned hook_lines fail validation and falls back deterministically if still invalid", async () => {
+    const title = "Anthropic 官方发布《重构 Claude Code 最佳实践》";
+    const validMetaphor =
+      "an oversized carved ivory and dark ebony judicial gavel suspended above a glowing vermilion prism on the right side";
+
+    // Case 1: 1st LLM response is truncated -> retry succeeds
+    let calls = 0;
+    const planRepaired = await planCoverCreative({
+      title,
+      env: { OPENAI_API_KEY: "test-key", OPENAI_BASE_URL: "https://mock.local/v1", OPENAI_MODEL: "mock" },
+      fetchImpl: async () => {
+        calls += 1;
+        const payload =
+          calls === 1
+            ? { hook_lines: ["Anthropic官方", "发布重构Claude"], visual_metaphor: validMetaphor }
+            : { hook_lines: ["重构Claude Code", "官方最佳实践拆解"], visual_metaphor: validMetaphor };
+        return new Response(
+          JSON.stringify({ choices: [{ message: { content: JSON.stringify(payload) } }] }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      },
+    });
+    assert.equal(calls, 2);
+    assert.equal(planRepaired.source, "llm");
+    assert.deepEqual(planRepaired.hookLines, ["重构Claude Code", "官方最佳实践拆解"]);
+
+    // Case 2: Both LLM attempts return over-wide/truncated lines -> deterministic fallback
+    let calls2 = 0;
+    const planFallback = await planCoverCreative({
+      title,
+      env: { OPENAI_API_KEY: "test-key", OPENAI_BASE_URL: "https://mock.local/v1", OPENAI_MODEL: "mock" },
+      fetchImpl: async () => {
+        calls2 += 1;
+        return new Response(
+          JSON.stringify({
+            choices: [
+              {
+                message: {
+                  content: JSON.stringify({
+                    hook_lines: ["Anthropic官方超长未压缩标题测试", "发布重构Claude"],
+                    visual_metaphor: validMetaphor,
+                  }),
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      },
+    });
+    assert.equal(calls2, 2);
+    assert.equal(planFallback.source, "llm+deterministic-hook");
+    assert.equal(validateHookLines(planFallback.hookLines, { sourceTitle: title }).valid, true);
+  });
+
+  it("scales font size down smoothly for long manual --hook overrides so text never overflows", () => {
+    const html = buildCoverCompositeHtml({
+      bgFileUrl: "file:///tmp/bg.png",
+      date: "2026-12-17",
+      issue: "第009期",
+      hookLines: ["OpenAI法律业务负责人专访", "会取代垂直法律AI吗？"],
+    });
+    const m = html.match(/\.hook-line\s*\{[\s\S]*?font-size:\s*(\d+)px;/);
+    assert.ok(m, "应匹配到 .hook-line font-size");
+    assert.ok(Number(m[1]) < 90, `超宽手动钩子应自动缩字防溢出，实际 ${m[1]}px`);
   });
 
   it("parses CLI arguments cleanly", () => {
