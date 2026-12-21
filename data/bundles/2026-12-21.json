@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "The Legal AI Daily",
+    "column": "每日固定栏目",
+    "issue": "第 013 期",
+    "date": "2026-12-21",
+    "date_line": "2026-12-21 · 星期一 · 第 013 期",
+    "internal": false,
+    "digest": "本期双头条聚焦 Box CEO 谈 AI 原生团队与传统企业 10–20 倍代理工作流代差，以及西藏日喀则中院对代理人提交 AI 编造案例当庭训诫；同步收录德国联邦最高法院将 LAION 版权案提交欧盟法院、NVIDIA 开源 NOCA 桌面代理、Anthropic 游说开源监管争议与江苏高邮 AI 变声诈骗案等 6 条法律 AI 实务动态。",
+    "disclaimer": "本刊为 LexAIDaily 每日法律 AI 实务雷达正式公开版。标有「AI 初稿」之实务影响与深度评述仅供法律从业者初步研判，不构成正式法律意见；法规效力与日期请以一手原始出处为准。",
+    "web_detail_url": "https://lexaidaily.pages.dev/d/2026-12-21",
+    "generated_at": "2026-12-21T00:25:16.939Z"
+  },
+  "items": [
+    {
+      "id": "global-notion-grok-radar-d10b3ab391",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "x.com (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/levie/status/2134492217263935788",
+      "published_at": "2026-12-20",
+      "collected_at": "2026-12-20T20:08:09.535Z",
+      "category": "行业与资本",
+      "title": "Box CEO：AI 原生团队与传统企业的代理工作流差距已扩大至 10–20 倍",
+      "summary": "Box CEO Aaron Levie 指出，AI 原生团队与传统企业在代理工作流（Agentic Workflow）上的效率差距已从早期的 10%–20% 拉大至 10–20 倍，警示仍停留在旧流程中的组织正面临结构性代差。",
+      "practice_impact_brief": "律所合伙人与法务负责人应从“单点试用对话工具”转向“端到端代理工作流重构”，优先在尽调、合同批审与案卷整理环节试点。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Box CEO 观点：AI 原生团队与传统企业在代理工作流上的效率差距已从 10–20% 跃升至 10–20 倍。",
+          "核心痛点在于组织是否仍“缠绕在旧流程中”，仅做外挂式提效难以弥合代差。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Box CEO：AI 原生团队与传统企业在代理工作流上的差距，已经从 10-20% 变成 10-20倍。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "你们还在缠绕旧流程吗？",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Box CEO 的这一判断虽属行业观点，但精准戳中了当下律所与企业法务部门落地 AI 的分水岭。过去一年，多数法律团队停留在“律师个人用大模型润色段落、翻译条款”的 10%–20% 增量提效阶段，原有分工、审批节点与按小时计费的流程并未改变；而真正跑出量级差距的团队，已开始围绕多步骤代理工作流（Agentic Workflow）重塑业务底座，例如将证据提取、时间轴梳理、法规比对与初稿生成串联为自动化流水线，由律师聚焦最终判断与客户策略。对律所管理者而言，采购工具本身已不再是壁垒，真正的门槛在于梳理标准化的知识资产、切分可委派给代理的确定性步骤，并同步建立人工复核卡点与数据隔离机制。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-01fe670680",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "chinacourt.cn",
+      "source_domain": "www.chinacourt.cn",
+      "source_url": "https://www.chinacourt.cn/article/detail/2026/12/id/9593596.shtml",
+      "published_at": "2026-12-20",
+      "collected_at": "2026-12-20T20:08:09.535Z",
+      "category": "实务与工具",
+      "title": "西藏日喀则中院：诉讼代理人提交 AI 编造案例被当庭训诫",
+      "summary": "据中国法院网披露，西藏日喀则市中级人民法院在审理案件过程中，发现诉讼代理人提交了由 AI 编造的虚假案例，法庭依法对其予以当庭训诫。",
+      "practice_impact_brief": "律所须立即建立“AI 检索案例与法条 100% 官方库二次核验”红线制度，严禁未经核实的模型输出进入法庭文书。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "西藏日喀则中院针对诉讼代理人提交 AI 编造案例的行为，作出当庭训诫处理。",
+          "司法机关对“AI 幻觉污染庭审”已释放明确零容忍信号，核验责任完全归属代理人。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "西藏日喀则中院：代理人提交AI编造案例被当庭训诫",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】日喀则中院的当庭训诫，再次为国内诉讼律师敲响了 AI 幻觉合规警钟。大语言模型在生成类案检索报告或代理词时，极易凭空拼凑案号、裁判要旨甚至不存在的司法解释，若代理人直接采信并向法庭提交，不仅损害当事人权益与职业声誉，还可能触发妨碍民事诉讼的训诫、罚款乃至律协惩戒。对律所而言，本案提示必须将“AI 辅助检索与人工权威核验分离”写入办案 SOP：凡涉及法条、裁判文书号与核心事实的引用，必须回到中国裁判文书网、人民法院案例库或官方数据库逐一比对原文，并在团队内部留存核验记录。AI 可以加速思路发散，但永远不能替代理律师承担真实性担保义务。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-c1a757ad96",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "bundesgerichtshof.de",
+      "source_domain": "www.bundesgerichtshof.de",
+      "source_url": "https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026255.html?nn=373478",
+      "published_at": "2026-12-20",
+      "collected_at": "2026-12-20T20:08:09.535Z",
+      "category": "监管与合规",
+      "title": "德国联邦最高法院将 LAION 训练数据集版权案提交欧盟法院（Kneschke v. LAION）",
+      "summary": "德国联邦最高法院（BGH）就知名 AI 训练数据集版权案 Kneschke v. LAION（案号 I ZR 281/25）作出裁定，将核心法律适用问题提交欧盟法院（CJEU）进行先行裁决。",
+      "practice_impact_brief": "涉欧 AI 研发与数据合规律师需密切跟踪 CJEU 对欧盟版权指令 TDM（文本与数据挖掘）例外边界的最终解释。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "德国联邦最高法院（BGH）已将 Kneschke v. LAION（I ZR 281/25）案移交欧盟法院（CJEU）。",
+          "案件焦点直指 AI 训练数据集抓取与使用受版权保护作品的合法性边界。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "德国联邦最高法院将 LAION 训练数据集版权案提交欧盟法院（Kneschke v.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "LAION, I ZR 281/25）",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Kneschke v. LAION 案是欧洲最具风向标意义的生成式 AI 训练数据版权诉讼，德国联邦最高法院将其提交欧盟法院（CJEU）先行裁决，意味着欧盟层面即将对 AI 训练数据的文本与数据挖掘（TDM）例外规则作出统一权威解释。对于面向欧洲市场提供大模型服务、或使用公开数据集进行模型微调的科技企业及法律顾问而言，本案走向将直接影响两项核心合规义务：其一，非商业科研例外与一般 TDM 例外在训练数据集构建中的适用边界；其二，权利人通过技术措施或自然语言声明“选择退出（Opt-out）”的效力标准。建议涉外知识产权与合规团队将本案纳入重点监控清单，提前审视自身训练数据来源的授权链条与 Opt-out 响应机制。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-df15195316",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "x.com (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/oliviscusAI/status/2134505460913111323",
+      "published_at": "2026-12-20",
+      "collected_at": "2026-12-20T20:08:09.535Z",
+      "category": "模型与技术",
+      "title": "NVIDIA 开源 Computer Use Agent「NOCA」：支持并行驱动 8 个虚拟机",
+      "summary": "社区消息显示，NVIDIA 开源了其 Computer Use Agent「NOCA」，支持同时操控 8 个虚拟机（VM）执行桌面任务，标志着硬件巨头正式切入开源桌面代理赛道。",
+      "practice_impact_brief": "私有化部署的开源桌面代理有望降低律所与企业法务在涉密环境自动化操作旧版业务系统的门槛，但须严控沙箱权限与审计日志。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "NVIDIA 开源桌面操控代理 NOCA，可并行驱动 8 个虚拟机执行任务。",
+          "开源硬件巨头入局，为对数据隐私敏感的企业提供闭源 Computer Use 方案之外的本地化替代选择。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "NVIDIA 刚开源了自己的 Computer Use Agent NOCA，可同时跑 8 个 VM。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "硬件巨头直接掀桌，Anthropic/OpenAI 的闭源方案还能睡得着吗？",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】法律行业存在大量缺乏开放 API 的传统系统（如法院网上立案平台、工商/知产检索网站、律所内部旧版 ERP 与文档库），因此能够直接看懂屏幕并操作键鼠的 Computer Use Agent 一直被视为法律自动化最后一公里的关键拼图。此前此类能力高度依赖闭源云端模型，屏幕截图上传云端带来了严峻的客户保密与数据出境合规障碍。NVIDIA 开源支持多虚拟机并行的 NOCA，若能在本地算力环境中稳定运行，将显著提升律所与大型企业法务私有化部署桌面代理的可行性。不过，在实务引入前，信息安全与合规团队仍需重点核查开源许可证条款、限定虚拟机网络访问白名单，并对代理的每一次点击与提交操作保留完整录屏与操作日志，防范误操作或越权访问风险。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-0b4b56d829",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "x.com (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/franzbruckhoff/status/2134478548245074243",
+      "published_at": "2026-12-20",
+      "collected_at": "2026-12-20T20:08:09.535Z",
+      "category": "模型与技术",
+      "title": "社区热议：Anthropic 被指游说前沿模型（含开源）监管与 90 天等待期",
+      "summary": "社交平台爆料称，Anthropic 正游说推动立法赋予政府阻止前沿模型（含开源模型）训练与发布的权力，并设置 90 天等待期，引发业界关于“AI 安全护栏还是头部垄断”的激烈争议。",
+      "practice_impact_brief": "关注前沿模型发布审批与开源权重监管动向，提前评估开源模型供应链中断及反垄断合规风险（当前为社区爆料，待官方核实）。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "社区爆料称 Anthropic 推动政府获得阻止前沿模型（含开源）训练与发布的权限。",
+          "“90 天等待期”等监管设想在社区引发“安全治理 vs 监管俘获/垄断”的广泛争议。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "有人暴料：Anthropic 正在推动政府有权阻止前沿模型（包括开源）训练和发布。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "90 天等待期是安全还是给自己筑垄断？",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】需先提示，本条信息源自社交平台社区爆料，目前尚未见 Anthropic 官方或立法机构正式文本证实，法律从业者应将其作为政策风向信号审慎看待。从全球 AI 立法博弈规律看，前沿模型的“发布前审查/等待期”以及“开源权重是否豁免监管”，正成为美欧 AI 治理与反垄断交叉地带的核心议题。一方面，高算力阈值的安全评估要求可能抬高开源社区的合规成本，间接巩固头部闭源厂商的市场地位；另一方面，若企业业务深度依赖境外前沿开源模型，未来一旦遭遇发布延期或出口管制叠加，将面临技术供应链断供风险。建议科技行业合规律师持续跟踪各国前沿模型安全法案进展，并在企业技术架构中保持多模型可替换性。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-008c38faa6",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "chinacourt.cn",
+      "source_domain": "www.chinacourt.cn",
+      "source_url": "https://www.chinacourt.cn/article/detail/2026/12/id/9602054.shtml",
+      "published_at": "2026-12-20",
+      "collected_at": "2026-12-20T20:08:09.535Z",
+      "category": "判例与学术",
+      "title": "江苏高邮法院：AI 变声冒充外孙骗老人 5 万元，组织者获刑 3 年",
+      "summary": "据中国法院网披露，江苏高邮法院审结一起利用 AI 变声技术冒充外孙诈骗老年人 5 万元的刑事案件，案件组织者被判处有期徒刑 3 年。",
+      "practice_impact_brief": "刑事辩护与金融反诈合规律师可关注 AI 合成语音诈骗的量刑尺度及针对老年人作案的从重情节认定。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "被告人组织利用 AI 变声技术冒充外孙，骗取老年人 5 万元。",
+          "江苏高邮法院依法判处该案组织者有期徒刑 3 年。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "江苏高邮法院：AI变声冒充外孙骗老人5万元，组织者获刑3年",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本案是司法实践中利用生成式 AI 语音合成技术实施精准电信网络诈骗的典型判例。涉案金额 5 万元已达到诈骗罪“数额巨大”档位起点（各地标准通常在 3 万至 10 万元区间），结合利用 AI 技术伪造亲属声音、专门针对老年人实施诈骗以及组织者主犯地位等因素，法院判处有期徒刑 3 年，体现了司法机关对“AI 赋能涉老诈骗”依法从严惩处的裁判导向。对实务律师而言，一方面，在刑事辩护中需重点核查语音克隆工具的获取方式、团伙分工及退赃退赔情节；另一方面，对提供语音克隆、实时变声能力的 AI 服务商，合规律师应提示其严格落实深度合成标识义务、声纹授权核验及异常调用风控，避免因技术被滥用而卷入帮信罪或民事侵权责任纠纷。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
