@@ -232,11 +232,83 @@ function stripUnbalancedBrackets(text) {
 }
 
 const TRAILING_DANGLING_CHARS = /[的的地得与和及在向将被把从对为以并或而且仍已正要将：:，,、；;\s]+$/g;
+const TRAILING_DANGLING_VERBS =
+  /(?:推出|发布|宣布|新增|强调|指出|表示|认为|涉及|驱动|携手|联合|被指|扩大至|扩大到|升级至|升级到|增长至|增至|突破至|达到|高达|超过|计划|拟)$/;
 
 function stripDanglingTail(text) {
   return stripUnbalancedBrackets(String(text || "").trim())
     .replace(TRAILING_DANGLING_CHARS, "")
+    .replace(TRAILING_DANGLING_VERBS, "")
+    .replace(TRAILING_DANGLING_CHARS, "")
     .trim();
+}
+
+function endsWithIncompleteTail(text) {
+  const s = String(text || "").trim();
+  if (!s) return true;
+  return TRAILING_DANGLING_CHARS.test(s) || TRAILING_DANGLING_VERBS.test(s);
+}
+
+/**
+ * Extracts a naturally complete clause (whole title, comma/semicolon clause, or post-colon claim)
+ * within `maxChars`. Returns null when no complete clause fits without mid-sentence chopping.
+ */
+function extractCompleteClauseOrNull(rawTitle, maxChars) {
+  const clean = cleanHeadlineSubject(rawTitle);
+  if (!clean) return null;
+  if ([...clean].length <= maxChars && !endsWithIncompleteTail(clean)) return clean;
+
+  const fullClauses = clean
+    .split(/(?<=[，,；;])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (fullClauses.length >= 2) {
+    let acc = "";
+    for (const part of fullClauses) {
+      const next = `${acc}${part}`;
+      if ([...next].length <= maxChars) {
+        acc = next;
+      } else {
+        break;
+      }
+    }
+    const candidate = stripUnbalancedBrackets(acc);
+    if (
+      [...candidate].length >= Math.min(12, Math.floor(maxChars * 0.5)) &&
+      !/[：:]$/.test(candidate) &&
+      !endsWithIncompleteTail(candidate)
+    ) {
+      return candidate;
+    }
+  }
+
+  const colonIdx = clean.search(/[：:]/);
+  if (colonIdx > 0 && colonIdx <= 48) {
+    const prefix = clean.slice(0, colonIdx).trim();
+    const body = clean.slice(colonIdx + 1).trim();
+    if (body) {
+      const bodyClauses = body
+        .split(/(?<=[，,；;])/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const firstBody = stripUnbalancedBrackets(bodyClauses[0] || body);
+
+      const withPrefix = `${prefix}：${firstBody}`;
+      if ([...withPrefix].length <= maxChars && !endsWithIncompleteTail(withPrefix)) {
+        return withPrefix;
+      }
+      if ([...body].length <= maxChars && !endsWithIncompleteTail(body)) return body;
+      if (
+        [...firstBody].length <= maxChars &&
+        [...firstBody].length >= 10 &&
+        !endsWithIncompleteTail(firstBody)
+      ) {
+        return firstBody;
+      }
+    }
+  }
+
+  return null;
 }
 
 function sliceCleanSubject(text, maxChars) {
@@ -391,13 +463,24 @@ function combineTwoHighlights(leadClean, secondTitle, sep = "｜") {
   if ([...leadClean].length + [...secondClean].length + 1 <= MAX_WECHAT_TITLE_CHARS) {
     return `${leadClean}${sep}${secondClean}`;
   }
-  // Give the lead enough room for its first complete clause (up to 33 chars), then fit second cleanly
-  const leadPart = extractHookClause(leadClean, 33);
-  const remainBudget = Math.max(18, MAX_WECHAT_TITLE_CHARS - [...leadPart].length - 1);
-  const secPart = extractHookClause(secondClean, remainBudget);
-  if (secPart && [...leadPart].length + [...secPart].length + 1 <= MAX_WECHAT_TITLE_CHARS) {
-    return `${leadPart}${sep}${secPart}`;
+  // 1. Prefer keeping the complete lead intact if a complete clause from second fits in the remaining budget
+  if ([...leadClean].length <= 42) {
+    const remainForSec = MAX_WECHAT_TITLE_CHARS - [...leadClean].length - 1;
+    const secComplete = extractCompleteClauseOrNull(secondClean, remainForSec);
+    if (secComplete && [...leadClean].length + [...secComplete].length + 1 <= MAX_WECHAT_TITLE_CHARS) {
+      return `${leadClean}${sep}${secComplete}`;
+    }
   }
+  // 2. Otherwise combine two naturally complete clauses (never hard-slicing mid-sentence)
+  const leadComplete = extractCompleteClauseOrNull(leadClean, 36);
+  if (leadComplete) {
+    const remainBudget = MAX_WECHAT_TITLE_CHARS - [...leadComplete].length - 1;
+    const secComplete = remainBudget >= 10 ? extractCompleteClauseOrNull(secondClean, remainBudget) : null;
+    if (secComplete && [...leadComplete].length + [...secComplete].length + 1 <= MAX_WECHAT_TITLE_CHARS) {
+      return `${leadComplete}${sep}${secComplete}`;
+    }
+  }
+  // 3. Fall back to the complete lead headline rather than emitting a chopped half-sentence
   return extractHookClause(leadClean, MAX_WECHAT_TITLE_CHARS);
 }
 
