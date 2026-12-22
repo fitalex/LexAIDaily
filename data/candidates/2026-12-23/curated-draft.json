@@ -1,0 +1,672 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "LexAIDaily",
+    "column": "法律 AI 每日实务雷达",
+    "issue": "Issue-2026-12-23",
+    "date": "2026-12-23",
+    "date_line": "2026-12-23 · 双轨汇流 AI 初稿",
+    "internal": true,
+    "internal_note": "Gate 2 自动汇流初稿，未经人工终审不得对外发布",
+    "digest": "LexAIDaily 2026-12-23 法律 AI 实务雷达：共汇流 15 条一手候选，5 条入深度选题池。（降级提示：异常源=cn-ruanyifeng-blog(error),uk-ico-news(error),us-courtlistener(error),artificial-lawyer(error)；LLM降级=15条）",
+    "disclaimer": "本简报摘要与实务评述均为 AI 初稿，仅作法律从业者信息参考，不构成正式法律意见；请以一手原始出处为准。",
+    "generated_at": "2026-12-22T21:30:54.037Z"
+  },
+  "items": [
+    {
+      "id": "global-openai-news-rss-485b3725f8",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "published_at": "2026-12-23",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "实务与工具",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "summary": "Earlier this month, we released GPT‑6.3 Astra⁠, which brings significant improvements in financial reasoning and judgment.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Earlier this month, we released GPT‑6.3 Astra⁠, which brings significant improvements in financial reasoning and judgment.",
+          "aude Fable 5.2, at approximately 70% lower cost per task.Financial research often requires finding and connecting information scattered across hundreds of pages of filings, earnings call transcripts,",
+          "dentify publicly traded software companies with annual revenue growth above 10% and positive operating margins, then ask ChatGPT what’s driving that growth, with citations to the underlying financial"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Earlier this month, we released GPT‑6.3 Astra⁠, which brings significant improvements in financial reasoning and judgment.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "aude Fable 5.2, at approximately 70% lower cost per task.Financial research often requires finding and connecting information scattered across hundred",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "dentify publicly traded software companies with annual revenue growth above 10% and positive operating margins, then ask ChatGPT what’s driving that g",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-23 披露，聚焦「The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-cac-wxzw-2ac60e94a3",
+      "region": "cn",
+      "source_id": "cn-cac-wxzw",
+      "source_name": "中央网信办网信政务（合规哨兵）",
+      "source_domain": "www.cac.gov.cn",
+      "source_url": "https://www.cac.gov.cn/2026-12/22/c_1799610864709197.htm",
+      "published_at": "2026-12-22",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "监管与合规",
+      "title": "网信部门从严整治短视频虚假人设乱象_中央网络安全和信息化委员会办公室",
+      "summary": "网信部门从严整治短视频虚假人设乱象，详见一手原始信源披露内容。",
+      "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "confirmed_fact",
+      "unverified": false,
+      "needs_human_check": true,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "网信部门从严整治短视频虚假人设乱象",
+          "2026年12月22日 10:00",
+          "近期，中央网信办组织开展“清朗·整治短视频虚假人设乱象”专项行动，集中整治假扮弱势群体、虚构职业资质、利用AI等仿冒人物、鼓吹奢靡迷信、编造冲突剧情等五类问题，各地网信部门督导网站平台深入推进短视频发布传播各环节规范化，依法从严查处违法违规信息和账号，有效打击遏制短视频虚假人设乱象。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "网信部门从严整治短视频虚假人设乱象",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "2026年12月22日 10:00",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "近期，中央网信办组织开展“清朗·整治短视频虚假人设乱象”专项行动，集中整治假扮弱势群体、虚构职业资质、利用AI等仿冒人物、鼓吹奢靡迷信、编造冲突剧情等五类问题，各地网信部门督导网站平台深入推进短视频发布传播各环节规范化，依法从严查处违法违规信息和账号，有效打击遏制短视频虚假人设乱象。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 中央网信办网信政务（合规哨兵） 于 2026-12-22 披露，聚焦「网信部门从严整治短视频虚假人设乱象_中央网络安全和信息化委员会办公室」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-sspai-home-de58fc750b",
+      "region": "cn",
+      "source_id": "cn-sspai-home",
+      "source_name": "少数派（效率工具与 AI 工作流实战）",
+      "source_domain": "sspai.com",
+      "source_url": "https://sspai.com/post/121233",
+      "published_at": "2026-12-22",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "实务与工具",
+      "title": "社区速递 171｜iPhone Duo、宜家星星灯与派友们的年度使用数据 - 少数派",
+      "summary": "除了首页时间流和侧栏的精选展位，少数派 Matrix 社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启 Matrix 周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "unverified_reason": "数字/日期未在原文命中: 2.5, 171",
+      "detail_analysis": {
+        "key_points": [
+          "除了首页时间流和侧栏的精选展位，少数派 Matrix 社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启 Matrix 周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。",
+          "不过有些游戏，光是画面大一点，体验就上了一个台阶。",
+          "2.5kg 减到 69kg。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "除了首页时间流和侧栏的精选展位，少数派 Matrix 社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启 Matrix 周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "不过有些游戏，光是画面大一点，体验就上了一个台阶。",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "2.5kg 减到 69kg。",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 少数派（效率工具与 AI 工作流实战） 于 2026-12-22 披露，聚焦「社区速递 171｜iPhone Duo、宜家星星灯与派友们的年度使用数据 - 少数派」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-3e0e1598fe",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@quxiaoyin (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/quxiaoyin/status/2135248425499431144",
+      "published_at": "2026-12-22",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "监管与合规",
+      "title": "AI 让原创与专业归零：资本与监管成为唯一护城河？",
+      "summary": "AI 可能是第一个对大多数人弊大于利的技术。",
+      "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "AI 可能是第一个对大多数人弊大于利的技术。",
+          "原创与专业归零，剩下的护城河只有资本和监管。",
+          "Xiaoyin Qu 提出强观点：AI 让原创性与专业专长趋向零值，唯一剩下的护城河是资本与监管。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "AI 可能是第一个对大多数人弊大于利的技术。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "原创与专业归零，剩下的护城河只有资本和监管。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Xiaoyin Qu 提出强观点：AI 让原创性与专业专长趋向零值，唯一剩下的护城河是资本与监管。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@quxiaoyin (Notion Grok 雷达) 于 2026-12-22 披露，聚焦「AI 让原创与专业归零：资本与监管成为唯一护城河？」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-5b46c9cf05",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@paraschopra (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/paraschopra/status/2135261292579664000",
+      "published_at": "2026-12-22",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "判例与学术",
+      "title": "Opus 5.6 安全拦截「开源 Harness」：Anthropic 是在做护城河还是地城护城河？",
+      "summary": "让 Opus 5.6 研究如何建开源 harness，立刻触发安全拦截。",
+      "practice_impact_brief": "诉讼与合规律师应关注裁判尺度及实证结论对办案策略的提示。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "让 Opus 5.6 研究如何建开源 harness，立刻触发安全拦截。",
+          "Paras Chopra 直接炮轰：这是护城河还是抽地板？",
+          "Paras Chopra 发现让 Opus 5.6 研究构建 open harness 立即触发安全拦截。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "让 Opus 5.6 研究如何建开源 harness，立刻触发安全拦截。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Paras Chopra 直接炮轰：这是护城河还是抽地板？",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Paras Chopra 发现让 Opus 5.6 研究构建 open harness 立即触发安全拦截。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@paraschopra (Notion Grok 雷达) 于 2026-12-22 披露，聚焦「Opus 5.6 安全拦截「开源 Harness」：Anthropic 是在做护城河还是地城护城河？」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-6394b65aa7",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@DrDisrespect (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/DrDisrespect/status/2135274384202039640",
+      "published_at": "2026-12-22",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "实务与工具",
+      "title": "Vibe Coding 上瘞：当所有人都能一键生成游戏时，我们还和谁一起玩？",
+      "summary": "Dr Disrespect 水床上思考 Vibe Coding：太上瘞了。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Dr Disrespect 水床上思考 Vibe Coding：太上瘞了。",
+          "但当每个人都能生成自己想要的游戏时，我们还和谁一起玩？",
+          "Dr Disrespect 发贴：Vibe Coding 过程令人上瘞，可以再播 8 小时。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Dr Disrespect 水床上思考 Vibe Coding：太上瘞了。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "但当每个人都能生成自己想要的游戏时，我们还和谁一起玩？",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Dr Disrespect 发贴：Vibe Coding 过程令人上瘞，可以再播 8 小时。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@DrDisrespect (Notion Grok 雷达) 于 2026-12-22 披露，聚焦「Vibe Coding 上瘞：当所有人都能一键生成游戏时，我们还和谁一起玩？」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-701a57ebca",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@addyosmani (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/addyosmani/status/2135271682311168394",
+      "published_at": "2026-12-22",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "模型与技术",
+      "title": "Opus 5.6 实战指南：给模型全问题 + 自检方式，让它自己做出超越 5.5 的结果",
+      "summary": "Opus 5.6 不是更聪明，是你给它的检查方式不同。",
+      "practice_impact_brief": "法务与律所可评估该底座在长文档审阅与检索中的实务提效价值。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Opus 5.6 不是更聪明，是你给它的检查方式不同。",
+          "Addy 用 32 小时对比告诉你：停止拆步骤，给全问题 + 打分标准。",
+          "Addy Osmani（Claude Code @anthropicai）发布长文，详细对比 Opus 5.6 与 5.5。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Opus 5.6 不是更聪明，是你给它的检查方式不同。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Addy 用 32 小时对比告诉你：停止拆步骤，给全问题 + 打分标准。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Addy Osmani（Claude Code @anthropicai）发布长文，详细对比 Opus 5.6 与 5.5。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@addyosmani (Notion Grok 雷达) 于 2026-12-22 披露，聚焦「Opus 5.6 实战指南：给模型全问题 + 自检方式，让它自己做出超越 5.5 的结果」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-bcb138e277",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/index/openai-safety-cases-update",
+      "published_at": "2026-12-22",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "实务与工具",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "summary": "Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
+          "lities, strengthened the security of the systems that run the models, and narrowed claims that went beyond the evidence.The chart below shows the time from a team’s first request for review to researc",
+          "h leadership and governance bodies prior to beginning the run."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Since the Hugging Face incident, we have started requiring safety cases for novel research workloads.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "lities, strengthened the security of the systems that run the models, and narrowed claims that went beyond the evidence.The chart below shows the time",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "h leadership and governance bodies prior to beginning the run.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-22 披露，聚焦「An update on OpenAI’s approach to safety cases」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-f0d10c2831",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "published_at": "2026-12-22",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "实务与工具",
+      "title": "Opening an OpenAI Office in Canada",
+      "summary": "We’re excited to announce a new office in Toronto, deepening our commitment to Canada and its economy.Toronto’s exceptional talent and vibrant technology commun",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "We’re excited to announce a new office in Toronto, deepening our commitment to Canada and its economy.Toronto’s exceptional talent and vibrant technology community make it a natural place for OpenAI t",
+          "Our expansion will create new opportunities for Canadians to contribute to our mission of ensuring that artificial general intelligence benefits all of humanity.OpenAI’s business in Canada continues t",
+          "Loblaw⁠(opens in a new window) used our models to build Robin, an AI assistant that helps store managers spot issues like products sitting in the back room instead of on store shelves."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "We’re excited to announce a new office in Toronto, deepening our commitment to Canada and its economy.Toronto’s exceptional talent and vibrant technol",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Our expansion will create new opportunities for Canadians to contribute to our mission of ensuring that artificial general intelligence benefits all o",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Loblaw⁠(opens in a new window) used our models to build Robin, an AI assistant that helps store managers spot issues like products sitting in the back",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-22 披露，聚焦「Opening an OpenAI Office in Canada」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-anthropic-news-dddb47cfb9",
+      "region": "global",
+      "source_id": "anthropic-news",
+      "source_name": "Anthropic Newsroom（含 Claude for Legal）",
+      "source_domain": "www.anthropic.com",
+      "source_url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "published_at": "2026-12-21",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "实务与工具",
+      "title": "Piloting a speed limit on AI self-improvement",
+      "summary": "IntroductionOn November 30, we announced a small step toward a “speed limit” on using AI to build more advanced AI.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "IntroductionOn November 30, we announced a small step toward a “speed limit” on using AI to build more advanced AI.",
+          "the goal and primary effect were to prevent harm or help models behave as intended, we considered it safety work.",
+          "t that they wouldn’t use the new model for the paused kinds of work.Ruled on unclear cases."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "IntroductionOn November 30, we announced a small step toward a “speed limit” on using AI to build more advanced AI.",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "the goal and primary effect were to prevent harm or help models behave as intended, we considered it safety work.",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "t that they wouldn’t use the new model for the paused kinds of work.Ruled on unclear cases.",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Anthropic Newsroom（含 Claude for Legal） 于 2026-12-21 披露，聚焦「Piloting a speed limit on AI self-improvement」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-openai-news-rss-8d12fe1fc9",
+      "region": "global",
+      "source_id": "openai-news-rss",
+      "source_name": "OpenAI News RSS（企业级 Agent 与法律应用）",
+      "source_domain": "openai.com",
+      "source_url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "published_at": "2026-12-21",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "实务与工具",
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "summary": "Hebbia⁠(opens in a new window) builds AI agents for mergers and acquisitions.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "unverified_reason": "数字/日期未在原文命中: 40%, 40",
+      "detail_analysis": {
+        "key_points": [
+          "Hebbia⁠(opens in a new window) builds AI agents for mergers and acquisitions.",
+          "Bankers, investors, consultants and lawyers use Hebbia to analyze financial statements, review contracts, and trace each answer back to sourced citations.For Andoni Tsougarakis, Hebbia’s Head of Go-to",
+          "GPT‑6.3 Astra took about five.“"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Hebbia⁠(opens in a new window) builds AI agents for mergers and acquisitions.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Bankers, investors, consultants and lawyers use Hebbia to analyze financial statements, review contracts, and trace each answer back to sourced citati",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "GPT‑6.3 Astra took about five.“",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 OpenAI News RSS（企业级 Agent 与法律应用） 于 2026-12-21 披露，聚焦「Hebbia gets the right answer in 40% fewer steps with GPT-6.3」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-sspai-home-0f399b13de",
+      "region": "cn",
+      "source_id": "cn-sspai-home",
+      "source_name": "少数派（效率工具与 AI 工作流实战）",
+      "source_domain": "sspai.com",
+      "source_url": "https://sspai.com/post/121210",
+      "published_at": "2026-12-23",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "实务与工具",
+      "title": "派早报：OpenAI 推出 Voyager 计划与 GPT-Ada 等 - 少数派",
+      "summary": "OpenAI 推出 Voyager 计划与 GPT-Ada12 月 21 日，OpenAI 宣布推出 Voyager 计划，允许部分企业和研究机构提前使用尚未向公众开放的前沿 AI 模型，并与 OpenAI 共同开发针对特定需求的新能力。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "OpenAI 推出 Voyager 计划与 GPT-Ada12 月 21 日，OpenAI 宣布推出 Voyager 计划，允许部分企业和研究机构提前使用尚未向公众开放的前沿 AI 模型，并与 OpenAI 共同开发针对特定需求的新能力。",
+          "该计划首个提供的模型为 GPT-Ada，以英国数学家 Ada Lovelace 命名，合作伙伴将可通过 Codex、OpenAI API 及合作伙伴平台使用该模型。",
+          "在芯片设计测试中，OpenAI 要求 GPT-Ada 根据书面规格从零设计一款支持乱序执行的 64 位 RISC-V CPU 核。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "OpenAI 推出 Voyager 计划与 GPT-Ada12 月 21 日，OpenAI 宣布推出 Voyager 计划，允许部分企业和研究机构提前使用尚未向公众开放的前沿 AI 模型，并与 OpenAI 共同开发针对特定需求的新能力。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "该计划首个提供的模型为 GPT-Ada，以英国数学家 Ada Lovelace 命名，合作伙伴将可通过 Codex、OpenAI API 及合作伙伴平台使用该模型。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "在芯片设计测试中，OpenAI 要求 GPT-Ada 根据书面规格从零设计一款支持乱序执行的 64 位 RISC-V CPU 核。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 少数派（效率工具与 AI 工作流实战） 于 2026-12-23 披露，聚焦「派早报：OpenAI 推出 Voyager 计划与 GPT-Ada 等 - 少数派」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-977f1c12f7",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "ysxw.cctv.cn",
+      "source_domain": "ysxw.cctv.cn",
+      "source_url": "https://ysxw.cctv.cn/article.html?item_id=2810835385270841611&toc_style_id=feeds_default",
+      "published_at": "2026-12-22",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "判例与学术",
+      "title": "北京朝阳：员工用AI整理数据表被以泄密解约，法院判违法解除（入围候选）",
+      "summary": "合理使用AI办公与泄密的边界；“严重违反规章制度”的认定标准。",
+      "practice_impact_brief": "诉讼与合规律师应关注裁判尺度及实证结论对办案策略的提示。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "合理使用AI办公与泄密的边界；“严重违反规章制度”的认定标准。",
+          "公司没明文禁止、没培训，事后不能单方认定违规；但员工也别把核心保密文件上传公共AI。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "合理使用AI办公与泄密的边界；“严重违反规章制度”的认定标准。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "公司没明文禁止、没培训，事后不能单方认定违规；但员工也别把核心保密文件上传公共AI。",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 ysxw.cctv.cn 于 2026-12-22 披露，聚焦「北京朝阳：员工用AI整理数据表被以泄密解约，法院判违法解除（入围候选）」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-b3b29db574",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "gzcourt.gov.cn",
+      "source_domain": "www.gzcourt.gov.cn",
+      "source_url": "https://www.gzcourt.gov.cn/xwzx/xwxc/2026/03/16143807735.html",
+      "published_at": "2026-12-22",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "实务与工具",
+      "title": "广州：服装公司用AI生成图冒充实拍，被判退货退款并三倍赔偿（候选案例5）",
+      "summary": "AI生成图与实物差异显著时是否构成欺诈；“技术中立”能否免责。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "confirmed_fact",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "AI生成图与实物差异显著时是否构成欺诈；“技术中立”能否免责。",
+          "网购“模特实拍”要留意是否AI图，货不对板可主张退货退款加三倍赔偿。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "AI生成图与实物差异显著时是否构成欺诈；“技术中立”能否免责。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "网购“模特实拍”要留意是否AI图，货不对板可主张退货退款加三倍赔偿。",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 gzcourt.gov.cn 于 2026-12-22 披露，聚焦「广州：服装公司用AI生成图冒充实拍，被判退货退款并三倍赔偿（候选案例5）」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-035563342c",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "m.21jingji.com",
+      "source_domain": "m.21jingji.com",
+      "source_url": "https://m.21jingji.com/article/20261125/4f8b821df580665f55166b1c574f820a.html",
+      "published_at": "2026-12-22",
+      "collected_at": "2026-12-22T21:30:54.037Z",
+      "category": "监管与合规",
+      "title": "季冠霖诉字节系三家公司 AI 声音侵权案（审理中，索赔1元）",
+      "summary": "季冠霖诉字节系三家公司 AI 声音侵权案（审理中，索赔1元）",
+      "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。；数字/日期未在原文命中: 21",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "季冠霖诉字节系三家公司 AI 声音侵权案（审理中，索赔1元）"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "季冠霖诉字节系三家公司 AI 声音侵权案（审理中，索赔1元）",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 m.21jingji.com 于 2026-12-22 披露，聚焦「季冠霖诉字节系三家公司 AI 声音侵权案（审理中，索赔1元）」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}

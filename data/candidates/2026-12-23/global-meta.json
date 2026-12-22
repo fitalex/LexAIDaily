@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "run_id": "collect-global-20261223-008418",
+  "region": "global",
+  "started_at": "2026-12-22T21:30:54.037Z",
+  "finished_at": "2026-12-22T21:31:19.738Z",
+  "status": "partial",
+  "sources_attempted": 15,
+  "sources_succeeded": 12,
+  "sources_failed": 3,
+  "items_fetched": 81,
+  "items_deduped": 60,
+  "cache_ttl_days": 7,
+  "cache_pruned_count": 0,
+  "source_results": [
+    {
+      "source_id": "eu-ai-office",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "uk-ico-news",
+      "status": "error",
+      "items_count": 0,
+      "http_status": 403,
+      "error_message": "HTTP 403 fetching list https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/"
+    },
+    {
+      "source_id": "us-courtlistener",
+      "status": "error",
+      "items_count": 0,
+      "error_message": "This operation was aborted"
+    },
+    {
+      "source_id": "global-harvey-blog",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "global-legora-blog",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "global-tr-legal-blog",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "artificial-lawyer",
+      "status": "error",
+      "items_count": 0,
+      "http_status": 403,
+      "error_message": "HTTP 403 fetching feed https://www.artificiallawyer.com/feed/"
+    },
+    {
+      "source_id": "lawsites-blog",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "thomson-reuters-institute",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "ms-copilot-blog",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "anthropic-news",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "openai-news-rss",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    },
+    {
+      "source_id": "stanford-hai-news",
+      "status": "ok",
+      "items_count": 1,
+      "http_status": 200
+    },
+    {
+      "source_id": "arxiv-cs-ai-rss",
+      "status": "ok",
+      "items_count": 0,
+      "http_status": 200
+    },
+    {
+      "source_id": "notion-grok-radar",
+      "status": "ok",
+      "items_count": 8,
+      "http_status": 200
+    }
+  ]
+}
