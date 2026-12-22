@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T13:27:10.255Z",
+  "updated_at": "2026-12-22T13:27:31.521Z",
   "items": [
+    {
+      "id": "feishu-auto:https://ysxw.cctv.cn/article.html?item_id=2810835385270841611&toc_style_id=feeds_default",
+      "title": "北京朝阳：员工用AI整理数据表被以泄密解约，法院判违法解除（入围候选）",
+      "source_url": "https://ysxw.cctv.cn/article.html?item_id=2810835385270841611&toc_style_id=feeds_default",
+      "summary": "合理使用AI办公与泄密的边界；“严重违反规章制度”的认定标准。",
+      "impact": "公司没明文禁止、没培训，事后不能单方认定违规；但员工也别把核心保密文件上传公共AI。",
+      "origin_name": "ysxw.cctv.cn",
+      "category": "判例与学术",
+      "published_at": "2026-12-22",
+      "published_date_inferred": true,
+      "received_at": "2026-12-22T13:27:31.521Z"
+    },
     {
       "id": "feishu-auto:https://www.gzcourt.gov.cn/xwzx/xwxc/2026/03/16143807735.html",
       "title": "广州：服装公司用AI生成图冒充实拍，被判退货退款并三倍赔偿（候选案例5）",
