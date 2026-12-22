@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T23:32:57.035Z",
+  "updated_at": "2026-12-22T23:33:17.996Z",
   "items": [
+    {
+      "id": "feishu-auto:https://schulthessdigital.info/de/agent",
+      "title": "瑞士法律出版商 Schulthess 联合 Silex 推出劳动法 AI 助手 Schulthess Agent",
+      "source_url": "https://schulthessdigital.info/de/agent",
+      "summary": "",
+      "impact": "",
+      "origin_name": "schulthessdigital.info",
+      "category": "模型与技术",
+      "published_at": "2026-12-23",
+      "published_date_inferred": true,
+      "received_at": "2026-12-22T23:33:17.996Z"
+    },
     {
       "id": "feishu-auto:https://www.camara.leg.br/radio/radioagencia/1331995-camara-adia-para-fevereiro-votacao-de-projeto-que-cria-marco-legal-da-inteligencia-artificial",
       "title": "巴西众议院推迟 AI 法案 PL 2338/2023 表决至2027年2月，训练数据付费条款保留",
