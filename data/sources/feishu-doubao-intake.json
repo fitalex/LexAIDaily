@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T09:42:11.386Z",
+  "updated_at": "2026-12-22T13:27:10.255Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.gzcourt.gov.cn/xwzx/xwxc/2026/03/16143807735.html",
+      "title": "广州：服装公司用AI生成图冒充实拍，被判退货退款并三倍赔偿（候选案例5）",
+      "source_url": "https://www.gzcourt.gov.cn/xwzx/xwxc/2026/03/16143807735.html",
+      "summary": "AI生成图与实物差异显著时是否构成欺诈；“技术中立”能否免责。",
+      "impact": "网购“模特实拍”要留意是否AI图，货不对板可主张退货退款加三倍赔偿。",
+      "origin_name": "gzcourt.gov.cn",
+      "category": "实务与工具",
+      "published_at": "2026-12-22",
+      "published_date_inferred": true,
+      "received_at": "2026-12-22T13:27:10.255Z"
+    },
     {
       "id": "feishu-auto:https://m.21jingji.com/article/20261125/4f8b821df580665f55166b1c574f820a.html",
       "title": "季冠霖诉字节系三家公司 AI 声音侵权案（审理中，索赔1元）",
