@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T13:27:31.521Z",
+  "updated_at": "2026-12-22T23:32:57.035Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.camara.leg.br/radio/radioagencia/1331995-camara-adia-para-fevereiro-votacao-de-projeto-que-cria-marco-legal-da-inteligencia-artificial",
+      "title": "巴西众议院推迟 AI 法案 PL 2338/2023 表决至2027年2月，训练数据付费条款保留",
+      "source_url": "https://www.camara.leg.br/radio/radioagencia/1331995-camara-adia-para-fevereiro-votacao-de-projeto-que-cria-marco-legal-da-inteligencia-artificial",
+      "summary": "",
+      "impact": "",
+      "origin_name": "camara.leg.br",
+      "category": "监管与合规",
+      "published_at": "2026-12-23",
+      "published_date_inferred": true,
+      "received_at": "2026-12-22T23:32:57.035Z"
+    },
     {
       "id": "feishu-auto:https://ysxw.cctv.cn/article.html?item_id=2810835385270841611&toc_style_id=feeds_default",
       "title": "北京朝阳：员工用AI整理数据表被以泄密解约，法院判违法解除（入围候选）",
