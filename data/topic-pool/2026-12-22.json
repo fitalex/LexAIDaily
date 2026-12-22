@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-21T23:04:47.329Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261221-501fcc24",
+      "title": "一起盘算盘算，2026 到底哪家盘划算？ - 少数派",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-sspai-home-501fcc24b7"
+      ],
+      "primary_source_urls": [
+        "https://sspai.com/post/121117"
+      ],
+      "angle_brief": "围绕「一起盘算盘算，2026 到底哪家盘划算？ - 少数派」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-21T23:04:47.329Z"
+    },
+    {
+      "topic_id": "topic-20261221-324818f1",
+      "title": "Updating Claude’s constitution",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-anthropic-news-324818f1b8"
+      ],
+      "primary_source_urls": [
+        "https://www.anthropic.com/news/updating-claudes-constitution"
+      ],
+      "angle_brief": "围绕「Updating Claude’s constitution」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-21T23:04:47.329Z"
+    },
+    {
+      "topic_id": "topic-20261221-9935b538",
+      "title": "Introducing OpenAI Voyager",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-9935b53850"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/voyager"
+      ],
+      "angle_brief": "围绕「Introducing OpenAI Voyager」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-21T23:04:47.329Z"
+    },
+    {
+      "topic_id": "topic-20261221-8471b5e1",
+      "title": "Turkey Merck v. JD E-Commerce America Limited",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-8471b5e154"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11452350/turkey-merck-v-jd-e-commerce-america-limited"
+      ],
+      "angle_brief": "围绕「Turkey Merck v. JD E-Commerce America Limited」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-21T23:04:47.329Z"
+    }
+  ]
+}
