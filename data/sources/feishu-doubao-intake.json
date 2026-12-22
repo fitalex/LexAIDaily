@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-21T23:32:30.316Z",
+  "updated_at": "2026-12-22T09:42:11.386Z",
   "items": [
+    {
+      "id": "feishu-auto:https://m.21jingji.com/article/20261125/4f8b821df580665f55166b1c574f820a.html",
+      "title": "季冠霖诉字节系三家公司 AI 声音侵权案（审理中，索赔1元）",
+      "source_url": "https://m.21jingji.com/article/20261125/4f8b821df580665f55166b1c574f820a.html",
+      "summary": "",
+      "impact": "",
+      "origin_name": "m.21jingji.com",
+      "category": "监管与合规",
+      "published_at": "2026-12-22",
+      "published_date_inferred": true,
+      "received_at": "2026-12-22T09:42:11.386Z"
+    },
     {
       "id": "feishu-auto:https://leb.business/en/article/lebanese-startup-asklex-adds-contract-review-built-by-lawyers",
       "title": "黎巴嫩法律科技初创 askLex 上线付费版AI合同审查与起草功能",
