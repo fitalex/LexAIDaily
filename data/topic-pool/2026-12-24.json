@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-23T21:22:55.508Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261223-67e56546",
+      "title": "Culture first: how Isabel Parker shapes firmwide AI at White & Case | Legora",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-global-legora-blog-67e56546e9"
+      ],
+      "primary_source_urls": [
+        "https://legora.com/blog/culture-first-how-isabel-parker-shapes-firmwide-ai-at-white-case"
+      ],
+      "angle_brief": "围绕「Culture first: how Isabel Parker shapes firmwide AI at White & Case | Legora」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-23T21:22:55.508Z"
+    },
+    {
+      "topic_id": "topic-20261223-7c825765",
+      "title": "Animating worlds",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-7c825765ca"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/animating-worlds"
+      ],
+      "angle_brief": "围绕「Animating worlds」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-23T21:22:55.508Z"
+    },
+    {
+      "topic_id": "topic-20261223-354f7cc6",
+      "title": "Thomson Reuters v. Ross Intelligence",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-ai-lawsuit-tracker-rulings-354f7cc6fb"
+      ],
+      "primary_source_urls": [
+        "https://ailawsuittracker.com/cases/thomson-reuters-v-ross-intelligence-1-20-cv-00613-3d-cir-25-8018"
+      ],
+      "angle_brief": "围绕「Thomson Reuters v. Ross Intelligence」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-23T21:22:55.508Z"
+    }
+  ]
+}
