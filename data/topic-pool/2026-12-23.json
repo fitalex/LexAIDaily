@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-22T21:30:54.037Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261222-485b3725",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-485b3725f8"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/chatgpt-financial-services-updates"
+      ],
+      "angle_brief": "围绕「The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-22T21:30:54.037Z"
+    },
+    {
+      "topic_id": "topic-20261222-2ac60e94",
+      "title": "网信部门从严整治短视频虚假人设乱象_中央网络安全和信息化委员会办公室",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-cac-wxzw-2ac60e94a3"
+      ],
+      "primary_source_urls": [
+        "https://www.cac.gov.cn/2026-12/22/c_1799610864709197.htm"
+      ],
+      "angle_brief": "围绕「网信部门从严整治短视频虚假人设乱象_中央网络安全和信息化委员会办公室」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-22T21:30:54.037Z"
+    },
+    {
+      "topic_id": "topic-20261222-de58fc75",
+      "title": "社区速递 171｜iPhone Duo、宜家星星灯与派友们的年度使用数据 - 少数派",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-sspai-home-de58fc750b"
+      ],
+      "primary_source_urls": [
+        "https://sspai.com/post/121233"
+      ],
+      "angle_brief": "围绕「社区速递 171｜iPhone Duo、宜家星星灯与派友们的年度使用数据 - 少数派」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-22T21:30:54.037Z"
+    },
+    {
+      "topic_id": "topic-20261222-bcb138e2",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-bcb138e277"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/openai-safety-cases-update"
+      ],
+      "angle_brief": "围绕「An update on OpenAI’s approach to safety cases」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-22T21:30:54.037Z"
+    },
+    {
+      "topic_id": "topic-20261222-dddb47cf",
+      "title": "Piloting a speed limit on AI self-improvement",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-anthropic-news-dddb47cfb9"
+      ],
+      "primary_source_urls": [
+        "https://www.anthropic.com/news/piloting-a-speed-limit"
+      ],
+      "angle_brief": "围绕「Piloting a speed limit on AI self-improvement」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-22T21:30:54.037Z"
+    }
+  ]
+}
