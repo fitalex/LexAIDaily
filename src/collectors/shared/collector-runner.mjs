@@ -121,11 +121,18 @@ function resolveFactTierAndRisk({ srcMeta, raw, domain }) {
   };
 }
 
+const LITIGATION_TRACKER_SOURCE_IDS = Object.freeze(
+  new Set(["ai-lawsuit-tracker-rulings"]),
+);
+
 /**
  * SP05: Infers effective_status conservatively without blindly marking court rulings as "guidance".
  */
 function inferEffectiveStatus({ srcMeta, title = "", rawText = "" }) {
-  if (srcMeta?.source_type === "court_judiciary") {
+  if (
+    srcMeta?.source_type === "court_judiciary" ||
+    LITIGATION_TRACKER_SOURCE_IDS.has(srcMeta?.source_id)
+  ) {
     return { status: "not_applicable", uncertain: false };
   }
   const sample = `${title}\n${rawText.slice(0, 600)}`.toLowerCase();

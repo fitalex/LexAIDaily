@@ -22,12 +22,12 @@ const cnRes = loadAndValidateWhitelist(CN_PATH, "cn");
 const globalRes = loadAndValidateWhitelist(GLOBAL_PATH, "global");
 
 describe("LD-G2-02 Dual-Track Whitelist YAML Validation (v1.2 Practical Radar)", () => {
-  it("validates whitelist-cn.yaml (13 sources) and whitelist-global.yaml (15 sources) with zero errors", () => {
+  it("validates whitelist-cn.yaml (13 sources) and whitelist-global.yaml (16 sources) with zero errors", () => {
     assert.equal(cnRes.valid, true, JSON.stringify(cnRes.errors, null, 2));
     assert.equal(cnRes.config.sources.length, 13);
 
     assert.equal(globalRes.valid, true, JSON.stringify(globalRes.errors, null, 2));
-    assert.equal(globalRes.config.sources.length, 15);
+    assert.equal(globalRes.config.sources.length, 16);
   });
 
   it("enforces cross-file unique source_id and covers all 5 categories & 7 source types", () => {
@@ -92,6 +92,17 @@ describe("LD-G2-02 Dual-Track Whitelist YAML Validation (v1.2 Practical Radar)",
     assert.equal(cl.fetch_mode, "atom");
     assert.equal(cl.authority_tier, "T2");
     assert.equal(cl.high_risk_default, true);
+
+    const alt = globalRes.config.sources.find(
+      (s) => s.source_id === "ai-lawsuit-tracker-rulings",
+    );
+    assert.ok(alt);
+    assert.equal(alt.source_type, "authoritative_media");
+    assert.equal(alt.fetch_mode, "rss");
+    assert.equal(alt.authority_tier, "T3");
+    assert.equal(alt.high_risk_default, true);
+    assert.equal(alt.entry_url, "https://ailawsuittracker.com/rulings.xml");
+    assert.equal(alt.expected_domain, "ailawsuittracker.com");
   });
 
   it("marks aihot.news/api/v1 as discovery_only with links.original & Gate 3/4 written-permission redline", () => {

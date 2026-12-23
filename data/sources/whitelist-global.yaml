@@ -1,6 +1,6 @@
 schema_version: "1.0"
 region: global
-updated_at: "2026-11-26"
+updated_at: "2026-12-23"
 description: "LexAIDaily 海外轨白名单（v1.2 法律人 AI 实务效率雷达定版：3 合规哨兵 + 3 一线法律 AI 厂商博客 + 3 法律科技实务媒体/研究 + 3 办公 AI 工作流官方源 + 2 前沿学术与法律 AI 实证研究）"
 sources:
   - source_id: eu-ai-office
@@ -286,3 +286,22 @@ sources:
     status: active
     verified_at: "2026-12-12"
     verification_note: "Human 2026-12-12 书面授权 B 级接入（LD-G4-10）；仅拉取近 7 天 🤖 前缀条目并强制提取 ## 原始出处 外部 https:// 原链，无外链跳过，绝不暴露 Notion 私有链接；未配 NOTION_API_KEY/NOTION_DATABASE_ID 时安全跳过"
+
+  - source_id: ai-lawsuit-tracker-rulings
+    region: global
+    name: AI Lawsuit Tracker（全球 AI 诉讼裁决与和解）
+    source_type: authoritative_media
+    language: en
+    jurisdiction: GLOBAL
+    default_categories:
+      - 判例与学术
+      - 监管与合规
+    fetch_mode: rss
+    entry_url: https://ailawsuittracker.com/rulings.xml
+    expected_domain: ailawsuittracker.com
+    authority_tier: T3
+    high_risk_default: true
+    discovery_only: false
+    status: active
+    verified_at: "2026-12-23"
+    verification_note: "Human 2026-12-23 书面授权 B 级接入并豁免独立审计；实测 HTTP 200 公开 RSS（50 条全人工复核、0 未复核空壳），仅消费 RSS 原生摘要并署名回链，代码层硬禁止回抓案件详情页 HTML"
