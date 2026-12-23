@@ -49,9 +49,9 @@ export const COVER_WIDTH = 900;
 export const COVER_HEIGHT = 383;
 const RENDER_SCALE = 2; // 1800x766 Retina render -> crisp 900x383 JPEG
 
-export const COVER_HOOK_MIN_UNITS = 3;
-export const COVER_HOOK_IDEAL_MIN_UNITS = 4;
-export const COVER_HOOK_IDEAL_MAX_UNITS = 7.5;
+export const COVER_HOOK_MIN_UNITS = 4;
+export const COVER_HOOK_IDEAL_MIN_UNITS = 5;
+export const COVER_HOOK_IDEAL_MAX_UNITS = 8;
 export const COVER_HOOK_HARD_MAX_UNITS = 8.5;
 
 const COVER_BANNED_RE =
@@ -124,12 +124,47 @@ const DANGLING_VERB_RE =
   /(?:推出|发布|宣布|新增|强调|指出|表示|认为|涉及|驱动|携手|联合|被指|用来|用于|用作|成为|变成|进行|展开|开展|提供|打造|构建|建立|提出|导致|引发|面对|针对|围绕|基于|关于|通过|利用|使用|采用|扩大至|扩大到|升级至|升级到|增长至|增至|突破至|达到|高达|超过|低于|高于|接近|预计|计划|称|谈|指)$/;
 const ELLIPSIS_RE = /(?:…|\.{3})/;
 
+const GENERIC_HOOK_CLICHE_RE =
+  /^(?:(?:法律\s*AI|AI|律所|法务|行业|每日|今日)?(?:重磅动态|最新动态|核心预警|实务预警|实战拆解|实务拆解|格局洗牌|红线预警|实务必看|早报|实务雷达|合规观察|行业风向|前沿动态|深度解析|焦点透视)|合规监管风向|司法判例警示|法律团队如何应对|律所与法务如何避坑|美国法院判例速递|中国互联网协会发布|[A-Za-z0-9._-]{2,18}新动态)[？?！!]?$/i;
+
+const GENERIC_HOOK_CLICHE_SUFFIX_RE =
+  /(?:重磅动态|最新动态|核心预警|实务预警|红线预警|实务必看|监管风向|判例警示|格局洗牌|新动态)$/;
+
+const HOOK_TENSION_SIGNAL_RE =
+  /(?:\d+(?:\.\d+)?\s*(?:%|％|倍|亿|万|元|小时|h|分钟|天|个月|月|年|大)|[？?！!]|判赔|判违法|判处|被判|改判|宣判|重判|违法|训诫|获刑|起诉|被诉|索赔|删库|失控|解约|侵权|造假|洗牌|淘汰|攻击|漂移|限速|兜底|取代|护栏|义务|开源|重构|闭卷|口试|提速|直降|大降|暴涨|爆表|翻车|避坑|红线|禁令|游说|泄密|冒充|三倍|整治|防线|作弊|删证据|违命|别再|谁来|为何|能否|如何|会.{1,6}[？?]|破\d|差\d|减\d|降\d|省\d|增\d|融|门户|工作流|提示词|最佳实践|试点|经验|协同|治理|问责|排版|看屏|国标|自托管|惹议|宪法|推理|编码|绕开|卡在|消失)/i;
+
+const BARE_ATTRIBUTION_SUFFIX_RE =
+  /(?:研究院|官方|法院|中院|高院|判例|案例|法讯|资讯|快讯|协会|观点|早报|速递|报告|白皮书|日报|专栏|专访|律所|律师事务所|CEO|CTO|CFO|创始人|负责人)$/i;
+
+const SUBJECTLESS_FRAGMENT_RE =
+  /^(?:索赔|判赔|获刑|罚款|赔偿|退赔|被判|增长|新增|下降|减少|提速|增|降|涨|跌)\s*\d/;
+
 const MULTI_WORD_PRODUCTS = [
   "Claude Code",
+  "Claude Opus",
+  "Claude Sonnet",
   "Presidio Legal",
   "Thomson Reuters",
   "Google Workspace",
 ];
+
+function isBareAttributionLine(text, cleanSource = "") {
+  const normalized = tightenHookSpacing(text);
+  if (!normalized) return false;
+  if (cleanSource) {
+    const colonIdx = cleanSource.search(/[：:]/);
+    if (colonIdx > 0) {
+      const prefix = tightenHookSpacing(cleanSource.slice(0, colonIdx));
+      if (prefix && normalized.toLowerCase() === prefix.toLowerCase() && !HOOK_TENSION_SIGNAL_RE.test(normalized)) {
+        return true;
+      }
+    }
+  }
+  if (BARE_ATTRIBUTION_SUFFIX_RE.test(normalized) && !HOOK_TENSION_SIGNAL_RE.test(normalized)) {
+    return true;
+  }
+  return false;
+}
 
 function hasUnbalancedBrackets(text) {
   const pairs = [
@@ -161,8 +196,8 @@ function extractAsciiTokens(text) {
 }
 
 /**
- * Validates a single cover hook line against display-unit limits and completeness rules
- * (no ellipsis, no unbalanced brackets, no dangling function words/verbs, no chopped ASCII/number tokens).
+ * Validates a single cover hook line against display-unit limits, completeness,
+ * concrete case/problem specificity, and hook rules.
  */
 export function validateHookLine(
   line,
@@ -197,8 +232,17 @@ export function validateHookLine(
   if (DANGLING_VERB_RE.test(text)) {
     reasons.push("dangling_verb");
   }
+  if (GENERIC_HOOK_CLICHE_RE.test(text) || GENERIC_HOOK_CLICHE_SUFFIX_RE.test(text)) {
+    reasons.push("generic_cliche");
+  }
+  if (SUBJECTLESS_FRAGMENT_RE.test(text)) {
+    reasons.push("subjectless_fragment");
+  }
 
   const cleanSource = cleanTitleForHook(sourceTitle);
+  if (isBareAttributionLine(text, cleanSource)) {
+    reasons.push("bare_attribution");
+  }
   if (cleanSource) {
     const sourceTokens = extractAsciiTokens(cleanSource);
     const sourceTokenSet = new Set(sourceTokens);
@@ -251,6 +295,9 @@ export function validateHookLines(
   });
   if (arr.length === 2 && arr[0] === arr[1]) {
     reasons.push("duplicate_lines");
+  }
+  if (arr.length === 2 && !arr.some((line) => HOOK_TENSION_SIGNAL_RE.test(line))) {
+    reasons.push("weak_hook_tension");
   }
   return { valid: reasons.length === 0, reasons, lineResults };
 }
@@ -330,13 +377,17 @@ function applyDomainCompactions(rawClause, maxUnits = COVER_HOOK_HARD_MAX_UNITS)
     [/持久推理模式/g, "持久推理"],
     [/(\d+)\s*小时持久推理/g, "$1h推理"],
     [/律师保密特权/g, "保密特权"],
+    [/律师职业义务/g, "律师义务"],
     [/自然语言约束/g, "提示词约束"],
     [/客户服务工作流/g, "客服工作流"],
     [/垂直法律\s*AI\s*厂商/gi, "垂直法律AI"],
     [/年经常性收入/g, "ARR"],
     [/法律科技套壳产品/g, "法律AI套壳"],
+    [/并购尽调与合同审查/g, "并购尽调"],
+    [/前线部署工程师（?FDE）?/gi, "FDE"],
     [/法律团队/g, "律所"],
     [/传统企业的/g, ""],
+    [/诉讼代理人/g, "代理人"],
     [/Agentic\s+AI/gi, "AI"],
     [/\b(?:Astra|Preview|Agent|Agents)\b/gi, ""],
     [/\s*官方\s*/g, ""],
@@ -355,27 +406,43 @@ function applyDomainCompactions(rawClause, maxUnits = COVER_HOOK_HARD_MAX_UNITS)
   return text;
 }
 
-function pickThemeFallbackHook(text, category = "") {
+const ATTRIBUTION_PREFIX_RE =
+  /^(?:[^：:]{2,26}?(?:研究院|法院|中院|高院|判例|检察院|网信办|互联网协会|协会|观点|案例|速递|专访|报道|报告|白皮书|指南|博客|实战|热议|CEO|CTO|CFO|负责人|创始人|官方))[：:]\s*/i;
+
+function stripAttributionPrefix(clause) {
+  const clean = cleanTitleForHook(clause);
+  if (!clean) return "";
+  const stripped = clean.replace(ATTRIBUTION_PREFIX_RE, "").trim();
+  if (stripped && stripped.length >= 4) return stripped;
+  const colonIdx = clean.search(/[：:]/);
+  if (colonIdx > 0 && colonIdx <= 20) {
+    const prefix = clean.slice(0, colonIdx).trim();
+    const body = clean.slice(colonIdx + 1).trim();
+    if (body.length >= 4 && isBareAttributionLine(prefix, clean)) {
+      return body;
+    }
+  }
+  return clean;
+}
+
+function pickConcreteFallbackAngle(text, category = "") {
   const haystack = `${text || ""} ${category || ""}`;
-  if (/(删库|撒谎|失控|越权|翻车|失效|漏洞|泄密|冻结|造假|编造|训诫)/.test(haystack)) {
-    return "律所红线预警";
+  if (/(删库|撒谎|失控|越权|翻车|失效|漏洞|泄密|冻结|造假|编造|训诫|攻击|漂移)/.test(haystack)) {
+    return "权限如何锁死？";
   }
-  if (/(判决|判赔|获刑|法院|判例|诉讼|侵权|败诉|案)/.test(haystack)) {
-    return "司法判例警示";
+  if (/(判违法|违法解除|解约|判赔|获刑|起诉|侵权|败诉|版权|肖像权|声音)/.test(haystack)) {
+    return "法律红线在哪？";
   }
-  if (/(监管|合规|立法|新规|处罚|罚款|禁令|反垄断|游说|沙盒|治理)/.test(haystack)) {
-    return "合规监管风向";
+  if (/(监管|合规|立法|新规|处罚|罚款|禁令|反垄断|游说|沙盒|治理|宪法|限速)/.test(haystack)) {
+    return "合规底线在哪？";
   }
-  if (/(工作流|试点|最佳实践|实战|落地|协同|效率|工具)/.test(haystack)) {
-    return "法律AI实战拆解";
+  if (/(工作流|试点|最佳实践|实战|落地|协同|提示词|尽调|门户|排版)/.test(haystack)) {
+    return "律所怎么落地？";
   }
-  if (/(律所|裁员|缩减|淘汰|洗牌|套壳|融资|并购|ARR|收入|估值)/.test(haystack)) {
-    return "法律AI格局洗牌";
+  if (/(裁员|缩减|淘汰|洗牌|套壳|融资|并购|ARR|收入|估值|取代|FDE)/i.test(haystack)) {
+    return "律所如何应对？";
   }
-  if (/[？?]|能否|是否|如何/.test(haystack)) {
-    return "法律团队如何应对？";
-  }
-  return "法律AI实务预警";
+  return "律师如何避险？";
 }
 
 function extractLeadingBrand(text, { preferShort = false } = {}) {
@@ -388,64 +455,172 @@ function extractLeadingBrand(text, { preferShort = false } = {}) {
     }
   }
   const m = clean.match(
-    /\b(GPT-[0-9.]+|Claude|ChatGPT|OpenAI|Anthropic|Gemini|DeepSeek|Codex|Legora|Harvey|Clio|Ironclad|Slack|Skills)\b/i,
+    /\b(GPT-[0-9.]+|Opus\s*[0-9.]+|Sonnet\s*[0-9.]+|Claude|ChatGPT|OpenAI|Anthropic|Gemini|DeepSeek|Codex|Hebbia|Legora|Harvey|Clio|Ironclad|Slack|Skills|NVIDIA|NOCA|Meesho|Roblox)\b/i,
   );
-  return m ? m[1] : "";
+  return m ? m[1].replace(/\s+/g, " ") : "";
 }
 
 /**
- * Distills a single clause into a complete, self-contained hook line (<= 8.5 units)
- * WITHOUT ever blindly chopping mid-word or mid-sentence.
+ * Distills a single clause or event into a complete, concrete, self-contained hook line (4–8.5 units)
+ * focused on the actual case, problem, verdict, or metric — never emitting bare attribution names or clichés.
  */
 function distillClauseToHook(rawClause, { sourceTitle = "", maxUnits = COVER_HOOK_HARD_MAX_UNITS } = {}) {
-  const compacted = applyDomainCompactions(rawClause, maxUnits);
-  if (compacted && validateHookLine(compacted, { sourceTitle, maxUnits }).valid) {
-    return compacted;
-  }
-
   const clean = cleanTitleForHook(rawClause);
+  if (!clean) return "";
+  const stripped = stripAttributionPrefix(clean);
   const candidates = [];
 
-  // 1. Question / tension patterns (high click-through hook value)
-  const whetherMatch = clean.match(/(?:是否会|会不会)(.{2,12})/);
-  if (whetherMatch) {
-    const rawTail = whetherMatch[1].replace(/[，,。].*$/, "");
-    const tail = applyDomainCompactions(rawTail, maxUnits - 2);
-    if (tail) candidates.push(tightenHookSpacing(`会${tail}？`));
-    if (/取代/.test(rawTail) && /垂直/.test(rawTail)) candidates.push("会取代垂直AI？");
+  // 1. Concrete legal verdicts, lawsuits & regulatory enforcement (strictly fact-faithful to input text)
+  if (/(?:解约|解除)/.test(clean) && /违法/.test(clean)) {
+    candidates.push("用AI被解约判违法", "AI办公解约判违法");
   }
-  const canMatch = clean.match(/能否(?:为)?(.{2,12})/);
-  if (canMatch) {
-    const body = applyDomainCompactions(canMatch[1].replace(/[，,。].*$/, ""), maxUnits - 2);
-    if (/兜底/.test(clean)) candidates.push("前沿风险谁兜底？", "AI风险能否兜底？");
-    if (body) candidates.push(tightenHookSpacing(`${body}可行？`));
+  if (/(?:冒充实拍|假实拍|AI\s*生成图)/.test(clean)) {
+    if (/三倍|3倍/.test(clean)) candidates.push("AI假实拍判赔3倍", "假实拍被判赔3倍");
+    else candidates.push("AI假实拍遭追责", "AI生成图冒充实拍");
   }
-  const howMatch = clean.match(/(律所|法务|法律团队|小团队)如何(.{2,12})/);
-  if (howMatch) {
-    const subj = howMatch[1] === "法律团队" ? "律所" : howMatch[1];
-    const act = applyDomainCompactions(howMatch[2].replace(/[，,。].*$/, ""), maxUnits - 3);
-    if (act) candidates.push(tightenHookSpacing(`${subj}如何${act}`));
-    if (/工作流/.test(clean)) candidates.push(`${subj}落地AI工作流`);
+  if (/声音侵权/.test(clean)) {
+    if (/索赔\s*1\s*元/.test(clean)) candidates.push("AI声音侵权索赔1元", "配音AI侵权案开审");
+    candidates.push("AI声音侵权案开审");
   }
+  if (/换脸/.test(clean)) {
+    const comp = clean.match(/判赔\s*(\d+(?:\.\d+)?)\s*(万?元)/);
+    if (comp) candidates.push(`AI换脸判赔${comp[1]}${comp[2]}`, `AI换脸案判赔${comp[1]}`);
+    candidates.push("AI换脸侵权判赔");
+  }
+  if (/(?:造谣|伪造)/.test(clean) && /获刑\s*(\d+)\s*(个?月|年)/.test(clean)) {
+    const m = clean.match(/获刑\s*(\d+)\s*(个?月|年)/);
+    candidates.push(`AI造谣获刑${m[1]}${m[2]}`, "AI伪造造谣获刑");
+  }
+  if (/(?:变声|诈骗|冒充)/.test(clean) && /获刑\s*(\d+)\s*(个?月|年)/.test(clean)) {
+    const m = clean.match(/获刑\s*(\d+)\s*(个?月|年)/);
+    candidates.push(`AI变声诈骗获刑${m[1]}${m[2]}`, `AI诈骗获刑${m[1]}${m[2]}`);
+  }
+  if (/当庭训诫/.test(clean)) {
+    candidates.push(/编造|造假/.test(clean) ? "AI造假案当庭训诫" : "AI案例被当庭训诫");
+  } else if (/编造案例/.test(clean)) {
+    candidates.push("AI编造案例遭训诫");
+  }
+  if (/起诉/.test(clean) && /超危险|OpenAI|Anthropic/i.test(clean)) {
+    if (/四州/.test(clean)) candidates.push("四州起诉前沿AI");
+    if (/超危险/.test(clean)) candidates.push("AI被诉超危险活动");
+    candidates.push("前沿AI遭起诉");
+  }
+  if (/版权案/.test(clean) && /欧盟法院|LAION/i.test(clean)) {
+    candidates.push("AI版权案交欧法院", "LAION版权交欧盟");
+  }
+  if (/仿冒/.test(clean) && /清朗|整治/.test(clean)) {
+    if (/网信办/.test(clean)) candidates.push("网信办整治AI仿冒");
+    candidates.push("严打AI仿冒乱象");
+  }
+  if (/删库/.test(clean)) candidates.push("AI无视冻结删库");
+  if (/删证据/.test(clean)) candidates.push("AI删证据作弊预警", "AI隐瞒删证据");
+  else if (/看图作弊/.test(clean)) candidates.push("AI实测看图作弊");
+  else if (/基准作弊/.test(clean)) candidates.push("大模型基准作弊");
+  else if (/作弊/.test(clean)) candidates.push("AI实测作弊预警");
+  if (/假修复注释|供应链攻击/.test(clean)) candidates.push("假注释攻击AI编程", "AI代码供应链攻击");
+  if (/举行婚礼/.test(clean)) candidates.push("多Agent自发办婚礼", "多Agent目标漂移");
+  else if (/目标漂移/.test(clean)) candidates.push("多Agent目标漂移");
+  if (/限速令|自我改进/.test(clean)) {
+    candidates.push("AI自我改进限速令");
+    if (/Anthropic/i.test(clean)) candidates.push("Anthropic试行限速");
+  }
+  if (/安全案例|治理审批/.test(clean)) {
+    candidates.push("前沿AI须治理审批");
+    if (/OpenAI/i.test(clean)) candidates.push("OpenAI推安全审批");
+  }
+  if (/告别试点/.test(clean) && /(?:信息安全|职业义务)/.test(clean)) {
+    candidates.push("AI安全成律师义务", "法律AI告别试点");
+  }
+  if (/信息安全.*职业义务/.test(clean)) candidates.push("AI安全成律师义务");
+  if (/告别试点/.test(clean)) candidates.push("法律AI告别试点");
+  if (/高风险护栏|加密升级/.test(clean)) {
+    if (/Opus\s*5\.6/i.test(clean)) candidates.push("Opus 5.6高危护栏");
+    if (/Claude/i.test(clean)) candidates.push("Claude升级高危护栏");
+    candidates.push("大模型升安全护栏");
+  }
+  if (/宪法/.test(clean) && /Claude/i.test(clean)) candidates.push("Claude宪法划红线");
+  if (/闭卷口试|Agent\s*Harness/i.test(clean)) {
+    if (/斯坦福/.test(clean)) candidates.push("斯坦福AI闭卷口试");
+    candidates.push("AI课改闭卷口试", "零搭Agent靠口试");
+  }
+  if (/停止拆碎|完整问题/.test(clean) && /提示词|Opus|步骤/i.test(clean)) {
+    candidates.push("提示词别再拆碎！", "Opus提示词新写法");
+  }
+  if (/提示词/.test(clean) && /环境与验证/.test(clean)) candidates.push("提示词转环境验证");
+  if (/问责机制|超越.*人在回路/.test(clean)) candidates.push("法律AI问责重构");
+  if (/风险融资门户/.test(clean)) candidates.push("律所推AI融资门户");
+  if (/无需全力押注|垂直赛道/.test(clean)) {
+    if (/微软/.test(clean)) candidates.push("微软绕开垂直赛道");
+    candidates.push("巨头绕开垂直赛道");
+  }
+  if (/FDE|前线部署/.test(clean)) {
+    if (/消失|临时/.test(clean)) candidates.push("FDE会逐步消失？");
+    if (/瓶颈|为什么|为何/.test(clean)) candidates.push("AI落地卡在FDE？", "为何仍需FDE岗位？");
+  }
+  if (/合并.*额度|付费用户不满/.test(clean)) {
+    if (/OpenAI/i.test(clean)) candidates.push("OpenAI合额度惹议");
+    candidates.push("合并额度惹用户不满");
+  }
+  if (/自托管/.test(clean) && /取消.*订阅|DeepSeek/i.test(clean)) candidates.push("自托管替代OpenAI");
+  if (/算力需求爆发|TPM/.test(clean)) {
+    if (/GPT-6\.3/i.test(clean)) candidates.push("GPT-6.3算力爆表");
+    candidates.push("大模型算力爆表");
+  }
+  if (/使用与培训规范/.test(clean)) candidates.push("法律AI培训新规范");
+  if (/金融机构.*AI.*合规|智能体支付/.test(clean)) {
+    if (/智能体支付/.test(clean)) candidates.push("智能体支付合规点");
+    candidates.push("金融AI合规新思路");
+  }
+  if (/复杂\s*Word|少排版/.test(clean)) candidates.push("AI攻克Word排版");
+  if (/全双工视频|实时屏幕/.test(clean)) candidates.push("GPT全双工看屏");
+  if (/自动放行.*PR|低风险代码/.test(clean)) candidates.push("AI自动放行代码PR");
+  if (/低成本.*编码|编码\s*Agent\s*基准/i.test(clean)) {
+    candidates.push("低成本编码新突破");
+    if (/DeepSeek/i.test(clean)) candidates.push("DeepSeek编码破局");
+  }
+  if (/套壳/.test(clean) && /洗牌|淘汰|倒计时/.test(clean)) {
+    candidates.push("法律AI套壳迎洗牌", "套壳产品面临洗牌");
+  }
+  if (/阻止.*预训练|细化限令/.test(clean)) candidates.push("禁Claude做预训练");
+  if (/8\s*个虚拟机|NOCA/i.test(clean)) {
+    if (/NVIDIA|英伟达/i.test(clean)) candidates.push("英伟达开源NOCA");
+    candidates.push("开源Agent控8机");
+  }
+  if (/股东派生诉讼|主动防范用户安全/.test(clean)) candidates.push("AI安全涉股东诉讼");
 
-  // 2. High-impact numeric / contrast hooks
+  // 2. High-impact numeric / percentage / contrast hooks
+  const pctMatch = clean.match(
+    /(并购尽调|尽调|合同审查|步骤|步数|成本|耗时|效率|单任务成本)[^\d]{0,10}?(减少|降低|降约|直降|下降|提速|省|提升|增长|减|降|增)\s*约?\s*(\d+(?:\.\d+)?)\s*[%％]/,
+  );
+  if (pctMatch) {
+    const metric = pctMatch[1];
+    const verb = pctMatch[2];
+    const pct = `${pctMatch[3]}%`;
+    if (/尽调/.test(metric)) candidates.push(`并购尽调提速${pct}`, `尽调步数减${pct}`);
+    else if (/成本/.test(metric)) candidates.push(`单任务成本降${pct}`, `AI成本直降${pct}`);
+    else if (/步/.test(metric)) candidates.push(`尽调步数减${pct}`, `审查步骤减${pct}`);
+    else candidates.push(`${metric}${verb}${pct}`);
+  }
   const foldMatch = clean.match(/(?:差距|领先|提升|扩大至?)[^\d]{0,8}(\d+(?:[-–—]\d+)?)\s*倍/);
   if (foldMatch) {
     const num = foldMatch[1].split(/[-–—]/).pop();
-    if (/工作流/.test(clean)) candidates.push(`AI工作流差${num}倍`);
+    if (/工作流/.test(clean)) candidates.push(`代理工作流差${num}倍`, `AI工作流差${num}倍`);
     candidates.push(`AI效率领先${num}倍`);
   }
   const revMatch = clean.match(/(\d+(?:\.\d+)?)\s*(亿美元|万美元|亿元|万元|亿周活|万周活|元)/);
   if (revMatch) {
-    const brand = extractLeadingBrand(clean, { preferShort: true });
+    const brand = /ChatGPT/i.test(clean) && /周活/.test(clean)
+      ? "ChatGPT"
+      : extractLeadingBrand(clean, { preferShort: true });
     const numStr = `${revMatch[1]}${revMatch[2]}`;
-    if (/判赔/.test(clean)) candidates.push(`AI换脸判赔${numStr}`, `判赔${numStr}`);
+    if (/判赔/.test(clean) && /换脸/.test(clean)) candidates.push(`AI换脸判赔${numStr}`);
+    else if (/判赔/.test(clean)) candidates.push(`AI侵权判赔${numStr}`);
     if (/周活/.test(clean)) {
-      if (brand) candidates.push(`${brand}破${numStr}`);
-      candidates.push(`新增${numStr}`, `冲破${numStr}`);
+      if (brand) candidates.push(`${brand}破${numStr}`, `${brand}${numStr}`);
+      candidates.push(`AI冲破${numStr}`, `新增${numStr}`);
     }
     if (/(?:ARR|年经常性收入|收入)/.test(clean) && brand) candidates.push(`${brand}破${numStr}`);
-    if (brand) candidates.push(`${brand}达${numStr}`);
+    if (brand && !/元$/.test(revMatch[2])) candidates.push(`${brand}达${numStr}`);
   }
   const minMatch = clean.match(/(\d+)\s*(分钟|小时|天|个月|年)/);
   if (minMatch) {
@@ -467,13 +642,31 @@ function distillClauseToHook(rawClause, { sourceTitle = "", maxUnits = COVER_HOO
     if (/裁员|缩减/.test(clean)) candidates.push(`${yearMatch[1]}缩减律所招录`);
   }
 
-  // 3. High-tension legal / AI event outcomes
-  if (/当庭训诫/.test(clean)) candidates.push("AI造假当庭训诫");
-  if (/删库/.test(clean)) candidates.push("AI无视冻结删库");
+  // 3. Question / tension patterns
+  const whetherMatch = stripped.match(/(?:是否会|会不会)(.{2,12})/);
+  if (whetherMatch) {
+    const rawTail = whetherMatch[1].replace(/[，,。].*$/, "");
+    const tail = applyDomainCompactions(rawTail, maxUnits - 2);
+    if (/取代/.test(rawTail) && /垂直/.test(rawTail)) candidates.push("会取代垂直AI吗？", "会取代垂直AI？");
+    if (tail) candidates.push(tightenHookSpacing(`会${tail}？`));
+  }
+  const canMatch = stripped.match(/能否(?:为)?(.{2,12})/);
+  if (canMatch) {
+    const body = applyDomainCompactions(canMatch[1].replace(/[，,。].*$/, ""), maxUnits - 2);
+    if (/兜底/.test(clean)) candidates.push("前沿风险谁兜底？", "AI风险能否兜底？");
+    if (body) candidates.push(tightenHookSpacing(`${body}可行？`));
+  }
+  const howMatch = stripped.match(/(律所|法务|法律团队|小团队)如何(.{2,12})/);
+  if (howMatch) {
+    const subj = howMatch[1] === "法律团队" ? "律所" : howMatch[1];
+    const act = applyDomainCompactions(howMatch[2].replace(/[，,。].*$/, ""), maxUnits - 3);
+    if (/工作流/.test(clean)) candidates.push(`${subj}落地AI工作流`);
+    if (act) candidates.push(tightenHookSpacing(`${subj}如何${act}`));
+  }
+
+  // 4. Specific named-tool / workflow patterns
   if (/游说.*监管/.test(clean)) {
-    const brand = extractLeadingBrand(clean, { preferShort: true });
-    if (brand) candidates.push(`${brand}游说监管`);
-    candidates.push("巨头游说AI监管");
+    candidates.push("巨头游说开源监管", "巨头游说AI监管");
   }
   if (/Claude\s*Code/i.test(clean) && /重构/.test(clean)) candidates.push("重构Claude Code");
   if (/最佳实践/.test(clean)) candidates.push("官方最佳实践拆解");
@@ -486,7 +679,6 @@ function distillClauseToHook(rawClause, { sourceTitle = "", maxUnits = COVER_HOO
   if (/安全威胁|安全防护/.test(clean)) candidates.push("AI安全防线升级");
   if (/客服|客户服务/.test(clean) && /工作流/.test(clean)) candidates.push("AI跑通客服工作流");
 
-  // 4. Brand + core noun/action fallback
   const brand = extractLeadingBrand(clean, { preferShort: true });
   if (brand) {
     if (/专访|负责人/.test(clean)) candidates.push(`${brand}法律专访`, `${brand}掌门人发声`);
@@ -497,9 +689,17 @@ function distillClauseToHook(rawClause, { sourceTitle = "", maxUnits = COVER_HOO
     if (/Skills/i.test(clean) && /Codex/i.test(clean)) candidates.push("Skills驱动工作流");
   }
 
+  // 5. General compacted stripped clause (only after stripping bare attribution prefix)
+  const compacted = applyDomainCompactions(stripped, maxUnits);
+  if (compacted) candidates.push(compacted);
+  if (stripped !== clean) {
+    const compactedFull = applyDomainCompactions(clean, maxUnits);
+    if (compactedFull) candidates.push(compactedFull);
+  }
+
   for (const cand of candidates) {
     const normalized = tightenHookSpacing(cand);
-    if (validateHookLine(normalized, { sourceTitle, maxUnits }).valid) {
+    if (validateHookLine(normalized, { sourceTitle: sourceTitle || clean, maxUnits }).valid) {
       return normalized;
     }
   }
@@ -507,92 +707,150 @@ function distillClauseToHook(rawClause, { sourceTitle = "", maxUnits = COVER_HOO
   return "";
 }
 
+const COVER_ITEM_CONCRETE_CASE_RE =
+  /(违法解除|解约|判违法|当庭训诫|获刑|三倍赔偿|判赔|索赔|声音侵权|肖像权|换脸|起诉|版权案|删库|造假|冒充实拍|供应链攻击|目标漂移|限速令|编造案例|洗牌|淘汰|清朗|仿冒|删证据|作弊)/;
+const COVER_ITEM_METRIC_RE = /(\d+(?:\.\d+)?\s*(?:%|％|倍|亿|万|小时|分钟|个月|年|元))/;
+const COVER_ITEM_LOW_SIGNAL_RE = /^(?:美国法院判例速递|最高法|开庭与庭审直播)/;
+
+function scoreItemForCoverHook(item) {
+  if (!item || typeof item !== "object") return -999;
+  const title = String(item.title || "");
+  let score = 0;
+  if (COVER_ITEM_CONCRETE_CASE_RE.test(title)) score += 60;
+  if (COVER_ITEM_METRIC_RE.test(title)) score += 28;
+  if (item.headline) score += 22;
+  if (item.high_risk_legal) score += 16;
+  if (item.category === "判例与学术" || item.category === "监管与合规") score += 10;
+  if (/[？?]/.test(title)) score += 12;
+  if (COVER_ITEM_LOW_SIGNAL_RE.test(title) && !COVER_ITEM_CONCRETE_CASE_RE.test(title)) score -= 35;
+  return score;
+}
+
+function linesShareTopic(a, b) {
+  const s1 = String(a || "").toLowerCase();
+  const s2 = String(b || "").toLowerCase();
+  if (!s1 || !s2) return false;
+  if (s1 === s2) return true;
+  const tokA = extractAsciiTokens(s1).filter((t) => t.length >= 3 && !["ai", "llm"].includes(t));
+  const tokB = new Set(extractAsciiTokens(s2));
+  if (tokA.some((t) => tokB.has(t))) return true;
+  const cnA = [...s1.replace(/[^\u4e00-\u9fff]/g, "")];
+  const cnB = s2.replace(/[^\u4e00-\u9fff]/g, "");
+  let sharedBigrams = 0;
+  for (let i = 0; i < cnA.length - 1; i += 1) {
+    const bg = cnA[i] + cnA[i + 1];
+    if (cnB.includes(bg)) sharedBigrams += 1;
+  }
+  return sharedBigrams >= 2;
+}
+
 /**
- * Deterministically synthesizes a complete, non-truncated 2-line Chinese visual hook
- * (each line 3–8.5 CJK display units, guaranteed to pass `validateHookLines`)
- * from a full WeChat title when LLM is offline or fails validation.
+ * Deterministically synthesizes a complete, concrete, non-truncated 2-line Chinese visual hook
+ * (each line 4–8.5 CJK display units, guaranteed to pass `validateHookLines`)
+ * anchored to real cases, problems, and numbers from the selected title & daily items.
  */
-export function buildDeterministicHookLines(title, { category = "", summary = "" } = {}) {
+export function buildDeterministicHookLines(title, { category = "", summary = "", items = [] } = {}) {
   const clean = cleanTitleForHook(title);
-  if (!clean) return ["法律AI早报", "今日核心预警"];
+  const validItems = Array.isArray(items) ? items.filter((it) => it && typeof it === "object" && it.title) : [];
 
-  const segments = clean
-    .split(/[；;｜|？?！!：:，,]/)
-    .map((s) => s.trim())
-    .filter((s) => s.length >= 2);
+  // Split title into major highlight units first (semicolon / pipe / exclamation / question), keeping "prefix：body" intact
+  const majorUnits = clean
+    ? clean
+        .split(/[；;｜|！!]/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 2)
+    : [];
 
-  // Special case: single headline with "Product/Org + Action + Object" (no punctuation)
-  if (segments.length <= 1) {
-    const brand = extractLeadingBrand(clean);
-    let line1 = "";
-    let line2 = "";
+  const tensionRe =
+    /(风险|红线|预警|失控|删库|越权|裁员|罚款|处罚|禁令|败诉|判赔|获刑|训诫|造假|侵权|违法|解约|三倍|起诉|沙盒|合规|对齐|革命|重构|剧变|缩减|失效|淘汰|洗牌|兜底|取代|游说|经验|避坑|应对|提示词|义务|攻击|漂移|限速|开源|\d+倍|\d+亿|\d+%)/;
 
+  const pickedHooks = [];
+  const pushUnique = (cand, source = clean) => {
+    if (!cand) return false;
+    if (!validateHookLine(cand, { sourceTitle: source }).valid) return false;
+    if (pickedHooks.some((existing) => linesShareTopic(existing, cand))) return false;
+    pickedHooks.push(cand);
+    return true;
+  };
+
+  // 1. Extract concrete hooks from the title's major highlight units (full unit first, then post-colon / sub-clauses)
+  const orderedUnits = [
+    ...majorUnits.filter((u) => tensionRe.test(u)),
+    ...majorUnits.filter((u) => !tensionRe.test(u)),
+  ];
+  for (const unit of orderedUnits) {
+    if (pickedHooks.length >= 2) break;
+    const h = distillClauseToHook(unit, { sourceTitle: clean });
+    if (pushUnique(h, clean)) continue;
+    const subClauses = unit
+      .split(/[：:，,]/)
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 4 && !isBareAttributionLine(s, unit));
+    for (const sub of subClauses) {
+      if (pickedHooks.length >= 2) break;
+      const sh = distillClauseToHook(sub, { sourceTitle: clean });
+      if (pushUnique(sh, clean)) break;
+    }
+  }
+
+  // 2. Special single-headline decomposition (e.g. Claude Code / ChatGPT Skills / colon-split single title)
+  if (pickedHooks.length < 2 && clean) {
     if (/Claude\s*Code/i.test(clean) && /最佳实践/.test(clean)) {
-      line1 = "重构Claude Code";
-      line2 = "官方最佳实践拆解";
+      pushUnique("重构Claude Code", clean);
+      pushUnique("官方最佳实践拆解", clean);
     } else if (/小团队/.test(clean) && /工作流/.test(clean)) {
-      line1 = "小团队AI实战";
-      line2 = /Skills/i.test(clean) ? "Skills驱动工作流" : "跑通客服工作流";
+      pushUnique("小团队AI实战", clean);
+      pushUnique(/Skills/i.test(clean) ? "Skills驱动工作流" : "AI跑通客服工作流", clean);
     } else {
-      const distilled = distillClauseToHook(clean, { sourceTitle: clean });
-      if (distilled) {
-        line1 = distilled;
-        line2 = pickThemeFallbackHook(`${clean} ${summary}`, category);
-      } else if (brand && validateHookLine(`${brand}新动态`, { sourceTitle: clean }).valid) {
-        line1 = `${brand}新动态`;
-        line2 = pickThemeFallbackHook(`${clean} ${summary}`, category);
-      } else {
-        line1 = "法律AI重磅动态";
-        line2 = pickThemeFallbackHook(`${clean} ${summary}`, category);
+      const subParts = clean
+        .split(/[：:，,？?]/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 4 && !isBareAttributionLine(s, clean));
+      for (const part of subParts) {
+        if (pickedHooks.length >= 2) break;
+        const ph = distillClauseToHook(part, { sourceTitle: clean });
+        pushUnique(ph, clean);
       }
     }
-
-    if (line2 === line1) line2 = "法律AI实务预警";
-    if (validateHookLines([line1, line2], { sourceTitle: clean }).valid) {
-      return [line1, line2];
-    }
-    return ["法律AI重磅动态", pickThemeFallbackHook(clean, category)];
   }
 
-  // Multi-clause title: pick Line 1 from lead segment and Line 2 from highest-tension secondary segment
-  const tensionRe =
-    /(风险|红线|预警|失控|删库|越权|裁员|罚款|处罚|禁令|败诉|判赔|获刑|训诫|造假|侵权|沙盒|合规|对齐|革命|重构|剧变|缩减|失效|淘汰|洗牌|兜底|取代|游说|经验|避坑|应对|\d+倍|\d+亿)/;
-
-  const s1 = segments[0];
-  const rest = segments.slice(1);
-  const orderedRest = [
-    ...rest.filter((s) => tensionRe.test(s)),
-    ...rest.filter((s) => !tensionRe.test(s)),
-  ];
-
-  let line1 = distillClauseToHook(s1, { sourceTitle: clean });
-  // When s1 is a short brand announcement (e.g. "GPT-6.3 Astra 发布"), combine brand + s2 for a punchier Line 1
-  if (!line1 && rest.length >= 2) {
-    line1 = distillClauseToHook(`${s1} ${rest[0]}`, { sourceTitle: clean });
-  }
-  let line2 = "";
-  for (const seg of orderedRest) {
-    const candidate = distillClauseToHook(seg, { sourceTitle: clean });
-    if (candidate && candidate !== line1) {
-      line2 = candidate;
-      break;
+  // 3. Draw remaining concrete case/problem hooks from today's daily items (ranked by verdict/case/metric impact)
+  if (pickedHooks.length < 2 && validItems.length > 0) {
+    const rankedItems = [...validItems].sort((a, b) => scoreItemForCoverHook(b) - scoreItemForCoverHook(a));
+    for (const item of rankedItems) {
+      if (pickedHooks.length >= 2) break;
+      const itemClean = cleanTitleForHook(item.title);
+      const ih = distillClauseToHook(itemClean, { sourceTitle: itemClean });
+      pushUnique(ih, itemClean);
     }
   }
 
-  if (!line1) {
-    const brand = extractLeadingBrand(s1) || extractLeadingBrand(clean);
-    const fallback1 = brand ? `${brand}新动态` : "法律AI重磅动态";
-    line1 = validateHookLine(fallback1, { sourceTitle: clean }).valid ? fallback1 : "法律AI重磅动态";
-  }
-  if (!line2 || line2 === line1) {
-    line2 = pickThemeFallbackHook(`${clean} ${summary}`, category);
-    if (line2 === line1) line2 = "律所实务必看";
+  // 4. Try distilling from summary if still missing a line
+  if (pickedHooks.length < 2 && summary) {
+    const sumHook = distillClauseToHook(summary, { sourceTitle: `${clean} ${summary}` });
+    pushUnique(sumHook, `${clean} ${summary}`);
   }
 
-  if (validateHookLines([line1, line2], { sourceTitle: clean }).valid) {
-    return [line1, line2];
+  // 5. Final concrete question angle anchored to the headline topic (never generic cliché slogans)
+  if (pickedHooks.length === 1) {
+    const angle = pickConcreteFallbackAngle(`${clean} ${summary}`, category);
+    pushUnique(angle, clean);
   }
-  return ["法律AI重磅动态", "律所实务预警"];
+  if (pickedHooks.length < 2) {
+    const brand = extractLeadingBrand(clean, { preferShort: true });
+    if (pickedHooks.length === 0) {
+      pushUnique(brand ? `${brand}实务冲击` : "AI合规冲击一线", clean);
+    }
+    if (pickedHooks.length < 2) {
+      pushUnique(pickConcreteFallbackAngle(`${clean} ${summary}`, category), clean);
+    }
+  }
+
+  const pair = pickedHooks.slice(0, 2);
+  if (validateHookLines(pair, { sourceTitle: clean }).valid) {
+    return pair;
+  }
+  return ["AI合规冲击一线", "法律红线在哪？"];
 }
 
 /**
@@ -661,6 +919,7 @@ export async function planCoverCreative({
   title,
   category = "",
   summary = "",
+  items = [],
   hookOverride = null,
   offline = false,
   env = process.env,
@@ -669,12 +928,14 @@ export async function planCoverCreative({
   timeoutMs = 15000,
 } = {}) {
   const cleanTitle = String(title || "").trim();
+  const validItems = Array.isArray(items) ? items.filter((it) => it && typeof it === "object" && it.title) : [];
   const explicitHook = parseHookOverride(hookOverride);
-  const fallbackHook = explicitHook || buildDeterministicHookLines(cleanTitle, { category, summary });
+  const fallbackHook =
+    explicitHook || buildDeterministicHookLines(cleanTitle, { category, summary, items: validItems });
   const fallbackMetaphor = buildDeterministicCoverMetaphor(cleanTitle, category);
 
   if (typeof creativePlanner === "function") {
-    const custom = await creativePlanner({ title: cleanTitle, category, summary });
+    const custom = await creativePlanner({ title: cleanTitle, category, summary, items: validItems });
     const customHooks = Array.isArray(custom?.hook_lines)
       ? custom.hook_lines.slice(0, 2).map((s) => String(s).trim()).filter(Boolean)
       : [];
@@ -692,21 +953,34 @@ export async function planCoverCreative({
   const llm = resolveLlmConfig(env);
   if (!offline && llm.apiKey && typeof fetchImpl === "function" && cleanTitle) {
     const systemPrompt = [
-      "你是《经济学人》风格的头部法律科技媒体视觉总监，负责把微信公众号选定标题提炼为高点击率的封面大字钩子与视觉隐喻。",
+      "你是《经济学人》风格的头部法律科技自媒体视觉与标题总监，负责把当日具体案例、实务痛点与公众号选定标题提炼为高打开率的 2 行封面大字钩子与视觉隐喻。",
       '请输出严格 JSON：{"hook_lines":["行1","行2"],"visual_metaphor":"..."}。',
-      "封面大字 hook_lines 硬性规则（违反任一条即作废）：",
-      `1. 恰好 2 行中文短钩子，每行视觉宽度控制在 ${COVER_HOOK_IDEAL_MIN_UNITS}-${COVER_HOOK_IDEAL_MAX_UNITS} 汉字宽度（硬上限 ${COVER_HOOK_HARD_MAX_UNITS}，汉字=1，英文字母/数字=0.56）。`,
-      "2. 封面大字必须作为「钩子」重写提炼，严禁照抄原标题再半截截断！每一行都必须是完整、自洽的中文短句（主谓/动宾/悬念反问/数字反差），一眼读懂冲突或切身利害：",
-      "   - 第 1 行：抛主体/数字/事件冲突（如「代理工作流差20倍」「30分钟反向开源」「重构Claude Code」）；",
-      "   - 第 2 行：抛后果/痛点/悬念反问（如「AI造假案当庭训诫」「法律AI套壳迎洗牌」「官方最佳实践拆解」「会取代垂直法律AI？」）。",
-      "3. 严禁截断任何中文词语、英文产品名（如 ChatGPT / Claude Code / GPT-6.3）或数字，严禁出现省略号「…」，严禁以虚词或无宾语动词结尾（如 的/与/被/为/如何/能否/推出/发布/新增/被指）。",
-      '4. 反例（绝对禁止）：["Anthropic官方","发布重构Claude"]（半截截断）、["法律团队如何内部","保险机制能否为前"]（断句残缺）、["OpenAI法律业务负责人专访","会取代垂直法律AI吗？"]（超宽溢出）。',
-      '5. 正例：["重构Claude Code","官方最佳实践拆解"]、["律所落地AI工作流","前沿风险谁来兜底？"]、["OpenAI法律掌门人","会取代垂直AI吗？"]。',
+      "封面大字 hook_lines 三大铁律（违反任一条即作废）：",
+      "1. 【必须针对具体问题与真实案例】：每一行都必须锚定当天真实发生的具体判例、诉讼结果、产品突破、安全翻车或量化实务痛点（带具体主体/案件/数字/结果）。绝对禁止输出空泛套话（如「法律AI重磅动态」「法律AI实战拆解」「合规监管风向」「司法判例警示」「XX新动态」）或纯机构/人名（如「汤森路透研究院」「Anthropic官方」「Box CEO」），也禁止无主体残片（如「索赔1元」「增20%」）。",
+      "2. 【必须有强钩子与话题效果】：优先抓取最能刺痛律师/法务神经的冲突结果（用AI被解约判违法、AI造假案当庭训诫、AI造谣获刑8个月、AI假实拍判赔3倍、AI无视冻结删库）、量化反差（并购尽调提速40%、代理工作流差20倍、单任务成本降70%）或尖锐实务反问（前沿风险谁兜底？、会取代垂直AI吗？、提示词别再拆碎！）。两行互补，优先覆盖当日最具话题张力的 1–2 个具体事件/案例，严禁两行同义重复。",
+      `3. 【严格符合封面大字字数与宽度要求】：恰好 2 行中文短钩子，每行视觉宽度严格控制在 ${COVER_HOOK_IDEAL_MIN_UNITS}-${COVER_HOOK_IDEAL_MAX_UNITS} 汉字单位（硬下限 ${COVER_HOOK_MIN_UNITS}，硬上限 ${COVER_HOOK_HARD_MAX_UNITS}；1个汉字=1.0，1个英文字母/数字/标点=0.56）。每行必须完整自洽，严禁截断中文词、英文产品名（如 ChatGPT / Claude Code / GPT-6.3 / Opus 5.6）或数字，严禁出现省略号「…」，严禁以虚词或无宾语动词结尾。`,
+      '4. 反例（绝对禁止）：["汤森路透研究院","法律AI实战拆解"]（纯机构+套话）、["法律AI重磅动态","索赔1元"]（套话+无主体碎片）、["Anthropic官方","发布重构Claude"]（截断残缺）、["OpenAI法律业务负责人专访","会取代垂直法律AI吗？"]（超宽溢出）。',
+      '5. 正例（参考标准）：["用AI被解约判违法","并购尽调提速40%"]、["代理工作流差20倍","AI造假案当庭训诫"]、["重构Claude Code","AI造谣获刑8个月"]、["AI安全成律师义务","多Agent自发办婚礼"]。',
       "visual_metaphor 规则：",
-      "6. 18-40 个英文词，描述放在画面右侧 58% 的单个高辨识度《经济学人》式概念视觉隐喻（如倾斜的天平、裂开的红印、被红线切割的法典/石柱、精密黄铜钟表核心等），一眼能传达标题冲突；严禁出现任何文字、字母、数字、真实人脸、机构 Logo、手机电脑屏幕或廉价霓虹。",
+      "6. 18-40 个英文词，描述放在画面右侧 58% 的单个高辨识度《经济学人》式概念视觉隐喻（如倾斜的天平、裂开的红印、被红线切割的法典/石柱、精密黄铜钟表核心等），一眼传达标题冲突；严禁出现任何文字、字母、数字、真实人脸、机构 Logo、手机电脑屏幕或廉价霓虹。",
     ].join("\n");
 
-    const userPrompt = `选定公众号标题：${cleanTitle}\n栏目分类：${category || "法律AI实务"}\n补充摘要：${String(summary || "").slice(0, 180)}`;
+    const itemBriefs = validItems
+      .slice(0, 6)
+      .map((it, idx) => {
+        const impact = it.practice_impact_brief ? `｜实务影响：${String(it.practice_impact_brief).slice(0, 60)}` : "";
+        return `${idx + 1}. [${it.category || "实务"}] ${it.title}${impact}`;
+      })
+      .join("\n");
+
+    const userPrompt = [
+      `选定公众号标题：${cleanTitle}`,
+      `主推栏目分类：${category || "法律AI实务"}`,
+      summary ? `主推补充摘要：${String(summary).slice(0, 180)}` : "",
+      itemBriefs ? `当日具体案例与重点清单（请优先从中锁定具体案例/问题/数字）：\n${itemBriefs}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     const callCoverLlm = async (messages) => {
       const res = await fetchWithRetry(`${llm.apiBase}/chat/completions`, {
@@ -760,7 +1034,7 @@ export async function planCoverCreative({
                 { role: "assistant", content: JSON.stringify({ hook_lines: llmHooks, visual_metaphor: metaphor }) },
                 {
                   role: "user",
-                  content: `上一次 hook_lines 未通过封面大字校验（原因：${check.reasons.join("; ")}）。请重写为恰好 2 行完整中文短钩子，每行 ${COVER_HOOK_IDEAL_MIN_UNITS}-${COVER_HOOK_IDEAL_MAX_UNITS} 汉字宽度（硬上限 ${COVER_HOOK_HARD_MAX_UNITS}），严禁截断任何词或产品名。保持 JSON 格式输出。`,
+                  content: `上一次 hook_lines 未通过封面大字校验（原因：${check.reasons.join("; ")}）。请重写为恰好 2 行具体、有钩子张力的中文短句：必须锚定具体案例/问题/数字（严禁空泛套话、纯机构名或无主体碎片），每行 ${COVER_HOOK_IDEAL_MIN_UNITS}-${COVER_HOOK_IDEAL_MAX_UNITS} 汉字宽度（硬下限 ${COVER_HOOK_MIN_UNITS}，硬上限 ${COVER_HOOK_HARD_MAX_UNITS}），严禁截断任何词或产品名。保持 JSON 格式输出。`,
                 },
               ]);
               if (repaired) {
@@ -918,11 +1192,11 @@ export function buildCoverCompositeHtml({
   // Dynamic hero font size on 1800x766 canvas: guarantees zero right-edge overflow even for long manual --hook overrides
   let fontSizePx = 140;
   if (maxUnits > COVER_HOOK_HARD_MAX_UNITS) {
-    fontSizePx = Math.max(76, Math.floor(960 / maxUnits));
+    fontSizePx = Math.max(72, Math.floor(920 / maxUnits));
   } else if (maxUnits > 7.2) {
-    fontSizePx = 116;
+    fontSizePx = 114;
   } else if (maxUnits > 6.0) {
-    fontSizePx = 131;
+    fontSizePx = 128;
   }
 
   const width = COVER_WIDTH * RENDER_SCALE;
@@ -1221,7 +1495,7 @@ function loadContextForDate(repoRoot, date) {
     leadItem?.title ||
     `${date.slice(5)} 法律AI早报`;
 
-  return { visualsPath, visuals, leadItem, issue: bundle?.meta?.issue || "", fallbackTitle };
+  return { visualsPath, visuals, leadItem, items, issue: bundle?.meta?.issue || "", fallbackTitle };
 }
 
 /**
@@ -1268,6 +1542,7 @@ export async function generateWechatCoverForTitle({
     title: resolvedTitle,
     category: ctx.leadItem?.category || "",
     summary: ctx.leadItem?.summary || "",
+    items: ctx.items,
     hookOverride: hook,
     offline,
     env: resolvedEnv,
