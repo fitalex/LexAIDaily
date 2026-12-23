@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22T23:33:17.996Z",
+  "updated_at": "2026-12-23T23:41:48.109Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.asiae.co.kr/en/article/enterprise-CEO/2026122311042862437",
+      "title": "韩国 Law&Company 推出 Super Lawyer MCP Connector，接入 Claude 法律检索",
+      "source_url": "https://www.asiae.co.kr/en/article/enterprise-CEO/2026122311042862437",
+      "summary": "",
+      "impact": "",
+      "origin_name": "asiae.co.kr",
+      "category": "实务与工具",
+      "published_at": "2026-12-24",
+      "published_date_inferred": true,
+      "received_at": "2026-12-23T23:41:48.109Z"
+    },
     {
       "id": "feishu-auto:https://schulthessdigital.info/de/agent",
       "title": "瑞士法律出版商 Schulthess 联合 Silex 推出劳动法 AI 助手 Schulthess Agent",
