@@ -218,11 +218,42 @@ describe("Standalone WeChat Cover Generator (cover-v1)", () => {
     assert.equal(validateHookLine("旧金山律所携手推出").valid, false);
     assert.equal(validateHookLine("法律AI最新动态…").valid, false);
 
-    // Accepts complete, punchy hooks within display-unit budget
+    // Rejects generic clichés, bare institution/court attributions, and subjectless fragments
+    for (const badLine of [
+      "法律AI重磅动态",
+      "法律AI实战拆解",
+      "DeepSeek新动态",
+      "合规监管风向",
+      "司法判例警示",
+      "汤森路透研究院",
+      "Anthropic官方",
+      "Box CEO",
+      "广州法院判例",
+      "索赔1元",
+      "判赔3500元",
+      "获刑8个月",
+    ]) {
+      const check = validateHookLine(badLine);
+      assert.equal(check.valid, false, `应拦截泛化套话/纯机构名/无主体碎片：「${badLine}」`);
+    }
+
+    // Rejects bare attribution prefix extracted from sourceTitle
+    assert.equal(
+      validateHookLine("汤森路透研究院", {
+        sourceTitle: "汤森路透研究院：2026 年法律 AI 告别试点，信息安全已成律师职业义务",
+      }).valid,
+      false,
+    );
+
+    // Accepts complete, concrete, punchy hooks within display-unit budget
     assert.equal(
       validateHookLines(["重构Claude Code", "官方最佳实践拆解"], {
         sourceTitle: "Anthropic 官方发布《重构 Claude Code 最佳实践》",
       }).valid,
+      true,
+    );
+    assert.equal(
+      validateHookLines(["用AI被解约判违法", "并购尽调提速40%"]).valid,
       true,
     );
 
@@ -319,6 +350,76 @@ describe("Standalone WeChat Cover Generator (cover-v1)", () => {
     assert.equal(calls2, 2);
     assert.equal(planFallback.source, "llm+deterministic-hook");
     assert.equal(validateHookLines(planFallback.hookLines, { sourceTitle: title }).valid, true);
+
+    // Case 3: LLM returns cliché/attribution pair ("汤森路透研究院" / "法律AI实战拆解") -> retries with items context & repairs
+    let calls3 = 0;
+    let capturedUserPrompt = "";
+    const planConcreteRepair = await planCoverCreative({
+      title: "2026 年法律 AI 告别试点，信息安全已成律师职业义务",
+      items: [
+        {
+          category: "行业与资本",
+          title: "汤森路透研究院：2026 年法律 AI 告别试点，信息安全已成律师职业义务",
+        },
+        {
+          category: "监管与合规",
+          title: "假修复注释攻击 Codex 与 Claude Code：开发者信任成新型供应链攻击面",
+        },
+      ],
+      env: { OPENAI_API_KEY: "test-key", OPENAI_BASE_URL: "https://mock.local/v1", OPENAI_MODEL: "mock" },
+      fetchImpl: async (_url, init) => {
+        calls3 += 1;
+        const body = JSON.parse(init.body);
+        if (calls3 === 1) capturedUserPrompt = body.messages[1].content;
+        const payload =
+          calls3 === 1
+            ? { hook_lines: ["汤森路透研究院", "法律AI实战拆解"], visual_metaphor: validMetaphor }
+            : { hook_lines: ["AI安全成律师义务", "假注释攻击AI编程"], visual_metaphor: validMetaphor };
+        return new Response(
+          JSON.stringify({ choices: [{ message: { content: JSON.stringify(payload) } }] }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      },
+    });
+    assert.equal(calls3, 2);
+    assert.ok(capturedUserPrompt.includes("假修复注释攻击 Codex"));
+    assert.equal(planConcreteRepair.source, "llm");
+    assert.deepEqual(planConcreteRepair.hookLines, ["AI安全成律师义务", "假注释攻击AI编程"]);
+  });
+
+  it("produces concrete, non-cliché 4-8.5 unit cover hooks across recent real daily bundles (12-15 to 12-23)", () => {
+    const dates = [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+    ];
+    for (const date of dates) {
+      const bundlePath = path.join(REPO_ROOT, "data", "bundles", `${date}.json`);
+      if (!existsSync(bundlePath)) continue;
+      const bundle = JSON.parse(readFileSync(bundlePath, "utf8"));
+      const lead = bundle.items.find((it) => it?.headline) || bundle.items[0];
+      const hooks = buildDeterministicHookLines(lead.title, {
+        category: lead.category,
+        summary: lead.summary,
+        items: bundle.items,
+      });
+      const check = validateHookLines(hooks, { sourceTitle: lead.title });
+      assert.equal(
+        check.valid,
+        true,
+        `${date} 封面钩子未通过校验：${JSON.stringify(hooks)} (${check.reasons.join(", ")})`,
+      );
+      for (const line of hooks) {
+        const units = measureDisplayUnits(line);
+        assert.ok(units >= 4 && units <= COVER_HOOK_HARD_MAX_UNITS, `${date} 宽度越界：${line} (${units})`);
+      }
+    }
   });
 
   it("scales font size down smoothly for long manual --hook overrides so text never overflows", () => {

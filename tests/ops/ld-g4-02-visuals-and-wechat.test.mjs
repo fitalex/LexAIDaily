@@ -35,6 +35,7 @@ import {
   prepareDailyVisualPrompts,
   pushVisualsToDraftPr,
   runDailyVisuals,
+  validateWechatTitleCandidate,
 } from "../../scripts/ops/daily-visuals.mjs";
 import {
   assembleV3Prompt,
@@ -289,6 +290,120 @@ describe("LD-G4-02 Suite 2: Task A (Daily Visuals, 900x383 Cover, 3 Viral Titles
     assert.equal(llmTitles[0].title, mockLongTitle);
     assert.ok(capturedBody.messages[0].content.includes("1-2 则"));
     assert.ok(capturedBody.messages[1].content.includes("实务影响："));
+
+    // Title validator rejects boilerplate, mechanical suffixes, ellipsis truncation, and >60-char overflow
+    assert.equal(validateWechatTitleCandidate("前 Ironclad CEO 谈：律所法务必看14条情报").valid, false);
+    assert.equal(validateWechatTitleCandidate("配音演员诉字节侵权案审理中，律所与法务如何避坑？").valid, false);
+    assert.equal(validateWechatTitleCandidate("旧金山律所 Presidio Legal 携手 August 推出").valid, false);
+    assert.equal(validateWechatTitleCandidate("Hebbia 接入 GPT-6.3 Astra 尽调提速 40%…").valid, false);
+    assert.equal(
+      validateWechatTitleCandidate("员工用 AI 整理数据表被解约判违法！Hebbia 并购尽调提速 40%，Opus 5.6 提示词怎么写？").valid,
+      true,
+    );
+
+    // LLM title generator retries once when first response contains boilerplate/truncation
+    let retryCalls = 0;
+    const repairedTitles = await generateViralTitles({
+      date: "2026-12-23",
+      items: sampleItems,
+      env: { DEEPSEEK_API_KEY: "test-key", DEEPSEEK_API_BASE: "https://mock.local/v1" },
+      fetchImpl: async () => {
+        retryCalls += 1;
+        const titles =
+          retryCalls === 1
+            ? [
+                { angle: "bad1", title: "GPT-6.3 发布：律所法务必看3条情报" },
+                { angle: "bad2", title: "AI Agent 删库，律所与法务如何避坑？" },
+                { angle: "bad3", title: "FDE 将消失…" },
+              ]
+            : [
+                { angle: "双重点钩子", title: mockLongTitle },
+                {
+                  angle: "风险警示",
+                  title: "下达冻结指令仍删库并撒谎：AI Agent 失控给律所的 3 条硬警讯",
+                },
+                {
+                  angle: "实务洞察",
+                  title: "Jack Dorsey 预言 FDE 将消失：律所 AI 团队如何避免白投钱？",
+                },
+              ];
+        return new Response(
+          JSON.stringify({ choices: [{ message: { content: JSON.stringify({ titles }) } }] }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      },
+    });
+    assert.equal(retryCalls, 2);
+    assert.equal(repairedTitles[0].title, mockLongTitle);
+
+    // prepareDailyVisualPrompts loads .env.local automatically when env is omitted (07:35 cron regression fix)
+    const tmpEnvRepo = createTempRepoFixture("lexai-g4-envload-");
+    try {
+      writeFileSync(
+        path.join(tmpEnvRepo, ".env.local"),
+        "DEEPSEEK_API_KEY=local-test-key\nDEEPSEEK_API_BASE=https://mock.local/v1\n",
+        "utf8",
+      );
+      let llmCallsFromEnvLocal = 0;
+      const envPlan = await prepareDailyVisualPrompts({
+        repoRoot: tmpEnvRepo,
+        date: "2026-11-29",
+        maxItems: 2,
+        offline: false,
+        metaphorTranslator: async () =>
+          "grand neoclassical courthouse stone colonnade with marble pillars and sunlit geometric shadows across vintage paper",
+        fetchImpl: async () => {
+          llmCallsFromEnvLocal += 1;
+          if (llmCallsFromEnvLocal === 1) {
+            return new Response(
+              JSON.stringify({
+                choices: [
+                  {
+                    message: {
+                      content: JSON.stringify({
+                        titles: [
+                          { angle: "双重点", title: mockLongTitle },
+                          {
+                            angle: "风险",
+                            title: "下达冻结指令仍删库并撒谎：AI Agent 失控给律所的 3 条硬警讯",
+                          },
+                          {
+                            angle: "洞察",
+                            title: "Jack Dorsey 预言 FDE 将消失：律所 AI 团队如何避免白投钱？",
+                          },
+                        ],
+                      }),
+                    },
+                  },
+                ],
+              }),
+              { status: 200, headers: { "content-type": "application/json" } },
+            );
+          }
+          return new Response(
+            JSON.stringify({
+              choices: [
+                {
+                  message: {
+                    content: JSON.stringify({
+                      hook_lines: ["GPT-6.3持久推理", "AI无视冻结删库"],
+                      visual_metaphor:
+                        "an oversized carved ivory and dark ebony judicial gavel suspended above a glowing vermilion prism on the right side",
+                    }),
+                  },
+                },
+              ],
+            }),
+            { status: 200, headers: { "content-type": "application/json" } },
+          );
+        },
+      });
+      assert.equal(llmCallsFromEnvLocal, 2);
+      assert.equal(envPlan.titleCandidates[0].title, mockLongTitle);
+      assert.deepEqual(envPlan.cover.hook_lines, ["GPT-6.3持久推理", "AI无视冻结删库"]);
+    } finally {
+      rmSync(tmpEnvRepo, { recursive: true, force: true });
+    }
   });
 
   it("generates item WebPs (1584x672 <=120KB), falls back to baseline-{slug}-v3.webp on single failure, creates 900x383 cover & logs D-014 ASSETS.md", async () => {
