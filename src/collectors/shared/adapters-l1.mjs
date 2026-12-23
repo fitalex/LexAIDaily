@@ -22,6 +22,15 @@ import {
   normalizeCandidateUrl,
 } from "./url-and-domain.mjs";
 
+/**
+ * Sources whose Terms of Service forbid programmatic HTML scraping of article pages.
+ * The collector must strictly rely on the official RSS/Atom feed body and never
+ * issue follow-up HTML backfill requests for these source IDs.
+ */
+export const FEED_ONLY_NO_HTML_BACKFILL_SOURCE_IDS = Object.freeze(
+  new Set(["ai-lawsuit-tracker-rulings"]),
+);
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -109,7 +118,10 @@ export async function fetchRssOrAtomSource(source, ctx) {
 
     let rawText = stripHtmlToPlainText(entry.content);
     let finalCanonicalUrl = canonicalUrl;
-    if (ctx.fetchArticleBodyForFeeds !== false && rawText.length < 300) {
+    const allowArticleBackfill =
+      ctx.fetchArticleBodyForFeeds !== false &&
+      !FEED_ONLY_NO_HTML_BACKFILL_SOURCE_IDS.has(source.source_id);
+    if (allowArticleBackfill && rawText.length < 300) {
       try {
         const artRes = await fetchWithRetry(fetchUrl, {
           fetchImpl: ctx.fetchImpl,
