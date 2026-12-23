@@ -10,20 +10,21 @@
     "width": 900,
     "height": 383,
     "format": "jpg",
-    "bytes": 46750,
+    "bytes": 52892,
     "lead_item_id": "global-openai-news-rss-8d12fe1fc9",
     "fallback": true,
     "style_version": "cover-v1",
-    "title_used": "并购尽调与合同审查步骤减少 40%；配音演员季冠霖诉字节系三家公司 AI 声音侵权案审理中，索赔 1 元",
+    "title_used": "员工用 AI 整理数据表被解约判违法！Hebbia 并购尽调提速 40%，Opus 5.6 提示词怎么写？",
     "hook_lines": [
-      "法律AI重磅动态",
-      "索赔1元"
+      "AI办公被解约判违法",
+      "并购尽调步数减40%"
     ],
-    "visual_metaphor": "an oversized carved ivory and dark ebony judicial gavel suspended mid-strike above a fractured glowing vermilion crystal seal on the right side, spotlighted against deep theatrical shadow",
-    "prompt": "Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: an oversized carved ivory and dark ebony judicial gavel suspended mid-strike above a fractured glowing vermilion crystal seal on the right side, spotlighted against deep theatrical shadow. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.",
+    "visual_metaphor": "a towering minimalist glass-and-stone skyscraper silhouette fracturing diagonally along a vivid vermilion-red fault line with warm golden interior light spilling out on the right side",
+    "prompt": "Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: a towering minimalist glass-and-stone skyscraper silhouette fracturing diagonally along a vivid vermilion-red fault line with warm golden interior light spilling out on the right side. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.",
     "composited": true,
-    "reused_from_date": "2026-12-21",
-    "renderer": "chrome-headless-2x+jpeg"
+    "renderer": "chrome-headless-2x+jpeg",
+    "reused_from_date": "2026-12-22",
+    "note": "reuse_bg_cache_miss_fallback"
   },
   "title_candidates": [
     {
@@ -45,7 +46,7 @@
       "title": "Hebbia 接入 GPT-6.3 Astra：并购尽调与合同审查步骤减少 40%｜员工用 AI 整理数据表被以泄密解约"
     }
   ],
-  "selected_title": "并购尽调与合同审查步骤减少 40%；配音演员季冠霖诉字节系三家公司 AI 声音侵权案审理中，索赔 1 元",
+  "selected_title": "员工用 AI 整理数据表被解约判违法！Hebbia 并购尽调提速 40%，Opus 5.6 提示词怎么写？",
   "items": {
     "global-openai-news-rss-8d12fe1fc9": {
       "item_id": "global-openai-news-rss-8d12fe1fc9",

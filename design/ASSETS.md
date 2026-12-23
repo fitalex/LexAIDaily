@@ -357,13 +357,13 @@
 - **文件路径**：`design/assets/covers/2026-12-23-wechat-cover.jpg`
 - **所属分类**：实务与工具（`practice`）
 - **分辨率与比例**：900 × 383（2.35:1 公众号封面）
-- **文件大小**：45.65 KiB (46,750 bytes)
-- **生成与后处理工具**：cover-v1 Overlay on 2026-12-21-bg.png (reused 2026-12-21) (900×383 JPEG)
+- **文件大小**：51.65 KiB (52,892 bytes)
+- **生成与后处理工具**：cover-v1 Overlay on 2026-12-22-practice-global-anthropic-news-324818f1b8.webp (reused 2026-12-22)
 - **生成日期**：2026-12-23
 - **授权状态**：AI 生成原创（根据 D-014 授权，标注「AI 生成」）
 - **完整英文 Prompt**：
   ```text
-  Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: an oversized carved ivory and dark ebony judicial gavel suspended mid-strike above a fractured glowing vermilion crystal seal on the right side, spotlighted against deep theatrical shadow. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.
+  Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: a towering minimalist glass-and-stone skyscraper silhouette fracturing diagonally along a vivid vermilion-red fault line with warm golden interior light spilling out on the right side. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.
   ```
 <!-- ASSET_ENTRY_END:design/assets/covers/2026-12-23-wechat-cover.jpg -->
 
