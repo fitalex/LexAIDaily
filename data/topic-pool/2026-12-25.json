@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-24T21:19:59.560Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261224-29be8388",
+      "title": "30 岁开始的养老计划，为了 80 岁还能独立拉屎 - 少数派",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-sspai-home-29be838884"
+      ],
+      "primary_source_urls": [
+        "https://sspai.com/post/121231"
+      ],
+      "angle_brief": "围绕「30 岁开始的养老计划，为了 80 岁还能独立拉屎 - 少数派」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-24T21:19:59.560Z"
+    },
+    {
+      "topic_id": "topic-20261224-c40474aa",
+      "title": "给普通影迷的发行商入门：一部电影为什么有五个蓝光版本？ - 少数派",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-sspai-home-c40474aa41"
+      ],
+      "primary_source_urls": [
+        "https://sspai.com/post/121329"
+      ],
+      "angle_brief": "围绕「给普通影迷的发行商入门：一部电影为什么有五个蓝光版本？ - 少数派」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-24T21:19:59.560Z"
+    },
+    {
+      "topic_id": "topic-20261224-4fab33da",
+      "title": "A Sonnet for Another Machine",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-openai-news-rss-4fab33da78"
+      ],
+      "primary_source_urls": [
+        "https://openai.com/index/surprising-agent-behavior-in-eim1"
+      ],
+      "angle_brief": "围绕「A Sonnet for Another Machine」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-24T21:19:59.560Z"
+    },
+    {
+      "topic_id": "topic-20261224-78c47aa6",
+      "title": "State v. Parks",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-78c47aa688"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11454303/state-v-parks"
+      ],
+      "angle_brief": "围绕「State v. Parks」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-24T21:19:59.560Z"
+    },
+    {
+      "topic_id": "topic-20261224-b4edac3a",
+      "title": "Richard D. Paisner v. NVIDIA Corporation",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-b4edac3a23"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11454776/richard-d-paisner-v-nvidia-corporation"
+      ],
+      "angle_brief": "围绕「Richard D. Paisner v. NVIDIA Corporation」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-24T21:19:59.560Z"
+    },
+    {
+      "topic_id": "topic-20261224-2f53e697",
+      "title": "State v. Wymer",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-2f53e697d0"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11454594/state-v-wymer"
+      ],
+      "angle_brief": "围绕「State v. Wymer」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-24T21:19:59.560Z"
+    }
+  ]
+}
