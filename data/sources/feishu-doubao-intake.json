@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-24T11:28:02.349Z",
+  "updated_at": "2026-12-24T23:36:39.191Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.xhby.net/content/s6b2bb3b3e4b0b1e04db75c8b.html",
+      "title": "南京法院发布涉人工智能、数据权益审判7件典型案例",
+      "source_url": "https://www.xhby.net/content/s6b2bb3b3e4b0b1e04db75c8b.html",
+      "summary": "",
+      "impact": "",
+      "origin_name": "xhby.net",
+      "category": "判例与学术",
+      "published_at": "2026-12-25",
+      "published_date_inferred": true,
+      "received_at": "2026-12-24T23:36:39.191Z"
+    },
     {
       "id": "feishu-auto:https://peking.bjd.com.cn/content/s6b290a38e4b0e42f8f046d93.html",
       "title": "北京石景山法院AI生成大厂人事谣言名誉权案（熊某被判道歉并赔2.3万元）",
