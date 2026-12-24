@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-24T23:36:39.191Z",
+  "updated_at": "2026-12-24T23:37:01.675Z",
   "items": [
+    {
+      "id": "feishu-auto:https://cj.sina.com.cn/articles/view/5426766895/14375e42f0010327g3?froms=ttmp",
+      "title": "上海国际法律服务枢纽线上平台试运行，智合AI合同审查、起草、翻译三项产品首批入驻",
+      "source_url": "https://cj.sina.com.cn/articles/view/5426766895/14375e42f0010327g3?froms=ttmp",
+      "summary": "",
+      "impact": "",
+      "origin_name": "cj.sina.com.cn",
+      "category": "实务与工具",
+      "published_at": "2026-12-25",
+      "published_date_inferred": true,
+      "received_at": "2026-12-24T23:37:01.675Z"
+    },
     {
       "id": "feishu-auto:https://www.xhby.net/content/s6b2bb3b3e4b0b1e04db75c8b.html",
       "title": "南京法院发布涉人工智能、数据权益审判7件典型案例",
