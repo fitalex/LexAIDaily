@@ -51,8 +51,8 @@
       "item_id": "global-global-legora-blog-67e56546e9",
       "category": "实务与工具",
       "category_slug": "practice",
-      "image_path": "design/assets/illustrations/2026-12-22-practice-global-anthropic-news-5685e97eef.webp",
-      "imageUrl": "/assets/illustrations/2026-12-22-practice-global-anthropic-news-5685e97eef.webp",
+      "image_path": "design/assets/illustrations/baseline-practice-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-practice-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-22",
@@ -62,14 +62,16 @@
       "bytes": 112134,
       "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-22)"
+      "tool": "hybrid-reuse (2026-12-22)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     },
     "global-lawsites-blog-7df86c6831": {
       "item_id": "global-lawsites-blog-7df86c6831",
       "category": "实务与工具",
       "category_slug": "practice",
-      "image_path": "design/assets/illustrations/2026-12-22-practice-cn-cn-hankun-insights-61b4fad903.webp",
-      "imageUrl": "/assets/illustrations/2026-12-22-practice-cn-cn-hankun-insights-61b4fad903.webp",
+      "image_path": "design/assets/illustrations/baseline-practice-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-practice-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-22",
@@ -79,7 +81,9 @@
       "bytes": 104672,
       "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-22)"
+      "tool": "hybrid-reuse (2026-12-22)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     },
     "global-ai-lawsuit-tracker-rulings-354f7cc6fb": {
       "item_id": "global-ai-lawsuit-tracker-rulings-354f7cc6fb",
@@ -101,8 +105,8 @@
       "item_id": "global-notion-grok-radar-b7c643e12b",
       "category": "监管与合规",
       "category_slug": "regulation",
-      "image_path": "design/assets/illustrations/2026-12-22-regulation-global-notion-grok-radar-8d09dcbc9f.webp",
-      "imageUrl": "/assets/illustrations/2026-12-22-regulation-global-notion-grok-radar-8d09dcbc9f.webp",
+      "image_path": "design/assets/illustrations/baseline-regulation-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-regulation-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-22",
@@ -112,7 +116,9 @@
       "bytes": 115736,
       "subject_metaphor": "monumental stone archival gatehouse framing a precision brass plumb bob and graduated steel ruler resting on stacked sealed linen folios",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed symmetrical low-angle architectural shot, depicting monumental stone archival gatehouse framing a precision brass plumb bob and graduated steel ruler resting on stacked sealed linen folios. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single clean vermilion-red #C03F13 solid geometric circle stamp overlapping off-center. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-22)"
+      "tool": "hybrid-reuse (2026-12-22)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     },
     "global-notion-grok-radar-e9a16dce8b": {
       "item_id": "global-notion-grok-radar-e9a16dce8b",
@@ -150,8 +156,8 @@
       "item_id": "cn-feishu-doubao-radar-f62719c43f",
       "category": "模型与技术",
       "category_slug": "models",
-      "image_path": "design/assets/illustrations/2026-12-22-models-global-notion-grok-radar-31f3bf15a2.webp",
-      "imageUrl": "/assets/illustrations/2026-12-22-models-global-notion-grok-radar-31f3bf15a2.webp",
+      "image_path": "design/assets/illustrations/baseline-models-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-models-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-22",
@@ -161,7 +167,9 @@
       "bytes": 119662,
       "subject_metaphor": "wooden library card catalog drawers pulled half open on the left panel beside an antique brass magnifying glass on right",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Asymmetric split-frame diptych photo-collage with two overlapping halftone clippings on #D5C5AE newsprint, depicting wooden library card catalog drawers pulled half open on the left panel beside an antique brass magnifying glass on right. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a delicate vermilion-red #C03F13 thin horizontal registration hairline and tiny graphic dot. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-22)"
+      "tool": "hybrid-reuse (2026-12-22)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     },
     "global-notion-grok-radar-bc98ab88dc": {
       "item_id": "global-notion-grok-radar-bc98ab88dc",
@@ -199,8 +207,8 @@
       "item_id": "global-openai-news-rss-7c825765ca",
       "category": "实务与工具",
       "category_slug": "practice",
-      "image_path": "design/assets/illustrations/2026-12-22-practice-global-anthropic-news-324818f1b8.webp",
-      "imageUrl": "/assets/illustrations/2026-12-22-practice-global-anthropic-news-324818f1b8.webp",
+      "image_path": "design/assets/illustrations/baseline-practice-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-practice-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-22",
@@ -210,7 +218,9 @@
       "bytes": 78958,
       "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-22)"
+      "tool": "hybrid-reuse (2026-12-22)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     }
   }
 }
