@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-24T23:37:01.675Z",
+  "updated_at": "2026-12-25T23:42:41.719Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.shobserver.com/staticsg/res/html/web/newsDetail.html?id=1236572&sid=200",
+      "title": "配音演员被AI“换声”带货：上海长宁一审判赔5万元，上海一中院二审维持",
+      "source_url": "https://www.shobserver.com/staticsg/res/html/web/newsDetail.html?id=1236572&sid=200",
+      "summary": "",
+      "impact": "",
+      "origin_name": "shobserver.com",
+      "category": "实务与工具",
+      "published_at": "2026-12-26",
+      "published_date_inferred": true,
+      "received_at": "2026-12-25T23:42:41.719Z"
+    },
     {
       "id": "feishu-auto:https://cj.sina.com.cn/articles/view/5426766895/14375e42f0010327g3?froms=ttmp",
       "title": "上海国际法律服务枢纽线上平台试运行，智合AI合同审查、起草、翻译三项产品首批入驻",
