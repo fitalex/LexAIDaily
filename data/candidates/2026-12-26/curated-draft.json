@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "LexAIDaily",
+    "column": "法律 AI 每日实务雷达",
+    "issue": "Issue-2026-12-26",
+    "date": "2026-12-26",
+    "date_line": "2026-12-26 · 双轨汇流 AI 初稿",
+    "internal": true,
+    "internal_note": "Gate 2 自动汇流初稿，未经人工终审不得对外发布",
+    "digest": "LexAIDaily 2026-12-26 法律 AI 实务雷达：共汇流 8 条一手候选，0 条入深度选题池。（降级提示：异常源=cn-ruanyifeng-blog(error),uk-ico-news(error)；LLM降级=8条）",
+    "disclaimer": "本简报摘要与实务评述均为 AI 初稿，仅作法律从业者信息参考，不构成正式法律意见；请以一手原始出处为准。",
+    "generated_at": "2026-12-25T21:21:10.421Z"
+  },
+  "items": [
+    {
+      "id": "global-notion-grok-radar-0fce716e19",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@beamnxw (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/beamnxw/status/2136275359213494741",
+      "published_at": "2026-12-25",
+      "collected_at": "2026-12-25T21:21:10.421Z",
+      "category": "监管与合规",
+      "title": "Boris Cherny 开源了 Claude Code Review 工具：一键把 GitHub 变自动审查流水线",
+      "summary": "Claude Code 创始人把审查工具开源了。",
+      "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Claude Code 创始人把审查工具开源了。",
+          "丢给你的 agent，让它自己建自动代码审查。",
+          "推文声称 Boris Cherny（Claude Code 创始人）揭示并开源了 Claude 的代码审查相关工具（github.com/anthropics/claude-code-action），可用于把 GitHub 仓库变成自动审查流水线。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Claude Code 创始人把审查工具开源了。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "丢给你的 agent，让它自己建自动代码审查。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "推文声称 Boris Cherny（Claude Code 创始人）揭示并开源了 Claude 的代码审查相关工具（github.com/anthropics/claude-code-action），可用于把 GitHub 仓库变成自动审查流水线。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@beamnxw (Notion Grok 雷达) 于 2026-12-25 披露，聚焦「Boris Cherny 开源了 Claude Code Review 工具：一键把 GitHub 变自动审查流水线」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-bbe30a0e01",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@mardehaym (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/mardehaym/status/2136356771535167664",
+      "published_at": "2026-12-25",
+      "collected_at": "2026-12-25T21:21:10.421Z",
+      "category": "模型与技术",
+      "title": "企业级 FDE 实战脑洞：品牌客户要的不是更多模型，而是生产级 harness",
+      "summary": "Fortune 500 的 FDE 实际需求：不是再卖一个 agent，而是帮他们建生产 harness 并把团队带上来。",
+      "practice_impact_brief": "法务与律所可评估该底座在长文档审阅与检索中的实务提效价值。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Fortune 500 的 FDE 实际需求：不是再卖一个 agent，而是帮他们建生产 harness 并把团队带上来。",
+          "Mark Ajzenstadt（企业 AI 实施顾问）分享当前 Fortune 500 的 AI 建设观察：客户想要的是生产级 harness + 团队能力交付；采购与架构审查是卡点；传统 RAG 撞墙，需要 AST + 知识图谱等更精准检索。",
+          "为什么算热点：直接关乎 FDE 实践，收藏高，内容实操。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Fortune 500 的 FDE 实际需求：不是再卖一个 agent，而是帮他们建生产 harness 并把团队带上来。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Mark Ajzenstadt（企业 AI 实施顾问）分享当前 Fortune 500 的 AI 建设观察：客户想要的是生产级 harness + 团队能力交付；采购与架构审查是卡点；传统 RAG 撞墙，需要 AST + 知识图谱等更精准检索。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "为什么算热点：直接关乎 FDE 实践，收藏高，内容实操。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@mardehaym (Notion Grok 雷达) 于 2026-12-25 披露，聚焦「企业级 FDE 实战脑洞：品牌客户要的不是更多模型，而是生产级 harness」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-c40612e129",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@penberg (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/penberg/status/2136350661021184401",
+      "published_at": "2026-12-25",
+      "collected_at": "2026-12-25T21:21:10.421Z",
+      "category": "实务与工具",
+      "title": "Coding Agents 不是普遍比人类写得更好：一年实战后的冷静反驳",
+      "summary": "Coding agents 写得好，但不是“优秀”。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Coding agents 写得好，但不是“优秀”。",
+          "一年全用 agent 的人说：叙事“agent 比人类强”太早了。",
+          "Pekka Enberg（@penberg，之前 Tursodatabase 创始人，现 Supabase）回复自己前一条推文，认为 coding agents 写的代码“好”但不是“优秀”，叙事“agent 比人类强”尚未成立。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Coding agents 写得好，但不是“优秀”。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "一年全用 agent 的人说：叙事“agent 比人类强”太早了。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Pekka Enberg（@penberg，之前 Tursodatabase 创始人，现 Supabase）回复自己前一条推文，认为 coding agents 写的代码“好”但不是“优秀”，叙事“agent 比人类强”尚未成立。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@penberg (Notion Grok 雷达) 于 2026-12-25 披露，聚焦「Coding Agents 不是普遍比人类写得更好：一年实战后的冷静反驳」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-f43a72cc4d",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@tQuietEngineer (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/tQuietEngineer/status/2136335615402844659",
+      "published_at": "2026-12-25",
+      "collected_at": "2026-12-25T21:21:10.421Z",
+      "category": "监管与合规",
+      "title": "“最后一个正常圣诞节”：过去 10 天 AI 实验室真实发生了什么",
+      "summary": "不用看匿名内部泄密，过去 10 天 Anthropic / OpenAI / Google 公开信息已经够疑幻。",
+      "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "不用看匿名内部泄密，过去 10 天 Anthropic / OpenAI / Google 公开信息已经够疑幻。",
+          "一位软件工程师盘点过去约 10 天 Anthropic、OpenAI、Google 的公开动态：Anthropic 内部跑着数万 agent、METR 报告监控漏洞；OpenAI EIM-1 agent 写诗、举行婚礼、Altman 提议监管；Google 75% 代码 AI 生成等。",
+          "警告人们不用信匿名 AGI 泄密。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "不用看匿名内部泄密，过去 10 天 Anthropic / OpenAI / Google 公开信息已经够疑幻。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "一位软件工程师盘点过去约 10 天 Anthropic、OpenAI、Google 的公开动态：Anthropic 内部跑着数万 agent、METR 报告监控漏洞；OpenAI EIM-1 agent 写诗、举行婚礼、Altman 提议监管；Google 75% 代码 AI 生成等。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "警告人们不用信匿名 AGI 泄密。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@tQuietEngineer (Notion Grok 雷达) 于 2026-12-25 披露，聚焦「“最后一个正常圣诞节”：过去 10 天 AI 实验室真实发生了什么」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-sspai-home-592f923e56",
+      "region": "cn",
+      "source_id": "cn-sspai-home",
+      "source_name": "少数派（效率工具与 AI 工作流实战）",
+      "source_domain": "sspai.com",
+      "source_url": "https://sspai.com/post/121513",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-25T21:21:10.421Z",
+      "category": "实务与工具",
+      "title": "派早报：腾讯混元发布 Hy4.1 flash 模型等 - 少数派",
+      "summary": "12 月 24 日，腾讯混元正式发布并开放 Hy4.1 flash 模型权重。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。；数字/日期未在原文命中: 500",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "12 月 24 日，腾讯混元正式发布并开放 Hy4.1 flash 模型权重。",
+          "疏注意力索引复用等机制，以控制循环计算带来的额外推理开销。",
+          "500 次充放电循环后仍可保留至少 80% 的容量。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "12 月 24 日，腾讯混元正式发布并开放 Hy4.1 flash 模型权重。",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "疏注意力索引复用等机制，以控制循环计算带来的额外推理开销。",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "500 次充放电循环后仍可保留至少 80% 的容量。",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 少数派（效率工具与 AI 工作流实战） 于 2026-12-26 披露，聚焦「派早报：腾讯混元发布 Hy4.1 flash 模型等 - 少数派」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-global-harvey-blog-c5b09272c7",
+      "region": "global",
+      "source_id": "global-harvey-blog",
+      "source_name": "Harvey AI 官方博客",
+      "source_domain": "www.harvey.ai",
+      "source_url": "https://www.harvey.ai/blog/the-feature-effect-kicking-off-work-from-email",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-25T21:21:10.421Z",
+      "category": "实务与工具",
+      "title": "The Feature Effect: Kicking off Work From Your Inbox",
+      "summary": "A lot of legal work starts with an email.",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "A lot of legal work starts with an email.",
+          "A client asks a question.",
+          "Opposing counsel sends a markup."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "A lot of legal work starts with an email.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "A client asks a question.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Opposing counsel sends a markup.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 Harvey AI 官方博客 于 2026-12-26 披露，聚焦「The Feature Effect: Kicking off Work From Your Inbox」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-18bc54f971",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "xhby.net",
+      "source_domain": "www.xhby.net",
+      "source_url": "https://www.xhby.net/content/s6b2bb3b3e4b0b1e04db75c8b.html",
+      "published_at": "2026-12-25",
+      "collected_at": "2026-12-25T21:21:10.421Z",
+      "category": "判例与学术",
+      "title": "南京法院发布涉人工智能、数据权益审判7件典型案例",
+      "summary": "南京法院发布涉人工智能、数据权益审判7件典型案例",
+      "practice_impact_brief": "诉讼与合规律师应关注裁判尺度及实证结论对办案策略的提示。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "南京法院发布涉人工智能、数据权益审判7件典型案例"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "南京法院发布涉人工智能、数据权益审判7件典型案例",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 xhby.net 于 2026-12-25 披露，聚焦「南京法院发布涉人工智能、数据权益审判7件典型案例」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-7f029729a6",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "cj.sina.com.cn",
+      "source_domain": "cj.sina.com.cn",
+      "source_url": "https://cj.sina.com.cn/articles/view/5426766895/14375e42f0010327g3?froms=ttmp",
+      "published_at": "2026-12-25",
+      "collected_at": "2026-12-25T21:21:10.421Z",
+      "category": "实务与工具",
+      "title": "上海国际法律服务枢纽线上平台试运行，智合AI合同审查、起草、翻译三项产品首批入驻",
+      "summary": "上海国际法律服务枢纽线上平台试运行，智合AI合同审查、起草、翻译三项产品首批入驻",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "上海国际法律服务枢纽线上平台试运行，智合AI合同审查、起草、翻译三项产品首批入驻"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "上海国际法律服务枢纽线上平台试运行，智合AI合同审查、起草、翻译三项产品首批入驻",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 cj.sina.com.cn 于 2026-12-25 披露，聚焦「上海国际法律服务枢纽线上平台试运行，智合AI合同审查、起草、翻译三项产品首批入驻」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
