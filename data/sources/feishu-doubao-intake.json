@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-25T23:42:41.719Z",
+  "updated_at": "2026-12-25T23:43:01.385Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.court.gov.cn/zixun/xiangqing/521081.html",
+      "title": "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，专章部署“积极稳慎推进人工智能司法应用”",
+      "source_url": "https://www.court.gov.cn/zixun/xiangqing/521081.html",
+      "summary": "",
+      "impact": "",
+      "origin_name": "court.gov.cn",
+      "category": "判例与学术",
+      "published_at": "2026-12-26",
+      "published_date_inferred": true,
+      "received_at": "2026-12-25T23:43:01.385Z"
+    },
     {
       "id": "feishu-auto:https://www.shobserver.com/staticsg/res/html/web/newsDetail.html?id=1236572&sid=200",
       "title": "配音演员被AI“换声”带货：上海长宁一审判赔5万元，上海一中院二审维持",
