@@ -52,8 +52,8 @@
       "item_id": "global-openai-news-rss-8d12fe1fc9",
       "category": "实务与工具",
       "category_slug": "practice",
-      "image_path": "design/assets/illustrations/2026-12-22-practice-global-anthropic-news-324818f1b8.webp",
-      "imageUrl": "/assets/illustrations/2026-12-22-practice-global-anthropic-news-324818f1b8.webp",
+      "image_path": "design/assets/illustrations/baseline-practice-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-practice-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-22",
@@ -63,14 +63,16 @@
       "bytes": 78958,
       "subject_metaphor": "neatly aligned linen docket folders, a solid brass drafting compass, blank cotton rag sheets, and heavy paperweight on oak desk",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting neatly aligned linen docket folders, a solid brass drafting compass, blank cotton rag sheets, and heavy paperweight on oak desk. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-22)"
+      "tool": "hybrid-reuse (2026-12-22)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     },
     "global-openai-news-rss-485b3725f8": {
       "item_id": "global-openai-news-rss-485b3725f8",
       "category": "实务与工具",
       "category_slug": "practice",
-      "image_path": "design/assets/illustrations/2026-12-21-practice-cn-feishu-doubao-radar-01fe670680.webp",
-      "imageUrl": "/assets/illustrations/2026-12-21-practice-cn-feishu-doubao-radar-01fe670680.webp",
+      "image_path": "design/assets/illustrations/baseline-practice-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-practice-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-21",
@@ -80,14 +82,16 @@
       "bytes": 113132,
       "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-21)"
+      "tool": "hybrid-reuse (2026-12-21)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     },
     "global-notion-grok-radar-701a57ebca": {
       "item_id": "global-notion-grok-radar-701a57ebca",
       "category": "模型与技术",
       "category_slug": "models",
-      "image_path": "design/assets/illustrations/2026-12-21-models-global-notion-grok-radar-0b4b56d829.webp",
-      "imageUrl": "/assets/illustrations/2026-12-21-models-global-notion-grok-radar-0b4b56d829.webp",
+      "image_path": "design/assets/illustrations/baseline-models-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-models-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-21",
@@ -97,14 +101,16 @@
       "bytes": 108708,
       "subject_metaphor": "a faceted crystal optical glass prism refracting crisp light beams on the left panel paired with a vintage brass lens",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Asymmetric split-frame diptych photo-collage with two overlapping halftone clippings on #D5C5AE newsprint, depicting a faceted crystal optical glass prism refracting crisp light beams on the left panel paired with a vintage brass lens. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a delicate vermilion-red #C03F13 thin horizontal registration hairline and tiny graphic dot. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-21)"
+      "tool": "hybrid-reuse (2026-12-21)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     },
     "cn-cn-cac-wxzw-2ac60e94a3": {
       "item_id": "cn-cn-cac-wxzw-2ac60e94a3",
       "category": "监管与合规",
       "category_slug": "regulation",
-      "image_path": "design/assets/illustrations/2026-12-22-regulation-global-notion-grok-radar-8d09dcbc9f.webp",
-      "imageUrl": "/assets/illustrations/2026-12-22-regulation-global-notion-grok-radar-8d09dcbc9f.webp",
+      "image_path": "design/assets/illustrations/baseline-regulation-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-regulation-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-22",
@@ -114,14 +120,16 @@
       "bytes": 115736,
       "subject_metaphor": "grand neoclassical courthouse stone colonnade with fluted marble pillars and sharp sunlit geometric shadows converging overhead beneath a carved cornice",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed symmetrical low-angle architectural shot, depicting grand neoclassical courthouse stone colonnade with fluted marble pillars and sharp sunlit geometric shadows converging overhead beneath a carved cornice. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single clean vermilion-red #C03F13 solid geometric circle stamp overlapping off-center. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-22)"
+      "tool": "hybrid-reuse (2026-12-22)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     },
     "cn-feishu-doubao-radar-977f1c12f7": {
       "item_id": "cn-feishu-doubao-radar-977f1c12f7",
       "category": "判例与学术",
       "category_slug": "cases",
-      "image_path": "design/assets/illustrations/2026-12-21-cases-cn-feishu-doubao-radar-008c38faa6.webp",
-      "imageUrl": "/assets/illustrations/2026-12-21-cases-cn-feishu-doubao-radar-008c38faa6.webp",
+      "image_path": "design/assets/illustrations/baseline-cases-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-cases-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-21",
@@ -131,14 +139,16 @@
       "bytes": 106362,
       "subject_metaphor": "stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Left-weighted diagonal depth-of-field photograph with sharp foreground on the left receding into soft halftone bokeh on the right, depicting stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a subtle vermilion-red #C03F13 stamped double-line rectangular archive tab mark near the lower-right. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-21)"
+      "tool": "hybrid-reuse (2026-12-21)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     },
     "cn-feishu-doubao-radar-b3b29db574": {
       "item_id": "cn-feishu-doubao-radar-b3b29db574",
       "category": "实务与工具",
       "category_slug": "practice",
-      "image_path": "design/assets/illustrations/2026-12-22-practice-cn-cn-hankun-insights-61b4fad903.webp",
-      "imageUrl": "/assets/illustrations/2026-12-22-practice-cn-cn-hankun-insights-61b4fad903.webp",
+      "image_path": "design/assets/illustrations/baseline-practice-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-practice-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-22",
@@ -148,14 +158,16 @@
       "bytes": 104672,
       "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-22)"
+      "tool": "hybrid-reuse (2026-12-22)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     },
     "global-openai-news-rss-bcb138e277": {
       "item_id": "global-openai-news-rss-bcb138e277",
       "category": "实务与工具",
       "category_slug": "practice",
-      "image_path": "design/assets/illustrations/2026-12-22-practice-global-anthropic-news-5685e97eef.webp",
-      "imageUrl": "/assets/illustrations/2026-12-22-practice-global-anthropic-news-5685e97eef.webp",
+      "image_path": "design/assets/illustrations/baseline-practice-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-practice-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-22",
@@ -165,7 +177,9 @@
       "bytes": 112134,
       "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-22)"
+      "tool": "hybrid-reuse (2026-12-22)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     },
     "global-anthropic-news-dddb47cfb9": {
       "item_id": "global-anthropic-news-dddb47cfb9",
@@ -203,8 +217,8 @@
       "item_id": "cn-feishu-doubao-radar-035563342c",
       "category": "监管与合规",
       "category_slug": "regulation",
-      "image_path": "design/assets/illustrations/2026-12-21-regulation-cn-feishu-doubao-radar-c1a757ad96.webp",
-      "imageUrl": "/assets/illustrations/2026-12-21-regulation-cn-feishu-doubao-radar-c1a757ad96.webp",
+      "image_path": "design/assets/illustrations/baseline-regulation-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-regulation-v3.webp",
       "fallback": true,
       "fallback_tier": "recent-2d-reuse",
       "reused_from_date": "2026-12-21",
@@ -214,7 +228,9 @@
       "bytes": 103778,
       "subject_metaphor": "grand neoclassical courthouse stone colonnade with fluted marble pillars and sharp sunlit geometric shadows converging overhead beneath a carved cornice",
       "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed symmetrical low-angle architectural shot, depicting grand neoclassical courthouse stone colonnade with fluted marble pillars and sharp sunlit geometric shadows converging overhead beneath a carved cornice. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single clean vermilion-red #C03F13 solid geometric circle stamp overlapping off-center. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
-      "tool": "hybrid-reuse (2026-12-21)"
+      "tool": "hybrid-reuse (2026-12-21)",
+      "pruned_at": "2026-12-25T00:40:37.809Z",
+      "pruned_reason": "not_in_notebook_picks"
     }
   }
 }
