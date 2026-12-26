@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T00:50:24.196Z",
+  "spec_version": "v3.0",
+  "source_kind": "bundle",
+  "cover": {
+    "path": "design/assets/covers/2026-12-26-wechat-cover.jpg",
+    "imageUrl": "/assets/covers/2026-12-26-wechat-cover.jpg",
+    "width": 900,
+    "height": 383,
+    "format": "jpg",
+    "bytes": 58625,
+    "lead_item_id": "global-global-harvey-blog-c5b09272c7",
+    "fallback": true,
+    "style_version": "cover-v1",
+    "title_used": "Harvey AI 探讨“功能效应”：从收件箱直接启动法律工作流｜南京法院发布涉人工智能、数据权益审判 7 件典型案例",
+    "hook_lines": [
+      "Harvey驱动工作流",
+      "律所怎么落地？"
+    ],
+    "visual_metaphor": "an oversized carved ivory and dark ebony judicial gavel suspended mid-strike above a fractured glowing vermilion crystal seal on the right side, spotlighted against deep theatrical shadow",
+    "prompt": "Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: an oversized carved ivory and dark ebony judicial gavel suspended mid-strike above a fractured glowing vermilion crystal seal on the right side, spotlighted against deep theatrical shadow. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.",
+    "composited": true,
+    "reused_from_date": "2026-12-25",
+    "renderer": "chrome-headless-2x+jpeg"
+  },
+  "title_candidates": [
+    {
+      "rank": 1,
+      "recommended": true,
+      "angle": "双重点钩子/具体案例＋头条反差（推荐首选）",
+      "title": "Harvey AI 探讨“功能效应”：从收件箱直接启动法律工作流｜南京法院发布涉人工智能、数据权益审判 7 件典型案例"
+    },
+    {
+      "rank": 2,
+      "recommended": false,
+      "angle": "真实判例/实务痛点追问",
+      "title": "南京法院发布涉人工智能、数据权益审判 7 件典型案例，实务冲击有多大？"
+    },
+    {
+      "rank": 3,
+      "recommended": false,
+      "angle": "头条深挖/行业实务对照",
+      "title": "Harvey AI 探讨“功能效应”：从收件箱直接启动法律工作流；上海国际法律服务枢纽线上平台试运行"
+    }
+  ],
+  "selected_title": "Harvey AI 探讨“功能效应”：从收件箱直接启动法律工作流｜南京法院发布涉人工智能、数据权益审判 7 件典型案例",
+  "items": {
+    "global-global-harvey-blog-c5b09272c7": {
+      "item_id": "global-global-harvey-blog-c5b09272c7",
+      "category": "实务与工具",
+      "category_slug": "practice",
+      "image_path": "design/assets/illustrations/baseline-practice-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-practice-v3.webp",
+      "fallback": true,
+      "fallback_tier": "baseline",
+      "fallback_reason": "image_generator_unavailable_or_failed",
+      "width": 1584,
+      "height": 672,
+      "bytes": 108480,
+      "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "baseline-v3-fallback"
+    },
+    "cn-feishu-doubao-radar-18bc54f971": {
+      "item_id": "cn-feishu-doubao-radar-18bc54f971",
+      "category": "判例与学术",
+      "category_slug": "cases",
+      "image_path": "design/assets/illustrations/2026-12-26-cases-cn-feishu-doubao-radar-18bc54f971.webp",
+      "imageUrl": "/assets/illustrations/2026-12-26-cases-cn-feishu-doubao-radar-18bc54f971.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 85920,
+      "subject_metaphor": "stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Left-weighted diagonal depth-of-field photograph with sharp foreground on the left receding into soft halftone bokeh on the right, depicting stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a subtle vermilion-red #C03F13 stamped double-line rectangular archive tab mark near the lower-right. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "cn-feishu-doubao-radar-7f029729a6": {
+      "item_id": "cn-feishu-doubao-radar-7f029729a6",
+      "category": "实务与工具",
+      "category_slug": "practice",
+      "image_path": "design/assets/illustrations/2026-12-26-practice-cn-feishu-doubao-radar-7f029729a6.webp",
+      "imageUrl": "/assets/illustrations/2026-12-26-practice-cn-feishu-doubao-radar-7f029729a6.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 114788,
+      "subject_metaphor": "neatly aligned linen docket folders, a solid brass drafting compass, blank cotton rag sheets, and heavy paperweight on oak desk",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting neatly aligned linen docket folders, a solid brass drafting compass, blank cotton rag sheets, and heavy paperweight on oak desk. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-notion-grok-radar-bbe30a0e01": {
+      "item_id": "global-notion-grok-radar-bbe30a0e01",
+      "category": "模型与技术",
+      "category_slug": "models",
+      "image_path": "design/assets/illustrations/baseline-models-v3.webp",
+      "imageUrl": "/assets/illustrations/baseline-models-v3.webp",
+      "fallback": true,
+      "fallback_tier": "baseline",
+      "fallback_reason": "image_generator_unavailable_or_failed",
+      "width": 1584,
+      "height": 672,
+      "bytes": 112062,
+      "subject_metaphor": "wooden library card catalog drawers pulled half open on the left panel beside an antique brass magnifying glass on right",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Asymmetric split-frame diptych photo-collage with two overlapping halftone clippings on #D5C5AE newsprint, depicting wooden library card catalog drawers pulled half open on the left panel beside an antique brass magnifying glass on right. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a delicate vermilion-red #C03F13 thin horizontal registration hairline and tiny graphic dot. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "baseline-v3-fallback"
+    }
+  }
+}

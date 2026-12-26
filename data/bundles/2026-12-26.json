@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "The Legal AI Daily",
+    "column": "每日固定栏目",
+    "issue": "第 018 期",
+    "date": "2026-12-26",
+    "date_line": "2026-12-26 · 星期六 · 第 018 期",
+    "internal": false,
+    "digest": "本期双头条聚焦 Harvey AI 探讨从收件箱直接启动法律工作流，以及南京法院发布涉人工智能、数据权益审判 7 件典型案例；同步收录智合 AI 三项合同产品首批入驻上海国际法律服务枢纽线上平台、Fortune 500 企业级 AI 落地转向生产级 harness 等 4 条实务动态。",
+    "disclaimer": "本刊为 LexAIDaily 每日法律 AI 实务雷达正式公开版。标有「AI 初稿」之实务影响与深度评述仅供法律从业者初步研判，不构成正式法律意见；法规效力与日期请以一手原始出处为准。",
+    "web_detail_url": "https://lexaidaily.pages.dev/d/2026-12-26",
+    "generated_at": "2026-12-26T00:47:57.991Z"
+  },
+  "items": [
+    {
+      "id": "global-global-harvey-blog-c5b09272c7",
+      "region": "global",
+      "source_id": "global-harvey-blog",
+      "source_name": "Harvey AI 官方博客",
+      "source_domain": "www.harvey.ai",
+      "source_url": "https://www.harvey.ai/blog/the-feature-effect-kicking-off-work-from-email",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-25T21:21:10.421Z",
+      "category": "实务与工具",
+      "title": "Harvey AI 探讨“功能效应”：从收件箱直接启动法律工作流",
+      "summary": "Harvey AI 官方博客指出，大量法律实务工作始于一封邮件——无论是客户提出法律咨询，还是对方律师发来合同修改稿（markup），直接在收件箱入口衔接 AI 工作流正成为律所提效的关键切入点。",
+      "practice_impact_brief": "律所与企业法务可评估将 AI 工具嵌入邮件收件箱等高频入口，减少跨系统复制粘贴带来的流程断点与数据外泄风险。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "大量法律实务工作从一封邮件开始（A lot of legal work starts with an email）。",
+          "典型触发场景包括客户通过邮件提出法律问题（A client asks a question）。",
+          "另一类高频入口是对方律师发来合同修订稿（Opposing counsel sends a markup）。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "A lot of legal work starts with an email.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "A client asks a question.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Opposing counsel sends a markup.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Harvey AI 官方博客以“功能效应（The Feature Effect）”为题，点出了律所 AI 落地中一个常被忽视的痛点：律师的日常办案起点往往不是独立的 AI 对话框，而是邮件收件箱——客户发来咨询邮件、对方律师发来合同修订稿（markup），都是交易与争议业务最真实的触发点。如果 AI 工具要求律师频繁下载附件、切换系统、重新交代背景，即便底层模型能力再强，团队的实际采用率也难以提升。对国内律所与企业法务而言，本条动态的实务启发在于：采购或自建法律 AI 时，应优先考察其与现有邮件客户端、文档协作及案件管理系统的原生集成度，把“合同比对、要点提炼、初步回复草拟”前置到收件箱环节；同时，收件箱直连 AI 也意味着客户保密信息与特权通信更易被批量读取，团队须同步建立邮件附件脱敏规则、权限隔离机制与人工复核红线。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-18bc54f971",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "xhby.net",
+      "source_domain": "www.xhby.net",
+      "source_url": "https://www.xhby.net/content/s6b2bb3b3e4b0b1e04db75c8b.html",
+      "published_at": "2026-12-25",
+      "collected_at": "2026-12-25T21:21:10.421Z",
+      "category": "判例与学术",
+      "title": "南京法院发布涉人工智能、数据权益审判 7 件典型案例",
+      "summary": "南京法院集中发布 7 件涉人工智能与数据权益审判典型案例，为涉 AI 纠纷与数据权益保护提供最新地方司法裁判参考。",
+      "practice_impact_brief": "诉讼与数据合规律师应结合原公告核对 7 件案例的裁判要旨，校准涉 AI 与数据纠纷的举证及抗辩策略。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "南京法院发布涉人工智能、数据权益审判7件典型案例"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "南京法院发布涉人工智能、数据权益审判7件典型案例",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】南京法院发布涉人工智能、数据权益审判 7 件典型案例，折射出长三角地区司法机关正在加速明晰 AI 应用与数据要素流通中的权责边界。在现行立法尚未对生成式 AI 侵权归责、训练数据合法性及企业数据权益保护作出穷尽规定的背景下，中基层法院发布的典型案例往往在类案检索与实务谈判中具有直接的风向标意义。对争议解决律师与企业数据合规团队而言，建议第一时间查阅新华报业网原文及南京中院官方通报，逐案核对涉案行为定性、过错认定标准及赔偿计算口径，并将其纳入企业 AI 上线前合规评估清单与数据授权协议审查要点。需特别提示的是，目前本条仅抓取到标题线索，具体案情、裁判规则及发布日期仍须以法院官方一手全文为准，切勿在未核实原文前直接援引。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-7f029729a6",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "cj.sina.com.cn",
+      "source_domain": "cj.sina.com.cn",
+      "source_url": "https://cj.sina.com.cn/articles/view/5426766895/14375e42f0010327g3?froms=ttmp",
+      "published_at": "2026-12-25",
+      "collected_at": "2026-12-25T21:21:10.421Z",
+      "category": "实务与工具",
+      "title": "上海国际法律服务枢纽线上平台试运行，智合 AI 合同审查、起草、翻译三项产品首批入驻",
+      "summary": "上海国际法律服务枢纽线上平台启动试运行，智合旗下 AI 合同审查、AI 合同起草与 AI 合同翻译三项法律科技产品作为首批服务正式入驻。",
+      "practice_impact_brief": "涉外律所与企业法务可关注区域公共法律服务枢纽集成的合规 AI 工具生态，评估其在跨境合同起草与多语种审校中的协同价值。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "上海国际法律服务枢纽线上平台试运行，智合AI合同审查、起草、翻译三项产品首批入驻"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "上海国际法律服务枢纽线上平台试运行，智合AI合同审查、起草、翻译三项产品首批入驻",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】上海国际法律服务枢纽线上平台启动试运行，并引入智合 AI 合同审查、起草、翻译三项产品首批入驻，标志着本土法律 AI 正从单点商业软件向区域级公共法律服务基础设施延伸。合同审查、起草与翻译是涉外商事交易与企业法务中标准化程度最高、耗时最集中的高频场景，由公共枢纽平台统一聚合首批成熟产品，有助于降低中小律所及出海企业的工具选型与试用门槛。对法律团队而言，在评估接入此类平台化 AI 工具时，除测试审查准确率与多语种术语一致性外，还应重点核查平台的数据留存政策、跨境传输合规性以及合同模板的知识产权归属，避免将敏感商业条款直接输入未明确保密承诺的试运行环境。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-bbe30a0e01",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@mardehaym (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/mardehaym/status/2136356771535167664",
+      "published_at": "2026-12-25",
+      "collected_at": "2026-12-25T21:21:10.421Z",
+      "category": "模型与技术",
+      "title": "企业级 AI 落地观察：Fortune 500 客户要的不是更多模型，而是生产级 harness 与团队能力交付",
+      "summary": "企业 AI 实施顾问 Mark Ajzenstadt 分享 Fortune 500 落地观察：大型客户真正需要的是生产级 harness 与团队能力共建，而非再买一个新 Agent；采购与架构审查是主要卡点，传统 RAG 已遇瓶颈，需转向 AST 与知识图谱等更精准的检索方案。",
+      "practice_impact_brief": "律所与法务落地 AI 应从“追新模型”转向搭建可审计的生产级工作流脚手架、知识图谱检索与团队培训。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Fortune 500 的 FDE 实际需求：不是再卖一个 agent，而是帮他们建生产 harness 并把团队带上来。",
+          "Mark Ajzenstadt（企业 AI 实施顾问）分享当前 Fortune 500 的 AI 建设观察：客户想要的是生产级 harness + 团队能力交付；采购与架构审查是卡点；传统 RAG 撞墙，需要 AST + 知识图谱等更精准检索。",
+          "为什么算热点：直接关乎 FDE 实践，收藏高，内容实操。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Fortune 500 的 FDE 实际需求：不是再卖一个 agent，而是帮他们建生产 harness 并把团队带上来。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Mark Ajzenstadt（企业 AI 实施顾问）分享当前 Fortune 500 的 AI 建设观察：客户想要的是生产级 harness + 团队能力交付；采购与架构审查是卡点；传统 RAG 撞墙，需要 AST + 知识图谱等更精准检索。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "为什么算热点：直接关乎 FDE 实践，收藏高，内容实操。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】企业 AI 实施顾问 Mark Ajzenstadt 对 Fortune 500 客户的实战观察，同样精准映射了当下大型律所与企业法务部的 AI 落地困境：决定项目成败的早已不是底层模型参数的微小差距，而是能否搭建稳定、可控、可复用的生产级 harness（工作流脚手架与评测护栏），并同步把业务团队的使用能力带起来。文中提到的两个现实卡点对法律行业尤为关键：一是采购与架构审查成为核心门槛，法务与 IT 安全部门需要在数据隔离、权限审计和供应商责任条款上前置把关；二是传统 RAG 在复杂长文档场景下频频撞墙，法律知识库同样面临法规层级、修订效力与条款交叉引用难以仅靠向量相似度解决的痛点，引入结构化解析（如 AST 思路）与法律知识图谱正成为提升检索精准度的必经之路。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
