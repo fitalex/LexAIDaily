@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-26T23:45:31.839Z",
+  "updated_at": "2026-12-26T23:45:50.667Z",
   "items": [
+    {
+      "id": "feishu-auto:https://ysxw.cctv.cn/article.html?channelId=1119&item_id=779515208636558562&toc_style_id=feeds_default",
+      "title": "广州互联网法院：财经博主用AI扩写1.5万字帖文造谣上市公司，判赔1万元并道歉",
+      "source_url": "https://ysxw.cctv.cn/article.html?channelId=1119&item_id=779515208636558562&toc_style_id=feeds_default",
+      "summary": "",
+      "impact": "",
+      "origin_name": "ysxw.cctv.cn",
+      "category": "判例与学术",
+      "published_at": "2026-12-27",
+      "published_date_inferred": true,
+      "received_at": "2026-12-26T23:45:50.667Z"
+    },
     {
       "id": "feishu-auto:https://www.nda.gov.cn/sjj/swdt/mtsy/1226/20261226205949563503024_pc.html",
       "title": "全国数据工作会议：2027年将加快出台完善数据规则赋能人工智能创新发展的政策",
