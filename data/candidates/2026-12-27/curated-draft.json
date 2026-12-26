@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "LexAIDaily",
+    "column": "法律 AI 每日实务雷达",
+    "issue": "Issue-2026-12-27",
+    "date": "2026-12-27",
+    "date_line": "2026-12-27 · 双轨汇流 AI 初稿",
+    "internal": true,
+    "internal_note": "Gate 2 自动汇流初稿，未经人工终审不得对外发布",
+    "digest": "LexAIDaily 2026-12-27 法律 AI 实务雷达：共汇流 8 条一手候选，0 条入深度选题池。（降级提示：异常源=cn-ruanyifeng-blog(error),uk-ico-news(error)；LLM降级=8条）",
+    "disclaimer": "本简报摘要与实务评述均为 AI 初稿，仅作法律从业者信息参考，不构成正式法律意见；请以一手原始出处为准。",
+    "generated_at": "2026-12-26T20:10:31.237Z"
+  },
+  "items": [
+    {
+      "id": "cn-cn-junhe-reviews-5e3b89f194",
+      "region": "cn",
+      "source_id": "cn-junhe-reviews",
+      "source_name": "君合律师事务所·君合法评",
+      "source_domain": "www.junhe.com",
+      "source_url": "https://www.junhe.com/legal-updates/3245",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-26T20:10:31.237Z",
+      "category": "实务与工具",
+      "title": "科研成果转化中的“先投后股”模式",
+      "summary": "近年来，财政科技资金支持方式不断创新，高校科研成果转化开始由一次性项目补助，逐步转向覆盖研发支持、市场验证、股权投入和退出回收的全周期模式。“",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "近年来，财政科技资金支持方式不断创新，高校科研成果转化开始由一次性项目补助，逐步转向覆盖研发支持、市场验证、股权投入和退出回收的全周期模式。“",
+          "先投后股”是近年各地政府支持科技成果转化的新兴模式，在各地具体实践中可能被称为“补改投”“拨投结合”“先拨后股”等，主要模式为财政资金先以科技项目拨款形式投入，当项目成果进入市场化融资时，按约定转化为相应股权，并以市场化方式管理或退出。",
+          "例如，山东省科学技术厅、山东省财政厅于2025年12月印发《山东省省级“先拨后股”科技项目管理实施细则》，采用“先拨后股”的概念，指针对特定的科技成果转化项目，先期以科技项目资助方式拨付创新主体一定的财政资金，在被支持主体发展情况触发约定的市场化股权融资或其他转股条件后，将所拨的财政资金转化为“股权”；财政资金投资形成的股权，按照“适当收益”原则逐步退出。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "近年来，财政科技资金支持方式不断创新，高校科研成果转化开始由一次性项目补助，逐步转向覆盖研发支持、市场验证、股权投入和退出回收的全周期模式。“",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "先投后股”是近年各地政府支持科技成果转化的新兴模式，在各地具体实践中可能被称为“补改投”“拨投结合”“先拨后股”等，主要模式为财政资金先以科技项目拨款形式投入，当项目成果进入市场化融资时，按约定转化为相应股权，并以市场化方式管理或退出。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "例如，山东省科学技术厅、山东省财政厅于2025年12月印发《山东省省级“先拨后股”科技项目管理实施细则》，采用“先拨后股”的概念，指针对特定的科技成果转化项目，先期以科技项目资助方式拨付创新主体一定的财政资金，在被支持主体发展情况触发约定的市场化股权融资或其他转股条件后，将所拨的财政资金转化为“股权",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 君合律师事务所·君合法评 于 2026-12-26 披露，聚焦「科研成果转化中的“先投后股”模式」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-junhe-reviews-612dfe52e9",
+      "region": "cn",
+      "source_id": "cn-junhe-reviews",
+      "source_name": "君合律师事务所·君合法评",
+      "source_domain": "www.junhe.com",
+      "source_url": "https://www.junhe.com/legal-updates/3241",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-26T20:10:31.237Z",
+      "category": "实务与工具",
+      "title": "投资拉美国家系列（一）：投资阿根廷",
+      "summary": "2026年11月，君合律师事务所先后在北京、上海两地举办中国企业投资拉美研讨会，与拉美六国领先律所的律师同台解读各国投资环境。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "2026年11月，君合律师事务所先后在北京、上海两地举办中国企业投资拉美研讨会，与拉美六国领先律所的律师同台解读各国投资环境。",
+          "本文基于Allende & Brea合伙人Jorge Ignacio Mayora律师在活动中的分享，由君合与Allende & Brea共同起草，供拟布局阿根廷的中国企业参考。",
+          "一、宏观经济：稳定计划初见成效阿根廷正在走出前几年高通胀与经济动荡的阶段：2023年底就任的新政府推行了一揽子经济稳定计划，同比通胀率已从2024年4月接近290%的峰值明显回落，2025年全年通胀率为31.5%，2026年10月同比通胀率33.1%、月度环比2.2%；2026年第二季度失业率约7.9%，而在投资活跃的地区，失业率明显低于全国平均水平（内乌肯省3.2%、圣胡安省3.2%、胡胡伊省3"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "2026年11月，君合律师事务所先后在北京、上海两地举办中国企业投资拉美研讨会，与拉美六国领先律所的律师同台解读各国投资环境。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "本文基于Allende & Brea合伙人Jorge Ignacio Mayora律师在活动中的分享，由君合与Allende & Brea共同起草，供拟布局阿根廷的中国企业参考。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "一、宏观经济：稳定计划初见成效阿根廷正在走出前几年高通胀与经济动荡的阶段：2023年底就任的新政府推行了一揽子经济稳定计划，同比通胀率已从2024年4月接近290%的峰值明显回落，2025年全年通胀率为31.5%，2026年10月同比通胀率33.1%、月度环比2.2%；2026年第二季度失业率约7.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 君合律师事务所·君合法评 于 2026-12-26 披露，聚焦「投资拉美国家系列（一）：投资阿根廷」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-0951a9f2b4",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@thsottiaux (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/thsottiaux/status/2136713824992731588",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-26T20:10:31.237Z",
+      "category": "模型与技术",
+      "title": "OpenAI官方称即将连续多日重置ChatGPT限额，假期大福利真的来了？",
+      "summary": "OpenAI官方说要连续多日重置限额，你信了吗？",
+      "practice_impact_brief": "法务与律所可评估该底座在长文档审阅与检索中的实务提效价值。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "OpenAI官方说要连续多日重置限额，你信了吗？",
+          "还是又是一波FOMO操作？",
+          "OpenAI官方账号@thsottiaux（Codex & ChatGPT @OpenAI）在圣诞节期间发布，计划连续多日重置ChatGPT限额，并祝福“Chubby”。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "OpenAI官方说要连续多日重置限额，你信了吗？",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "还是又是一波FOMO操作？",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "OpenAI官方账号@thsottiaux（Codex & ChatGPT @OpenAI）在圣诞节期间发布，计划连续多日重置ChatGPT限额，并祝福“Chubby”。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@thsottiaux (Notion Grok 雷达) 于 2026-12-26 披露，聚焦「OpenAI官方称即将连续多日重置ChatGPT限额，假期大福利真的来了？」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-4b27337417",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@levelsio (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/levelsio/status/2136700100344676643",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-26T20:10:31.237Z",
+      "category": "行业与资本",
+      "title": "SF社交新规则：身近OpenAI/Anthropic工程师就能拿免费token，这是真壁垒吗？",
+      "summary": "旧金山的人说，现在社交地位看你离OpenAI和Anthropic工程师有多近，能拿到多少免费token。",
+      "practice_impact_brief": "关注头部法律科技产品演进与律所采购趋势，辅助工具选型决策。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "旧金山的人说，现在社交地位看你离OpenAI和Anthropic工程师有多近，能拿到多少免费token。",
+          "@levelsio分享，旧金山朋友说现在社交地位不再看财富或融资，而是看你离OpenAI/Anthropic工程师有多近，能否获得最新模型和大量免费token。",
+          "因为大家都能用AI做同样的东西，差异化变成了访问权限。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "旧金山的人说，现在社交地位看你离OpenAI和Anthropic工程师有多近，能拿到多少免费token。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "@levelsio分享，旧金山朋友说现在社交地位不再看财富或融资，而是看你离OpenAI/Anthropic工程师有多近，能否获得最新模型和大量免费token。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "因为大家都能用AI做同样的东西，差异化变成了访问权限。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@levelsio (Notion Grok 雷达) 于 2026-12-26 披露，聚焦「SF社交新规则：身近OpenAI/Anthropic工程师就能拿免费token，这是真壁垒吗？」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-8a7d3874a9",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@cynth1a11 (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/cynth1a11/status/2136595679346577536",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-26T20:10:31.237Z",
+      "category": "监管与合规",
+      "title": "Spotify主架构师：加上loops后agent成功率从30%跳到80%，73%代码由AI写",
+      "summary": "Spotify主架构师说话：上了验证loops，agent成功率从20-30%爆发到80%，你还在单聊天窗口带娃妃吗？",
+      "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Spotify主架构师说话：上了验证loops，agent成功率从20-30%爆发到80%，你还在单聊天窗口带娃妃吗？",
+          "推文引用Spotify首席架构师与Claude Code创始人对话，称实施循环（loops）后agent成功率从20-30%提升至80%，且Spotify 73%的代码（2000万行）由AI编写，多数合并无需人工读diff。",
+          "强调模型次要，harness与循环才是关键。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Spotify主架构师说话：上了验证loops，agent成功率从20-30%爆发到80%，你还在单聊天窗口带娃妃吗？",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "推文引用Spotify首席架构师与Claude Code创始人对话，称实施循环（loops）后agent成功率从20-30%提升至80%，且Spotify 73%的代码（2000万行）由AI编写，多数合并无需人工读diff。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "强调模型次要，harness与循环才是关键。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@cynth1a11 (Notion Grok 雷达) 于 2026-12-26 披露，聚焦「Spotify主架构师：加上loops后agent成功率从30%跳到80%，73%代码由AI写」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-d8643eb583",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@amankumarhq (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/amankumarhq/status/2136526175199547889",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-26T20:10:31.237Z",
+      "category": "监管与合规",
+      "title": "Anthropic开出19万美元入门级AI Agent岗：0-2年经验就能干？",
+      "summary": "Anthropic招聘：年薪19万美元，0-2年经验建AI Agent，申请截止1月3日。",
+      "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "Anthropic招聘：年薪19万美元，0-2年经验建AI Agent，申请截止1月3日。",
+          "Anthropic开出年薪约19万美元的AI Agent工程师岗位，要求0-2年经验，先在旧金山5个月项目中为客户构建AI代理。",
+          "申请截止027年1月3日。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Anthropic招聘：年薪19万美元，0-2年经验建AI Agent，申请截止1月3日。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Anthropic开出年薪约19万美元的AI Agent工程师岗位，要求0-2年经验，先在旧金山5个月项目中为客户构建AI代理。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "申请截止027年1月3日。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@amankumarhq (Notion Grok 雷达) 于 2026-12-26 披露，聚焦「Anthropic开出19万美元入门级AI Agent岗：0-2年经验就能干？」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-18afc78543",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "shobserver.com",
+      "source_domain": "www.shobserver.com",
+      "source_url": "https://www.shobserver.com/staticsg/res/html/web/newsDetail.html?id=1236572&sid=200",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-26T20:10:31.237Z",
+      "category": "实务与工具",
+      "title": "配音演员被AI“换声”带货：上海长宁一审判赔5万元，上海一中院二审维持",
+      "summary": "配音演员被AI“换声”带货：上海长宁一审判赔5万元，上海一中院二审维持",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "配音演员被AI“换声”带货：上海长宁一审判赔5万元，上海一中院二审维持"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "配音演员被AI“换声”带货：上海长宁一审判赔5万元，上海一中院二审维持",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 shobserver.com 于 2026-12-26 披露，聚焦「配音演员被AI“换声”带货：上海长宁一审判赔5万元，上海一中院二审维持」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-758b21af2f",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "court.gov.cn",
+      "source_domain": "www.court.gov.cn",
+      "source_url": "https://www.court.gov.cn/zixun/xiangqing/521081.html",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-26T20:10:31.237Z",
+      "category": "判例与学术",
+      "title": "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，专章部署“积极稳慎推进人工智能司法应用”",
+      "summary": "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，专章部署“积极稳慎推进人工智能司法应用”",
+      "practice_impact_brief": "诉讼与合规律师应关注裁判尺度及实证结论对办案策略的提示。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "confirmed_fact",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "pending_review",
+      "detail_analysis": {
+        "key_points": [
+          "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，专章部署“积极稳慎推进人工智能司法应用”"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，专章部署“积极稳慎推进人工智能司法应用”",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 court.gov.cn 于 2026-12-26 披露，聚焦「最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，专章部署“积极稳慎推进人工智能司法应用”」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
