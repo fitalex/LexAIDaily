@@ -155,7 +155,7 @@
 ## 三、Gate 4 每日自动配图与封面溯源台账（D-014）
 
 > 本节由 `LD-G4-02` 自动配图与周度清理管线按 D-014 自动维护；未入选周度精选的非精选历史配图在每周五清理后同步移除，对应条目回退指向 `baseline-{category_slug}-v3.webp`，确保零 404 裂图。
-> 最近一次周度清理：`2026-12-25T00:40:37.809Z`｜当前留存每日配图/封面数：16
+> 最近一次周度清理：`2026-12-25T00:40:37.809Z`｜当前留存每日配图/封面数：19
 
 <!-- ASSET_ENTRY_START:design/assets/covers/2026-12-10-wechat-cover.jpg -->
 #### `design/assets/covers/2026-12-10-wechat-cover.jpg`
@@ -396,4 +396,49 @@
   Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: an oversized carved ivory and dark ebony judicial gavel suspended mid-strike above a fractured glowing vermilion crystal seal on the right side, spotlighted against deep theatrical shadow. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.
   ```
 <!-- ASSET_ENTRY_END:design/assets/covers/2026-12-25-wechat-cover.jpg -->
+
+<!-- ASSET_ENTRY_START:design/assets/covers/2026-12-26-wechat-cover.jpg -->
+#### `design/assets/covers/2026-12-26-wechat-cover.jpg`
+- **文件路径**：`design/assets/covers/2026-12-26-wechat-cover.jpg`
+- **所属分类**：实务与工具（`practice`）
+- **分辨率与比例**：900 × 383（2.35:1 公众号封面）
+- **文件大小**：57.25 KiB (58,625 bytes)
+- **生成与后处理工具**：cover-v1 Overlay on 2026-12-25-bg.png (reused 2026-12-25) (900×383 JPEG)
+- **生成日期**：2026-12-26
+- **授权状态**：AI 生成原创（根据 D-014 授权，标注「AI 生成」）
+- **完整英文 Prompt**：
+  ```text
+  Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: an oversized carved ivory and dark ebony judicial gavel suspended mid-strike above a fractured glowing vermilion crystal seal on the right side, spotlighted against deep theatrical shadow. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.
+  ```
+<!-- ASSET_ENTRY_END:design/assets/covers/2026-12-26-wechat-cover.jpg -->
+
+<!-- ASSET_ENTRY_START:design/assets/illustrations/2026-12-26-cases-cn-feishu-doubao-radar-18bc54f971.webp -->
+#### `design/assets/illustrations/2026-12-26-cases-cn-feishu-doubao-radar-18bc54f971.webp`
+- **文件路径**：`design/assets/illustrations/2026-12-26-cases-cn-feishu-doubao-radar-18bc54f971.webp`
+- **所属分类**：判例与学术（`cases`）
+- **分辨率与比例**：1584 × 672（21:9 超宽构图）
+- **文件大小**：83.91 KiB (85,920 bytes)
+- **生成与后处理工具**：Antigravity Nano Banana / Pre-generated + WebP 21:9
+- **生成日期**：2026-12-26
+- **授权状态**：AI 生成原创（根据 D-014 授权，标注「AI 生成」）
+- **完整英文 Prompt**：
+  ```text
+  Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Left-weighted diagonal depth-of-field photograph with sharp foreground on the left receding into soft halftone bokeh on the right, depicting stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a subtle vermilion-red #C03F13 stamped double-line rectangular archive tab mark near the lower-right. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.
+  ```
+<!-- ASSET_ENTRY_END:design/assets/illustrations/2026-12-26-cases-cn-feishu-doubao-radar-18bc54f971.webp -->
+
+<!-- ASSET_ENTRY_START:design/assets/illustrations/2026-12-26-practice-cn-feishu-doubao-radar-7f029729a6.webp -->
+#### `design/assets/illustrations/2026-12-26-practice-cn-feishu-doubao-radar-7f029729a6.webp`
+- **文件路径**：`design/assets/illustrations/2026-12-26-practice-cn-feishu-doubao-radar-7f029729a6.webp`
+- **所属分类**：实务与工具（`practice`）
+- **分辨率与比例**：1584 × 672（21:9 超宽构图）
+- **文件大小**：112.10 KiB (114,788 bytes)
+- **生成与后处理工具**：Antigravity Nano Banana / Pre-generated + WebP 21:9
+- **生成日期**：2026-12-26
+- **授权状态**：AI 生成原创（根据 D-014 授权，标注「AI 生成」）
+- **完整英文 Prompt**：
+  ```text
+  Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting neatly aligned linen docket folders, a solid brass drafting compass, blank cotton rag sheets, and heavy paperweight on oak desk. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.
+  ```
+<!-- ASSET_ENTRY_END:design/assets/illustrations/2026-12-26-practice-cn-feishu-doubao-radar-7f029729a6.webp -->
 <!-- DAILY_ASSETS_END -->
