@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-27T23:37:33.296Z",
+  "updated_at": "2026-12-27T23:37:51.254Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.judiciary.uk/wp-content/uploads/2026/12/Presidential-Guidance-The-Use-of-Artificial-Intelligence.pdf",
+      "title": "英国就业法庭发布AI使用庭长指引：证人须声明未用AI，设字数与页数上限",
+      "source_url": "https://www.judiciary.uk/wp-content/uploads/2026/12/Presidential-Guidance-The-Use-of-Artificial-Intelligence.pdf",
+      "summary": "",
+      "impact": "",
+      "origin_name": "judiciary.uk",
+      "category": "实务与工具",
+      "published_at": "2026-12-28",
+      "published_date_inferred": true,
+      "received_at": "2026-12-27T23:37:51.254Z"
+    },
     {
       "id": "feishu-auto:https://www.inquirer.com/business/artificial-intelligence-agents-corporations-delaware-business-20261226.html",
       "title": "美国特拉华州拟为“AI管理公司”设立法律与技术沙盒",
