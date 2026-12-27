@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-26T23:45:50.667Z",
+  "updated_at": "2026-12-27T23:37:33.296Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.inquirer.com/business/artificial-intelligence-agents-corporations-delaware-business-20261226.html",
+      "title": "美国特拉华州拟为“AI管理公司”设立法律与技术沙盒",
+      "source_url": "https://www.inquirer.com/business/artificial-intelligence-agents-corporations-delaware-business-20261226.html",
+      "summary": "",
+      "impact": "",
+      "origin_name": "inquirer.com",
+      "category": "监管与合规",
+      "published_at": "2026-12-28",
+      "published_date_inferred": true,
+      "received_at": "2026-12-27T23:37:33.296Z"
+    },
     {
       "id": "feishu-auto:https://ysxw.cctv.cn/article.html?channelId=1119&item_id=779515208636558562&toc_style_id=feeds_default",
       "title": "广州互联网法院：财经博主用AI扩写1.5万字帖文造谣上市公司，判赔1万元并道歉",
