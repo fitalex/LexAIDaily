@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T03:10:03.121Z",
+  "spec_version": "v3.0",
+  "source_kind": "bundle",
+  "cover": {
+    "path": "design/assets/covers/2026-12-27-wechat-cover.jpg",
+    "imageUrl": "/assets/covers/2026-12-27-wechat-cover.jpg",
+    "width": 900,
+    "height": 383,
+    "format": "jpg",
+    "bytes": 50976,
+    "lead_item_id": "cn-feishu-doubao-radar-758b21af2f",
+    "fallback": false,
+    "style_version": "cover-v1",
+    "title_used": "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，专章部署“积极稳慎推进人工智能司法应用”",
+    "hook_lines": [
+      "AI侵权判赔5万元",
+      "律所怎么落地？"
+    ],
+    "visual_metaphor": "an oversized carved ivory and dark ebony judicial gavel suspended mid-strike above a fractured glowing vermilion crystal seal on the right side, spotlighted against deep theatrical shadow",
+    "prompt": "Ultra-wide 21:9 high-impact conceptual editorial cover illustration in the iconic style of The Economist and New Yorker feature art. Strict asymmetric composition: keep the left 42% of the frame as clean, deep charcoal-black (#161614) atmospheric negative space smoothly fading into shadow for editorial typography placement; place the bold, high-contrast focal subject strictly on the right 58% of the frame. Focal conceptual scene on the right: an oversized carved ivory and dark ebony judicial gavel suspended mid-strike above a fractured glowing vermilion crystal seal on the right side, spotlighted against deep theatrical shadow. Color palette strictly locked to deep theatrical charcoal (#161614), dramatic vermilion-red (#C03F13) as the bold focal tension accent, and warm ivory (#F2EADF) with brushed antique gold (#D8B26E) sculptural highlights. Crisp modern editorial screenprint and sculptural chiaroscuro lighting, bold unmistakable silhouettes readable even at small mobile thumbnail size, museum-grade magazine art direction, zero murky low-contrast halftone, zero generic stock photo look, zero cheap cyberpunk neon. Strictly no text, no letters, no numbers, no logos, no human faces, no portraits, no watermarks, no borders or frames.",
+    "composited": true,
+    "renderer": "chrome-headless-2x+jpeg"
+  },
+  "title_candidates": [
+    {
+      "rank": 1,
+      "recommended": true,
+      "angle": "双重点钩子/具体案例＋头条反差（推荐首选）",
+      "title": "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，专章部署“积极稳慎推进人工智能司法应用”"
+    },
+    {
+      "rank": 2,
+      "recommended": false,
+      "angle": "真实判例/实务痛点追问",
+      "title": "配音演员被 AI“换声”带货：上海长宁一审判赔 5 万元，上海一中院二审维持，实务冲击有多大？"
+    },
+    {
+      "rank": 3,
+      "recommended": false,
+      "angle": "头条深挖/行业实务对照",
+      "title": "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，合规红线怎么划？"
+    }
+  ],
+  "selected_title": "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，专章部署“积极稳慎推进人工智能司法应用”",
+  "items": {
+    "cn-feishu-doubao-radar-758b21af2f": {
+      "item_id": "cn-feishu-doubao-radar-758b21af2f",
+      "category": "判例与学术",
+      "category_slug": "cases",
+      "image_path": "design/assets/illustrations/2026-12-27-cases-cn-feishu-doubao-radar-758b21af2f.webp",
+      "imageUrl": "/assets/illustrations/2026-12-27-cases-cn-feishu-doubao-radar-758b21af2f.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 92650,
+      "subject_metaphor": "stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Left-weighted diagonal depth-of-field photograph with sharp foreground on the left receding into soft halftone bokeh on the right, depicting stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a subtle vermilion-red #C03F13 stamped double-line rectangular archive tab mark near the lower-right. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "cn-feishu-doubao-radar-18afc78543": {
+      "item_id": "cn-feishu-doubao-radar-18afc78543",
+      "category": "判例与学术",
+      "category_slug": "cases",
+      "image_path": "design/assets/illustrations/2026-12-27-cases-cn-feishu-doubao-radar-18afc78543.webp",
+      "imageUrl": "/assets/illustrations/2026-12-27-cases-cn-feishu-doubao-radar-18afc78543.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 118290,
+      "subject_metaphor": "stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Left-weighted diagonal depth-of-field photograph with sharp foreground on the left receding into soft halftone bokeh on the right, depicting stacked unmarked archival brief volumes beside a brass magnifying glass and wooden gavel resting quietly before shadowed oak bookstacks. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a subtle vermilion-red #C03F13 stamped double-line rectangular archive tab mark near the lower-right. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    },
+    "global-notion-grok-radar-8a7d3874a9": {
+      "item_id": "global-notion-grok-radar-8a7d3874a9",
+      "category": "实务与工具",
+      "category_slug": "practice",
+      "image_path": "design/assets/illustrations/2026-12-27-practice-global-notion-grok-radar-8a7d3874a9.webp",
+      "imageUrl": "/assets/illustrations/2026-12-27-practice-global-notion-grok-radar-8a7d3874a9.webp",
+      "fallback": false,
+      "width": 1584,
+      "height": 672,
+      "bytes": 93974,
+      "subject_metaphor": "an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood",
+      "prompt": "Ultra-wide 21:9 vintage European newspaper archival halftone print photography and editorial collage. Full-bleed overhead top-down flat-lay desk study with diagonal Venetian-blind shadows, depicting an open blank unprinted paper notebook, classic fountain pen, blank archival index cards, and steel binder clips arranged on wood. Rendered in crisp charcoal-sepia duotone ink (#1D1D1B) with authentic fine newspaper halftone dot screen and subtle film grain printed on warm grainy vintage newsprint paper (#D5C5AE). Accented solely by a single vermilion-red #C03F13 silk bookmark ribbon cutting diagonally across the page. High-craft museum-grade broadsheet editorial aesthetic, zero bright pastel colors, zero oil paint, zero modern neon or sci-fi elements. Strictly no text, no letters, no numbers, no human faces, no logos, no watermark, no outer border frame.",
+      "tool": "Antigravity Nano Banana / Pre-generated + WebP 21:9"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "The Legal AI Daily",
+    "column": "每日固定栏目",
+    "issue": "第 019 期",
+    "date": "2026-12-27",
+    "date_line": "2026-12-27 · 星期日 · 第 019 期",
+    "internal": false,
+    "digest": "本期头条聚焦最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》专章部署人工智能司法应用；同步收录上海一中院二审维持配音演员被 AI“换声”带货判赔 5 万元案，以及 Spotify 首席架构师披露验证循环（loops）将 Agent 成功率从 20–30% 提升至 80% 的工作流实践。",
+    "disclaimer": "本刊为 LexAIDaily 每日法律 AI 实务雷达正式公开版。标有「AI 初稿」之实务影响与深度评述仅供法律从业者初步研判，不构成正式法律意见；法规效力与日期请以一手原始出处为准。",
+    "web_detail_url": "https://lexaidaily.pages.dev/d/2026-12-27",
+    "generated_at": "2026-12-27T03:07:33.338Z"
+  },
+  "items": [
+    {
+      "id": "cn-feishu-doubao-radar-758b21af2f",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "court.gov.cn",
+      "source_domain": "www.court.gov.cn",
+      "source_url": "https://www.court.gov.cn/zixun/xiangqing/521081.html",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-26T20:10:31.237Z",
+      "category": "判例与学术",
+      "title": "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，专章部署“积极稳慎推进人工智能司法应用”",
+      "summary": "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，设专章部署“积极稳慎推进人工智能司法应用”，明确未来五年法院系统在审判执行与司法辅助场景中推进 AI 落地的顶层方向。",
+      "practice_impact_brief": "诉讼与法律科技团队可据此研判智慧法院演进基调，提前适配电子卷宗与数据合规。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "confirmed_fact",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，专章部署“积极稳慎推进人工智能司法应用”"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "最高人民法院印发《人民法院工作发展“十五五”规划（2026—2030年）》，专章部署“积极稳慎推进人工智能司法应用”",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】最高人民法院在《人民法院工作发展“十五五”规划（2026—2030年）》中设专章部署“积极稳慎推进人工智能司法应用”，释放出明确的政策信号：法院系统既肯定 AI 在司法提质增效中的长期价值，又强调“稳慎”底线，即 AI 定位仍以辅助审判与流程赋能为主，而非替代法官独立裁判。对律所与企业法务而言，这一顶层规划具有两层实务意义：其一，随着全国法院数字化与智能化基础设施持续升级，诉讼材料的规范化提交、证据结构化整理以及类案检索的精细度将更直接影响庭审沟通效率；其二，面向司法场景研发或采购法律 AI 工具时，须重点关注数据安全、可追溯性与人机权责边界，避免因幻觉引用或未经核验的生成内容触发执业风险。建议相关团队结合最高法官网原文核对具体发布日期与专章细则，再纳入中长期数字化办案规划。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-18afc78543",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "shobserver.com",
+      "source_domain": "www.shobserver.com",
+      "source_url": "https://www.shobserver.com/staticsg/res/html/web/newsDetail.html?id=1236572&sid=200",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-26T20:10:31.237Z",
+      "category": "判例与学术",
+      "title": "配音演员被 AI“换声”带货：上海长宁一审判赔 5 万元，上海一中院二审维持",
+      "summary": "一起涉配音演员遭 AI“换声”用于商业带货的纠纷案经上海长宁区法院一审判决赔偿 5 万元，近日由上海市第一中级人民法院二审维持原判，为商业场景下未经授权使用 AI 合成声音划出明确司法红线。",
+      "practice_impact_brief": "MCN、品牌方及合规律师应排查带货与短视频 AI 配音授权链路，防范声音侵权。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "配音演员被AI“换声”带货：上海长宁一审判赔5万元，上海一中院二审维持"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "配音演员被AI“换声”带货：上海长宁一审判赔5万元，上海一中院二审维持",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本案系生成式 AI 商业化应用侵害自然人声音权益纠纷：上海长宁区法院一审判赔 5 万元并获上海一中院二审维持，进一步巩固了司法实践对自然人声音可识别性与商业价值的保护态度。在直播带货与短视频高度依赖 AI 配音的当下，不少商家误以为经算法合成即可规避授权义务，但本案再次提示，只要合成声音在音色、语调等特征上指向特定自然人并用于商业引流，仍可能构成侵权。实务中企业法务与合规律师应从三方面建防线：一是要求配音供应商或 AI 平台提供权利来源声明与侵权兜底条款；二是在艺人及配音演员协议中单独列明“AI 声音克隆”授权范围；三是建立营销素材上线前人工合规抽检机制。建议结合原文核对案号、发布日期与裁判说理。本评述为 AI 初稿，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-8a7d3874a9",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@cynth1a11 (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/cynth1a11/status/2136595679346577536",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-26T20:10:31.237Z",
+      "category": "实务与工具",
+      "title": "Spotify 主架构师：引入验证循环（loops）后 Agent 成功率从 20–30% 跃升至 80%，73% 代码由 AI 编写",
+      "summary": "据 X 平台引述 Spotify 首席架构师与 Claude Code 创始人对话，引入验证循环（loops）与 harness 后，Agent 任务成功率从 20–30% 跃升至 80%，Spotify 约 73% 代码由 AI 编写，凸显工作流循环比模型本身更关键。",
+      "practice_impact_brief": "律所落地 AI 应从单轮聊天转向带校验清单与人工复核的 harness 循环工作流。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Spotify 首席架构师在与 Claude Code 创始人对话中披露，引入验证循环（loops）后，Agent 任务成功率从 20–30% 跃升至 80%。",
+          "Spotify 目前约 73% 的代码（约 2000 万行）由 AI 编写，多数合并已无需人工逐行阅读 diff。",
+          "实践核心结论：底层模型只是基础，工程化 harness 与自动化验证循环才是决定 Agent 稳定落地的决定性因素。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Spotify主架构师说话：上了验证loops，agent成功率从20-30%爆发到80%，你还在单聊天窗口带娃妃吗？",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "推文引用Spotify首席架构师与Claude Code创始人对话，称实施循环（loops）后agent成功率从20-30%提升至80%，且Spotify 73%的代码（2000万行）由AI编写，多数合并无需人工读diff。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "强调模型次要，harness与循环才是关键。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Spotify 首席架构师总结的“模型次要，harness 与验证循环（loops）才是关键”对律所与企业法务推进 AI 落地具跨界方法论价值。当前许多法律团队仍停留在“单聊天窗口一次性提问”阶段，面对合同审查、尽调或法规检索时易因单次幻觉而放弃。借鉴验证循环思路，律所可将高频非诉与合规流程拆解为“初稿生成 → 规则清单自动核验（法条存在性、金额日期一致性、必备条款检查） → 偏差修正 → 律师终审”闭环，在不频繁换模型的前提下提升稳定性。须注意该数据出自社交平台转述对话，属市场观点，且法律容错率远低于代码合并，不可照搬“免人工读 diff”，关键法律结论须保留律师终审卡点。本评述为 AI 初稿，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
