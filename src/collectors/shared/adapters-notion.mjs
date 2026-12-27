@@ -1,3 +1,4 @@
+import { enrichXStatusUrl, parseXStatusUrl } from "./adapters-fxembed.mjs";
 import { normalizePublishedAt } from "./adapters-l1.mjs";
 import { stripHtmlToPlainText } from "./extractor.mjs";
 import { fetchWithRetry } from "./http.mjs";
@@ -367,7 +368,15 @@ export async function fetchNotionGrokSource(source, ctx = {}) {
     ]
       .map((s) => stripHtmlToPlainText(s))
       .filter(Boolean);
-    const rawText = rawTextParts.join("\n").slice(0, 1800) || cleanTitle;
+    let rawText = rawTextParts.join("\n").slice(0, 1800) || cleanTitle;
+
+    // ADR-0010 Role B: Enrich x.com/twitter.com status URLs with full unrolled thread text
+    if (ctx.enableFxEmbedEnrich !== false && parseXStatusUrl(originUrl)) {
+      const enriched = await enrichXStatusUrl(originUrl, ctx);
+      if (enriched?.text) {
+        rawText = `${rawText}\n\n[X/@${enriched.authorHandle} Thread]:\n${enriched.text}`.slice(0, 4000);
+      }
+    }
 
     const pub = normalizePublishedAt(props.createdTime, nowIso);
     const category = mapNotionCategory({

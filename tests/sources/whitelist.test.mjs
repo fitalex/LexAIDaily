@@ -22,12 +22,12 @@ const cnRes = loadAndValidateWhitelist(CN_PATH, "cn");
 const globalRes = loadAndValidateWhitelist(GLOBAL_PATH, "global");
 
 describe("LD-G2-02 Dual-Track Whitelist YAML Validation (v1.2 Practical Radar)", () => {
-  it("validates whitelist-cn.yaml (13 sources) and whitelist-global.yaml (16 sources) with zero errors", () => {
+  it("validates whitelist-cn.yaml (13 sources) and whitelist-global.yaml (17 sources) with zero errors", () => {
     assert.equal(cnRes.valid, true, JSON.stringify(cnRes.errors, null, 2));
     assert.equal(cnRes.config.sources.length, 13);
 
     assert.equal(globalRes.valid, true, JSON.stringify(globalRes.errors, null, 2));
-    assert.equal(globalRes.config.sources.length, 16);
+    assert.equal(globalRes.config.sources.length, 17);
   });
 
   it("enforces cross-file unique source_id and covers all 5 categories & 7 source types", () => {
@@ -103,6 +103,18 @@ describe("LD-G2-02 Dual-Track Whitelist YAML Validation (v1.2 Practical Radar)",
     assert.equal(alt.high_risk_default, true);
     assert.equal(alt.entry_url, "https://ailawsuittracker.com/rulings.xml");
     assert.equal(alt.expected_domain, "ailawsuittracker.com");
+
+    const fx = globalRes.config.sources.find(
+      (s) => s.source_id === "fxembed-x-radar",
+    );
+    assert.ok(fx);
+    assert.equal(fx.source_type, "authoritative_media");
+    assert.equal(fx.fetch_mode, "json_api");
+    assert.equal(fx.authority_tier, "T3");
+    assert.equal(fx.high_risk_default, false);
+    assert.equal(fx.discovery_only, false);
+    assert.equal(fx.entry_url, "https://api.fxtwitter.com/2/openapi.json");
+    assert.equal(fx.expected_domain, "api.fxtwitter.com");
   });
 
   it("marks aihot.news/api/v1 as discovery_only with links.original & Gate 3/4 written-permission redline", () => {

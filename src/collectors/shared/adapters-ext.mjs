@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { load as loadYaml } from "js-yaml";
+import { enrichXStatusUrl, parseXStatusUrl } from "./adapters-fxembed.mjs";
 import {
   loadJsonSafe,
   normalizePublishedAt,
@@ -227,7 +228,17 @@ export async function fetchLayer3ManualAndMonid(ctx) {
     let htmlDate = null;
     let layer = "L3_MANUAL_INBOX";
 
-    if (row.fallback !== "monid") {
+    // ADR-0010 Role B: Unroll X/Twitter status URLs via FxEmbed before HTML scraping
+    if (ctx.enableFxEmbedEnrich !== false && parseXStatusUrl(fetchUrl)) {
+      const enriched = await enrichXStatusUrl(fetchUrl, ctx);
+      if (enriched?.text) {
+        extractedTitle = extractedTitle || enriched.title;
+        rawText = enriched.text;
+        htmlDate = enriched.publishedAtRaw || htmlDate;
+      }
+    }
+
+    if (!rawText && row.fallback !== "monid") {
       try {
         const res = await fetchWithRetry(fetchUrl, {
           fetchImpl: ctx.fetchImpl,

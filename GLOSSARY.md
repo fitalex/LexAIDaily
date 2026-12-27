@@ -79,3 +79,15 @@ _Avoid_: 碎片草稿夹
 **两阶段私域社群（PrivateCommunity）**:
 一阶段为低频高质免费微信精准交流群，二阶段为满 100 人且稳定周更 4 周后启动的付费会员微信群。
 _Avoid_: 泛流量水群
+
+**社交账号雷达源（Social Account Radar Source）**:
+以单条逻辑白名单入口（如 `fxembed-x-radar`）挂载独立精选账号清单（如 `data/sources/fxembed-x-handles.yaml`），通过免鉴权公开 API 按账号定时采集原创帖、长串文与文章的海外轨扩展信源；遵循单账号故障隔离与保守 `unverified: true` 兜底，不破坏主白名单合规哨兵配比。
+_Avoid_: 全网社媒爬虫、关键词流监听
+
+**混合溯源（Hybrid Provenance Trace）**:
+社交信源采集时的两段式一手出处解析策略：当推文正文或 `facets` 包含非社交一手外链（官网博客、论文、监管文件）且可抓取时，优先回溯外链作为 `source_url` 并标记 `discovered_via`；当推文/长串文本身即为首发载体或外链受阻时，保留规范化 `x.com` 原帖链接作为 `source_url`，全文仅存 **本地私有缓存**。
+_Avoid_: 强行转链、二手搬运
+
+**X 串文展开器（X Thread Enricher）**:
+复用 FxEmbed `/2/thread/{id}` 接口的共享正文补全能力，在 `notion-grok-radar` 或人工投喂队列遇到 `x.com/.../status/...` 链接时自动展开完整 Thread 正文写入 **本地私有缓存**，供 Stage-2 事实锚定与人工核验消费。
+_Avoid_: 网页快照抓取、推文全文入库

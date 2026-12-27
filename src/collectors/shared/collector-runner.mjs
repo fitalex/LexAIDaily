@@ -12,6 +12,7 @@ import { loadAndValidateWhitelist } from "../../sources/validate-whitelist.mjs";
 import {
   fetchAihotDiscoverySource,
   fetchFeishuDoubaoSource,
+  fetchFxEmbedXRadarSource,
   fetchLayer3ManualAndMonid,
   fetchNotionGrokSource,
   fetchRssOrAtomSource,
@@ -340,6 +341,8 @@ export async function runRegionalCollector({
           res = await fetchNotionGrokSource(source, ctx);
         } else if (source.fetch_mode === "json_api" && source.source_id === "feishu-doubao-radar") {
           res = await fetchFeishuDoubaoSource(source, ctx);
+        } else if (source.fetch_mode === "json_api" && source.source_id === "fxembed-x-radar") {
+          res = await fetchFxEmbedXRadarSource(source, ctx);
         } else {
           res = await fetchStaticHtmlSource(source, ctx);
         }
