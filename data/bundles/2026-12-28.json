@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "The Legal AI Daily",
+    "column": "每日固定栏目",
+    "issue": "第 020 期",
+    "date": "2026-12-28",
+    "date_line": "2026-12-28 · 星期一 · 第 020 期",
+    "internal": false,
+    "digest": "本期头条聚焦广州互联网法院审结财经博主用 AI 扩写 1.5 万字帖文造谣上市公司案；同步收录全国数据工作会议 2027 年数据规则赋能 AI 部署、美国两党《Doctors Not AI Act》立法动向、Claude Code 团队 12 条 Agent 自我验证实战提示及汤森路透 2030 企业税务部门转型报告等 8 条实务动态。",
+    "disclaimer": "本刊为 LexAIDaily 每日法律 AI 实务雷达正式公开版。标有「AI 初稿」之实务影响与深度评述仅供法律从业者初步研判，不构成正式法律意见；法规效力与日期请以一手原始出处为准。",
+    "web_detail_url": "https://lexaidaily.pages.dev/d/2026-12-28",
+    "generated_at": "2026-12-28T02:33:07.261Z"
+  },
+  "items": [
+    {
+      "id": "global-notion-grok-radar-46304d3362",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@Polymarket (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/Polymarket/status/2136899805196763580",
+      "published_at": "2026-12-27",
+      "collected_at": "2026-12-27T20:43:19.892Z",
+      "category": "监管与合规",
+      "title": "美国两党提出《Doctors Not AI Act》：禁止保险公司未经人工审查用 AI 拒付医疗赔付",
+      "summary": "据 Polymarket 转发信息，美国两党参议员提出《Doctors Not AI Act》，拟禁止健康保险公司在未经人工审查的情况下使用 AI 拒绝医疗赔付覆盖，凸显高风险决策领域强制“人在回路”的监管趋势。",
+      "practice_impact_brief": "【AI 初稿】保险、医疗及涉美 AI 合规团队应提前梳理自动化拒赔与风控流程，留存人工实质复核节点与审计日志。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "双党参议员提出 Doctors Not AI Act，要求保险公司用 AI 拒付医疗赔付必须经过人工审查——这是 AI 监管进入高风险决策的新信号",
+          "Polymarket 转发：两党参议员提出 Doctors Not AI Act，寻求禁止健康保险公司在没有人类审查的情况下使用 AI 拒绝医疗覆盖。",
+          "互动数据（@Polymarket，2026-12-26）：点赞 5496，书签 183，转发 366，回复 114。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "双党参议员提出 Doctors Not AI Act，要求保险公司用 AI 拒付医疗赔付必须经过人工审查——这是 AI 监管进入高风险决策的新信号",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Polymarket 转发：两党参议员提出 Doctors Not AI Act，寻求禁止健康保险公司在没有人类审查的情况下使用 AI 拒绝医疗覆盖。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "互动数据（@Polymarket，2026-12-26）：点赞 5496，书签 183，转发 366，回复 114。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态来自社交媒体转发的两党参议员《Doctors Not AI Act》立法动向，核心聚焦健康保险理赔这一高风险自动化决策场景，要求禁止保险公司在缺乏人工审查的情况下单独依据 AI 拒绝医疗覆盖。对法律实务而言，尽管目前尚属提案阶段的转述信息（需核对国会正式法案文本与推进进度），但其释放的监管信号十分清晰：在直接影响个人生命健康、保险给付或重大财产权利的领域，“全自动拒绝”正成为立法与诉讼的重点靶向。建议为保险、医疗科技及跨境企业提供合规服务的律师，提前协助客户排查自动化决策链路，明确人工复核的触发条件、复核人员资质要求及留痕标准，并在用户协议与申诉机制中预留人工复议通道。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-b200ba7182",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@cryptowluha (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/cryptowluha/status/2136819360966574233",
+      "published_at": "2026-12-27",
+      "collected_at": "2026-12-27T20:43:19.892Z",
+      "category": "实务与工具",
+      "title": "长 Prompt 迭代实战：让 Opus 5.6 对比参照、自我批判并引入子 Agent 复审",
+      "summary": "创作者分享一条长 Prompt 实践：通过让 Opus 5.6 对比真实参照、反复自我批判并调用子 Agent 二次审查，将小游戏画质从“2 分钟初稿”打磨至“2 小时精修版”。",
+      "practice_impact_brief": "【AI 初稿】起草复杂文书可借鉴“参照基准+自我批判+子 Agent 复审”多轮打磨。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "同一款小游戏，用这条「做出人们愿意在 Steam 买的画质」prompt 跑两小时，效果直接爆表——你还在用一句话生成吗？",
+          "作者分享一条长 prompt，让 Opus 5.6 对比真实照片、反复自我批判、用子 agent 再审，把简单游戏画质从“2 分钟稿”提升到“2 小时打磨版”。",
+          "互动数据（@cryptowluha，2026-12-26）：点赞 307，书签 493，转发 20，回复 16。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "同一款小游戏，用这条「做出人们愿意在 Steam 买的画质」prompt 跑两小时，效果直接爆表——你还在用一句话生成吗？",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "作者分享一条长 prompt，让 Opus 5.6 对比真实照片、反复自我批判、用子 agent 再审，把简单游戏画质从“2 分钟稿”提升到“2 小时打磨版”。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "互动数据（@cryptowluha，2026-12-26）：点赞 307，书签 493，转发 20，回复 16。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】该案例虽源自游戏画质打磨，但其背后的方法论对法律 AI 工作流具有直接迁移价值。当前不少律师使用大模型仍停留在“一句话生成”阶段，导致输出停留在泛泛而谈的“2 分钟初稿”水平。作者展示的三步机制——引入高质量真实参照、要求模型多轮自我批判、再由独立子 Agent 执行复审——恰恰对应法律文书起草中的“对标先例/范本、检视漏洞、合伙人/交叉复核”流程。在合同审查、尽调报告或代理词撰写中，法务与律所可将固定检查清单写入长提示词，并拆分起草角色与质检角色，以算力换取初稿完成度；同时须注意多轮迭代仍无法消除幻觉风险，法条引用与关键事实必须经律师人工核验。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-bf4ef2831a",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@addyosmani (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/addyosmani/status/2136723307953262903",
+      "published_at": "2026-12-27",
+      "collected_at": "2026-12-27T20:43:19.892Z",
+      "category": "模型与技术",
+      "title": "Claude Code 团队 Addy Osmani 分享 12 条实战提示：先让 Agent 自我验证再交大活",
+      "summary": "Claude Code 团队成员 Addy Osmani 分享 12 条 Agent 工程实战提示，核心是先通过跑测试、Stop hook 与第二 subagent 反证建立自我验证闭环，再把大规模云端任务与定时作业交给 Agent。",
+      "practice_impact_brief": "【AI 初稿】搭建法律 Agent 应先建规则校验与“第二 Agent 反证”机制再扩大委托。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Claude Code 团队的 Addy Osmani 刚丢出 12 条让 Agent 自我验证再交大活的提示，听说团队里 90%+的工作都在云端完成——你还在手动改 prompt 吗？",
+          "Claude Code 团队成员 Addy Osmani 分享 12 条实战提示，核心是让 Claude 学会自我验证（启动应用、跑测试、Stop hook、第二个 subagent 反证），再把更大的任务交给它。",
+          "提及云端会话、定时任务、/ship、审查风险点等。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Claude Code 团队的 Addy Osmani 刚丢出 12 条让 Agent 自我验证再交大活的提示，听说团队里 90%+的工作都在云端完成——你还在手动改 prompt 吗？",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Claude Code 团队成员 Addy Osmani 分享 12 条实战提示，核心是让 Claude 学会自我验证（启动应用、跑测试、Stop hook、第二个 subagent 反证），再把更大的任务交给它。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "提及云端会话、定时任务、/ship、审查风险点等。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Addy Osmani 总结的 12 条 Claude Code 实战经验，精准点出 Agent 从“玩具”走向“生产级助手”的关键门槛：先建自我验证机制，再放权处理复杂任务。对正在探索 AI 落地的律所与企业法务部而言，其中三项做法可直接转化为内部 SOP：第一，建立类似“跑测试”的确定性检查（如金额、日期、主体名称与条款编号的自动核对）；第二，利用“Stop hook”式卡点，在输出未附一手出处或触发高风险关键词时强制拦截；第三，引入“第二个 subagent 反证”，让独立角色专门挑刺、核查反方抗辩点与遗漏风险。对于提及的云端会话与定时任务，法律团队还须叠加数据保密与客户授权评估，避免敏感案卷未经脱敏直接进入云端托管环境。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-ed14b19bc2",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@ShaneBoLeng (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/ShaneBoLeng/status/2136903623296864298",
+      "published_at": "2026-12-27",
+      "collected_at": "2026-12-27T20:43:19.892Z",
+      "category": "监管与合规",
+      "title": "AI 写了 99% 的产品代码，版权归开发者还是模型方？引发社区热议",
+      "summary": "开发者 Shane 在 X 平台发帖追问“AI 构建了产品的 99%，版权归自己还是 Anthropic”，引发数百条讨论，折射出 AI 辅助开发普及后的著作权归属与可版权性实务焦虑。",
+      "practice_impact_brief": "【AI 初稿】IP 与科技法务需在研发协议与合规指引中明确 AI 生成代码的权属条款、人类独创性贡献留痕与开源协议审查。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "AI 写了我 99% 的产品，我还拥有版权吗？",
+          "还是 Anthropic 拥有？——一个开发者的直接追问，点赞 460 回复 307",
+          "开发者 Shane 直接追问：AI 构建了产品的 99%，版权归属自己还是 Anthropic？"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "AI 写了我 99% 的产品，我还拥有版权吗？",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "还是 Anthropic 拥有？——一个开发者的直接追问，点赞 460 回复 307",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "开发者 Shane 直接追问：AI 构建了产品的 99%，版权归属自己还是 Anthropic？",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】这条高互动帖文直击当前 Vibe Coding 与 AI 辅助软件开发中最常见的知识产权盲区：当产品代码绝大部分由模型生成时，开发者是否仍享有完整著作权。实务中，该问题需要拆分为“合同约定”与“法定可版权性”两个层面分别审视：一方面，需核对所用模型服务商的商业服务条款（ToS），确认其是否将输出权利转让或归属用户，以及是否附带商业使用限制；另一方面，即便服务商不主张权利，各法域著作权法对缺乏人类实质独创性表达的纯 AI 生成内容往往不予版权保护，这意味着产品在融资尽调、软著登记或侵权维权时可能面临权属瑕疵。建议科技企业法务建立 AI 编程使用留痕机制，记录人类在架构设计、提示词迭代与代码修改中的实质贡献，并在外包开发合同中明确披露与瑕疵担保责任。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-sspai-home-fd82b005ec",
+      "region": "cn",
+      "source_id": "cn-sspai-home",
+      "source_name": "少数派（效率工具与 AI 工作流实战）",
+      "source_domain": "sspai.com",
+      "source_url": "https://sspai.com/post/121442",
+      "published_at": "2026-12-24",
+      "collected_at": "2026-12-27T20:43:19.892Z",
+      "category": "实务与工具",
+      "title": "少数派探讨 AI 时代专业直觉与“教学护栏”：年轻人真能靠等更强 AI 躺平吗？",
+      "summary": "少数派文章指出，资深创作者敢于看淡外围技巧依赖的是长期积累的专业直觉；另引述教学实验显示，带护栏的 AI 辅助虽可兜底避免独立思考退化，但并未使独立考试成绩显著拔尖。",
+      "practice_impact_brief": "【AI 初稿】律所青年律师培养需设置 AI 使用“护栏”，防止过度依赖代写而弱化事实拆解与法律论证基本功。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "2026年12月24日",
+          "的是前沿模型与算力的稀缺性，在我看来，像他这样在游戏行业深耕多年的创作者之所以有底气看淡外围的操作技巧，是因为什么样的叙事节奏能打动人、什么样的镜头调度有张力、什么样的美术风格经得起推敲，早就成了他们长期积累下来的专业直觉。",
+          "师的那组学生，独立考试成绩与对照组相比没有显著差异，说明教学护栏至少帮学生兜住了底，没有把独立思考能力拉垮，但也并没有因为平时练习成绩高出 127% 就考得更拔尖。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "2026年12月24日",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "的是前沿模型与算力的稀缺性，在我看来，像他这样在游戏行业深耕多年的创作者之所以有底气看淡外围的操作技巧，是因为什么样的叙事节奏能打动人、什么样的镜头调度有张力、什么样的美术风格经得起推敲，早就成了他们长期积累下来的专业直觉。",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "师的那组学生，独立考试成绩与对照组相比没有显著差异，说明教学护栏至少帮学生兜住了底，没有把独立思考能力拉垮，但也并没有因为平时练习成绩高出 127% 就考得更拔尖。",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】这篇发表于少数派的观察文章，对律所组织管理与青年律师培养具有现实启发。文章核心观点有二：一是资深从业者之所以能驾驭 AI，根基在于长期实务沉淀出的“专业直觉”与审美判断力；二是即便在有“教学护栏”的 AI 辅助下，学习者平时练习表现大幅提升，独立考核成绩也仅能“兜底”而非自动拔尖。映射到法律行业，律所全面引入 AI 后，初级律师若跳过检索、事实梳理与条款推演的原始训练，直接消费模型成品，将难以形成识别隐蔽风险与判断裁判尺度的专业直觉。建议律所合伙人在制定内部 AI 培训规范时，为初级律师设置“先独立列提纲/找依据，再用 AI 对照纠偏”的护栏机制，把 AI 用作陪练与复核工具，而非替代思考的黑箱。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-thomson-reuters-institute-fb2cc7508f",
+      "region": "global",
+      "source_id": "thomson-reuters-institute",
+      "source_name": "Thomson Reuters Institute",
+      "source_domain": "www.thomsonreuters.com",
+      "source_url": "https://www.thomsonreuters.com/en/institute/articles/corporate-tax-department-of-2030",
+      "published_at": "2026-12-28",
+      "collected_at": "2026-12-27T20:43:19.892Z",
+      "category": "行业与资本",
+      "title": "汤森路透研究院：2030 年企业税务部门须从今天起建，从合规引擎转向价值创造者",
+      "summary": "汤森路透研究院联合税务高管协会（TEI）发布《2026 企业税务部门现状报告》解读指出，多数企业税务团队虽对 2030 年愿景清晰，但行动步伐滞后，尚未走上从单纯合规职能向业务价值伙伴转型的轨道。",
+      "practice_impact_brief": "【AI 初稿】企业法务与税务合规负责人可参照该报告转型框架，推动团队借力自动化工具从被动合规转向业务战略协同。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Most tax departments have a clear vision for 2030, but few are moving fast enough to reach it.",
+          "Here's some recommendations on how to get there.Time is short, according to the 2026 State of the Corporate Tax Department Report, produced by the Thomson Reuters Institute with Tax Executives Institu",
+          "While the picture is fairly clear, most corporate tax departments are not yet on track to move from being considered just a compliance function to being viewed as a partnering function that adds value"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Most tax departments have a clear vision for 2030, but few are moving fast enough to reach it.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Here's some recommendations on how to get there.Time is short, according to the 2026 State of the Corporate Tax Department Report, produced by the Tho",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "While the picture is fairly clear, most corporate tax departments are not yet on track to move from being considered just a compliance function to bei",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】汤森路透研究院联合税务高管协会（TEI）推出的这份报告解读，揭示了企业专业合规部门普遍面临的“愿景清晰、执行滞后”困境。报告指出，大多数企业税务部门虽已明确 2030 年目标，却仍停留在被视作“合规引擎”的阶段，尚未真正转型为能直接贡献商业价值的业务伙伴。这一诊断同样高度适用于企业法务与合规团队：在生成式 AI 与自动化工作流快速普及的背景下，若法务与税务团队仅把新技术用于零散降本，而未同步重构数据治理、跨部门协同与预算投入，将很难摆脱成本中心定位。建议法务与合规负责人结合原文建议，制定分阶段的能力路线图，优先用自动化释放重复性申报与审阅工时，将资深人力集中于交易架构与战略风控。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-6b1842286f",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "ysxw.cctv.cn",
+      "source_domain": "ysxw.cctv.cn",
+      "source_url": "https://ysxw.cctv.cn/article.html?channelId=1119&item_id=779515208636558562&toc_style_id=feeds_default",
+      "published_at": "2026-12-27",
+      "collected_at": "2026-12-27T20:43:19.892Z",
+      "category": "判例与学术",
+      "title": "广州互联网法院：财经博主用 AI 扩写 1.5 万字帖文造谣上市公司，判赔 1 万元并道歉",
+      "summary": "据央视新闻客户端报道，广州互联网法院审结一起涉 AI 造谣案：财经博主使用 AI 扩写 1.5 万字帖文造谣上市公司，法院判决其赔偿 1 万元并公开赔礼道歉。",
+      "practice_impact_brief": "【AI 初稿】AI 扩写不能免除事实核查与名誉权责任，上市公司维权与自媒体合规需关注。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "广州互联网法院：财经博主用AI扩写1.5万字帖文造谣上市公司，判赔1万元并道歉"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "广州互联网法院：财经博主用AI扩写1.5万字帖文造谣上市公司，判赔1万元并道歉",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本案由央视新闻客户端披露，广州互联网法院针对财经博主利用 AI 扩写 1.5 万字长文造谣上市公司的行为，作出判赔 1 万元并赔礼道歉的裁判。该案为法律实务提供了清晰的责任界定参考：第一，AI 工具仅是内容生成辅助手段，发布者不能以“系 AI 自动扩写或模型幻觉”为由主张免责，仍须对公开传播内容的真实性承担注意义务与侵权责任；第二，在涉上市公司商誉与资本市场信息传播场景中，AI 扩写极易将零散传闻包装为看似详实的万字“深度帖文”，放大传播危害。建议上市公司法务与诉讼律师在遭遇 AI 批量造谣时，及时固定电子证据并关注裁判文书对过错认定与赔偿标准的论证；同时，律所及自媒体内容团队使用 AI 辅助写作时，必须落实事实核查与人工终审红线。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-c02a0a44e6",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "nda.gov.cn",
+      "source_domain": "www.nda.gov.cn",
+      "source_url": "https://www.nda.gov.cn/sjj/swdt/mtsy/1226/20261226205949563503024_pc.html",
+      "published_at": "2026-12-27",
+      "collected_at": "2026-12-27T20:43:19.892Z",
+      "category": "监管与合规",
+      "title": "全国数据工作会议：2027 年将加快出台完善数据规则赋能人工智能创新发展的政策",
+      "summary": "据国家数据局官网披露，全国数据工作会议明确，2027 年将加快出台完善数据规则、赋能人工智能创新发展的相关政策。",
+      "practice_impact_brief": "【AI 初稿】数据合规律师应跟踪 2027 年国家数据局配套规则，评估训练数据流通合规。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "confirmed_fact",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "全国数据工作会议：2027年将加快出台完善数据规则赋能人工智能创新发展的政策"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "全国数据工作会议：2027年将加快出台完善数据规则赋能人工智能创新发展的政策",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态源自国家数据局官网对全国数据工作会议的披露，明确 2027 年将加快出台完善数据规则、赋能人工智能创新发展的政策部署。作为政策方向性信号（尚未形成具体生效规范性文件，效力状态标注为不适用），其对数据合规与 AI 法律实务的核心意义在于明确了下一年度的制度供给重点：高质量数据集建设、数据要素流通规则以及面向 AI 训练与应用的制度配套预计将加速落地。建议服务大模型企业、行业数据持有方及政企客户的律师，持续跟踪国家数据局及地方数据管理部门在 2027 年发布的征求意见稿与实施细则，提前梳理客户在公共数据授权运营、企业数据资产入表及训练语料合规确权方面的制度衔接点。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
