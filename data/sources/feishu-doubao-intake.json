@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-28T23:46:50.262Z",
+  "updated_at": "2026-12-28T23:47:21.923Z",
   "items": [
+    {
+      "id": "feishu-auto:https://ipc.court.gov.cn/zh-cn/news/view-6386.html",
+      "title": "最高法知产法庭二审认定AI系统DABUS不能作为专利法上的发明人（(2025)最高法知行终1112号）",
+      "source_url": "https://ipc.court.gov.cn/zh-cn/news/view-6386.html",
+      "summary": "",
+      "impact": "",
+      "origin_name": "ipc.court.gov.cn",
+      "category": "监管与合规",
+      "published_at": "2026-12-29",
+      "published_date_inferred": true,
+      "received_at": "2026-12-28T23:47:21.923Z"
+    },
     {
       "id": "feishu-auto:https://www.brief.news/ai/2026/12/28/ai-tackles-india-court-backlog",
       "title": "印度Adalat AI称其法院AI工具覆盖约6,500个法庭、逾四分之一司法体系",
