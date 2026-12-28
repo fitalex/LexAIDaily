@@ -23,6 +23,7 @@ export const NOISY_GENERAL_SOURCE_IDS = Object.freeze([
   "cn-sspai-home",
   "cn-ruanyifeng-blog",
   "aihot-news-discovery",
+  "fxembed-x-radar",
 ]);
 
 export const LEGAL_DOMAIN_REQUIRING_AI_SOURCE_IDS = Object.freeze([

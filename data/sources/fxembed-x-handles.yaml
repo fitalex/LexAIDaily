@@ -1,0 +1,71 @@
+schema_version: "1.0"
+updated_at: "2026-12-27"
+description: "FxEmbed (FxTwitter) X 精选账号清单（ADR-0010）。仅 status: active 的账号参与定时采集；其余待实测通过或配置自建 FXEMBED_API_BASE_URL 后启用。"
+handles:
+  - handle: AnthropicAI
+    user_id: "1353836358901501952"
+    name: Anthropic
+    noise_profile: general_ai
+    default_category: 实务与工具
+    status: active
+    verified_at: "2026-12-27"
+    verification_note: "2026-12-27 实测 /2/profile 与 /2/statuses HTTP 200；通用 AI 实验室账号，强制过 noise-filter 法律相关性门禁"
+
+  - handle: OpenAI
+    user_id: "4398626122"
+    name: OpenAI
+    noise_profile: general_ai
+    default_category: 模型与技术
+    status: active
+    verified_at: "2026-12-27"
+    verification_note: "2026-12-27 实测 /2/profile HTTP 200；通用 AI 实验室账号，强制过 noise-filter 法律相关性门禁"
+
+  - handle: StanfordHAI
+    user_id: "1067218780806307841"
+    name: Stanford HAI
+    noise_profile: general_ai
+    default_category: 判例与学术
+    status: active
+    verified_at: "2026-12-27"
+    verification_note: "2026-12-27 实测 /2/profile 与 /2/statuses HTTP 200（20 条）；聚焦法律 AI 实证与治理研究，过 noise-filter"
+
+  - handle: GoogleDeepMind
+    user_id: "4783690002"
+    name: Google DeepMind
+    noise_profile: general_ai
+    default_category: 模型与技术
+    status: active
+    verified_at: "2026-12-27"
+    verification_note: "2026-12-27 实测 /2/profile HTTP 200；通用 AI 实验室账号，强制过 noise-filter 法律相关性门禁"
+
+  - handle: harvey__ai
+    name: Harvey AI
+    noise_profile: legal_ai_dedicated
+    default_category: 实务与工具
+    status: paused
+    verified_at: "2026-12-27"
+    verification_note: "2026-12-27 公共代理探测返回 404，按 ADR-0010 预激活门禁暂置 paused；核实可用或切换自建实例后改为 active"
+
+  - handle: legora
+    name: Legora
+    noise_profile: legal_ai_dedicated
+    default_category: 实务与工具
+    status: paused
+    verified_at: "2026-12-27"
+    verification_note: "2026-12-27 探测确认 @legora 非官方号，暂置 paused，待核实 Legora 官方 X 账号后替换并激活"
+
+  - handle: thomsonreuters
+    name: Thomson Reuters Legal (CoCounsel)
+    noise_profile: legal_ai_dedicated
+    default_category: 实务与工具
+    status: paused
+    verified_at: "2026-12-27"
+    verification_note: "2026-12-27 公共代理探测返回 404，暂置 paused；待探测通过或补充 user_id 后激活"
+
+  - handle: bobambrogi
+    name: Bob Ambrogi (LawSites)
+    noise_profile: legal_ai_dedicated
+    default_category: 实务与工具
+    status: paused
+    verified_at: "2026-12-27"
+    verification_note: "2026-12-27 公共代理探测返回 404，暂置 paused；待探测通过或补充 user_id 后激活"
