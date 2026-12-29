@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "The Legal AI Daily",
+    "column": "每日固定栏目",
+    "issue": "第 021 期",
+    "date": "2026-12-29",
+    "date_line": "2026-12-29 · 星期二 · 第 021 期",
+    "internal": false,
+    "digest": "本期头条聚焦中国将国家 AI 法草案提交全国人大常委会初次审议；同步收录北大法宝 MCP 智能法律服务平台集成、Anthropic Claude Desktop 暗藏加密设备扫描器 Umber Finch 事件、Anthropic 诉美国国防部案、Getty Images 诉 Stability AI 英国高等法院裁决、Bartz 诉 Anthropic 图书版权集体诉讼及汉坤律所国际制裁民商事诉讼救济等 9 条实务动态。",
+    "disclaimer": "本刊为 LexAIDaily 每日法律 AI 实务雷达正式公开版。标有「AI 初稿」之实务影响与深度评述仅供法律从业者初步研判，不构成正式法律意见；法规效力与日期请以一手原始出处为准。",
+    "web_detail_url": "https://lexaidaily.pages.dev/d/2026-12-29",
+    "generated_at": "2026-12-29T03:15:11.994Z"
+  },
+  "items": [
+    {
+      "id": "global-notion-grok-radar-0158fbe8f9",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@TokenGremlin (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/TokenGremlin/status/2137328450562380045",
+      "published_at": "2026-12-28",
+      "collected_at": "2026-12-29T00:38:30.487Z",
+      "category": "模型与技术",
+      "title": "Anthropic 被曝在 Claude Desktop 暗藏加密设备扫描器，官方称“仅为测试”",
+      "summary": "开发者逆向发现 Anthropic 在 Windows/Mac 版 Claude Desktop 中隐藏了名为 Umber Finch 的加密 WebAssembly 模块，登录后约 30 秒可由服务器下发密钥激活并执行 153 次系统查询，官方回应称未读取聊天内容且已关闭测试。",
+      "practice_impact_brief": "律所与企业 IT/法务在采购桌面端 AI 客户端前，应将遥测权限、设备指纹采集与隐藏模块纳入软件安全与隐私合规审查。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "开发者在 Claude Desktop（Windows/Mac）中逆向发现名为 Umber Finch 的加密 WebAssembly 模块。",
+          "该模块在用户登录后约 30 秒可由服务器下发解密密钥激活，执行 153 次系统查询并生成 136 个字段的设备报告，用于检测账号农场或转卖。",
+          "Anthropic 回应称“未读取用户聊天记录，已关闭该测试”。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Anthropic 一边讲 AI 安全，一边在桌面客户端里藏了个加密扫描器，被开发者圣诞夜逆向出来。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "他们的回应是：“没读你聊天，已关掉测试。”",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Anthropic 在 Claude Desktop（Windows/Mac）中隐藏了一个名为 Umber Finch 的加密 WebAssembly 模块，登录后约 30 秒可被服务器下发解密密钥激活，进行设备扫描（153 次系统查询，生成 136 字段报告），用于检测账号农场/转卖。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】桌面端 AI 工具的静默遥测与反滥用检测机制，正成为律所与企业数据合规的新盲区。即便厂商声明未读取聊天内容、仅用于打击账号转卖，但在未经明示告知的情况下通过远端下发密钥激活设备深度扫描（涉及上百次系统查询与百余项设备字段），仍可能触及各国数据隐私法下的“最小必要”与“透明告知”原则，并引发律师职业保密义务层面的安全顾虑。建议律所信息安全与法务团队在引入本地客户端型 AI 工具时，要求供应商书面披露遥测清单与网络外联行为，高敏业务场景优先采用可控 API 网关或经安全审计的网页端/私有化部署方案。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-4d5353bfd0",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@Kalshi (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/Kalshi/status/2137458542366122308",
+      "published_at": "2026-12-28",
+      "collected_at": "2026-12-29T00:38:30.487Z",
+      "category": "监管与合规",
+      "title": "中国将国家 AI 法草案提交全国人大常委会初次审议",
+      "summary": "据市场雷达披露，中国已将国家级人工智能法草案提交全国人大常委会进行初次审议，重点涉及全生命周期风险治理、分级监管与法律责任框架。",
+      "practice_impact_brief": "企业法务与合规律师应密切跟踪全国人大常委会公开审议文本，提前梳理内部 AI 全生命周期风险分级与责任矩阵。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "中国已将国家级人工智能法草案提交全国人大常委会进行初次审议。",
+          "草案核心关注全生命周期风险、分级监管体系及相应法律责任配置。",
+          "注：本条由外部市场雷达快讯披露，具体条款与审议进度须以全国人大官方公告为准。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "中国正式把国家级 AI 法草案送进立法机关。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "全生命周期风险、分级监管、法律责任——这对 FDE 和代理落地意味着什么？",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "中国将国家 AI 法草案提交全国人大常委会进行初次审议。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态指向中国人工智能领域基础性立法迈入最高立法机关审议程序。从披露框架看，全生命周期风险管理、分级分类监管与法律责任界定将是核心制度支柱。对律所及企业法务而言，此前散见于生成式 AI、深度合成、算法推荐等部门规章的合规要求，有望在上位法层面实现统一锚定与责任升级。建议合规团队现阶段先以“未核实快讯”口径持续追踪全国人大网正式公告与草案公开征求意见稿，同步盘点企业现有 AI 模型采购、部署与对外服务清单，待草案全文公布后第一时间开展差距评估与制度映射。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-6fc670b0b4",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@superalesha (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/superalesha/status/2137440222581592116",
+      "published_at": "2026-12-28",
+      "collected_at": "2026-12-29T00:38:30.487Z",
+      "category": "模型与技术",
+      "title": "开发者逆向拆解 Umber Finch：AES-256-GCM 加密与 153 次系统查询细节",
+      "summary": "开发者 @superalesha 进一步拆解 Claude Desktop 隐藏模块 umber-finch，指出其采用 AES-256-GCM 加密 WebAssembly，运行时由服务器下发 32 字节密钥解密，随后扫描本机端口、DLL 及键鼠等系统信息。",
+      "practice_impact_brief": "法务与安全团队审查 AI 供应商 DPA 时，应明确禁止未经授权的动态加密代码下发与终端环境画像采集。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "umber-finch 模块采用 AES-256-GCM 加密 WebAssembly 封装，运行时依赖服务器下发 32 字节密钥动态解密。",
+          "模块在登录后约 30 秒激活，扫描范围涵盖本机端口、加载的 DLL 文件及键盘鼠标等系统信息。",
+          "技术拆解显示仅靠“未读取对话内容”不足以消除终端环境暴露与合规审计风险。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "不是“没读聊天”就完事。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "他们把 AES-256 加密的 WebAssembly 扫描器赛进你的 Claude Desktop，登录 30 秒后服务器下密钥，然后开始查你的端口、DLL、键盘鼠标。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "开发者 @superalesha 详细拆解：Claude Desktop 隐藏 umber-finch 模块，AES-256-GCM 加密 WebAssembly，运行时用服务器 32 字节密钥解密。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条逆向拆解为前条 Claude Desktop 扫描器事件补充了关键技术证据：通过远端动态下发 32 字节密钥解密本地隐藏的 WebAssembly 模块，意味着终端侧在静态安全扫描阶段极难察觉其真实行为，且端口与 DLL 列表扫描已超出常规软件崩溃日志范畴。对处理并购、诉讼或商业秘密的律所而言，此类动态遥测机制若未在软件许可协议（EULA）及数据处理协议（DPA）中清晰列明，将直接削弱律所对客户数据环境的尽职管控能力。建议法务在企业级 AI 采购合同中增设“禁止未披露动态遥测与终端画像”条款，并配合 IT 部门实施出站流量白名单审计。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-us-courtlistener-f04e982e47",
+      "region": "global",
+      "source_id": "us-courtlistener",
+      "source_name": "CourtListener AI 判例订阅源（合规哨兵）",
+      "source_domain": "www.courtlistener.com",
+      "source_url": "https://www.courtlistener.com/opinion/11456647/eric-sanchez-v-quickserve-ai-inc",
+      "published_at": "2026-12-28",
+      "collected_at": "2026-12-29T00:38:30.487Z",
+      "category": "判例与学术",
+      "title": "美国联邦法院判例收录：Eric Sanchez 诉 Quickserve AI, Inc. 案",
+      "summary": "CourtListener 联邦判例库收录 Eric Sanchez v. Quickserve AI, Inc. 一案裁判文书，涉及 AI 服务企业诉讼争议（当前订阅摘要仅含当事人抬头，具体案由与裁判要旨须点击原链核验全文）。",
+      "practice_impact_brief": "涉美 AI 企业法务与争议解决律师可通过 CourtListener 原链核查本案诉因与程序进展，作为行业诉讼风控样本。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "official_data",
+      "unverified": false,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "CourtListener 联邦判例库于 2026-12-28 收录 Eric Sanchez v. Quickserve AI, Inc. 案原始文书。",
+          "受限于订阅源仅抓取到文书抬头片段，本条未展开具体案由与实体裁判结论。",
+          "属高风险司法文书条目，引用前务必点击一手原链核对法院层级、审理阶段与裁判全文。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": ") QUICKSERVE AI, INC.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Original document",
+            "locator": "正文第 2 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条系 CourtListener 合规哨兵捕获的美国联邦法院最新涉 AI 企业司法文书（Eric Sanchez v. Quickserve AI, Inc.）。由于自动化摘要仅提取到当事人抬头及原始文档入口，尚未覆盖完整案由与法官说理，按本刊高风险司法信息审慎原则，不作任何案情推断。对关注美国 AI 行业诉讼趋势的涉外律师与企业法务而言，建议直接跳转 CourtListener 一手文书页核实该案是否涉及消费者权益、雇佣合规、隐私侵权或商业合同争议，并将其纳入涉美 AI 产品诉讼风险监测台账。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-ai-lawsuit-tracker-rulings-3c4f0690cf",
+      "region": "global",
+      "source_id": "ai-lawsuit-tracker-rulings",
+      "source_name": "AI Lawsuit Tracker（全球 AI 诉讼裁决与和解）",
+      "source_domain": "ailawsuittracker.com",
+      "source_url": "https://ailawsuittracker.com/cases/anthropic-pbc-v-u-s-department-of-war-3-26-cv-01996",
+      "published_at": "2026-12-24",
+      "collected_at": "2026-12-29T00:38:30.487Z",
+      "category": "判例与学术",
+      "title": "Anthropic 诉美国国防部案（加州北区）：法院支持第一及第五修正案简易判决",
+      "summary": "Anthropic 诉称因拒绝撤销 Claude 禁止用于致命自主武器与大规模监控美国公民两项限制，遭联邦机构停用；加州北区联邦法院 Lin 法官已于 2026 年 3 月颁布初步禁令，并于 8 月 27 日就第一修正案报复与第五修正案正当程序诉请作出有利于 Anthropic 的简易判决。",
+      "practice_impact_brief": "AI 厂商与政府采购律师应重点研究本案对“模型安全使用红线”与联邦采购行政权边界的司法划界。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Anthropic 拒绝取消 Claude 禁止用于致命自主武器及大规模监控美国公民的两项使用限制后，联邦机构被指示停用其技术。",
+          "Anthropic 以违反美国宪法第一修正案（非法报复）、第五修正案（正当程序）及越权行政为由提起诉讼。",
+          "加州北区联邦法院 Lin 法官于 2026 年 3 月 26 日颁布初步禁令，并于 2026 年 8 月 27 日就第一、第五修正案诉请裁定 Anthropic 胜诉（简易判决）。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Anthropic alleges that after it declined to drop two usage limits on Claude (no lethal autonomous warfare and no mass surveillance of Americans), fede",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Anthropic claims unlawful First Amendment retaliation, violations of due process and action beyond statutory authority.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Judge Lin granted a preliminary injunction on March 26, 2026, and on August 27, 2026 granted summary judgment for Anthropic on its First Amendment ret",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Anthropic v. Department of War 案为大模型厂商与政府部门之间的采购及政策博弈提供了极具分量的司法先例。法院在初步禁令之后进一步就第一修正案报复指控与第五修正案正当程序诉请作出有利于 Anthropic 的简易判决，表明联邦机构不得以行政停用或排除采购的方式，变相惩罚企业坚持公开表达的安全政策红线，亦须遵循法定程序。对涉美政府采购及跨境 AI 合规律师而言，本案提示两点实务价值：其一，AI 供应商在对外发布可接受使用政策（AUP）时应保持措辞清晰与立场一贯；其二，面对行政排除或清单措施时，宪法程序权利与越权审查仍是可行的司法救济路径。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-ai-lawsuit-tracker-rulings-5c0696bab5",
+      "region": "global",
+      "source_id": "ai-lawsuit-tracker-rulings",
+      "source_name": "AI Lawsuit Tracker（全球 AI 诉讼裁决与和解）",
+      "source_domain": "ailawsuittracker.com",
+      "source_url": "https://ailawsuittracker.com/cases/getty-images-v-stability-ai-uk-2025-ewhc-2863-ch",
+      "published_at": "2026-12-24",
+      "collected_at": "2026-12-29T00:38:30.487Z",
+      "category": "判例与学术",
+      "title": "Getty Images 诉 Stability AI 英国案：高等法院驳回模型权重间接版权侵权诉请",
+      "summary": "英国高等法院在 Getty Images 诉 Stability AI 案中驳回间接版权侵权主张，认定 Stable Diffusion 模型权重不存储可识别复制品，不属于英国《1988 年版权法》第 27 条下的“侵权复制品”；法院仅就部分早期生成图出现 Getty 水印认定有限的历史性商标侵权。",
+      "practice_impact_brief": "知识产权与大模型合规律师可参考本案“模型权重非侵权复制品”的裁判逻辑，同时严控生成端商标水印过滤。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Getty 等原告依据英国《1988 年版权、外观设计与专利法》（CDPA 1988）起诉 Stability AI 构成直接/间接版权侵权、数据库权侵权及英国注册商标侵权。",
+          "英国高等法院驳回间接版权侵权诉请，核心理由为 Stable Diffusion 模型权重并不存储可识别的作品复制品，不符合 CDPA 第 27 条“侵权复制品”定义。",
+          "法院仅针对早期模型输出画面带有 Getty 水印的情形，认定了有限的、历史性的商标侵权。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Getty and affiliated claimants alleged Stability AI's Stable Diffusion model infringed UK copyright (CDPA 1988) through primary and secondary infringe",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "The High Court dismissed the secondary copyright infringement claim, finding Stable Diffusion model weights are not 'infringing copies' under s.27 CDP",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "The court found only limited, historic trademark infringement where Stable Diffusion outputs displayed the Getty watermark.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】英国高等法院对 Getty Images v. Stability AI 案的裁决，在国际生成式 AI 知识产权裁判史上具有风向标意义。法院明确将“模型权重”与传统版权法意义上的“侵权复制品”作出切割，大幅降低了模型在英国境内分发与部署阶段的间接版权侵权风险；但与此同时，法院对生成端出现原告水印仍认定了有限的商标侵权，说明输出侧的品牌混淆与标识过滤仍是刚性红线。对国内出海模型厂商及知识产权律师而言，实务中既可援引本案逻辑作为模型权重性质抗辩的比较法参考，也必须在产品上线前建立严格的训练数据水印清洗与输出侧商标/标识拦截机制。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-ai-lawsuit-tracker-rulings-9dffbfc5d1",
+      "region": "global",
+      "source_id": "ai-lawsuit-tracker-rulings",
+      "source_name": "AI Lawsuit Tracker（全球 AI 诉讼裁决与和解）",
+      "source_domain": "ailawsuittracker.com",
+      "source_url": "https://ailawsuittracker.com/cases/bartz-v-anthropic",
+      "published_at": "2026-12-24",
+      "collected_at": "2026-12-29T00:38:30.487Z",
+      "category": "判例与学术",
+      "title": "Bartz 诉 Anthropic 案：购书扫描训练获认合理使用，盗版书库被批准集体诉讼",
+      "summary": "美国联邦法官 William Alsup 裁定，Anthropic 使用图书训练 Claude 及扫描其合法购入的纸质书构成合理使用（fair use），但拒绝将留存于中央书库的 LibGen/PiLiMi 盗版图书纳入合理使用保护，并于 2025 年 7 月批准涉案盗版书作者集体诉讼。",
+      "practice_impact_brief": "大模型训练数据合规必须死守“来源合法”底线：合法获取后的训练较易主张合理使用，但使用盗版库将面临巨额集体诉讼风险。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "作者群体起诉 Anthropic 未经授权复制数百万册图书训练 Claude，语料来源包括 LibGen、PiLiMi 盗版书库以及 Anthropic 自行购买并扫描的纸质书。",
+          "2025 年 6 月 23 日，William Alsup 法官裁定：用于模型训练及扫描合法购买的纸质书构成合理使用，但拒绝将中央书库中留存的盗版副本认定为合理使用。",
+          "2025 年 7 月 17 日，法院正式批准针对 LibGen 与 PiLiMi 盗版书库所涉作者的集体诉讼资格（class certification）。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Authors alleged that Anthropic copied millions of books without permission to train Claude, including pirated copies from the LibGen and PiLiMi librar",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "On June 23, 2025 Judge William Alsup held that training on the books, and scanning purchased print copies, was fair use, but refused to treat the pira",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "On July 17, 2025 he certified a class of authors of books in the LibGen and PiLiMi collections.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Bartz v. Anthropic 案清晰划出了美国 AI 训练版权诉讼的“分水岭”：法院将“训练行为本身（含合法购书后的数字化扫描）”与“非法获取并留存盗版副本”截然分开。前者在转化性使用框架下获得合理使用支持，后者不仅未能豁免，更迅速进入集体诉讼程序，使模型厂商面临极高的法定赔偿敞口。对AI 企业法务与数据合规律师而言，本案最具操作性的启示在于建立全链路训练语料溯源与清洗机制——严禁将已知盗版影子书库纳入核心语料库，对高价值专业语料应优先通过合法采购或商业授权获取，并完整留存购买凭证与授权链条以备举证。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-hankun-insights-9b2de743e5",
+      "region": "cn",
+      "source_id": "cn-hankun-insights",
+      "source_name": "汉坤律师事务所·汉坤观点",
+      "source_domain": "www.hankunlaw.com",
+      "source_url": "https://www.hankunlaw.com/portal/article/index/cid/8/id/17562.html",
+      "published_at": "2026-12-29",
+      "collected_at": "2026-12-29T00:38:30.487Z",
+      "category": "实务与工具",
+      "title": "汉坤实务：国际制裁冲突下的民商事诉讼救济——从阻断到进击",
+      "summary": "汉坤律师事务所争议解决部与公司合规部联合撰文，探讨在国际制裁冲突背景下，中国企业如何援引民法典第 153 条否定违反强制性规定的合同免责抗辩，并依托阻断法及反制裁条款提起停止侵害与赔偿损失之诉。",
+      "practice_impact_brief": "涉外争议解决与合规团队可将本篇诉讼救济路径纳入跨境合同制裁条款设计与违约应对预案。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "文章由汉坤律所争议解决部与公司合规部联合撰写，聚焦国际制裁冲突下的中国法民商事诉讼救济。",
+          "实务路径之一系援引相关强制性规定及民法典第一百五十三条，主张违反强制性规定的合同约定无效，从而否定违约方的免责抗辩。",
+          "另一路径系依托赋予受外国不当域外管辖侵害之中国公民与组织请求停止侵害、赔偿损失权利的法定条款，实现由被动阻断向主动诉讼进击。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "作者：汉坤律师事务所 争议解决部：孙伟丨黄缤乐丨郭益涛丨龚铮 公司合规部：蒋睿馨丨熊祎",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "第一百五十三条，对违反该强制性规定的合同约定作出无效评价，并据此否定违约方的免责抗辩。",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "第十四条赋予因他人执行或协助执行外国不当域外管辖措施而合法权益受到侵害的中国公民、组织请求停止侵害、赔偿损失的权利。《",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】在跨境供应链与科技贸易频繁遭遇域外制裁冲突的当下，汉坤律所本篇实务文章系统梳理了中国法框架下从“被动防御”转向“主动民商事诉讼救济”的法律工具箱。尤其是结合民法典第一百五十三条对违约方制裁免责抗辩的否定逻辑，以及针对执行或协助执行外国不当域外管辖措施的侵权损害赔偿请求权，为受困中企提供了可落地的国内司法反制思路。建议涉外法务与律所团队在起草跨境供货、技术许可及 AI 算力/软件采购合同时，提前审视不可抗力、合规终止与管辖权条款，并与内部合规部门协同做好反制裁证据留存。注：本条原页未检测到明确发布日期，实务引用前请核对原文发布时间。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-pkulaw-mcp-9227bbde40",
+      "region": "cn",
+      "source_id": "cn-pkulaw-mcp",
+      "source_name": "北大法宝 MCP 智能法律服务平台",
+      "source_domain": "mcp.pkulaw.com",
+      "source_url": "https://mcp.pkulaw.com/docs?doc=mcp-integration",
+      "published_at": "2026-12-29",
+      "collected_at": "2026-12-29T00:38:30.487Z",
+      "category": "实务与工具",
+      "title": "北大法宝上线 MCP 智能法律服务平台：支持 AI 工作区直连深度检索",
+      "summary": "北大法宝推出 MCP（Model Context Protocol）智能法律服务平台及集成文档，支持法律从业者在支持 MCP 的 AI 工作区中直接连接法宝数据库，实现法规与案例的深度检索与实时问答。",
+      "practice_impact_brief": "律所知识管理与办案律师可将北大法宝 MCP 接入现有 AI 客户端，降低大模型法律检索幻觉并提升法条核验效率。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "北大法宝正式提供 MCP 智能法律服务平台及官方集成文档（mcp.pkulaw.com）。",
+          "用户连接法宝 MCP 后，可在 AI 工作区内直接发起深度法律检索与问答，打通通用大模型与权威法律数据库。",
+          "注：原页面未检测到明确发布日期，具体权限分级、计费模式与支持的客户端版本请以官方文档页为准。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "深度检索北大法宝 MCP正在准备工作区…即将进入，连接法宝 MCP 后即可提问。",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】国内头部法律数据库通过 MCP（Model Context Protocol）向通用 AI 工作区开放标准化接口，标志着“律所 AI 落地”正从单一封闭网页问答迈向开放生态集成。对一线律师与法务团队而言，通用大模型在法律实务中最大的痛点在于法条幻觉与时效滞后；通过 MCP 直连北大法宝进行深度检索，可将权威法规与司法案例实时注入 Agent 办案工作流，显著缩短合同审查、法律研究与诉讼备忘录起草中的人工核验链路。建议律所 KM 及 IT 团队尽快开展小范围沙盒试用，重点测试检索准确率、接口限流及敏感案情提问时的数据脱敏边界。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
