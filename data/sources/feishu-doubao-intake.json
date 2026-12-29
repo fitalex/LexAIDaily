@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-29T23:42:04.121Z",
+  "updated_at": "2026-12-29T23:42:20.444Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.morganlewis.com/pubs/2026/12/illinois-proposes-ai-employment-notice-rules",
+      "title": "伊利诺伊州公布AI雇佣告知拟议规则：年度告知、招聘广告披露、记录留存",
+      "source_url": "https://www.morganlewis.com/pubs/2026/12/illinois-proposes-ai-employment-notice-rules",
+      "summary": "",
+      "impact": "",
+      "origin_name": "morganlewis.com",
+      "category": "实务与工具",
+      "published_at": "2026-12-30",
+      "published_date_inferred": true,
+      "received_at": "2026-12-29T23:42:20.444Z"
+    },
     {
       "id": "feishu-auto:https://www.barandbench.com/news/litigation/delhi-high-court-sets-aside-108-crore-decree-against-akasa-air-after-trial-court-used-ai",
       "title": "印度德里高等法院撤销Akasa Air约1080万卢比判决：认定初审法院使用AI写判决、未尽审慎核验",
