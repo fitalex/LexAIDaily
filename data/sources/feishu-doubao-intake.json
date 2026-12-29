@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-28T23:47:21.923Z",
+  "updated_at": "2026-12-29T23:42:04.121Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.barandbench.com/news/litigation/delhi-high-court-sets-aside-108-crore-decree-against-akasa-air-after-trial-court-used-ai",
+      "title": "印度德里高等法院撤销Akasa Air约1080万卢比判决：认定初审法院使用AI写判决、未尽审慎核验",
+      "source_url": "https://www.barandbench.com/news/litigation/delhi-high-court-sets-aside-108-crore-decree-against-akasa-air-after-trial-court-used-ai",
+      "summary": "",
+      "impact": "",
+      "origin_name": "barandbench.com",
+      "category": "判例与学术",
+      "published_at": "2026-12-30",
+      "published_date_inferred": true,
+      "received_at": "2026-12-29T23:42:04.121Z"
+    },
     {
       "id": "feishu-auto:https://ipc.court.gov.cn/zh-cn/news/view-6386.html",
       "title": "最高法知产法庭二审认定AI系统DABUS不能作为专利法上的发明人（(2025)最高法知行终1112号）",
