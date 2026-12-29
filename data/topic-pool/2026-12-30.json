@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-29T22:15:39.100Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261229-d22af26e",
+      "title": "Chris Chen on leading through change | Legora",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-global-legora-blog-d22af26e09"
+      ],
+      "primary_source_urls": [
+        "https://legora.com/blog/chris-chen-on-leading-through-change"
+      ],
+      "angle_brief": "围绕「Chris Chen on leading through change | Legora」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-29T22:15:39.100Z"
+    },
+    {
+      "topic_id": "topic-20261229-ff4a6bca",
+      "title": "Neil Luthra and Vann Avedisian v. HIR Holdings, LP",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-ff4a6bca4d"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11457395/neil-luthra-and-vann-avedisian-v-hir-holdings-lp"
+      ],
+      "angle_brief": "围绕「Neil Luthra and Vann Avedisian v. HIR Holdings, LP」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-29T22:15:39.100Z"
+    }
+  ]
+}
