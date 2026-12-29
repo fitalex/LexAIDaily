@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-29T00:38:30.487Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261229-63bea82e",
+      "title": "派评 | 近期值得关注的 App - 少数派",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-sspai-home-63bea82ea2"
+      ],
+      "primary_source_urls": [
+        "https://sspai.com/post/121804"
+      ],
+      "angle_brief": "围绕「派评 | 近期值得关注的 App - 少数派」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-29T00:38:30.487Z"
+    },
+    {
+      "topic_id": "topic-20261229-0158fbe8",
+      "title": "Anthropic 在 Claude Desktop 里偷偷塞了加密设备扫描器：被抓包后只说“是测试”",
+      "category": "模型与技术",
+      "trigger_reasons": [
+        "multi_source_cross_report"
+      ],
+      "cross_source_count": 2,
+      "candidate_ids": [
+        "global-notion-grok-radar-0158fbe8f9",
+        "cn-cn-sspai-home-1ac24244a3"
+      ],
+      "primary_source_urls": [
+        "https://x.com/TokenGremlin/status/2137328450562380045",
+        "https://sspai.com/post/121835"
+      ],
+      "angle_brief": "围绕「Anthropic 在 Claude Desktop 里偷偷塞了加密设备扫描器：被抓包后只说“是测试”」拆解法律实务落地步骤与合规风险边界（触发：multi_source_cross_report）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-29T00:38:30.487Z"
+    },
+    {
+      "topic_id": "topic-20261229-f04e982e",
+      "title": "Eric Sanchez v. Quickserve AI, Inc.",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-f04e982e47"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11456647/eric-sanchez-v-quickserve-ai-inc"
+      ],
+      "angle_brief": "围绕「Eric Sanchez v. Quickserve AI, Inc.」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-29T00:38:30.487Z"
+    },
+    {
+      "topic_id": "topic-20261229-134bc52f",
+      "title": "教育的新目标，绝不是换套题来做 - 少数派",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-sspai-home-134bc52fad"
+      ],
+      "primary_source_urls": [
+        "https://sspai.com/post/121710"
+      ],
+      "angle_brief": "围绕「教育的新目标，绝不是换套题来做 - 少数派」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-29T00:38:30.487Z"
+    },
+    {
+      "topic_id": "topic-20261229-3c4f0690",
+      "title": "Anthropic v. Department of War (N.D. Cal.)",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-ai-lawsuit-tracker-rulings-3c4f0690cf"
+      ],
+      "primary_source_urls": [
+        "https://ailawsuittracker.com/cases/anthropic-pbc-v-u-s-department-of-war-3-26-cv-01996"
+      ],
+      "angle_brief": "围绕「Anthropic v. Department of War (N.D. Cal.)」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-29T00:38:30.487Z"
+    },
+    {
+      "topic_id": "topic-20261229-5c0696ba",
+      "title": "Getty Images v. Stability AI (UK)",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-ai-lawsuit-tracker-rulings-5c0696bab5"
+      ],
+      "primary_source_urls": [
+        "https://ailawsuittracker.com/cases/getty-images-v-stability-ai-uk-2025-ewhc-2863-ch"
+      ],
+      "angle_brief": "围绕「Getty Images v. Stability AI (UK)」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-29T00:38:30.487Z"
+    },
+    {
+      "topic_id": "topic-20261229-9dffbfc5",
+      "title": "Bartz v. Anthropic",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-ai-lawsuit-tracker-rulings-9dffbfc5d1"
+      ],
+      "primary_source_urls": [
+        "https://ailawsuittracker.com/cases/bartz-v-anthropic"
+      ],
+      "angle_brief": "围绕「Bartz v. Anthropic」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-29T00:38:30.487Z"
+    },
+    {
+      "topic_id": "topic-20261229-c753d125",
+      "title": "Itc Defense Corp. v. United States",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-c753d12593"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11456548/itc-defense-corp-v-united-states"
+      ],
+      "angle_brief": "围绕「Itc Defense Corp. v. United States」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-29T00:38:30.487Z"
+    }
+  ]
+}
