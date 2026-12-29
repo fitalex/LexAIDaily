@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cn-cn-junhe-reviews-e0a4d71c3d",
+    "region": "cn",
+    "source_id": "cn-junhe-reviews",
+    "source_name": "君合律师事务所·君合法评",
+    "source_domain": "www.junhe.com",
+    "source_url": "https://www.junhe.com/legal-updates/3246",
+    "published_at": "2026-12-28",
+    "collected_at": "2026-12-29T22:15:39.100Z",
+    "category": "实务与工具",
+    "title": "“AI老师”出错了，厂商需要负责吗？",
+    "summary": "一、引言近日，某媒体报道，某家长认为孩子使用的AI学习机存在“错题正判、正题错判”等问题，并在此基础上推送同类错误题目，导致孩子长期接触错误知识、固化错误逻辑，遂起诉厂商索赔。案件已由人民法院受理，具体事实和责任仍待法院查明和裁判。假如“AI老师”把错误答案讲得言之凿凿，把虚构的知识包装成确定结论，甚至围绕既有",
+    "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+    "practice_impact_is_ai_draft": true,
+    "fact_tier": "market_opinion",
+    "unverified": true,
+    "needs_human_check": false,
+    "high_risk_legal": false,
+    "headline": false,
+    "review_status": "pending_review"
+  }
+]
