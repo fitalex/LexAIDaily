@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-29T23:42:20.444Z",
+  "updated_at": "2026-12-30T23:57:58.444Z",
   "items": [
+    {
+      "id": "feishu-auto:https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762",
+      "title": "韩国PIPC发布《代理式AI个人信息处理指南》：AI代理自主处理，责任仍归企业",
+      "source_url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762",
+      "summary": "",
+      "impact": "",
+      "origin_name": "pipc.go.kr",
+      "category": "实务与工具",
+      "published_at": "2026-12-31",
+      "published_date_inferred": true,
+      "received_at": "2026-12-30T23:57:58.444Z"
+    },
     {
       "id": "feishu-auto:https://www.morganlewis.com/pubs/2026/12/illinois-proposes-ai-employment-notice-rules",
       "title": "伊利诺伊州公布AI雇佣告知拟议规则：年度告知、招聘广告披露、记录留存",
