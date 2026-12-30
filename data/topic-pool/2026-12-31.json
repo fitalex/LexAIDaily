@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-30T23:58:00.930Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261230-f2e6d090",
+      "title": "国家互联网信息办公室关于发布第二十批深度合成服务算法备案信息的公告_中央网络安全和信息化委员会办公室",
+      "category": "监管与合规",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-cac-wxzw-f2e6d090ca"
+      ],
+      "primary_source_urls": [
+        "https://www.cac.gov.cn/2026-12/30/c_1800390043368913.htm"
+      ],
+      "angle_brief": "围绕「国家互联网信息办公室关于发布第二十批深度合成服务算法备案信息的公告_中央网络安全和信息化委员会办公室」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-30T23:58:00.930Z"
+    },
+    {
+      "topic_id": "topic-20261230-efa492c1",
+      "title": "简析数据知识产权登记制度与应用",
+      "category": "实务与工具",
+      "trigger_reasons": [
+        "long_regulation_split"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "cn-cn-junhe-reviews-efa492c115"
+      ],
+      "primary_source_urls": [
+        "https://www.junhe.com/legal-updates/3250"
+      ],
+      "angle_brief": "围绕「简析数据知识产权登记制度与应用」拆解法律实务落地步骤与合规风险边界（触发：long_regulation_split）。",
+      "high_risk_legal": false,
+      "status": "queued",
+      "created_at": "2026-12-30T23:58:00.930Z"
+    },
+    {
+      "topic_id": "topic-20261230-4b95220b",
+      "title": "Dog photographer v. dog school (AI image made from a photo)",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-ai-lawsuit-tracker-rulings-4b95220bb0"
+      ],
+      "primary_source_urls": [
+        "https://ailawsuittracker.com/cases/dog-photographer-v-dog-school-ai-image-from-photo-olg-duesseldorf-i-20-w-2-26"
+      ],
+      "angle_brief": "围绕「Dog photographer v. dog school (AI image made from a photo)」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-30T23:58:00.930Z"
+    },
+    {
+      "topic_id": "topic-20261230-0a695820",
+      "title": "YuppTV, Inc. v. Lyca Media Ltd.",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-0a695820dc"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11458384/yupptv-inc-v-lyca-media-ltd"
+      ],
+      "angle_brief": "围绕「YuppTV, Inc. v. Lyca Media Ltd.」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-30T23:58:00.930Z"
+    },
+    {
+      "topic_id": "topic-20261230-9f2c3ca5",
+      "title": "Neil Luthra and Vann Avedisian v. HIR Holdings, LP",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-us-courtlistener-9f2c3ca57f"
+      ],
+      "primary_source_urls": [
+        "https://www.courtlistener.com/opinion/11457520/neil-luthra-and-vann-avedisian-v-hir-holdings-lp"
+      ],
+      "angle_brief": "围绕「Neil Luthra and Vann Avedisian v. HIR Holdings, LP」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-30T23:58:00.930Z"
+    }
+  ]
+}
