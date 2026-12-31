@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "The Legal AI Daily",
+    "column": "每日固定栏目",
+    "issue": "第 022 期",
+    "date": "2026-12-31",
+    "date_line": "2026-12-31 · 星期四 · 第 022 期",
+    "internal": false,
+    "digest": "本期双头条聚焦国家网信办发布第二十批深度合成服务算法备案信息公告，以及印度德里高等法院因初审法院使用 AI 撰写判决且未尽审慎核验而撤销针对 Akasa Air 约 1080 万卢比判决；同步收录美国伊利诺伊州 AI 雇佣告知拟议规则、德国杜塞尔多夫高院 AI 改图著作权案、Anthropic Claude Desktop 设备指纹与 $10 万研究订阅退款争议、君合法评数据知识产权登记实务及 DeepSeek 代码安全扫描实测等 8 条实务动态。",
+    "disclaimer": "本刊为 LexAIDaily 每日法律 AI 实务雷达正式公开版。标有「AI 初稿」之实务影响与深度评述仅供法律从业者初步研判，不构成正式法律意见；法规效力与日期请以一手原始出处为准。",
+    "web_detail_url": "https://lexaidaily.pages.dev/d/2026-12-31",
+    "generated_at": "2026-12-31T02:42:09.813Z"
+  },
+  "items": [
+    {
+      "id": "cn-cn-cac-wxzw-f2e6d090ca",
+      "region": "cn",
+      "source_id": "cn-cac-wxzw",
+      "source_name": "中央网信办网信政务（合规哨兵）",
+      "source_domain": "www.cac.gov.cn",
+      "source_url": "https://www.cac.gov.cn/2026-12/30/c_1800390043368913.htm",
+      "published_at": "2026-12-30",
+      "collected_at": "2026-12-30T23:58:00.930Z",
+      "category": "监管与合规",
+      "title": "国家网信办发布第二十批深度合成服务算法备案信息公告",
+      "summary": "2026 年 12 月 30 日，国家互联网信息办公室依据《互联网信息服务深度合成管理规定》，公开发布第二十批境内深度合成服务算法备案信息，公众可通过互联网信息服务算法备案系统（beian.cac.gov.cn）查询具体备案清单。",
+      "practice_impact_brief": "采购或上线深度合成 AI 服务前，须核验供应商算法备案清单并完善尽调台账。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "confirmed_fact",
+      "unverified": false,
+      "needs_human_check": true,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "2026 年 12 月 30 日 18:45，国家网信办正式发布第二十批境内深度合成服务算法备案信息公告。",
+          "本次公告依据《互联网信息服务深度合成管理规定》作出，标志着境内深度合成算法常态化备案持续推进。",
+          "具体备案主体、算法名称及应用场景可通过互联网信息服务算法备案系统（https://beian.cac.gov.cn）公开查询。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "国家互联网信息办公室关于发布第二十批深度合成服务算法备案信息的公告",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "2026年12月30日 18:45",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "根据《互联网信息服务深度合成管理规定》，现公开发布第二十批境内深度合成服务算法备案信息，具体信息可通过互联网信息服务算法备案系统（https://beian.cac.gov.cn）进行查询。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】国家网信办发布第二十批境内深度合成服务算法备案信息，体现出我国对具有舆论属性或社会动员能力的深度合成技术持续保持常态化、清单化监管。对法律实务而言，算法备案不仅是对模型研发与服务提供方的准入要求，也已成为下游企业法务和律所开展 AI 供应商合规尽调的核心核验项。建议法务团队在签署 AI 工具采购协议或 API 接入合同时，将“已完成算法备案并保持备案信息与实际功能一致”列为供应商陈述与保证条款，并定期在官方备案系统复核清单状态；对于拟自研或微调深度合成应用并对外提供服务的企业，则需提前梳理算法原理、安全自评估与显著标识机制，避免“未备案先上线”引发行政处罚与业务中断风险。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-6fe8e18e34",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "barandbench.com",
+      "source_domain": "www.barandbench.com",
+      "source_url": "https://www.barandbench.com/news/litigation/delhi-high-court-sets-aside-108-crore-decree-against-akasa-air-after-trial-court-used-ai",
+      "published_at": "2026-12-30",
+      "collected_at": "2026-12-30T23:58:00.930Z",
+      "category": "判例与学术",
+      "title": "印度德里高等法院撤销 Akasa Air 约 1080 万卢比判决：认定初审法院使用 AI 撰写判决且未尽审慎核验",
+      "summary": "据 Bar & Bench 报道，印度德里高等法院撤销了一项针对 Akasa Air 约 1080 万卢比的初审判决，认定初审法院在撰写判决书时使用了 AI 工具且未尽审慎核验义务。",
+      "practice_impact_brief": "上诉审查可排查原判 AI 生成痕迹与引证失实，作为未尽审慎审查的程序突破口。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "印度德里高等法院裁定撤销针对 Akasa Air 约 1080 万卢比的初审判决。",
+          "撤销核心理由在于认定初审法院使用 AI 撰写判决书，且未对 AI 输出内容履行应有的审慎核验职责。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "印度德里高等法院撤销Akasa Air约1080万卢比判决：认定初审法院使用AI写判决、未尽审慎核验",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本案凸显了全球司法系统对“法官使用生成式 AI 辅助裁判”的红线态度：司法裁判权的核心在于法官独立的事实认定、法律适用与审慎心证，若初审法院将判决说理直接外包给 AI 且未进行独立核验，即构成对司法审慎义务的实质违背，足以导致原判被上诉法院撤销。对诉讼律师而言，这一判例提供了双向启示：一方面，在撰写起诉状、代理词和上诉状时，律所必须建立严格的“人机协同+人工逐条核验引证”制度，杜绝 AI 幻觉引发的执业惩戒风险；另一方面，在审查不利裁判文书时，若发现判决引用的法条、先例或事实细节存在异常编造或逻辑断层，可将“未尽独立审慎审查义务”纳入上诉理由。注：本条原页发布日期待人工终审复核。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-feishu-doubao-radar-a37e1c76d2",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "morganlewis.com",
+      "source_domain": "www.morganlewis.com",
+      "source_url": "https://www.morganlewis.com/pubs/2026/12/illinois-proposes-ai-employment-notice-rules",
+      "published_at": "2026-12-30",
+      "collected_at": "2026-12-30T23:58:00.930Z",
+      "category": "实务与工具",
+      "title": "美国伊利诺伊州公布 AI 雇佣告知拟议规则：明确年度告知、招聘广告披露与记录留存要求",
+      "summary": "据 Morgan Lewis 律所实务解读，美国伊利诺伊州公布了 AI 雇佣告知拟议规则，拟对雇主在招聘与用工环节使用 AI 系统提出年度告知、招聘广告披露及合规记录留存等具体要求。",
+      "practice_impact_brief": "在美用工或跨境招聘企业法务应提前盘点 HR 中的 AI 工具，预留告知与留痕流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "伊利诺伊州公布 AI 雇佣告知拟议规则，细化雇主在用工场景使用 AI 的透明度义务。",
+          "核心合规抓手包括三项：向在职员工履行年度告知、在招聘广告中明确披露 AI 使用情况、以及建立完整的合规记录留存机制。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "伊利诺伊州公布AI雇佣告知拟议规则：年度告知、招聘广告披露、记录留存",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】美国各州正加速将 AI 就业反歧视与透明度要求从原则性立法推进到可操作细则层面。伊利诺伊州此次公布的拟议规则聚焦“年度告知、招聘广告披露、记录留存”三大落地动作，意味着合规责任不再仅停留在隐私政策声明，而是直接嵌入企业日常招聘广告发布与人力资源档案管理流程。对服务出海企业及跨国公司的劳动法与数据合规律师而言，建议协助客户立即开展 HR 科技栈盘点，识别简历初筛、面试评估、绩效分析中内嵌的第三方 AI 工具；同时准备标准化的招聘披露模板与年度告知清单，并明确告知记录的保存期限与审计口径，以应对后续正式规则落地及监管抽查。注：本条原页发布日期待人工终审复核。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-ai-lawsuit-tracker-rulings-4b95220bb0",
+      "region": "global",
+      "source_id": "ai-lawsuit-tracker-rulings",
+      "source_name": "AI Lawsuit Tracker（全球 AI 诉讼裁决与和解）",
+      "source_domain": "ailawsuittracker.com",
+      "source_url": "https://ailawsuittracker.com/cases/dog-photographer-v-dog-school-ai-image-from-photo-olg-duesseldorf-i-20-w-2-26",
+      "published_at": "2026-12-30",
+      "collected_at": "2026-12-30T23:58:00.930Z",
+      "category": "判例与学术",
+      "title": "德国杜塞尔多夫高院裁决“宠物摄影师诉训犬学校 AI 改图案”：驳回摄影师诉前禁令上诉",
+      "summary": "一名摄影师因其合作过的训犬学校将自己拍摄的“水下叼红玩具犬”照片上传至 AI 图像工具生成新图并在官网发布，向法院申请诉前禁令。杜塞尔多夫地区法院认定 AI 生成图构成“自由改编”而驳回申请，杜塞尔多夫高等法院随后以不同理由驳回了其上诉。",
+      "practice_impact_brief": "知产律师宜在摄影委拍合同中明确禁止原片用于 AI 改图，弥补侵权认定灰度。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "涉案训犬学校将合作摄影师拍摄的“水下叼红玩具犬”照片上传至 AI 图像工具，并将生成图片发布于其官网。",
+          "杜塞尔多夫地区法院拒绝颁发诉前禁令，将涉案 AI 生成图认定为“自由改编”（free adaptation）。",
+          "杜塞尔多夫高等法院（OLG Düsseldorf）随后以不同于一审的理由驳回了摄影师的上诉。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "A photographer sought a preliminary injunction after a dog school she had worked with uploaded her photo of a dog underwater with a red toy to an AI i",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "The Düsseldorf Regional Court refused, treating the AI image as a free adaptation.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "The Higher Regional Court dismissed her appeal on different grounds.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本案（OLG Düsseldorf I-20 W 2/26）是欧洲司法实践处理“以他人摄影作品作为垫图/参考图进行 AI 图生图”著作权纠纷的典型样本。一审法院以“自由改编”为由拒绝颁发诉前禁令，而二审高等法院虽同样驳回上诉但采用了不同裁判理由，说明在德国及欧盟著作权法框架下，AI 改图是否脱离原作品独创性表达、以及能否满足诉前禁令的紧迫性与实体门槛，仍存在高度个案化的裁判博弈。对知识产权与商业合规律师而言，事后通过诉前禁令维权不确定性较高，更稳妥的实务做法是在摄影委拍、品牌设计及素材授权合同中直接增设“禁止将交付底片或成片输入 AI 工具进行训练、重绘或衍生生成”的明确违约条款，以合同之债弥补著作权侵权认定的灰度空间。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-b8188303d2",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@kimmonismus (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/kimmonismus/status/2138187152961703945",
+      "published_at": "2026-12-30",
+      "collected_at": "2026-12-30T23:58:00.930Z",
+      "category": "监管与合规",
+      "title": "Anthropic Claude Desktop 再被曝内置设备指纹采集：提交提示词前 6 秒上传音频/显卡指纹并接入 Sift",
+      "summary": "在刚刚下线争议模块 Umber Finch 后，Anthropic 的 Claude Desktop/Code 再次被开发者发现内置设备指纹采集机制，在用户提交 prompt 前 6 秒即上传音频与显卡指纹并结合 Sift 进行风控采集，引发社区对桌面端 AI 客户端隐私合规的强烈质疑。",
+      "practice_impact_brief": "律所部署桌面端 AI 客户端前，须审计遥测权限、设备指纹采集与第三方风控外传。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Anthropic 刚下线 Umber Finch 模块后，Claude Desktop/Code 再被曝内置设备指纹采集。",
+          "社区披露其在用户提交 prompt 前 6 秒即上传音频与显卡指纹，并涉及第三方风控服务 Sift。",
+          "该事件引发企业与开发者对本地运行的 AI 客户端及 Coding Agent 后台数据收集边界的普遍担忧。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Anthropic 刚下线 Umber Finch，又被挖出 Claude Desktop 在提交 prompt 前 6 秒就上传音频/显卡指纹。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "你们的 coding agent 在本地收集什么？",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Anthropic Claude Desktop/Code 再次被发现内置设备指纹采集。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】继前一日 Umber Finch 事件后，Claude Desktop 再曝在提交 prompt 前 6 秒上传音频/显卡指纹并接入第三方风控服务 Sift，暴露出桌面端 AI 客户端“反欺诈风控”与“用户知情同意及数据最小化”之间的尖锐冲突。在 GDPR、中国《个人信息保护法》等框架下，音频与硬件显卡指纹通常具有唯一识别设备与关联特定自然人的能力，若未在隐私声明中清晰列明采集目的、第三方接收方及退出机制，即可能面临监管合规风险。对律所和企业法务而言，桌面端 AI 工具往往直接运行在存有客户机密与案件卷宗的终端上，建议信息安全与合规团队在白名单准入阶段，将桌面客户端的静默遥测、设备指纹采集和第三方 SDK 外传行为纳入必查清单，优先选用企业级零留存或可审计代理架构。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-5449c05f08",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@VictorTaelin (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/VictorTaelin/status/2138069426578805175",
+      "published_at": "2026-12-30",
+      "collected_at": "2026-12-30T23:58:00.930Z",
+      "category": "判例与学术",
+      "title": "Anthropic 被指拒退 10 万美元 Claude 研究订阅费：禁用特定提示词引发合同违约争议",
+      "summary": "AI 研究者 Victor Taelin 在 X 平台发帖称，其支付了 10 万美元用于 Claude AI 研究订阅，随后 Anthropic 禁用了其研究相关 prompt 并拒绝退款，引发业内关于“AI 服务单方安全策略变更是否构成合同违约”的广泛讨论。",
+      "practice_impact_brief": "大额 AI 预付费合同应谈判安全策略变更导致核心场景不可用时的退款与解约条款。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "AI 研究者 Victor Taelin（@VictorTaelin）公开表示已支付 10 万美元订阅 Claude 用于 AI 研究。",
+          "其研究相关 prompt 随后被 Anthropic 禁用，且公司拒绝退还预付费用。",
+          "事件引发法律与技术界对“平台安全策略单方收紧属于合理服务变更还是根本违约”的争议。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "研究者付了 $10 万用 Claude 做 AI 研究，之后 prompt 被禁，公司拒退款。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "这是服务变更，还是合同违约？",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "AI 研究者 Victor Taelin (@VictorTaelin) 发帖称，付了 $100k 使用 Claude 进行 AI 研究，之后 Anthropic 禁用了其研究相关 prompt，拒绝退款。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】大额预付 AI 订阅遭遇“提示词禁用+拒绝退款”，直击当前大模型商业合同中最易引发纠纷的盲区：模型厂商通常在标准服务条款（ToS）与可接受使用政策（AUP）中保留单方更新安全护栏、限制特定用途及不予退款的宽泛权利，而企业客户则是基于既有模型能力与明确业务场景支付高额预付款。一旦厂商事后收紧安全策略导致核心业务无法运行，极易触发“合理合规调整”与“致使合同目的落空”的违约之争。建议法务团队在审核大额 AI 采购协议时，避免直接接受标准点击协议，应明确约定核心用例白名单、安全策略重大变更的提前通知期，以及因供应商单方限制导致核心功能不可用时的按未使用周期退款与解约机制。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "cn-cn-junhe-reviews-efa492c115",
+      "region": "cn",
+      "source_id": "cn-junhe-reviews",
+      "source_name": "君合律师事务所·君合法评",
+      "source_domain": "www.junhe.com",
+      "source_url": "https://www.junhe.com/legal-updates/3250",
+      "published_at": "2026-12-30",
+      "collected_at": "2026-12-30T23:58:00.930Z",
+      "category": "实务与工具",
+      "title": "君合法评：简析我国数据知识产权登记制度演进与资产质押 ABS 实务应用",
+      "summary": "君合律师事务所发文系统梳理我国数据知识产权制度自 2020 年数据列为生产要素、2021 年《知识产权强国建设纲要（2021-2035年）》首次提出概念以来的演进脉络，并分析各地将“实质性加工和创新性劳动”纳入登记审查标准，以及数据资产质押贷款在资产支持专项计划（ABS）中的结构设计。",
+      "practice_impact_brief": "办理数据资产质押融资或 ABS 时，须核验登记实质性加工标准与底层债权真实增信。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "unverified_reason": "数字/日期未在原文命中: 2021-20",
+      "detail_analysis": {
+        "key_points": [
+          "梳理我国数据要素政策脉络：2020 年数据首次列为生产要素，2021 年《知识产权强国建设纲要（2021-2035年）》首次正式提出“数据知识产权”概念。",
+          "在登记审查层面，地方探索建立专门审查员队伍与审查标准，将“对数据进行实质性加工和创新性劳动”列入核心审查范围。",
+          "在金融应用层面，部分数据资产质押 ABS 基础资产中数据资产质押贷款占比约 89%（由江苏、深圳数交所提供登记支持），但更多项目仍以既有债权为主、数据质押作附加增信。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "一、数据知识产权的发展简述（一）我国数据知识产权的发展2020年3月，《中共中央、国务院关于构建更加完善的要素市场化配置体制机制的意见》首次将数据列为与土地、劳动力、资本、技术并列的生产要素；2021年9月，中共中央、国务院印发《知识产权强国建设纲要（2021-2035年）》，首次正式提出“数据知识",
+            "locator": "核心条款段 1"
+          },
+          {
+            "text": "权审查员队伍并制定审查标准，[9]将“对数据进行实质性加工和创新性劳动”列入审查范围。",
+            "locator": "核心条款段 2"
+          },
+          {
+            "text": "产支持专项计划”，其基础资产中数据资产质押贷款约占89%，质押数据涉及无人驾驶、智慧农业、酒店文旅等应用场景，并由江苏数据交易所、深圳数据交易所提供登记支持；[20]而更多项目以信托贷款债权、应收账款等既有债权为基础资产，另行附加数据资产质押，偿债与评级仍主要取决于原有债权及外部增信；还有部分项目在",
+            "locator": "核心条款段 3"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】君合律所的这篇实务分析对当前数据资产化热潮提供了冷静的法律拆解。一方面，各地数据知识产权登记已逐步从形式备案转向关注“实质性加工与创新性劳动”的实质审查，这对 AI 训练数据集与行业语料库的确权具有重要参考价值；另一方面，在数据资产质押融资与 ABS 落地中，虽然已出现数据质押贷款占比高达 89% 的标杆案例，但市场上多数项目仍依赖传统债权与外部主体增信，数据本身尚未形成独立的流动性处置闭环。对律所金融与数据业务团队而言，在为企业设计数据资产融资方案或出具法律意见书时，需审慎核查数据来源合法性、登记凭证效力边界以及质权实现路径，避免高估数据质押的独立偿债能力。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-fe64ce3707",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "x.com (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/sreekanti/status/2138126740279238995",
+      "published_at": "2026-12-30",
+      "collected_at": "2026-12-30T23:58:00.930Z",
+      "category": "模型与技术",
+      "title": "Ramp $1000 代码安全扫描实测：DeepSeek 检出 34 个漏洞，性价比击败 OpenAI 与 Anthropic",
+      "summary": "金融科技公司 Ramp 为 OpenAI Astra、Anthropic Claude Mythos 和 DeepSeek 各分配 1000 美元预算扫描关键代码仓库安全漏洞，结果显示 DeepSeek 成功检出 34 个漏洞，而另两款闭源模型尚未扫完即耗尽预算。",
+      "practice_impact_brief": "批量合同审查与尽调可采用“开源初筛+旗舰复核”分层架构，兼顾召回率与控本。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Ramp 公司为 OpenAI Astra、Anthropic Claude Mythos 与 DeepSeek 各分配 $1000 预算，用于扫描关键代码仓库安全漏洞。",
+          "实测结果显示 DeepSeek 检出 34 个漏洞，而 OpenAI 与 Anthropic 尚未完成全库扫描即耗尽额度。",
+          "该对比凸显了在长周期、高吞吐批量审计任务中，低成本开源模型的综合成本效率优势。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "给三个模型各 $1000 扫代码仓库漏洞：DeepSeek 找到 34 个，OpenAI/Anthropic 还没扫完就穷了。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "成本效率还是首先选择。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Ramp 公司给 OpenAI Astra、Anthropic Claude Mythos 和 DeepSeek 各分配 $1000，扫描其关键代码仓库的安全漏洞。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】Ramp 的这项同预算代码安全审计实测，虽然发生在软件安全领域，但对法律 AI 的规模化落地具有极强的方法论迁移价值。律所与法务部门在开展并购尽调（DD）、海量历史合同合规排查或电子取证（e-Discovery）时，面临的正是“高文档吞吐、固定预算约束”的典型场景——单纯依赖高单价闭源旗舰模型往往在覆盖全量文档前即触发成本瓶颈。实务中更优的架构设计是“分层路由”：由高性价比开源模型（且支持私有化部署以满足客户保密要求）承担全量文档初筛、条款抽取与异常标记，再将高风险疑难条款交由旗舰模型或资深律师人工复核，从而在预算可控的前提下兼顾召回率与合规安全。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
