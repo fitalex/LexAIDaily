@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-31T21:53:32.188Z",
+  "topics": [
+    {
+      "topic_id": "topic-20261231-714326be",
+      "title": "Starbuck v. Meta Platforms",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-ai-lawsuit-tracker-rulings-714326be3d"
+      ],
+      "primary_source_urls": [
+        "https://ailawsuittracker.com/cases/starbuck-v-meta-platforms-n-a-filed-april-28-2025-docket-not-publicly-confirmed"
+      ],
+      "angle_brief": "围绕「Starbuck v. Meta Platforms」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-31T21:53:32.188Z"
+    },
+    {
+      "topic_id": "topic-20261231-97b7f71a",
+      "title": "EEOC v. iTutorGroup et al.",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-ai-lawsuit-tracker-rulings-97b7f71af8"
+      ],
+      "primary_source_urls": [
+        "https://ailawsuittracker.com/cases/eeoc-v-itutorgroup-et-al-1-22-cv-02565"
+      ],
+      "angle_brief": "围绕「EEOC v. iTutorGroup et al.」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-31T21:53:32.188Z"
+    },
+    {
+      "topic_id": "topic-20261231-08e2ac3a",
+      "title": "Thaler v. Comptroller-General (DABUS, UK)",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-ai-lawsuit-tracker-rulings-08e2ac3acf"
+      ],
+      "primary_source_urls": [
+        "https://ailawsuittracker.com/cases/thaler-v-comptroller-general-dabus-uksc-2023-49"
+      ],
+      "angle_brief": "围绕「Thaler v. Comptroller-General (DABUS, UK)」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-31T21:53:32.188Z"
+    },
+    {
+      "topic_id": "topic-20261231-53b9b83f",
+      "title": "Thaler v. Perlmutter (AI authorship)",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-ai-lawsuit-tracker-rulings-53b9b83faf"
+      ],
+      "primary_source_urls": [
+        "https://ailawsuittracker.com/cases/thaler-v-perlmutter-1-22-cv-01564"
+      ],
+      "angle_brief": "围绕「Thaler v. Perlmutter (AI authorship)」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-31T21:53:32.188Z"
+    },
+    {
+      "topic_id": "topic-20261231-a0e37b4f",
+      "title": "Thaler v. Vidal (DABUS, AI inventorship)",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-ai-lawsuit-tracker-rulings-a0e37b4f79"
+      ],
+      "primary_source_urls": [
+        "https://ailawsuittracker.com/cases/thaler-v-vidal-dabus-1-20-cv-00903"
+      ],
+      "angle_brief": "围绕「Thaler v. Vidal (DABUS, AI inventorship)」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-31T21:53:32.188Z"
+    },
+    {
+      "topic_id": "topic-20261231-a1347041",
+      "title": "DABUS before the Federal Court of Justice (AI as inventor, Germany)",
+      "category": "判例与学术",
+      "trigger_reasons": [
+        "high_risk_legal_tag"
+      ],
+      "cross_source_count": 1,
+      "candidate_ids": [
+        "global-ai-lawsuit-tracker-rulings-a1347041eb"
+      ],
+      "primary_source_urls": [
+        "https://ailawsuittracker.com/cases/dabus-federal-court-of-justice-germany-x-zb-5-22"
+      ],
+      "angle_brief": "围绕「DABUS before the Federal Court of Justice (AI as inventor, Germany)」拆解法律实务落地步骤与合规风险边界（触发：high_risk_legal_tag）。",
+      "high_risk_legal": true,
+      "status": "queued",
+      "created_at": "2026-12-31T21:53:32.188Z"
+    }
+  ]
+}
