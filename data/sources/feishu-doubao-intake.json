@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01T23:45:13.978Z",
+  "updated_at": "2027-01-01T23:45:33.827Z",
   "items": [
+    {
+      "id": "feishu-auto:https://36kr.com/p/4131708917573127",
+      "title": "面壁智能法律AI落地：行政复议垂直大模型覆盖北京17个区级司法局",
+      "source_url": "https://36kr.com/p/4131708917573127",
+      "summary": "",
+      "impact": "",
+      "origin_name": "36kr.com",
+      "category": "模型与技术",
+      "published_at": "2027-01-02",
+      "published_date_inferred": true,
+      "received_at": "2027-01-01T23:45:33.827Z"
+    },
     {
       "id": "feishu-auto:https://www.debevoisedatablog.com/wp-content/uploads/sites/2/2026/12/STAAR_3.0_Beta_Brochure_December-2026.pdf",
       "title": "Debevoise推出STAAR 3.0企业AI风险评估订阅，2027年1月开放首批测试",
