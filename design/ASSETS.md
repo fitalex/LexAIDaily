@@ -477,7 +477,7 @@
 - **文件路径**：`design/assets/covers/2027-01-01-wechat-cover.jpg`
 - **所属分类**：监管与合规（`regulation`）
 - **分辨率与比例**：900 × 383（2.35:1 公众号封面）
-- **文件大小**：72.58 KiB (74,325 bytes)
+- **文件大小**：70.73 KiB (72,424 bytes)
 - **生成与后处理工具**：cover-v1 Overlay on 2026-12-31-regulation-global-notion-grok-radar-b8188303d2.webp (reused 2026-12-31)
 - **生成日期**：2027-01-01
 - **授权状态**：AI 生成原创（根据 D-014 授权，标注「AI 生成」）
