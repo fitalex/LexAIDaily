@@ -434,6 +434,85 @@ describe("Standalone WeChat Cover Generator (cover-v1)", () => {
     assert.ok(Number(m[1]) < 90, `超宽手动钩子应自动缩字防溢出，实际 ${m[1]}px`);
   });
 
+  it("rejects repeated generic cover fallback clichés and off-topic hooks unrelated to the selected text title", async () => {
+    // Generic fallback cliché "AI合规冲击一线" must be blocked
+    assert.equal(validateHookLine("AI合规冲击一线").valid, false);
+
+    // Off-topic hooks unrelated to selected text title must be rejected
+    const offTopic = validateHookLines(["多Agent目标漂移", "权限如何锁死？"], {
+      sourceTitle: "韩国PIPC发布《代理式AI个人信息处理指南》：AI代理自主处理，责任仍归企业",
+    });
+    assert.equal(offTopic.valid, false);
+    assert.ok(offTopic.reasons.includes("off_topic_from_title"));
+
+    // Consecutive recent real daily titles must produce distinct, title-anchored cover hooks (never repeating)
+    const consecutiveTitles = [
+      {
+        title: "中国将国家 AI 法草案提交全国人大常委会初次审议",
+        expectOneOf: ["草案", "AI法"],
+      },
+      {
+        title: "国家网信办发布第二十批深度合成服务算法备案信息公告",
+        expectOneOf: ["备案", "第20批"],
+      },
+      {
+        title: "韩国PIPC发布《代理式AI个人信息处理指南》：AI代理自主处理，责任仍归企业",
+        expectExact: ["AI代理自主处理", "责任仍归企业"],
+      },
+    ];
+
+    const seenPairs = new Set();
+    for (const tc of consecutiveTitles) {
+      const hooks = buildDeterministicHookLines(tc.title, {
+        items: [
+          {
+            category: "监管与合规",
+            title: "其他不相关条目：某AI公司被判赔5万元",
+          },
+        ],
+      });
+      const check = validateHookLines(hooks, { sourceTitle: tc.title });
+      assert.equal(check.valid, true, `标题「${tc.title}」校验失败：${JSON.stringify(hooks)} (${check.reasons.join(", ")})`);
+      assert.equal(hooks.includes("AI合规冲击一线"), false);
+      const pairKey = hooks.join("|");
+      assert.equal(seenPairs.has(pairKey), false, `连续两期封面钩子重复：${pairKey}`);
+      seenPairs.add(pairKey);
+      if (tc.expectExact) {
+        assert.deepEqual(hooks, tc.expectExact);
+      }
+      if (tc.expectOneOf) {
+        const joined = hooks.join("");
+        assert.ok(
+          tc.expectOneOf.some((kw) => joined.includes(kw)),
+          `封面钩子未命中文字标题关键词 ${JSON.stringify(tc.expectOneOf)}：${JSON.stringify(hooks)}`,
+        );
+      }
+    }
+
+    // LLM returning off-topic hooks triggers retry and repairs to title-anchored hooks
+    const validMetaphor =
+      "a monumental sculpted marble courthouse pillar encircled by a razor-sharp glowing vermilion-red geometric containment ring on the right side";
+    let calls = 0;
+    const plan = await planCoverCreative({
+      title: "韩国PIPC发布《代理式AI个人信息处理指南》：AI代理自主处理，责任仍归企业",
+      env: { OPENAI_API_KEY: "test-key", OPENAI_BASE_URL: "https://mock.local/v1", OPENAI_MODEL: "mock" },
+      fetchImpl: async () => {
+        calls += 1;
+        const payload =
+          calls === 1
+            ? { hook_lines: ["AI合规冲击一线", "法律红线在哪？"], visual_metaphor: validMetaphor }
+            : { hook_lines: ["AI代理自主处理", "责任仍归企业"], visual_metaphor: validMetaphor };
+        return new Response(
+          JSON.stringify({ choices: [{ message: { content: JSON.stringify(payload) } }] }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      },
+    });
+    assert.equal(calls, 2);
+    assert.equal(plan.source, "llm");
+    assert.deepEqual(plan.hookLines, ["AI代理自主处理", "责任仍归企业"]);
+  });
+
   it("parses CLI arguments cleanly", () => {
     const parsed = parseCliArgs([
       "--date",
