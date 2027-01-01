@@ -1,7 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-30T23:57:58.444Z",
+  "updated_at": "2027-01-01T23:45:13.978Z",
   "items": [
+    {
+      "id": "feishu-auto:https://www.debevoisedatablog.com/wp-content/uploads/sites/2/2026/12/STAAR_3.0_Beta_Brochure_December-2026.pdf",
+      "title": "Debevoise推出STAAR 3.0企业AI风险评估订阅，2027年1月开放首批测试",
+      "source_url": "https://www.debevoisedatablog.com/wp-content/uploads/sites/2/2026/12/STAAR_3.0_Beta_Brochure_December-2026.pdf",
+      "summary": "",
+      "impact": "",
+      "origin_name": "debevoisedatablog.com",
+      "category": "实务与工具",
+      "published_at": "2027-01-02",
+      "published_date_inferred": true,
+      "received_at": "2027-01-01T23:45:13.978Z"
+    },
     {
       "id": "feishu-auto:https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762",
       "title": "韩国PIPC发布《代理式AI个人信息处理指南》：AI代理自主处理，责任仍归企业",
@@ -373,54 +385,6 @@
       "published_at": "2026-12-20",
       "published_date_inferred": true,
       "received_at": "2026-12-19T23:31:22.605Z"
-    },
-    {
-      "id": "feishu-auto:https://www.isc.org.cn/article/31457124546113536.html",
-      "title": "中国互联网协会发布《法律从业人员人工智能使用与培训规范》T/ISC 0189—2026",
-      "source_url": "https://www.isc.org.cn/article/31457124546113536.html",
-      "summary": "",
-      "impact": "",
-      "origin_name": "isc.org.cn",
-      "category": "实务与工具",
-      "published_at": "2026-12-19",
-      "published_date_inferred": true,
-      "received_at": "2026-12-18T23:33:29.069Z"
-    },
-    {
-      "id": "feishu-auto:https://news.ifeng.com/c/8yu3aWtlg83",
-      "title": "郑州中原区法院 AI 换脸小程序肖像权案：博主视频被用作付费换脸模板，判赔3500元",
-      "source_url": "https://news.ifeng.com/c/8yu3aWtlg83",
-      "summary": "",
-      "impact": "",
-      "origin_name": "news.ifeng.com",
-      "category": "判例与学术",
-      "published_at": "2026-12-19",
-      "published_date_inferred": true,
-      "received_at": "2026-12-18T23:33:08.462Z"
-    },
-    {
-      "id": "feishu-auto:https://m.gmw.cn/2026-12/17/content_1304596122.htm",
-      "title": "张家界 AI 伪造玻璃桥坍塌视频造谣案（马某某获刑8个月）",
-      "source_url": "https://m.gmw.cn/2026-12/17/content_1304596122.htm",
-      "summary": "",
-      "impact": "",
-      "origin_name": "m.gmw.cn",
-      "category": "实务与工具",
-      "published_at": "2026-12-18",
-      "published_date_inferred": true,
-      "received_at": "2026-12-18T06:55:44.159Z"
-    },
-    {
-      "id": "feishu-auto:https://www.lawyersweekly.com.au/sme-law/45751-are-ai-native-law-firms-taking-over",
-      "title": "这是测试标题",
-      "source_url": "https://www.lawyersweekly.com.au/sme-law/45751-are-ai-native-law-firms-taking-over",
-      "summary": "",
-      "impact": "",
-      "origin_name": "lawyersweekly.com.au",
-      "category": "实务与工具",
-      "published_at": "2026-12-18",
-      "published_date_inferred": true,
-      "received_at": "2026-12-18T03:56:01.343Z"
     }
   ]
 }
