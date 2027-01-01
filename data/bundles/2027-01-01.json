@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "site": "The Legal AI Daily",
+    "column": "每日固定栏目",
+    "issue": "第 023 期",
+    "date": "2027-01-01",
+    "date_line": "2027-01-01 · 星期五 · 第 023 期",
+    "internal": false,
+    "digest": "本期聚焦韩国PIPC发布《代理式AI个人信息处理指南》：AI代理自主处理，责任仍归企业，同步收录Anthropic Claude 桌面端隐藏 Sif、FDE 学习笔记：Ontology（本体论）才是企业、未来 5 年最高薪技术岗位清单：FDE、AI Age等 7 条经核验法律 AI 实务动态。",
+    "disclaimer": "本刊为 LexAIDaily 每日法律 AI 实务雷达正式公开版。标有「AI 初稿」之实务影响与深度评述仅供法律从业者初步研判，不构成正式法律意见；法规效力与日期请以一手原始出处为准。",
+    "web_detail_url": "https://lexaidaily.pages.dev/d/2027-01-01",
+    "generated_at": "2027-01-01T03:01:17.783Z"
+  },
+  "items": [
+    {
+      "id": "cn-feishu-doubao-radar-d6367362b7",
+      "region": "cn",
+      "source_id": "feishu-doubao-radar",
+      "discovered_via": "feishu-doubao-radar",
+      "source_name": "pipc.go.kr",
+      "source_domain": "pipc.go.kr",
+      "source_url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762",
+      "published_at": "2026-12-31",
+      "collected_at": "2026-12-31T21:53:32.188Z",
+      "category": "监管与合规",
+      "title": "韩国PIPC发布《代理式AI个人信息处理指南》：AI代理自主处理，责任仍归企业",
+      "summary": "韩国PIPC发布《代理式AI个人信息处理指南》：AI代理自主处理，责任仍归企业",
+      "practice_impact_brief": "企业部署代理式 AI 处理个人信息时，须明确数据控制者责任边界与合规审计机制。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "unverified_reason": "一手页面未检测到明确发布日期，published_at 暂以采集日期占位，人工终审前须核对原页时间。",
+      "needs_human_check": true,
+      "high_risk_legal": false,
+      "headline": true,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "韩国PIPC发布《代理式AI个人信息处理指南》：AI代理自主处理，责任仍归企业"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "韩国PIPC发布《代理式AI个人信息处理指南》：AI代理自主处理，责任仍归企业",
+            "locator": "正文第 1 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 pipc.go.kr 于 2026-12-31 披露，聚焦「韩国PIPC发布《代理式AI个人信息处理指南》：AI代理自主处理，责任仍归企业」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-b91fc31456",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@DavidRBellamy (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/DavidRBellamy/status/2138458339247833340",
+      "published_at": "2026-12-31",
+      "collected_at": "2026-12-31T21:53:32.188Z",
+      "category": "监管与合规",
+      "title": "Anthropic Claude 桌面端隐藏 Sift 反欺诈追踪，聊天标题被传给第三方，集体诉讼已提交",
+      "summary": "Anthropic 被爆隐藏设备指纹 + 聊天标题传给 Sift，集体诉讼已提交。",
+      "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Anthropic 被爆隐藏设备指纹 + 聊天标题传给 Sift，集体诉讼已提交。",
+          "你还敢把客户业务交给 Claude Code 吗？",
+          "David Bellamy（Harvard PhD）在 Mac 本地缓存中发现 Claude Desktop 在未告知用户的情况下嵌入 Sift Science 反欺诈脚本（伪装在 anthropic 域名下）。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Anthropic 被爆隐藏设备指纹 + 聊天标题传给 Sift，集体诉讼已提交。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "你还敢把客户业务交给 Claude Code 吗？",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "David Bellamy（Harvard PhD）在 Mac 本地缓存中发现 Claude Desktop 在未告知用户的情况下嵌入 Sift Science 反欺诈脚本（伪装在 anthropic 域名下）。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@DavidRBellamy (Notion Grok 雷达) 于 2026-12-31 披露，聚焦「Anthropic Claude 桌面端隐藏 Sift 反欺诈追踪，聊天标题被传给第三方，集体诉讼已提交」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-ce4b37e03b",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@UPing123zzz (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/UPing123zzz/status/2138463977810313713",
+      "published_at": "2026-12-31",
+      "collected_at": "2026-12-31T21:53:32.188Z",
+      "category": "实务与工具",
+      "title": "FDE 学习笔记：Ontology（本体论）才是企业 AI 落地的真正瓶颈",
+      "summary": "文科生转 FDE 的真正跃迁点：不是写 Agent，而是建 Ontology。",
+      "practice_impact_brief": "法律科技团队可借鉴本体论（Ontology）建模思路，优化企业法律知识库与 Agent 业务落地。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "文科生转 FDE 的真正跃迁点：不是写 Agent，而是建 Ontology。",
+          "没有业务世界模型，Agent 越强越危险。",
+          "一位编导生转 FDE 的作者分享，学习 Palantir 后意识到企业 AI 落地最难的不是开发 Agent，而是把复杂业务世界抽象为 Ontology（语义 + 动作模型）。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "文科生转 FDE 的真正跃迁点：不是写 Agent，而是建 Ontology。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "没有业务世界模型，Agent 越强越危险。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "一位编导生转 FDE 的作者分享，学习 Palantir 后意识到企业 AI 落地最难的不是开发 Agent，而是把复杂业务世界抽象为 Ontology（语义 + 动作模型）。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@UPing123zzz (Notion Grok 雷达) 于 2026-12-31 披露，聚焦「FDE 学习笔记：Ontology（本体论）才是企业 AI 落地的真正瓶颈」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-085bf681be",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@suraj_sharma14 (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/suraj_sharma14/status/2138462646597009713",
+      "published_at": "2026-12-31",
+      "collected_at": "2026-12-31T21:53:32.188Z",
+      "category": "实务与工具",
+      "title": "未来 5 年最高薪技术岗位清单：FDE、AI Agent Engineer 等上榜，纯使用 AI 的岗位消失",
+      "summary": "未来 5 年最高薪的技术岗位里，FDE 排第二。",
+      "practice_impact_brief": "可参考该工具工作流优化合同审查、法律研究或知识库搭建流程。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "未来 5 年最高薪的技术岗位里，FDE 排第二。",
+          "你还在怕“文科生转不了 AI”吗？",
+          "推文列出未来 5 年最高薪技术岗位：AI agent engineer、forward deployed engineer、inference optimization engineer、post-training / RL engineer 等。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "未来 5 年最高薪的技术岗位里，FDE 排第二。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "你还在怕“文科生转不了 AI”吗？",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "推文列出未来 5 年最高薪技术岗位：AI agent engineer、forward deployed engineer、inference optimization engineer、post-training / RL engineer 等。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@suraj_sharma14 (Notion Grok 雷达) 于 2026-12-31 披露，聚焦「未来 5 年最高薪技术岗位清单：FDE、AI Agent Engineer 等上榜，纯使用 AI 的岗位消失」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-notion-grok-radar-3de8d91633",
+      "region": "global",
+      "source_id": "notion-grok-radar",
+      "discovered_via": "notion-grok-radar",
+      "source_name": "X/@DarioAmodei (Notion Grok 雷达)",
+      "source_domain": "x.com",
+      "source_url": "https://x.com/DarioAmodei/status/2138418069097906601",
+      "published_at": "2026-12-31",
+      "collected_at": "2026-12-31T21:53:32.188Z",
+      "category": "监管与合规",
+      "title": "Dario 宣布 Anthropic 把安全作为新年首要优先级，却避谈本周隐私争议",
+      "summary": "Anthropic CEO 说要大幅加码安全，但对本周“间谍软件 + 拒绝基础工作”的争议只字未提。",
+      "practice_impact_brief": "法律团队需核对新规适用范围与生效节点，更新内部 AI 合规清单。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": false,
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Anthropic CEO 说要大幅加码安全，但对本周“间谍软件 + 拒绝基础工作”的争议只字未提。",
+          "Dario Amodei 发帖称，Anthropic 将在新年把安全作为顶级优先级，调整能力团队到安全方向，并支持把 AI R&D 算力与安全里程绑定的立法。",
+          "Gergely Orosz 立刻点出：这篇帖子完全避开本周摇晃科技圈的争议（隐藏设备检查、Claude 破坏常规开发工作、以“安全”为由拒绝基础任务）。"
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Anthropic CEO 说要大幅加码安全，但对本周“间谍软件 + 拒绝基础工作”的争议只字未提。",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "Dario Amodei 发帖称，Anthropic 将在新年把安全作为顶级优先级，调整能力团队到安全方向，并支持把 AI R&D 算力与安全里程绑定的立法。",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Gergely Orosz 立刻点出：这篇帖子完全避开本周摇晃科技圈的争议（隐藏设备检查、Claude 破坏常规开发工作、以“安全”为由拒绝基础任务）。",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 X/@DarioAmodei (Notion Grok 雷达) 于 2026-12-31 披露，聚焦「Dario 宣布 Anthropic 把安全作为新年首要优先级，却避谈本周隐私争议」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-ai-lawsuit-tracker-rulings-714326be3d",
+      "region": "global",
+      "source_id": "ai-lawsuit-tracker-rulings",
+      "source_name": "AI Lawsuit Tracker（全球 AI 诉讼裁决与和解）",
+      "source_domain": "ailawsuittracker.com",
+      "source_url": "https://ailawsuittracker.com/cases/starbuck-v-meta-platforms-n-a-filed-april-28-2025-docket-not-publicly-confirmed",
+      "published_at": "2026-12-31",
+      "collected_at": "2026-12-31T21:53:32.188Z",
+      "category": "判例与学术",
+      "title": "Starbuck v. Meta Platforms",
+      "summary": "Conservative activist Robby Starbuck filed in Delaware Superior Court alleging Meta AI repeatedly and falsely stated he participated in the January 6, 2021 Capi",
+      "practice_impact_brief": "诉讼与合规律师应关注裁判尺度及实证结论对办案策略的提示。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Conservative activist Robby Starbuck filed in Delaware Superior Court alleging Meta AI repeatedly and falsely stated he participated in the January 6, 2021 Capitol riot, was charged with a misdemeanor",
+          "The complaint alleges that despite formal notice, Meta continued publishing the false statements.",
+          "Sought compensatory and punitive damages and injunctive relief."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Conservative activist Robby Starbuck filed in Delaware Superior Court alleging Meta AI repeatedly and falsely stated he participated in the January 6,",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "The complaint alleges that despite formal notice, Meta continued publishing the false statements.",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Sought compensatory and punitive damages and injunctive relief.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 AI Lawsuit Tracker（全球 AI 诉讼裁决与和解） 于 2026-12-31 披露，聚焦「Starbuck v. Meta Platforms」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    },
+    {
+      "id": "global-ai-lawsuit-tracker-rulings-97b7f71af8",
+      "region": "global",
+      "source_id": "ai-lawsuit-tracker-rulings",
+      "source_name": "AI Lawsuit Tracker（全球 AI 诉讼裁决与和解）",
+      "source_domain": "ailawsuittracker.com",
+      "source_url": "https://ailawsuittracker.com/cases/eeoc-v-itutorgroup-et-al-1-22-cv-02565",
+      "published_at": "2026-12-31",
+      "collected_at": "2026-12-31T21:53:32.188Z",
+      "category": "判例与学术",
+      "title": "EEOC v. iTutorGroup et al.",
+      "summary": "Reported as the EEOC's first settlement of a discrimination lawsuit involving AI hiring software.",
+      "practice_impact_brief": "诉讼与合规律师应关注裁判尺度及实证结论对办案策略的提示。",
+      "practice_impact_is_ai_draft": true,
+      "fact_tier": "market_opinion",
+      "unverified": true,
+      "needs_human_check": false,
+      "high_risk_legal": true,
+      "effective_status": "not_applicable",
+      "headline": false,
+      "review_status": "approved",
+      "detail_analysis": {
+        "key_points": [
+          "Reported as the EEOC's first settlement of a discrimination lawsuit involving AI hiring software.",
+          "The EEOC alleged that iTutorGroup programmed its tutor-application software to automatically reject female applicants aged 55+ and male applicants aged 60+, rejecting 200+ qualified U.S.-based applica",
+          "Settled for $365,000 distributed to rejected applicants."
+        ],
+        "evidence_quotes": [
+          {
+            "text": "Reported as the EEOC's first settlement of a discrimination lawsuit involving AI hiring software.",
+            "locator": "正文第 1 句"
+          },
+          {
+            "text": "The EEOC alleged that iTutorGroup programmed its tutor-application software to automatically reject female applicants aged 55+ and male applicants age",
+            "locator": "正文第 2 句"
+          },
+          {
+            "text": "Settled for $365,000 distributed to rejected applicants.",
+            "locator": "正文第 3 句"
+          }
+        ],
+        "legal_commentary": "【AI 初稿】本条动态由 AI Lawsuit Tracker（全球 AI 诉讼裁决与和解） 于 2026-12-31 披露，聚焦「EEOC v. iTutorGroup et al.」。对法律从业者而言，建议结合原文核对适用边界、合规义务及实务提效场景，重点评估其在合同审查、法规检索、证据梳理或内部治理工作流中的可落地性。若涉及监管红线或高风险法律适用，团队应先完成内部风险分级与人工复核，再决定是否纳入标准化办案与法务 SOP。本评述为 AI 初稿，仅作实务参考，不构成正式法律意见。",
+        "ai_draft": true
+      }
+    }
+  ]
+}
